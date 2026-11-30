@@ -98,7 +98,7 @@ async function putAny(pathname, body, contentType, overwrite, preferPrivate) {
   throw lastErr;
 }
 export async function readContent() {
-  if (!configured().storage) return DEFAULT_CONTENT;
+  if (!env().blob) return DEFAULT_CONTENT;
   for (const access of mode === 'private' ? ['private', 'public'] : ['public', 'private']) {
     try {
       const r = await get('content.json', {access, useCache: false});
