@@ -50,6 +50,12 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
 .thumb{width:220px;aspect-ratio:1500/650;border-radius:8px;overflow:hidden;background:#eef0f3;display:grid;place-items:center;position:relative}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .thumb.sq{width:150px;aspect-ratio:1}
+.guide{display:flex;gap:16px;align-items:flex-start;background:#fff8dc;border:1px solid #f3dd8a;border-radius:10px;padding:14px 16px;margin:0 0 16px}
+.guide ul{margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:#3d4250}
+.guide li+li{margin-top:3px}
+.guide-shape{flex:0 0 auto;display:grid;place-items:center;border:2px dashed #172b60;border-radius:6px;background:#fff;color:#172b60;font-size:11px;font-weight:800}
+.guide-shape.wide{width:138px;height:60px}.guide-shape.square{width:84px;height:84px;font-size:10px}
+@media(max-width:640px){.guide{flex-direction:column}}
 .item.prod{grid-template-columns:auto 150px 1fr auto}
 .pending{position:absolute;top:6px;left:6px;background:#e5007e;color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
@@ -106,7 +112,13 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
 
  <section class="card" data-panel="banners">
   <h2>Banner promo atas</h2>
-  <p class="sub">Banner tampil paling depan di slider halaman utama. Ukuran terbaik <b>1500 × 650 px</b> (melebar). Gambar otomatis dikecilkan agar ringan.</p>
+  <p class="sub">Banner tampil paling depan di slider halaman utama.</p>
+  <div class="guide"><div class="guide-shape wide" aria-hidden="true"><span>1500 × 650</span></div><ul>
+   <li><b>Ukuran ideal: 1500 × 650 px</b> (melebar, rasio ±2,3 : 1). Minimal 1200 × 520 px supaya tidak buram.</li>
+   <li>Format JPG / PNG / WEBP, maks. 3 MB — gambar otomatis dikecilkan agar ringan.</li>
+   <li><b>Taruh tulisan &amp; wajah di tengah.</b> Di HP banner tampil lebih kecil dengan latar blur di atas–bawah, jadi tulisan kecil di pinggir sulit terbaca.</li>
+   <li>Pakai huruf besar &amp; tebal (judul minimal ±60 px tinggi di desain 1500 px).</li>
+  </ul></div>
   <div class="drop" data-drop="banner"><b>Klik atau seret gambar banner ke sini</b><br>JPG / PNG / WEBP — bisa beberapa sekaligus</div>
   <label class="switch" style="margin-bottom:16px"><input type="checkbox" id="show-default"> Tetap tampilkan banner bawaan (Digital Printing, promo, foto mesin, wisuda) setelah banner promo</label>
   <div class="list" id="banner-list"></div>
@@ -114,7 +126,13 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
 
  <section class="card hidden" data-panel="products">
   <h2>Foto produk</h2>
-  <p class="sub">Produk tampil paling depan di bagian <b>Cetak Favorit</b>. Foto terbaik persegi (1:1). Tombol harga membuka formulir pesanan dengan produk yang dipilih.</p>
+  <p class="sub">Produk tampil paling depan di bagian <b>Cetak Favorit</b>. Tombol harga membuka formulir pesanan dengan produk yang dipilih.</p>
+  <div class="guide"><div class="guide-shape square" aria-hidden="true"><span>1000 × 1000</span></div><ul>
+   <li><b>Ukuran ideal: 1000 × 1000 px</b> (persegi 1 : 1). Minimal 600 × 600 px.</li>
+   <li>Foto yang tidak persegi akan <b>dipotong otomatis</b> di bagian tepi — taruh produk di tengah.</li>
+   <li>Sisakan jarak ±5% di setiap tepi, karena foto sedikit membesar saat disorot.</li>
+   <li>Latar polos / terang membuat produk lebih menonjol di kartu kecil.</li>
+  </ul></div>
   <div class="drop" data-drop="product"><b>Klik atau seret foto produk ke sini</b><br>JPG / PNG / WEBP — bisa beberapa sekaligus</div>
   <div class="list" id="product-list"></div>
  </section>
@@ -220,10 +238,17 @@ const slug=s=>(s||'gambar').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''
 async function addFiles(files){
  files=[...files].filter(f=>f.type.startsWith('image/'));if(!files.length)return;
  status('Memproses '+files.length+' gambar…');
+ const warns=[];
  for(const f of files){
   try{
    const isBanner=dropTarget==='banner';
    const img=await processImage(f,isBanner?1600:1000,isBanner?1000:1000);
+   const dim=await new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{res({w:im.naturalWidth,h:im.naturalHeight});URL.revokeObjectURL(u);};im.onerror=()=>{res(null);URL.revokeObjectURL(u);};im.src=u;});
+   if(dim){const r=dim.w/dim.h;
+    if(isBanner&&(r<1.9||r>2.8))warns.push(f.name+' ('+dim.w+'×'+dim.h+'): rasio kurang pas, idealnya 1500×650 — di slider akan ada bidang blur di sisi gambar.');
+    else if(isBanner&&dim.w<1200)warns.push(f.name+' ('+dim.w+'×'+dim.h+'): terlalu kecil, bisa buram — minimal 1200×520.');
+    else if(!isBanner&&(r<.9||r>1.1))warns.push(f.name+' ('+dim.w+'×'+dim.h+'): bukan persegi — tepi foto akan terpotong. Idealnya 1000×1000.');
+    else if(!isBanner&&dim.w<600)warns.push(f.name+' ('+dim.w+'×'+dim.h+'): terlalu kecil, bisa buram — minimal 600×600.');}
    const path='pending:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
    img.name=(isBanner?'banner-':'produk-')+slug(f.name);pending[path]=img;
    if(dropTarget==='banner')data.banners.unshift({image:path,alt:'',link:'?pesan=1',active:true});
@@ -232,6 +257,7 @@ async function addFiles(files){
   }catch(e){alert('Gagal memproses '+f.name+': '+e.message);}
  }
  $('#file').multiple=true;markDirty();render();
+ if(warns.length){status('⚠ '+warns.join(' · ')+' Tetap bisa disimpan.','bad');}
  if(dropTarget==='product'||dropTarget==='replace'){const first=document.querySelector('#product-list [data-k=name]');if(first&&!first.value)first.focus();}
 }
 
