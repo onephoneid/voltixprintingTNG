@@ -39,5 +39,29 @@ try{
  response=await api.fetch(make('x'.repeat(4097)));assert.equal(response.status,400);
  response=await api.fetch(new Request('https://voltix.test/api/shipping/location'));assert.equal(response.status,405);
 }finally{globalThis.fetch=originalFetch;}
+// Pop-up pesanan terbaru: hanya produk + waktu yang keluar, tanpa nomor pesanan/catatan.
+{
+ const {recentFromCsv,parseDate,productLabel}=await import('../server/recent-orders.mjs');
+ const recentApi=(await import('../api/recent-orders.js')).default;
+ assert.equal(parseDate('11/30/2026'),Date.UTC(2026,10,30));assert.equal(parseDate('30/11/2026'),Date.UTC(2026,10,30));assert.equal(parseDate('2026-11-30'),Date.UTC(2026,10,30));
+ assert.equal(productLabel('60x160','INCLUDE STAND,CUSTOM'),'Banner Wisuda 60×160 + Stand');
+ assert.equal(productLabel('KARTU','Kartu Undangan VOL1'),'Kartu Undangan Custom');
+ assert.equal(productLabel('KARTU','NFC BARCODE STAND'),'Kartu Google Review NFC');
+ assert.equal(productLabel('150x100','CUSTOM,150 x 100'),'Banner Custom 150×100 cm');
+ const now=Date.UTC(2026,10,30,16,0);// 30 Nov 23:00 WIB
+ const csv='"Tanggal","Ukuran (cm)","Catatan"\n"11/30/2026","200x150","CUSTOM,200 x 150 | Nama Anak Rahasia"\n"11/29/2026","60x160","INCLUDE STAND,CUSTOM"\n"11/20/2026","100x100","lama"\n';
+ const items=recentFromCsv(csv,now);
+ assert.deepEqual(items,[{produk:'Banner Custom 200×150 cm',waktu:'hari ini'},{produk:'Banner Wisuda 60×160 + Stand',waktu:'kemarin'}]);
+ assert(!JSON.stringify(items).includes('Rahasia'));
+ const saved=globalThis.fetch;
+ try{
+  globalThis.fetch=async()=>new Response(csv,{status:200});
+  let r=await recentApi.fetch(new Request('https://voltix.test/api/recent-orders'));assert.equal(r.status,200);assert(Array.isArray((await r.json()).items));
+  globalThis.fetch=async()=>new Response('<html>login</html>',{status:200});
+  r=await recentApi.fetch(new Request('https://voltix.test/api/recent-orders'));assert.deepEqual(await r.json(),{items:[]});
+  r=await recentApi.fetch(new Request('https://voltix.test/api/recent-orders',{method:'POST'}));assert.equal(r.status,405);
+ }finally{globalThis.fetch=saved;}
+ for(const file of ['api/recent-orders.js','server/recent-orders.mjs','public/recent-orders.js'])assert.equal(spawnSync(process.execPath,['--check',file]).status,0,`Syntax: ${file}`);
+}
 const listed=await readdir('.');assert(!listed.includes('.openai'));assert(!listed.includes('.env'));assert(!listed.includes('node_modules'));
 console.log('PASS — static assets, hero image, unique IDs, JS syntax, tariffs, safe pin redirects, routes, Vercel endpoint, HTTP errors.');
