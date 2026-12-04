@@ -97,7 +97,6 @@
     const set=open=>{card.hidden=!open;btn.setAttribute('aria-expanded',String(open));};
     btn.addEventListener('click',()=>set(card.hidden));
     card.querySelector('.vx-chat-x').addEventListener('click',()=>set(false));
-    if(innerWidth>760)setTimeout(()=>{try{if(!sessionStorage.getItem('vxChat')){set(true);sessionStorage.setItem('vxChat','1');}}catch(e){}},2500);
   }
 
   /* Tutup menu kategori setelah klik */
