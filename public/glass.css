@@ -1,0 +1,244 @@
+/* =========================================================
+   Voltix Printing — lapisan "Liquid Glass" ala iOS (v1)
+   Dimuat paling akhir. Hanya mengubah tampilan, tidak mengubah fungsi.
+   Hapus <link glass.css> + <script glass.js> di index.html untuk kembali ke tampilan lama.
+   ========================================================= */
+:root{
+  --g-bg:rgba(255,255,255,.62);
+  --g-bg-strong:rgba(255,255,255,.78);
+  --g-bg-soft:rgba(255,255,255,.45);
+  --g-line:rgba(255,255,255,.75);
+  --g-line-dark:rgba(23,43,96,.08);
+  --g-blur:saturate(180%) blur(22px);
+  --g-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 30px -12px rgba(23,43,96,.18),0 2px 6px rgba(23,43,96,.05);
+  --g-shadow-hover:0 1px 0 rgba(255,255,255,.95) inset,0 22px 44px -16px rgba(23,43,96,.28),0 4px 12px rgba(23,43,96,.06);
+  --g-r:22px;
+  --g-r-sm:14px;
+  --g-spring:cubic-bezier(.22,1.2,.36,1);
+  --g-ease:cubic-bezier(.32,.72,0,1);
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif;
+  background:#f4f6fb;
+  -webkit-tap-highlight-color:transparent;
+  text-rendering:optimizeLegibility;
+}
+/* latar gradasi lembut (seperti wallpaper iOS) supaya efek kaca terlihat */
+body::before{
+  content:"";position:fixed;inset:-10vmax;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38vmax 38vmax at 12% 8%,rgba(255,196,0,.28),transparent 60%),
+    radial-gradient(42vmax 42vmax at 88% 18%,rgba(47,107,255,.22),transparent 62%),
+    radial-gradient(40vmax 40vmax at 70% 85%,rgba(229,0,126,.14),transparent 60%),
+    radial-gradient(36vmax 36vmax at 8% 78%,rgba(23,43,96,.12),transparent 60%),
+    linear-gradient(180deg,#f7f8fc,#eef2fa);
+  animation:gDrift 28s ease-in-out infinite alternate;
+}
+@keyframes gDrift{to{transform:translate3d(3vmax,-2vmax,0) scale(1.06)}}
+
+/* section yang tadinya putih/berwarna solid -> transparan agar latar tembus */
+.display-section,.customer-review-section,.shipping-section,.wisuda-section,.sticker-section,
+.umkm-section,.shirt-section,.poster-section,.invitation-section,footer.vx-footer,.vx-footer{background:transparent!important}
+.display-section,.customer-review-section,.shipping-section,.process,.payment,.faq,.order-cta{position:relative}
+
+/* ---------- top bar ---------- */
+.vx-topbar{background:linear-gradient(90deg,#14275a,#1d3a7d);}
+
+/* ---------- header kaca ---------- */
+header.vx-header{
+  background:rgba(255,255,255,.66)!important;
+  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+  border-bottom:1px solid rgba(23,43,96,.07)!important;
+  transition:box-shadow .4s var(--g-ease),background .4s var(--g-ease);
+}
+header.vx-header .vx-header-main{border-bottom-color:rgba(23,43,96,.06)}
+header.vx-header.is-scrolled{background:rgba(255,255,255,.74)!important;box-shadow:0 8px 30px -14px rgba(23,43,96,.25)}
+header.vx-header .vx-header-main{transition:height .4s var(--g-ease)}
+header.vx-header.is-scrolled .vx-header-main{height:62px}
+.vx-brand img{transition:transform .5s var(--g-spring)}
+.vx-brand:hover img{transform:rotate(-8deg) scale(1.06)}
+
+/* pencarian ala Spotlight */
+.vx-search{
+  border-radius:14px!important;border:1px solid rgba(23,43,96,.08)!important;
+  background:rgba(118,128,150,.12)!important;
+  transition:background .3s var(--g-ease),box-shadow .3s var(--g-ease);
+}
+.vx-search:focus-within{background:rgba(255,255,255,.9)!important;border-color:rgba(23,43,96,.12)!important;box-shadow:0 0 0 4px rgba(255,196,0,.28),0 10px 24px -12px rgba(23,43,96,.3)!important}
+.vx-search-results,.vx-cat-menu{
+  background:rgba(255,255,255,.8)!important;
+  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+  border:1px solid var(--g-line)!important;border-radius:18px!important;
+  box-shadow:0 24px 50px -18px rgba(23,43,96,.35)!important;
+  animation:gPop .35s var(--g-spring);
+}
+.vx-search-results button,.vx-search-results a{background:transparent!important;border-bottom-color:rgba(23,43,96,.06)!important}
+.vx-search-results button:hover,.vx-search-results a:hover,.vx-cat-menu a:hover{background:rgba(255,196,0,.18)!important}
+.vx-cat-menu a{border-radius:10px!important}
+@keyframes gPop{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+
+nav.vx-nav a{position:relative;padding:6px 12px;border-radius:999px;transition:background .25s var(--g-ease),color .25s}
+nav.vx-nav{gap:10px!important}
+nav.vx-nav a:hover{text-decoration:none!important;background:rgba(23,43,96,.07);color:var(--vx-navy)}
+
+/* ---------- hero ---------- */
+.vx-hero>.vx-wrap{padding-top:16px}
+.vx-carousel{border-radius:28px!important;box-shadow:0 30px 60px -30px rgba(23,43,96,.45),0 0 0 1px rgba(255,255,255,.6) inset;isolation:isolate}
+.vx-slides{transition:transform .8s var(--g-ease)!important}
+.vx-arrow{
+  background:rgba(255,255,255,.55)!important;
+  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+  border:1px solid rgba(255,255,255,.7)!important;
+  box-shadow:0 8px 24px -8px rgba(0,0,0,.3)!important;
+  transition:transform .35s var(--g-spring),background .3s!important;
+}
+.vx-arrow:hover{background:rgba(255,255,255,.85)!important;transform:translateY(-50%) scale(1.08)!important}
+.vx-arrow:active{transform:translateY(-50%) scale(.94)!important}
+.vx-dots button{transition:width .45s var(--g-spring),background .3s!important}
+.vx-tags{background:rgba(23,43,96,.82)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.vx-checks{border-radius:20px!important;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 14px 30px -14px rgba(47,107,255,.6)}
+
+/* ---------- kartu kaca ---------- */
+.vx-fav-card,.product,.display-card,.vx-pick-card,.vx-cat-card,.testimonial-card,.vx-price-card,
+.vx-show-card,.vx-shopee-card,.vs-layout,.vx-subscribe,.review-trust-item,.vx-step,
+.process li,.payment li,.faq details,.shipping-section form,#shipping-location-tools,.order-cta>div{
+  background:var(--g-bg)!important;
+  border:1px solid var(--g-line)!important;
+  border-radius:var(--g-r)!important;
+  box-shadow:var(--g-shadow)!important;
+  transition:transform .55s var(--g-spring),box-shadow .45s var(--g-ease),background .3s!important;
+}
+.vx-shopee-card{background:linear-gradient(150deg,rgba(255,110,60,.95),rgba(238,77,45,.92))!important;border-color:rgba(255,255,255,.35)!important}
+.vx-subscribe{background:linear-gradient(135deg,rgba(255,243,210,.75),rgba(255,255,255,.55))!important}
+/* hanya kartu besar yang benar-benar diblur (lebih ringan di HP) */
+.vx-price-card,.vx-subscribe,.vs-layout,.vx-show-card,.faq details{-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+
+@media (hover:hover){
+  .vx-fav-card:hover,.product:hover,.display-card:hover,.vx-pick-card:hover,.vx-cat-card:hover,
+  .testimonial-card:hover,.vx-show-card:hover{
+    transform:translateY(-6px);box-shadow:var(--g-shadow-hover)!important;background:var(--g-bg-strong)!important;
+  }
+}
+.vx-fav-card{padding:10px!important}
+.vx-fav-img,.display-open,.product-art,.vx-show-media,.vx-step-img{border-radius:16px!important;overflow:hidden}
+.product,.display-card{overflow:hidden}
+.vx-fav-img img,.product-art img,.display-open img,.vx-show-media img,.vx-show-media video{transition:transform .9s var(--g-ease)!important}
+@media (hover:hover){
+  .vx-fav-card:hover .vx-fav-img img,.product:hover .product-art img,.display-card:hover .display-open img,.vx-show-card:hover .vx-show-media img{transform:scale(1.05)}
+}
+
+/* tabel harga */
+.vx-ptable{border-radius:16px;overflow:hidden}
+.vx-ptable tbody tr:nth-child(even){background:rgba(23,43,96,.035)!important}
+.vx-ptable tbody tr{transition:background .2s}
+.vx-ptable tbody tr:hover{background:rgba(255,196,0,.14)!important}
+
+/* FAQ seperti daftar Settings iOS */
+.faq details{padding:4px 18px;margin-bottom:10px;overflow:hidden}
+.faq summary{cursor:pointer;transition:color .2s}
+.faq details[open]{background:var(--g-bg-strong)!important}
+
+/* ---------- tombol ---------- */
+.button,.vx-hero-cta,.vx-show-cta,.vx-shopee-btn,.vx-wa-btn,.vx-pill-outline,.filters button,
+.vx-sub-form button,.catalog-jump,.vs-hero-link,button.full{
+  border-radius:999px!important;
+  transition:transform .4s var(--g-spring),box-shadow .35s var(--g-ease),background .25s,filter .25s!important;
+  will-change:transform;
+}
+.button{background:linear-gradient(180deg,#2a2a2e,#0d0d10)!important;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 8px 18px -8px rgba(0,0,0,.55)!important}
+.order-cta .button:hover{background:linear-gradient(180deg,#2a2a2e,#0d0d10)!important}
+.button.whatsapp-order{background:linear-gradient(180deg,#34e07a,#1fb85a)!important}
+.vx-hero-cta{box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 22px -8px rgba(201,150,0,.75)!important;background:linear-gradient(180deg,#ffd84d,#ffc400)!important}
+.vx-show-cta{background:linear-gradient(180deg,#ffd84d,#ffc400)!important;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 14px -6px rgba(201,150,0,.7)!important}
+@media (hover:hover){
+  .button:hover,.vx-hero-cta:hover,.vx-show-cta:hover,.vx-shopee-btn:hover,.vx-pill-outline:hover,.vx-sub-form button:hover{transform:translateY(-2px) scale(1.02)!important;filter:brightness(1.05)}
+}
+.button:active,.vx-hero-cta:active,.vx-show-cta:active,.vx-shopee-btn:active,.vx-wa-btn:active,.filters button:active,
+.vx-sub-form button:active,.vx-pill-outline:active,button.full:active{transform:scale(.96)!important;transition-duration:.12s!important}
+
+/* filter chip ala segmented control */
+.filters button{background:rgba(255,255,255,.6)!important;border:1px solid rgba(23,43,96,.08)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.filters button[aria-pressed="true"],.filters button.active,.filters button.is-active{background:#111!important;color:#fff!important}
+
+/* ---------- input ala iOS ---------- */
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{
+  border-radius:12px!important;
+  transition:box-shadow .25s var(--g-ease),border-color .25s,background .25s!important;
+}
+.vx-sub-form input,.order-dialog-body input,.order-dialog-body select,.order-dialog-body textarea,.vs-setting select,.vs-layout input{
+  background:rgba(255,255,255,.7)!important;border:1px solid rgba(23,43,96,.12)!important;
+}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none!important;border-color:rgba(23,43,96,.35)!important;box-shadow:0 0 0 4px rgba(255,196,0,.3)!important}
+
+/* ---------- dialog = bottom sheet / kartu kaca ---------- */
+dialog{
+  background:rgba(255,255,255,.82)!important;
+  -webkit-backdrop-filter:saturate(180%) blur(30px);backdrop-filter:saturate(180%) blur(30px);
+  border:1px solid rgba(255,255,255,.8)!important;
+  border-radius:28px!important;
+  box-shadow:0 40px 80px -24px rgba(12,21,37,.55)!important;
+}
+dialog::backdrop{background:rgba(12,21,37,.35)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+dialog[open]{animation:gSheet .55s var(--g-spring)}
+dialog[open]::backdrop{animation:gFade .35s ease}
+@keyframes gSheet{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes gFade{from{opacity:0}to{opacity:1}}
+.order-dialog-head,#order-dialog [class*="dialog-head"]{background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);border-bottom-color:rgba(23,43,96,.07)!important}
+@media (max-width:640px){
+  #order-dialog{margin:auto 0 0!important;width:100%!important;max-width:100%!important;border-radius:28px 28px 0 0!important;max-height:92dvh!important}
+  #order-dialog[open]{animation:gUp .55s var(--g-ease)}
+  @keyframes gUp{from{transform:translateY(100%)}to{transform:none}}
+}
+
+/* ---------- elemen melayang ---------- */
+.vx-chat-card,.vx-recent{
+  background:rgba(255,255,255,.72)!important;
+  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+  border:1px solid rgba(255,255,255,.8)!important;
+  border-radius:22px!important;
+  box-shadow:0 24px 50px -18px rgba(12,21,37,.4)!important;
+  animation:gPop .6s var(--g-spring) both;
+}
+.vx-chat-card{border-top:1px solid rgba(255,255,255,.8)!important}
+.vx-bubble{border-radius:20px!important;box-shadow:0 12px 26px -12px rgba(19,33,63,.4)}
+
+/* ---------- footer ---------- */
+footer.vx-footer,.vx-footer{
+  background:rgba(255,255,255,.55)!important;
+  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+  border-top:1px solid rgba(255,255,255,.8)!important;
+}
+
+/* ---------- animasi muncul saat scroll ---------- */
+.g-reveal{opacity:0;transform:translateY(26px) scale(.985);filter:blur(4px);
+  transition:opacity .8s var(--g-ease),transform .9s var(--g-ease),filter .8s var(--g-ease);transition-delay:var(--g-d,0ms)}
+.g-reveal.g-in{opacity:1;transform:none;filter:none}
+
+/* scrollbar tipis ala macOS */
+@media (hover:hover){
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:rgba(23,43,96,.22);border-radius:999px;border:3px solid transparent;background-clip:content-box}
+  ::-webkit-scrollbar-thumb:hover{background-color:rgba(23,43,96,.4)}
+  ::-webkit-scrollbar-track{background:transparent}
+}
+::selection{background:rgba(255,196,0,.45)}
+
+/* browser tanpa backdrop-filter: buat lebih pekat agar tetap terbaca */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  header.vx-header,dialog,.vx-chat-card,.vx-recent,.vx-search-results,.vx-cat-menu{background:rgba(255,255,255,.96)!important}
+}
+/* hormati pengaturan "kurangi gerakan" */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  body::before{animation:none}
+  .g-reveal{opacity:1;transform:none;filter:none;transition:none}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+/* HP: blur latar lebih ringan */
+@media (max-width:640px){
+  body::before{animation:none}
+  .vx-carousel{border-radius:20px!important}
+  :root{--g-r:18px}
+}
