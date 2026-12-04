@@ -1,0 +1,319 @@
+/* =========================================================
+   Voltix Printing — tema ARCADE (v1)
+   Latar gelap ala layar mesin game, judul pixel, aksen neon,
+   kartu "cartridge" krem dengan bayangan tegas yang tertekan saat diklik.
+   Hanya mengubah tampilan. Hapus <link arcade.css> di index.html untuk kembali.
+   ========================================================= */
+:root{
+  --a-bg:#0d0b1f;
+  --a-bg-2:#16123a;
+  --a-ink:#0d0b1f;
+  --a-paper:#fff8ea;
+  --a-text:#ecebff;
+  --a-sub:#a9a6d6;
+  --a-yellow:#ffc400;
+  --a-pink:#ff3d8b;
+  --a-cyan:#38e1ff;
+  --a-green:#43f59a;
+  --a-purple:#8b6bff;
+  --a-pixel:"Pixelify Sans","Silkscreen",ui-monospace,monospace;
+  --a-mono:"Silkscreen",ui-monospace,monospace;
+  --a-body:"Space Grotesk",Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --a-r:12px;
+  --a-gap:104px;
+  --a-ease:cubic-bezier(.32,.72,0,1);
+}
+
+html{scroll-behavior:smooth;background:var(--a-bg)}
+body{
+  font-family:var(--a-body)!important;background:var(--a-bg)!important;color:var(--a-text)!important;
+  -webkit-tap-highlight-color:transparent;
+}
+/* langit synthwave + grid lantai pixel */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(70vw 45vw at 50% -12%,rgba(139,107,255,.38),transparent 65%),
+    radial-gradient(40vw 30vw at 100% 30%,rgba(255,61,139,.14),transparent 70%),
+    radial-gradient(40vw 30vw at 0% 70%,rgba(56,225,255,.10),transparent 70%),
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/32px 32px,
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/32px 32px,
+    var(--a-bg);
+}
+/* garis scanline CRT yang sangat tipis */
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);
+}
+::selection{background:var(--a-pink);color:#fff}
+
+/* section transparan, ritme jarak seragam */
+.display-section,.customer-review-section,.shipping-section,.wisuda-section,.sticker-section,.umkm-section,
+.shirt-section,.poster-section,.invitation-section,.vx-lokasi,.process,.payment,.faq,.vs-section{background:transparent!important}
+.section,.vx-section,.vs-section{padding-top:var(--a-gap)!important;padding-bottom:0!important}
+.vx-hero{padding-top:0!important}
+
+/* ---------- teks di atas latar gelap ---------- */
+main h2,main h3,main h4,main summary{color:var(--a-text)}
+main p{color:var(--a-sub)}
+.section-heading,.vx-head,.vs-head{margin-bottom:36px!important}
+
+/* judul section: huruf pixel + label LEVEL otomatis */
+main{counter-reset:lvl}
+main>section:not(.vx-hero){counter-increment:lvl}
+main>section h2,.vs-head h2{
+  font-family:var(--a-pixel)!important;font-weight:600!important;
+  font-size:clamp(30px,3.6vw,52px)!important;line-height:1.05!important;letter-spacing:-.01em!important;
+  color:#fff!important;margin:0 0 12px!important;
+  text-shadow:3px 3px 0 var(--a-pink);
+}
+main>section h2::before,.vs-head h2::before{
+  content:"LVL " counter(lvl,decimal-leading-zero) " ▸";display:block;margin-bottom:12px;
+  font:400 12px/1 var(--a-mono);letter-spacing:.18em;color:var(--a-cyan);text-shadow:0 0 12px rgba(56,225,255,.6);
+}
+.section-heading>p,.vx-head>p,.vs-head>p{font-size:16px!important;line-height:1.6!important;color:var(--a-sub)!important;max-width:560px;margin:0!important}
+.vs-head .vs-kicker,.eyebrow,.display-intro,.display-code,.vx-step-img,.poster-variant-note,.shirt-view-note{display:none!important}
+.courier-partners-heading h3,.testimonial-heading h3{font-family:var(--a-pixel)!important;color:#fff!important;font-size:22px!important}
+.testimonial-write{color:var(--a-yellow)!important;font-family:var(--a-mono);font-size:12px}
+.testimonial-disclosure,.testimonial-disclosure strong{color:var(--a-sub)!important}
+
+/* ---------- top bar: papan skor ---------- */
+.vx-topbar{background:#000!important;border-bottom:1px solid rgba(255,196,0,.25)}
+.vx-topbar,.vx-topbar a{font-family:var(--a-mono)!important;font-size:11px!important;letter-spacing:.06em}
+.vx-topbar-note{color:var(--a-yellow)!important;animation:aBlink 1.6s steps(2,start) infinite}
+.vx-topbar-links a{color:#fff}
+.vx-topbar-links a:hover{color:var(--a-cyan)!important}
+@keyframes aBlink{50%{opacity:.35}}
+
+/* ---------- header: kaca gelap + garis neon ---------- */
+header.vx-header{
+  background:rgba(13,11,31,.72)!important;
+  -webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);
+  border-bottom:0!important;box-shadow:0 1px 0 rgba(255,255,255,.06);
+}
+header.vx-header::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;
+  background:linear-gradient(90deg,var(--a-yellow),var(--a-pink),var(--a-cyan),var(--a-purple),var(--a-yellow));background-size:200% 100%;animation:aSlide 6s linear infinite}
+@keyframes aSlide{to{background-position:200% 0}}
+header.vx-header .vx-header-main{border-bottom:1px solid rgba(255,255,255,.06)!important;transition:height .4s var(--a-ease)}
+@media (min-width:1024px){header.vx-header.is-scrolled .vx-header-main{height:60px}}
+.vx-brand img{mix-blend-mode:normal!important;background:var(--a-paper);border-radius:10px;padding:3px;width:44px!important;height:44px!important;box-shadow:3px 3px 0 var(--a-yellow);transition:transform .4s cubic-bezier(.22,1.3,.36,1)}
+.vx-brand:hover img{transform:rotate(-8deg) scale(1.06)}
+.vx-brand span{color:#fff!important;font-family:var(--a-pixel)!important;font-weight:500!important;letter-spacing:0!important}
+.vx-brand b{color:var(--a-yellow)!important;font-weight:700!important}
+.vx-signin,.vx-signin svg{color:#fff!important}
+.vx-signin:hover{color:var(--a-yellow)!important}
+.vx-search{background:rgba(255,255,255,.06)!important;border:1.5px solid rgba(255,255,255,.14)!important;border-radius:10px!important}
+.vx-search input{color:#fff!important}
+.vx-search input::placeholder{color:#8e8bbd!important}
+.vx-search>button{color:#cfcdf5!important}
+.vx-search:focus-within{border-color:var(--a-yellow)!important;box-shadow:0 0 0 3px rgba(255,196,0,.25),0 0 24px rgba(255,196,0,.2)!important}
+.vx-search-results,.vx-cat-menu{
+  background:var(--a-paper)!important;border:2px solid var(--a-ink)!important;border-radius:var(--a-r)!important;
+  box-shadow:6px 6px 0 var(--a-pink)!important;animation:aPop .25s steps(4,end);
+}
+.vx-search-results button,.vx-search-results a{background:transparent!important;border-bottom-color:rgba(13,11,31,.08)!important}
+.vx-search-results b,.vx-cat-menu a{color:var(--a-ink)!important}
+.vx-search-results button:hover,.vx-search-results a:hover,.vx-cat-menu a:hover{background:var(--a-yellow)!important}
+@keyframes aPop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.vx-cat summary{color:#fff;font-family:var(--a-mono);font-size:12px!important;letter-spacing:.06em}
+nav.vx-nav{gap:2px!important;border-left-color:rgba(255,255,255,.12)!important}
+nav.vx-nav a{color:#d8d6ff;font-family:var(--a-mono);font-size:12px!important;letter-spacing:.06em;padding:6px 12px;border-radius:8px;transition:background .15s,color .15s}
+nav.vx-nav a::before{content:"▸ ";opacity:0;color:var(--a-yellow);transition:opacity .15s}
+nav.vx-nav a:hover{text-decoration:none!important;color:var(--a-yellow)!important;background:rgba(255,196,0,.08)}
+nav.vx-nav a:hover::before{opacity:1}
+
+/* ---------- hero = layar mesin arcade ---------- */
+.vx-hero>.vx-wrap{padding-top:24px}
+.vx-carousel{
+  border-radius:18px!important;border:3px solid var(--a-ink);isolation:isolate;
+  box-shadow:0 0 0 3px var(--a-yellow),10px 10px 0 3px var(--a-pink),0 0 70px rgba(139,107,255,.45)!important;
+}
+.vx-slides{transition:transform .7s var(--a-ease)!important}
+.vx-arrow{background:var(--a-yellow)!important;color:var(--a-ink)!important;border:2px solid var(--a-ink)!important;box-shadow:3px 3px 0 var(--a-ink)!important;border-radius:10px!important}
+.vx-arrow:active{transform:translateY(-50%) translate(3px,3px)!important;box-shadow:0 0 0 var(--a-ink)!important}
+.vx-dots button{border-radius:2px!important;box-shadow:0 0 0 1px var(--a-ink)!important}
+
+/* ---------- kartu cartridge krem ---------- */
+.vx-fav-card,.product,.display-card,.vx-cat-card,.testimonial-card,.vx-show-card,.vs-layout,
+.review-trust-item,.steps article,.vx-loc-grid article,.courier-brand,.shipping-service-grid article,
+.payment-card,.faq-items,#shipping-location-tools,.shipping-section form{
+  background:var(--a-paper)!important;color:var(--a-ink)!important;
+  border:2px solid var(--a-ink)!important;border-radius:var(--a-r)!important;
+  box-shadow:6px 6px 0 var(--a-yellow)!important;
+  transition:transform .18s steps(3,end),box-shadow .18s steps(3,end)!important;
+}
+/* warna bayangan bergantian: kuning, pink, cyan, hijau */
+:is(.vx-fav-card,.product,.display-card,.vx-cat-card,.testimonial-card,.vx-show-card,.steps article,.vx-loc-grid article,.courier-brand,.shipping-service-grid article):nth-child(4n+2){box-shadow:6px 6px 0 var(--a-pink)!important}
+:is(.vx-fav-card,.product,.display-card,.vx-cat-card,.testimonial-card,.vx-show-card,.steps article,.vx-loc-grid article,.courier-brand,.shipping-service-grid article):nth-child(4n+3){box-shadow:6px 6px 0 var(--a-cyan)!important}
+:is(.vx-fav-card,.product,.display-card,.vx-cat-card,.testimonial-card,.vx-show-card,.steps article,.vx-loc-grid article,.courier-brand,.shipping-service-grid article):nth-child(4n+4){box-shadow:6px 6px 0 var(--a-green)!important}
+@media (hover:hover){
+  :is(.vx-fav-card,.product,.display-card,.vx-cat-card,.testimonial-card,.vx-show-card):hover{transform:translate(-3px,-3px)}
+  :is(.vx-fav-card,.product,.display-card,.vx-cat-card,.testimonial-card,.vx-show-card):hover{filter:drop-shadow(0 0 18px rgba(255,196,0,.18))}
+}
+:is(.vx-fav-card,.product,.display-card,.vx-cat-card,.vx-show-card):active{transform:translate(4px,4px)!important;box-shadow:0 0 0 var(--a-ink)!important}
+/* teks di dalam kartu kembali gelap */
+:is(.vx-fav-card,.product,.display-card,.vx-cat-card,.testimonial-card,.vx-show-card,.vs-layout,.review-trust-item,.steps article,.vx-loc-grid article,.courier-brand,.shipping-service-grid article,.payment-card,.faq-items,#shipping-location-tools,.shipping-section form,.vx-subscribe) :is(h2,h3,h4,b,strong,summary,figcaption,label,legend){color:var(--a-ink)!important;text-shadow:none!important}
+:is(.vx-fav-card,.product,.display-card,.vx-cat-card,.testimonial-card,.vx-show-card,.vs-layout,.review-trust-item,.steps article,.vx-loc-grid article,.courier-brand,.shipping-service-grid article,.payment-card,.faq-items,#shipping-location-tools,.shipping-section form,.vx-subscribe) :is(p,span,li,small){color:#4a4766}
+:is(.vx-fav-card,.product,.display-card,.vx-cat-card,.testimonial-card,.vx-show-card,.vx-loc-grid article,.payment-card,.shipping-service-grid article,.steps article) h3{font-family:var(--a-pixel)!important;font-weight:600!important;letter-spacing:0!important}
+.vx-price,.vx-from b,.product-info strong{color:var(--a-pink)!important}
+.vx-fav-card{padding:10px!important}
+.product,.display-card,.vx-show-card{overflow:hidden}
+.vx-fav-img,.product-art,.vx-show-media{border-radius:8px!important;overflow:hidden}
+.display-card .display-open,.product .product-art{border-radius:0!important;border-bottom:2px solid var(--a-ink)}
+.vx-show-media{border-radius:0!important;border-bottom:2px solid var(--a-ink)}
+.vx-fav-img img,.product-art img,.display-open img{transition:transform .6s var(--a-ease)!important;image-rendering:auto}
+@media (hover:hover){:is(.vx-fav-card,.product,.display-card):hover :is(.vx-fav-img,.product-art,.display-open) img{transform:scale(1.05)}}
+.display-caption{padding:14px 16px 16px!important}
+.display-caption h3{font-size:16px!important;margin:0!important}
+.zoom-label{font-family:var(--a-mono)!important;font-size:10px!important;background:var(--a-ink)!important;color:var(--a-yellow)!important;border-radius:6px!important;opacity:0;transition:opacity .2s!important}
+@media (hover:hover){.display-card:hover .zoom-label{opacity:1}}
+@media (hover:none){.zoom-label{display:none!important}}
+.vx-show-tag,.vx-new,.shipping-service-tag{font-family:var(--a-mono)!important;border-radius:6px!important;border:2px solid var(--a-ink)}
+
+/* kategori: ikon jadi sprite neon */
+.vx-cat-card svg,.vx-cat-card img{filter:none;color:var(--a-purple)}
+
+/* pilihan kami: kartu foto dengan bingkai */
+.vx-pick-card{border:2px solid var(--a-ink)!important;border-radius:var(--a-r)!important;box-shadow:6px 6px 0 var(--a-cyan)!important;overflow:hidden;transition:transform .18s steps(3,end)!important}
+.vx-pick-card:nth-child(2){box-shadow:6px 6px 0 var(--a-pink)!important}
+.vx-pick-card:nth-child(3){box-shadow:6px 6px 0 var(--a-yellow)!important}
+@media (hover:hover){.vx-pick-card:hover{transform:translate(-3px,-3px)}}
+.vx-pick-bar{background:rgba(13,11,31,.78)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.vx-pick-bar *{color:#fff!important}
+
+/* langkah: angka pixel besar */
+.steps article{padding:26px 22px!important}
+.steps article span{font-family:var(--a-pixel)!important;font-weight:700!important;font-size:48px!important;color:var(--a-ink)!important;text-shadow:3px 3px 0 var(--a-yellow)!important;opacity:1!important}
+.steps article::after{display:none!important}
+
+/* promo: layar "INSERT COIN" cyan */
+.vx-subscribe{
+  background:var(--a-cyan)!important;border:2px solid var(--a-ink)!important;border-radius:18px!important;
+  box-shadow:8px 8px 0 var(--a-pink)!important;
+}
+.vx-subscribe h2{color:var(--a-ink)!important;text-shadow:3px 3px 0 #fff!important}
+.vx-subscribe h2::before{content:"★ INSERT COIN ★"!important;color:var(--a-ink)!important;text-shadow:none!important;animation:aBlink 1.2s steps(2,start) infinite}
+.vx-subscribe p{color:#0d3442!important}
+.vx-bubble{border:2px solid var(--a-ink)!important;border-radius:12px!important;box-shadow:4px 4px 0 var(--a-ink);font-family:var(--a-body)}
+.vx-mascot{animation:aBob 2.4s steps(6,end) infinite alternate}
+@keyframes aBob{to{transform:translateY(-10px)}}
+
+/* ulasan */
+.testimonial-card{padding:24px!important}
+.testimonial-stars,.testimonial-stars *{color:#f5a400!important}
+
+/* kurir */
+.courier-brand{padding:10px!important;margin:0}
+.courier-brand figcaption{font-family:var(--a-mono);font-size:10px!important}
+.courier-logo{border-radius:8px}
+
+/* FAQ */
+.faq-items{overflow:hidden}
+.faq details{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:0 20px!important;border-bottom:2px dashed rgba(13,11,31,.15)!important}
+.faq details:last-child{border-bottom:0!important}
+.faq summary{padding:18px 0!important;font-weight:700;cursor:pointer}
+.faq details[open] summary{color:var(--a-pink)!important}
+.faq details p{margin:0 0 18px!important}
+
+/* lokasi & pembayaran */
+.vx-loc-grid article{padding:24px!important}
+.vx-loc-grid svg{color:var(--a-pink)}
+
+/* ---------- CTA: PRESS START ---------- */
+.order-cta{
+  background:var(--a-yellow)!important;border:3px solid var(--a-ink)!important;border-radius:22px!important;
+  box-shadow:10px 10px 0 var(--a-pink),0 0 80px rgba(255,196,0,.25)!important;
+  margin-top:var(--a-gap)!important;padding:56px!important;position:relative;overflow:hidden;
+}
+.order-cta::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(45deg,transparent 0 22px,rgba(13,11,31,.05) 22px 44px)}
+.order-cta>div{position:relative}
+.order-cta h2{color:var(--a-ink)!important;text-shadow:3px 3px 0 #fff!important}
+.order-cta h2::before{content:"▶ PRESS START"!important;color:var(--a-ink)!important;text-shadow:none!important;animation:aBlink 1.2s steps(2,start) infinite}
+.order-cta p{color:#3b3000!important}
+.order-cta .button,.order-cta .button:hover{position:relative;background:var(--a-ink)!important;color:var(--a-yellow)!important;box-shadow:0 5px 0 #000!important}
+@media (max-width:640px){.order-cta{padding:32px 22px!important}}
+
+/* ---------- tombol arcade 3D ---------- */
+.button,.display-choose,.vx-show-cta,.vx-hero-cta,.vx-sub-form button,.vx-wa-btn,.vx-pill-outline,button.full,.vs-actions button,.vs-cta{
+  font-family:var(--a-mono)!important;font-weight:700!important;letter-spacing:.04em;text-transform:none;
+  border-radius:10px!important;border:2px solid var(--a-ink)!important;
+  transition:transform .08s steps(2,end),box-shadow .08s steps(2,end),filter .15s!important;
+}
+.button,.display-choose,.vx-sub-form button{background:var(--a-yellow)!important;color:var(--a-ink)!important;box-shadow:0 4px 0 var(--a-ink)!important}
+.button span{color:inherit!important}
+.vx-show-cta,.vx-hero-cta{background:var(--a-yellow)!important;color:var(--a-ink)!important;box-shadow:0 4px 0 var(--a-ink)!important}
+.button.whatsapp-order{background:var(--a-green)!important}
+@media (hover:hover){:is(.button,.display-choose,.vx-show-cta,.vx-hero-cta,.vx-sub-form button):hover{filter:brightness(1.08) saturate(1.1);transform:translateY(-1px)!important}}
+:is(.button,.display-choose,.vx-show-cta,.vx-hero-cta,.vx-sub-form button,button.full,.vx-wa-btn,.vx-pill-outline):active{transform:translateY(4px)!important;box-shadow:0 0 0 var(--a-ink)!important}
+/* filter = tombol pilih stage */
+.filters button{font-family:var(--a-mono)!important;font-size:11px!important;background:transparent!important;color:#d8d6ff!important;border:1.5px solid rgba(255,255,255,.2)!important;border-radius:8px!important}
+.filters button:hover{border-color:var(--a-yellow)!important;color:var(--a-yellow)!important}
+.filters button[aria-pressed="true"],.filters button.active,.filters button.is-active{background:var(--a-yellow)!important;color:var(--a-ink)!important;border-color:var(--a-yellow)!important;box-shadow:0 0 18px rgba(255,196,0,.45)}
+
+/* ---------- input ---------- */
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{border-radius:10px!important}
+.vx-sub-form input,.order-dialog-body input,.order-dialog-body select,.order-dialog-body textarea,.vs-layout input,.vs-layout select{
+  background:#fff!important;border:2px solid var(--a-ink)!important;color:var(--a-ink)!important;
+}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none!important;box-shadow:4px 4px 0 var(--a-pink)!important}
+
+/* ---------- dialog: jendela game ---------- */
+dialog{
+  background:var(--a-paper)!important;color:var(--a-ink)!important;
+  border:3px solid var(--a-ink)!important;border-radius:18px!important;
+  box-shadow:10px 10px 0 var(--a-yellow),0 40px 90px rgba(0,0,0,.6)!important;
+}
+dialog h2,dialog h3,dialog h4,dialog label,dialog legend,dialog strong,dialog b{color:var(--a-ink)!important}
+dialog p,dialog span{color:#4a4766}
+dialog h2,#order-dialog-title{font-family:var(--a-pixel)!important;letter-spacing:0!important}
+dialog::backdrop{background:rgba(5,4,15,.7)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog[open]{animation:aWin .35s steps(5,end)}
+@keyframes aWin{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.order-dialog-head{background:var(--a-paper)!important;border-bottom:2px solid var(--a-ink)!important}
+@media (max-width:640px){
+  #order-dialog{margin:auto 0 0!important;width:100%!important;max-width:100%!important;border-radius:18px 18px 0 0!important;max-height:92dvh!important;box-shadow:0 -6px 0 var(--a-yellow)!important}
+}
+
+/* ---------- melayang ---------- */
+.vx-chat-card,.vx-recent{
+  background:var(--a-paper)!important;color:var(--a-ink)!important;border:2px solid var(--a-ink)!important;border-radius:14px!important;
+  box-shadow:6px 6px 0 var(--a-cyan)!important;animation:aPop .3s steps(4,end) both;
+}
+.vx-chat-card *,.vx-recent *{color:var(--a-ink)}
+.vx-chat-card p,.vx-recent span{color:#4a4766!important}
+.vx-chat-btn{border:2px solid var(--a-ink)!important;box-shadow:4px 4px 0 var(--a-ink)!important}
+
+/* ---------- room studio ---------- */
+.vs-layout{overflow:hidden}
+
+/* ---------- footer ---------- */
+footer.vx-footer,.vx-footer{background:#000!important;border-top:2px solid var(--a-yellow)!important;margin-top:var(--a-gap)!important}
+.vx-foot-top nav a{color:#d8d6ff!important;font-family:var(--a-mono);font-size:12px!important}
+.vx-foot-top nav a:hover{color:var(--a-yellow)!important}
+.vx-foot-bottom{border-top-color:rgba(255,255,255,.1)!important;color:#8e8bbd!important;font-family:var(--a-mono);font-size:11px!important}
+.vx-foot-bottom span:last-child{color:var(--a-yellow)!important}
+
+/* ---------- muncul saat scroll ---------- */
+.g-reveal{opacity:0;transform:translateY(24px);transition:opacity .5s steps(5,end),transform .5s steps(5,end);transition-delay:var(--g-d,0ms)}
+.g-reveal.g-in{opacity:1;transform:none}
+
+@media (hover:hover){
+  ::-webkit-scrollbar{width:12px}
+  ::-webkit-scrollbar-track{background:var(--a-bg)}
+  ::-webkit-scrollbar-thumb{background:var(--a-yellow);border:3px solid var(--a-bg);border-radius:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .g-reveal{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+@media (max-width:640px){
+  :root{--a-gap:72px}
+  body::after{display:none}
+  .steps article span{font-size:36px!important}
+  .vx-carousel{box-shadow:0 0 0 3px var(--a-yellow),6px 6px 0 3px var(--a-pink)!important}
+}
+/* tombol di hero tetap pakai font biasa supaya muat di layar kecil */
+.vx-hero-cta,.vx-hero .vx-pill-outline{font-family:var(--a-body)!important;letter-spacing:0!important}
+@media (max-width:640px){.vx-hero-cta{white-space:nowrap}}
