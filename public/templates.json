@@ -2,6 +2,166 @@
  "_info": "Template bawaan halaman /template. Template baru lebih mudah ditambah lewat /admin → Template banner.",
  "templates": [
   {
+   "image": "/assets/ultah/UT37.webp",
+   "title": "Tasyakur Safari Hewan Lucu",
+   "code": "UT37",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 934
+  },
+  {
+   "image": "/assets/ultah/UT38.webp",
+   "title": "Dunia Kotak Game — Kado",
+   "code": "UT38",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 1050
+  },
+  {
+   "image": "/assets/ultah/UT39.webp",
+   "title": "Anjing Biru Taman Rumah",
+   "code": "UT39",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 934
+  },
+  {
+   "image": "/assets/ultah/UT43.webp",
+   "title": "Kelinci Hitam & Teman",
+   "code": "UT43",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 934
+  },
+  {
+   "image": "/assets/ultah/UT44.webp",
+   "title": "Dunia Kotak Game — Kastil",
+   "code": "UT44",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "image": "/assets/ultah/UT45.webp",
+   "title": "Dunia Kotak Game — Pose",
+   "code": "UT45",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "image": "/assets/ultah/UT46.webp",
+   "title": "Pahlawan Kelelawar Kota Malam",
+   "code": "UT46",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 1050
+  },
+  {
+   "image": "/assets/ultah/UT48.webp",
+   "title": "Keluarga Bawah Laut",
+   "code": "UT48",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "image": "/assets/ultah/UT49.webp",
+   "title": "Unicorn Pelangi Pink",
+   "code": "UT49",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 934
+  },
+  {
+   "image": "/assets/ultah/UT51.webp",
+   "title": "Dunia Kotak Game — Kue",
+   "code": "UT51",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 934
+  },
+  {
+   "image": "/assets/ultah/UT53.webp",
+   "title": "Ikan Badut Bawah Laut",
+   "code": "UT53",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 700
+  },
+  {
+   "image": "/assets/ultah/UT54.webp",
+   "title": "Dunia Balok Piksel",
+   "code": "UT54",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "image": "/assets/ultah/UT55.webp",
+   "title": "Konstruksi Ekskavator",
+   "code": "UT55",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 1050
+  },
+  {
+   "image": "/assets/ultah/UT59.webp",
+   "title": "Dino Gunung Berapi",
+   "code": "UT59",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "image": "/assets/ultah/UT60.webp",
+   "title": "Koboi Mainan Turning 1",
+   "code": "UT60",
+   "category": "ulang-tahun",
+   "w": 1050,
+   "h": 1400
+  },
+  {
+   "image": "/assets/ultah/UT61.webp",
+   "title": "Pahlawan Laba-laba",
+   "code": "UT61",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 934
+  },
+  {
+   "image": "/assets/ultah/UT62.webp",
+   "title": "Robot Mobil Emas",
+   "code": "UT62",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 1050
+  },
+  {
+   "image": "/assets/ultah/UT63.webp",
+   "title": "Safari Hutan Papan Kayu",
+   "code": "UT63",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 1050
+  },
+  {
+   "image": "/assets/ultah/UT64.webp",
+   "title": "Monster Lucu Pintu Kuning",
+   "code": "UT64",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 1400
+  },
+  {
+   "image": "/assets/ultah/UT36.webp",
+   "title": "Petualang Dino Turning 1st",
+   "code": "UT36",
+   "category": "ulang-tahun",
+   "w": 1400,
+   "h": 1400
+  },
+  {
    "image": "/assets/wisuda/W24.webp",
    "title": "Girls Goes to Sarjana — Sidang Card",
    "code": "W24",
