@@ -11,8 +11,14 @@
   if(content){
     const track=document.querySelector('#vx-carousel .vx-slides');
     const banners=(content.banners||[]).filter(b=>b&&b.active!==false&&safeImg(b.image));
+    if(track){
+      /* banner bawaan yang dihapus dari dashboard (selalu sisakan minimal 1 slide) */
+      const hide=content.showDefaultBanners===false?null:(Array.isArray(content.hiddenDefaults)?content.hiddenDefaults:[]);
+      const defs=[...track.querySelectorAll('[data-default-slide]')];
+      const gone=defs.filter(s=>hide===null||hide.includes(s.dataset.defaultSlide));
+      if(banners.length||gone.length<defs.length)gone.forEach(s=>s.remove());
+    }
     if(track&&banners.length){
-      if(content.showDefaultBanners===false)track.querySelectorAll('.vx-slide').forEach(s=>s.remove());
       const frag=document.createDocumentFragment();
       banners.forEach((b,n)=>{
         const link=safeUrl(b.link);const img=safeImg(b.image);

@@ -2,7 +2,8 @@
 import {createHmac, createHash, timingSafeEqual, scryptSync, randomBytes} from 'node:crypto';
 import {put, get, list} from '@vercel/blob';
 
-export const DEFAULT_CONTENT = {showDefaultBanners: true, banners: [], products: [], templates: [], affiliates: []};
+export const DEFAULT_CONTENT = {showDefaultBanners: true, hiddenDefaults: [], banners: [], products: [], templates: [], affiliates: []};
+export const DEFAULT_SLIDES = ['digital', 'mesin', 'promo', 'wisuda'];
 export const TEMPLATE_CATS = ['wisuda', 'ulang-tahun'];
 export const PRODUCTS = ['Banner Ulang Tahun','Banner Usaha','Banner Wisuda','Banner Acara','Stiker','Gantungan Kunci','Baju Custom','Kartu Undangan','Poster Custom','Neon Box','Google Review Card'];
 const COOKIE = 'vx_admin';
@@ -165,5 +166,7 @@ export function clean(d) {
     link: /^https:\/\/[^\s"'<>]{3,500}$/i.test(str(a && a.link, 520)) ? str(a.link, 520) : '',
     active: !(a && a.active === false)
   })).filter(a => validImage(a.image) && a.link);
-  return {showDefaultBanners: d.showDefaultBanners !== false, banners, products, templates, affiliates};
+  const hiddenDefaults = d.showDefaultBanners === false ? [...DEFAULT_SLIDES]
+    : DEFAULT_SLIDES.filter(k => Array.isArray(d.hiddenDefaults) && d.hiddenDefaults.includes(k));
+  return {showDefaultBanners: hiddenDefaults.length < DEFAULT_SLIDES.length, hiddenDefaults, banners, products, templates, affiliates};
 }

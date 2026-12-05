@@ -50,6 +50,9 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
 .thumb{width:220px;aspect-ratio:1500/650;border-radius:8px;overflow:hidden;background:#eef0f3;display:grid;place-items:center;position:relative}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .thumb.sq{width:150px;aspect-ratio:1}
+.grp{font-size:16px;margin:22px 0 10px;display:flex;align-items:center;gap:8px}.grp span{font-size:12px;font-weight:600;color:var(--muted);background:#eef0f3;border-radius:999px;padding:2px 10px}
+.item.def{grid-template-columns:200px 1fr auto}.item.def .thumb{width:200px;aspect-ratio:16/9}.item.def.off .thumb img{filter:grayscale(1) opacity(.45)}
+.tagdef{display:inline-block;font-size:11px;font-weight:800;background:#e8eefc;color:var(--navy);border-radius:6px;padding:2px 7px;margin-left:6px}
 .thumb.tp{width:120px;aspect-ratio:3/4;background:#eef0f3}.thumb.tp img{object-fit:contain}
 .item.tpl{grid-template-columns:auto 120px 1fr auto}
 .thumb.af{width:220px;aspect-ratio:2/1;background:#eef0f3}.thumb.af img{object-fit:contain}
@@ -101,7 +104,8 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
 #qmsg{font-size:14px;flex:1}
 @media(max-width:700px){.qitem{grid-template-columns:1fr}.qfields{grid-template-columns:1fr}}
 @media(max-width:820px){
- .item,.item.prod,.item.tpl{grid-template-columns:1fr;gap:10px}
+ .item,.item.prod,.item.tpl,.item.def{grid-template-columns:1fr;gap:10px}
+ .item.def .thumb{width:100%}
  .thumb.tp{width:160px}
  .item .ord{flex-direction:row}
  .thumb,.thumb.sq{width:100%}
@@ -159,11 +163,11 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
   <div class="qbar hidden" id="qbar"><button class="btn y" id="q-go" type="button">Upload &amp; terbitkan</button><button class="btn ghost" id="q-clear" type="button">Batal</button><span id="qmsg"></span></div>
  </section>
  <p class="sub" style="margin:0 0 10px;color:var(--muted);font-size:13px">Atur yang sudah ada (ubah teks, urutan, sembunyikan, hapus):</p>
- <div class="tabs"><button class="on" data-tab="banners">Banner promo atas</button><button data-tab="products">Foto produk</button><button data-tab="templates">Template banner</button><button data-tab="affiliates">Affiliate</button><button class="btn ghost sm" id="btn-logout" style="margin-left:auto">Keluar</button></div>
+ <div class="tabs"><button class="on" data-tab="banners">Banner slider</button><button data-tab="products">Foto produk</button><button data-tab="templates">Template banner</button><button data-tab="affiliates">Affiliate</button><button class="btn ghost sm" id="btn-logout" style="margin-left:auto">Keluar</button></div>
 
  <section class="card" data-panel="banners">
-  <h2>Banner promo atas</h2>
-  <p class="sub">Banner tampil paling depan di slider halaman utama.</p>
+  <h2>Banner slider halaman utama</h2>
+  <p class="sub">Semua banner yang tampil di slider beranda, urut dari paling depan: <b>banner upload kamu</b> dulu, lalu <b>banner bawaan website</b>. Hapus yang sudah tidak dipakai, lalu klik <b>Simpan &amp; terbitkan</b>.</p>
   <div class="guide"><div class="guide-shape wide" aria-hidden="true"><span>1500 × 650</span></div><ul>
    <li><b>Ukuran ideal: 1500 × 650 px</b> (melebar, rasio ±2,3 : 1). Minimal 1200 × 520 px supaya tidak buram.</li>
    <li>Format JPG / PNG / WEBP, maks. 3 MB — gambar otomatis dikecilkan agar ringan.</li>
@@ -171,8 +175,11 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
    <li>Pakai huruf besar &amp; tebal (judul minimal ±60 px tinggi di desain 1500 px).</li>
   </ul></div>
   <div class="drop" data-drop="banner"><b>Klik atau seret gambar banner ke sini</b><br>JPG / PNG / WEBP — bisa beberapa sekaligus</div>
-  <label class="switch" style="margin-bottom:16px"><input type="checkbox" id="show-default"> Tetap tampilkan banner bawaan (Digital Printing, promo, foto mesin, wisuda) setelah banner promo</label>
+  <h3 class="grp">1. Banner upload kamu <span id="n-up"></span></h3>
   <div class="list" id="banner-list"></div>
+  <h3 class="grp">2. Banner bawaan website <span id="n-def"></span></h3>
+  <p class="sub" style="margin-top:-4px">Banner ini sudah ada sejak awal di kode website. <b>Hapus dari slider</b> untuk menyembunyikannya; bisa ditampilkan lagi kapan saja.</p>
+  <div class="list" id="default-list"></div>
  </section>
 
  <section class="card hidden" data-panel="products">
@@ -228,6 +235,7 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
 <script>
 'use strict';
 const PRODUCTS=['Banner Ulang Tahun','Banner Usaha','Banner Wisuda','Banner Acara','Stiker','Gantungan Kunci','Baju Custom','Kartu Undangan','Poster Custom','Neon Box','Google Review Card'];
+const DEFAULT_SLIDES=[{k:'digital',t:'Digital Printing',d:'Slide utama: judul Digital Printing, daftar layanan, nomor WhatsApp.'},{k:'mesin',t:'Cetak Besar, Hasil Tajam',d:'Slide foto mesin cetak dengan tombol Pesan sekarang.'},{k:'promo',t:'Gambar promo Voltix',d:'Gambar promo: banner ulang tahun, menu, undangan.'},{k:'wisuda',t:'Banner Wisuda',d:'Slide katalog wisuda dengan tombol Lihat katalog.'}];
 const LINKS=[['?pesan=1','Buka formulir pesanan'],['#harga','Ke Daftar Harga'],['#cetak-favorit','Ke Cetak Favorit'],['https://shopee.co.id/voltixgraphic','Toko Shopee'],['','Tanpa link'],['custom','Link lain…']];
 const $=s=>document.querySelector(s);
 let data=null,pending={},previews={},dirty=false,dropTarget='banner';
@@ -247,15 +255,28 @@ async function load(){
  status('Memuat data…');
  const j=await api('load');data=j.content;
  data.banners=data.banners||[];data.products=data.products||[];data.templates=data.templates||[];data.affiliates=data.affiliates||[];
- if(typeof data.showDefaultBanners!=='boolean')data.showDefaultBanners=true;
+ if(!Array.isArray(data.hiddenDefaults))data.hiddenDefaults=data.showDefaultBanners===false?DEFAULT_SLIDES.map(d=>d.k):[];
  pending={};dirty=false;$('#btn-save').disabled=true;render();status('Data dimuat. '+data.banners.length+' banner, '+data.products.length+' produk, '+data.templates.length+' template, '+data.affiliates.length+' affiliate.');
 }
 
 function imgSrc(p){return pending[p]?pending[p].url:previews[p]||(/^uploads\//.test(p)?'/'+p:p);}
 function render(){
- $('#show-default').checked=data.showDefaultBanners;
  const bl=$('#banner-list');
- bl.innerHTML=data.banners.length?'':'<p class="empty">Belum ada banner promo. Situs menampilkan banner bawaan.</p>';
+ $('#n-up').textContent=data.banners.length+' banner';
+ bl.innerHTML=data.banners.length?'':'<p class="empty">Belum ada banner upload. Pakai kotak <b>Upload banner</b> di atas.</p>';
+ const dl=$('#default-list');dl.innerHTML='';
+ const nShown=DEFAULT_SLIDES.filter(d=>!data.hiddenDefaults.includes(d.k)).length;
+ $('#n-def').textContent=nShown+' dari '+DEFAULT_SLIDES.length+' tampil';
+ DEFAULT_SLIDES.forEach(d=>{
+  const off=data.hiddenDefaults.includes(d.k);
+  const el=document.createElement('div');el.className='item def'+(off?' off':'');
+  el.innerHTML=`<div class="thumb"><img src="slides/${d.k}.webp" alt=""></div>
+  <div><b>${esc(d.t)}</b><span class="tagdef">BAWAAN</span><p class="sub" style="margin:4px 0 0">${esc(d.d)}</p><p style="margin:6px 0 0;font-size:13px;font-weight:700;color:${off?'var(--bad)':'var(--ok)'}">${off?'Dihapus dari slider':'Tampil di slider'}</p></div>
+  <div class="acts">${off?'<button class="btn ghost sm" data-show>Tampilkan lagi</button>':'<button class="btn red sm" data-hide>Hapus dari slider</button>'}</div>`;
+  el.querySelector('[data-hide]')?.addEventListener('click',()=>{data.hiddenDefaults.push(d.k);markDirty();render();});
+  el.querySelector('[data-show]')?.addEventListener('click',()=>{data.hiddenDefaults=data.hiddenDefaults.filter(x=>x!==d.k);markDirty();render();});
+  dl.appendChild(el);
+ });
  data.banners.forEach((b,i)=>{
   const known=LINKS.some(([v])=>v===(b.link||''));
   const el=document.createElement('div');el.className='item'+(b.active===false?' off':'');
@@ -384,6 +405,9 @@ async function addFiles(files){
 }
 
 async function save(){
+ const activeUp=data.banners.filter(b=>b.active!==false).length;
+ if(data.hiddenDefaults.length>=DEFAULT_SLIDES.length&&!activeUp){status('Slider tidak boleh kosong. Upload minimal 1 banner dulu, atau tampilkan lagi salah satu banner bawaan.','bad');switchTab('banners');return;}
+ data.showDefaultBanners=data.hiddenDefaults.length<DEFAULT_SLIDES.length;
  const amiss=data.affiliates.findIndex(a=>!/^https:\/\/[^\s"'<>]{3,500}$/i.test(a.link||''));
  if(amiss>-1){status('Isi link affiliate yang diawali https:// (banner affiliate ke-'+(amiss+1)+').','bad');switchTab('affiliates');document.querySelectorAll('#affiliate-list [data-k=link]')[amiss]?.focus();return;}
  const tmiss=data.templates.findIndex(t=>!t.title);
@@ -507,7 +531,7 @@ document.querySelectorAll('[data-drop]').forEach(d=>{
 });
 $('#file').addEventListener('change',e=>{addFiles(e.target.files);e.target.value='';});
 document.querySelectorAll('#tpl-filter [data-f]').forEach(b=>b.addEventListener('click',()=>{tplFilter=b.dataset.f;document.querySelectorAll('#tpl-filter [data-f]').forEach(x=>x.classList.toggle('on',x===b));render();}));
-$('#show-default').addEventListener('change',e=>{data.showDefaultBanners=e.target.checked;markDirty();});
+
 $('#btn-save').addEventListener('click',save);
 $('#btn-reload').addEventListener('click',()=>{if(dirty&&!confirm('Buang perubahan yang belum disimpan?'))return;load().catch(e=>status(e.message,'bad'));});
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
