@@ -2,6 +2,134 @@
  "_info": "Template bawaan halaman /template. Template baru lebih mudah ditambah lewat /admin → Template banner.",
  "templates": [
   {
+   "image": "/assets/wisuda/W3.webp",
+   "title": "Tolak Nganggur Obat Herbal",
+   "code": "W3",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W4.webp",
+   "title": "Final Chapter Scrapbook",
+   "code": "W4",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W5.webp",
+   "title": "Nurse Pink Medis",
+   "code": "W5",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W7.webp",
+   "title": "Kartu Prioritas Hitam — 5 Orang",
+   "code": "W7",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W8.webp",
+   "title": "Bungkus Mi Instan Seleramu",
+   "code": "W8",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W9.webp",
+   "title": "From Dreams to Reality Menara",
+   "code": "W9",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W10.webp",
+   "title": "Princess Final Presentation — 6 Orang",
+   "code": "W10",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W11.webp",
+   "title": "Finally Lulus Cuy Support System",
+   "code": "W11",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W12.webp",
+   "title": "Domba Wisuda Peternakan",
+   "code": "W12",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W13.webp",
+   "title": "Boneka Warna-warni Goes to Sarjana",
+   "code": "W13",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W14.webp",
+   "title": "Sign Out Pita Warna Emosi",
+   "code": "W14",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W15.webp",
+   "title": "Perintah Orang Tua — Memutuskan Lulus",
+   "code": "W15",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W17.webp",
+   "title": "Sidang Thesis K3 Truk Squad",
+   "code": "W17",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W20.webp",
+   "title": "Goes to Hong Kong Trem Merah",
+   "code": "W20",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W1.webp",
+   "title": "These Kids Unofficially Graduating",
+   "code": "W1",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W2.webp",
+   "title": "Sidang Card Loker Pink",
+   "code": "W2",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
    "image": "/assets/ultah/UT37.webp",
    "title": "Tasyakur Safari Hewan Lucu",
    "code": "UT37",
