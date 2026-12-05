@@ -14,8 +14,10 @@ const html=await readFile('public/index.html','utf8');
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
 for(const [,value] of html.matchAll(/(?:src|href)="([^"]+)"/g)){
  if(/^(?:https?:|data:|#|mailto:|tel:|\?)/.test(value))continue;
- const path=value.split(/[?#]/)[0];if(!path)continue;
- assert((await stat(resolve('public',path))).isFile(),path);
+ const path=value.split(/[?#]/)[0].replace(/^\//,'');if(!path)continue;
+ const st=await stat(resolve('public',path));
+ // tautan ke folder (mis. /template) dilayani dari index.html di dalamnya
+ assert(st.isFile()||(st.isDirectory()&&(await stat(resolve('public',path,'index.html'))).isFile()),path);
 }
 assert(html.includes('assets/voltix-hero-promo.png'));assert(html.includes('shipping-distance" type="hidden"'));
 for(const file of ['api/shipping/location.js','server/shipping-location.mjs','public/app.js','public/shipping-location.js','public/shipping-estimator.js']){
