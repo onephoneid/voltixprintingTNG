@@ -75,6 +75,31 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
 #status{flex:1;font-size:14px}
 #status.ok{color:var(--ok);font-weight:600}#status.bad{color:var(--bad);font-weight:600}
 .dirty{background:#e5007e;color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:3px 10px}
+.quick{border:2px solid var(--navy)}
+.quick h2{font-size:22px}
+.qdrop{border:2px dashed var(--navy);border-radius:14px;padding:34px 20px;text-align:center;background:#f4f7ff;color:var(--navy);cursor:pointer;transition:.2s}
+.qdrop:hover,.qdrop.over{background:#e7eeff}
+.qdrop b{display:block;font-size:18px;margin-bottom:4px}
+.qdrop span{font-size:13px;color:var(--muted)}
+.qdrop .big{display:inline-block;margin-top:14px;background:var(--yellow);color:#111;border-radius:999px;padding:11px 24px;font-weight:800}
+.qitem{display:grid;grid-template-columns:170px 1fr;gap:18px;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px;background:#fff}
+.qprev{background:#eef0f3;border-radius:10px;display:grid;place-items:center;min-height:150px;overflow:hidden;position:relative}
+.qprev img{max-width:100%;max-height:240px;object-fit:contain}
+.qprev small{position:absolute;bottom:6px;left:6px;right:6px;background:#0009;color:#fff;font-size:11px;border-radius:6px;padding:3px 6px;text-align:center}
+.qitem h3{margin:0 0 4px;font-size:15px}
+.qitem .q-x{float:right;border:0;background:none;color:var(--bad);font-weight:700;font-size:13px}
+.dests{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:10px 0 12px}
+.dest{position:relative;text-align:left;border:1.5px solid #d6d9df;background:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.dest b{display:block;color:#111;font-size:13.5px;margin-bottom:2px}
+.dest:hover{border-color:var(--navy)}
+.dest.on{border-color:var(--navy);background:#eef3ff;box-shadow:0 0 0 2px var(--navy) inset}
+.dest .rec{position:absolute;top:-8px;right:8px;background:var(--yellow);color:#111;font-size:10px;font-weight:800;border-radius:999px;padding:2px 8px}
+.qfields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.qfields label{margin-bottom:8px}
+.qbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.qbar .btn{font-size:15px;padding:13px 26px}
+#qmsg{font-size:14px;flex:1}
+@media(max-width:700px){.qitem{grid-template-columns:1fr}.qfields{grid-template-columns:1fr}}
 @media(max-width:820px){
  .item,.item.prod,.item.tpl{grid-template-columns:1fr;gap:10px}
  .thumb.tp{width:160px}
@@ -87,7 +112,7 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><img src="../assets/voltix-logo.png" alt=""><h1>Dashboard Voltix Printing<small>Kelola banner promo, foto produk &amp; template</small></h1><a href="/" target="_blank" rel="noopener">Lihat situs ↗</a></div></header>
+<header class="top"><div class="in"><img src="../assets/voltix-logo.png" alt=""><h1>Dashboard Voltix Printing<small>Upload banner, produk, template &amp; iklan affiliate</small></h1><a href="/" target="_blank" rel="noopener">Lihat situs ↗</a></div></header>
 <main>
 
 <section class="card" id="login" style="max-width:460px;margin:40px auto">
@@ -126,6 +151,14 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
 </section>
 
 <div id="app" class="hidden">
+ <section class="card quick" id="quick">
+  <h2>Upload banner</h2>
+  <p class="sub">Pilih gambar apa saja, <b>ukuran bebas</b> (JPG / PNG / WEBP). Setelah itu pilih mau ditampilkan di mana, lalu klik <b>Upload &amp; terbitkan</b>.</p>
+  <div class="qdrop" id="qdrop" role="button" tabindex="0"><b>Klik di sini atau seret gambar ke kotak ini</b><span>Bisa beberapa gambar sekaligus. Gambar otomatis dikecilkan supaya website tetap ringan.</span><br><span class="big">+ Pilih gambar</span></div>
+  <div id="qlist"></div>
+  <div class="qbar hidden" id="qbar"><button class="btn y" id="q-go" type="button">Upload &amp; terbitkan</button><button class="btn ghost" id="q-clear" type="button">Batal</button><span id="qmsg"></span></div>
+ </section>
+ <p class="sub" style="margin:0 0 10px;color:var(--muted);font-size:13px">Atur yang sudah ada (ubah teks, urutan, sembunyikan, hapus):</p>
  <div class="tabs"><button class="on" data-tab="banners">Banner promo atas</button><button data-tab="products">Foto produk</button><button data-tab="templates">Template banner</button><button data-tab="affiliates">Affiliate</button><button class="btn ghost sm" id="btn-logout" style="margin-left:auto">Keluar</button></div>
 
  <section class="card" data-panel="banners">
@@ -186,6 +219,7 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
  </section>
 </div>
 <datalist id="af-labels"><option>Shopee</option><option>TikTok Shop</option><option>Tokopedia</option><option>Lazada</option></datalist>
+<input type="file" id="qfile" accept="image/jpeg,image/png,image/webp,image/*" multiple class="hidden">
 <input type="file" id="file" accept="image/*" multiple class="hidden">
 </main>
 
@@ -375,8 +409,93 @@ async function save(){
   const j=await api('save',{content:data});
   data=j.content;dirty=false;render();
   status('Tersimpan ✓ Perubahan tampil di situs dalam ±15 detik.','ok');
- }catch(e){status('Gagal menyimpan: '+e.message,'bad');$('#btn-save').disabled=false;}
+  return true;
+ }catch(e){status('Gagal menyimpan: '+e.message,'bad');$('#btn-save').disabled=false;return false;}
 }
+
+// ---------- Upload cepat ----------
+const DESTS=[
+ {k:'banner',t:'Slider halaman utama',d:'Banner besar paling depan di beranda.',tab:'banners',max:[1600,1000]},
+ {k:'product',t:'Cetak Favorit',d:'Kartu produk dengan tombol harga di beranda.',tab:'products',max:[1000,1000]},
+ {k:'wisuda',t:'Template Wisuda',d:'Katalog di halaman /template, tab Wisuda.',tab:'templates',max:[1400,2400]},
+ {k:'ulang-tahun',t:'Template Ulang Tahun',d:'Katalog di halaman /template, tab Ulang Tahun.',tab:'templates',max:[1400,2400]},
+ {k:'affiliate',t:'Iklan affiliate',d:'Slot paling atas di /template, diklik ke link affiliate.',tab:'affiliates',max:[1600,1000]}
+];
+let qitems=[];
+function suggest(w,h){const r=w/h;if(r>=1.7)return 'banner';if(r<=0.55)return 'wisuda';if(r>=0.85&&r<=1.18)return 'ulang-tahun';return 'ulang-tahun';}
+function baseName(n){return (n||'').replace(/\.[a-z0-9]+$/i,'').replace(/[_\-]+/g,' ').trim().slice(0,60);}
+async function qAdd(files){
+ files=[...files].filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|webp)$/i.test(f.name));
+ if(!files.length){qMsg('Pilih file gambar (JPG, PNG, atau WEBP).','bad');return;}
+ for(const f of files){
+  const url=URL.createObjectURL(f);
+  const dim=await new Promise(res=>{const im=new Image();im.onload=()=>res({w:im.naturalWidth,h:im.naturalHeight});im.onerror=()=>res(null);im.src=url;});
+  if(!dim){qMsg(f.name+' tidak bisa dibaca. Kalau dari iPhone (HEIC), simpan ulang sebagai JPG dulu.','bad');URL.revokeObjectURL(url);continue;}
+  const rec=suggest(dim.w,dim.h);
+  qitems.push({id:Math.random().toString(36).slice(2),file:f,url,dim,rec,dest:rec,name:baseName(f.name),code:f.name.replace(/\.[a-z0-9]+$/i,'').replace(/[^\w.\-#]/g,'').slice(0,24),price:'',link:'',label:'Shopee',product:'Banner Ulang Tahun'});
+ }
+ qRender();
+}
+function qMsg(m,cls=''){const e=$('#qmsg');if(e){e.textContent=m;e.style.color=cls==='bad'?'var(--bad)':cls==='ok'?'var(--ok)':'';}}
+function qFields(it){
+ if(it.dest==='banner')return '';
+ if(it.dest==='product')return `<div class="qfields"><label>Nama produk *<input type="text" data-q="name" value="${esc(it.name)}" maxlength="80" placeholder="Banner Ulang Tahun Tema Dino"></label><label>Harga (opsional)<input type="text" data-q="price" value="${esc(it.price)}" maxlength="40" placeholder="Mulai Rp33.500"></label><label>Produk di formulir pesanan<select data-q="product">${PRODUCTS.map(v=>`<option ${it.product===v?'selected':''}>${v}</option>`).join('')}</select></label></div>`;
+ if(it.dest==='affiliate')return `<div class="qfields"><label style="grid-column:1/-1">Link affiliate * (diawali https://)<input type="url" data-q="link" value="${esc(it.link)}" maxlength="500" placeholder="https://s.shopee.co.id/..."></label><label>Judul (opsional)<input type="text" data-q="name" value="${esc(it.name)}" maxlength="80"></label><label>Label toko<input type="text" data-q="label" value="${esc(it.label)}" maxlength="20" list="af-labels"></label></div>`;
+ return `<div class="qfields"><label>Nama template *<input type="text" data-q="name" value="${esc(it.name)}" maxlength="80" placeholder="Wisuda Navy Gold"></label><label>Kode (opsional)<input type="text" data-q="code" value="${esc(it.code)}" maxlength="24" placeholder="P320"></label></div>`;
+}
+function qRender(){
+ const l=$('#qlist');l.innerHTML='';
+ qitems.forEach(it=>{
+  const el=document.createElement('div');el.className='qitem';
+  el.innerHTML=`<div class="qprev"><img src="${it.url}" alt=""><small>${it.dim.w} × ${it.dim.h} px</small></div>
+  <div><button class="q-x" type="button" data-x>✕ Hapus</button><h3>${esc(it.file.name)}</h3><span style="font-size:13px;color:var(--muted)">Tampilkan di:</span>
+  <div class="dests">${DESTS.map(d=>`<button type="button" class="dest${it.dest===d.k?' on':''}" data-d="${d.k}">${it.rec===d.k?'<span class="rec">DISARANKAN</span>':''}<b>${d.t}</b>${d.d}</button>`).join('')}</div>
+  ${qFields(it)}</div>`;
+  el.querySelector('[data-x]').onclick=()=>{URL.revokeObjectURL(it.url);qitems=qitems.filter(x=>x!==it);qRender();};
+  el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{it.dest=b.dataset.d;qRender();});
+  el.querySelectorAll('[data-q]').forEach(inp=>inp.addEventListener(inp.tagName==='SELECT'?'change':'input',()=>{it[inp.dataset.q]=inp.value.trim();}));
+  l.appendChild(el);
+ });
+ $('#qbar').classList.toggle('hidden',!qitems.length);
+ if(qitems.length)qMsg(qitems.length+' gambar siap. Cek tujuan masing-masing, lalu klik Upload & terbitkan.');
+}
+async function qGo(){
+ for(const it of qitems){
+  if(it.dest==='affiliate'&&!/^https:\/\/[^\s"'<>]{3,500}$/i.test(it.link)){qMsg('Isi link affiliate (diawali https://) untuk '+it.file.name+'.','bad');return;}
+  if(['product','wisuda','ulang-tahun'].includes(it.dest)&&!it.name){qMsg('Isi nama untuk '+it.file.name+'.','bad');return;}
+ }
+ $('#q-go').disabled=true;qMsg('Menyiapkan gambar…');
+ const tabs=new Set();
+ try{
+  for(const it of [...qitems].reverse()){
+   const D=DESTS.find(d=>d.k===it.dest);tabs.add(D.tab);
+   const img=await processImage(it.file,D.max[0],D.max[1]);
+   const path='pending:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+   img.name=(it.dest==='banner'?'banner-':it.dest==='product'?'produk-':it.dest==='affiliate'?'affiliate-':'template-')+slug(it.file.name);
+   pending[path]=img;
+   if(it.dest==='banner')data.banners.unshift({image:path,alt:it.name||'Banner Voltix Printing',link:'?pesan=1',active:true});
+   else if(it.dest==='product')data.products.unshift({image:path,name:it.name,price:it.price,category:'',product:it.product,badge:'BARU',shopee:'',active:true});
+   else if(it.dest==='affiliate')data.affiliates.unshift({image:path,title:it.name,label:it.label,link:it.link,active:true});
+   else data.templates.unshift({image:path,title:it.name,code:it.code,category:it.dest,badge:'BARU',active:true});
+  }
+ }catch(e){qMsg('Gagal memproses gambar: '+e.message,'bad');$('#q-go').disabled=false;return;}
+ markDirty();render();
+ const ok=await save();
+ $('#q-go').disabled=false;
+ if(ok){const n=qitems.length;qitems.forEach(it=>URL.revokeObjectURL(it.url));qitems=[];qRender();
+  $('#qbar').classList.remove('hidden');qMsg('✓ '+n+' gambar terbit. Tampil di website dalam ±15 detik.','ok');
+  if(tabs.size===1)switchTab([...tabs][0]);}
+ else qMsg('Belum tersimpan, lihat pesan di bar bawah.','bad');
+}
+const qd=$('#qdrop');
+qd.addEventListener('click',()=>$('#qfile').click());
+qd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#qfile').click();}});
+qd.addEventListener('dragover',e=>{e.preventDefault();qd.classList.add('over');});
+qd.addEventListener('dragleave',()=>qd.classList.remove('over'));
+qd.addEventListener('drop',e=>{e.preventDefault();qd.classList.remove('over');qAdd(e.dataTransfer.files);});
+$('#qfile').addEventListener('change',e=>{qAdd(e.target.files);e.target.value='';});
+$('#q-go').addEventListener('click',qGo);
+$('#q-clear').addEventListener('click',()=>{qitems.forEach(it=>URL.revokeObjectURL(it.url));qitems=[];qRender();$('#qbar').classList.add('hidden');});
 
 function switchTab(t){document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));document.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('hidden',p.dataset.panel!==t));}
 document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
