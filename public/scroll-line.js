@@ -43,7 +43,7 @@
     var r=wrap.getBoundingClientRect(),cs=getComputedStyle(wrap);
     var cL=r.left+(parseFloat(cs.paddingLeft)||0),cR=r.right-(parseFloat(cs.paddingRight)||0);
     var narrow=docW<760;
-    var xL=Math.round(Math.max(narrow?7:12,cL-(narrow?14:36)))+.5,xR=Math.round(Math.min(docW-(narrow?7:12),cR+(narrow?14:36)))+.5;
+    var xL=narrow?8.5:Math.round(Math.max(12,cL-36))+.5,xR=Math.round(Math.min(docW-(narrow?7:12),cR+(narrow?14:36)))+.5;
     var list=sections();
     if(box)box.remove();
     segs=[];curY=-1;
@@ -52,7 +52,8 @@
     var ft=document.querySelector('.vx-footer');
     var yEnd=Math.round((ft?ft.getBoundingClientRect().top+scrollY:docH)-30);
     var c=narrow?70:110,x=xL,side=0,turns=[];
-    for(var i=1;i<list.length;i++){
+    // di HP: rel lurus di kiri saja (tanpa belokan) supaya tidak menabrak judul
+    for(var i=narrow?list.length:1;i<list.length;i++){
       var yt=Math.round(list[i].getBoundingClientRect().top+scrollY+12);
       if(yt-c<=y+40||yt+c>=yEnd)continue;
       side=1-side;var nx=side?xR:xL;turns.push([x,y,yt,nx]);x=nx;y=yt+c;

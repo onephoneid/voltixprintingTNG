@@ -310,3 +310,121 @@ footer.vx-footer,.vx-footer{background:var(--s-ink)!important;border-top:0!impor
 /* ruang samping untuk garis */
 @media (min-width:900px){.vx-wrap{padding-left:clamp(24px,5vw,76px)!important;padding-right:clamp(24px,5vw,76px)!important}}
 @media (max-width:899px){.vx-wrap{padding-left:max(24px,env(safe-area-inset-left))!important;padding-right:max(24px,env(safe-area-inset-right))!important}}
+
+/* =========================================================
+   MOBILE CLEAN (≤ 640px)
+   ========================================================= */
+/* tombol di kartu produk: samakan dengan tombol biru */
+.product-info button{background:var(--s-grad)!important;color:#fff!important;border:0!important;box-shadow:var(--s-btn)!important;border-radius:14px!important;font-weight:600!important}
+
+@media (max-width:640px){
+  :root{--s-gap:64px;--m-pad:20px}
+
+  /* jarak kiri-kanan seragam */
+  .vx-wrap{padding-left:var(--m-pad)!important;padding-right:var(--m-pad)!important}
+  .section{padding-left:var(--m-pad)!important;padding-right:var(--m-pad)!important}
+  .vs-section{padding-left:var(--m-pad)!important;padding-right:var(--m-pad)!important}
+  .vs-section .vx-wrap,.vs-section>div{padding-left:0!important;padding-right:0!important}
+
+  /* judul lebih ringkas */
+  main>section h2,.vs-head h2{font-size:30px!important;line-height:1.05!important;letter-spacing:-.04em!important}
+  main>section h2::before,.vs-head h2::before{margin-bottom:10px;font-size:10px}
+  main>section h2::after,.vs-head h2::after{width:110px;height:11px;margin-top:4px}
+  .section-heading,.vx-head,.vs-head{margin-bottom:24px!important}
+  .section-heading>p,.vx-head>p,.vs-head>p{font-size:15px!important;line-height:1.55!important}
+
+  /* top bar: satu baris rapi */
+  .vx-topbar-note{display:none!important}
+  .vx-topbar-links{justify-content:center!important;width:100%}
+
+  /* header: lebih pendek; baris menu bisa digeser & hilang saat scroll */
+  header.vx-header{top:8px!important;margin-top:8px!important;width:calc(100% - 16px);border-radius:20px!important}
+  header.vx-header .vx-header-main{gap:10px!important;padding-top:10px!important;padding-bottom:10px!important;padding-left:12px!important;padding-right:12px!important}
+  .vx-brand img{width:36px!important;height:36px!important;border-radius:10px}
+  .vx-brand span{font-size:17px!important}
+  .vx-signin{padding:8px 12px!important;font-size:13px!important}
+  .vx-search{height:42px!important}
+  .vx-search input{font-size:13px!important}
+  header.vx-header .vx-header-nav{padding-left:12px!important;padding-right:0!important;max-height:56px;overflow:hidden;transition:max-height .35s var(--s-ease),opacity .25s}
+  header.vx-header .vx-header-nav nav.vx-nav{overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}
+  header.vx-header .vx-header-nav nav.vx-nav::-webkit-scrollbar{display:none}
+  nav.vx-nav a{white-space:nowrap;font-size:13.5px!important;padding:6px 10px}
+  header.vx-header.is-scrolled .vx-header-nav{max-height:0;opacity:0}
+
+  /* hero */
+  .vx-hero>.vx-wrap{padding-top:16px}
+  .vx-carousel{border-width:4px!important;border-radius:22px!important}
+  .vx-arrow{width:34px!important;height:34px!important;border-radius:12px!important}
+
+  /* galeri desain: jadi baris yang bisa digeser, tidak memanjang ke bawah */
+  .display-grid{display:flex!important;grid-template-columns:none!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;
+    margin:0 calc(var(--m-pad)*-1)!important;padding:6px var(--m-pad) 22px!important;scrollbar-width:none;overscroll-behavior-x:contain}
+  .display-grid::-webkit-scrollbar{display:none}
+  .display-grid>.display-card{flex:0 0 64%!important;max-width:64%;scroll-snap-align:start;scroll-margin-left:var(--m-pad)}
+  .display-grid .g-reveal{opacity:1!important;transform:none!important}
+  .display-caption{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;padding:12px 6px 6px!important}
+  .display-caption h3{font-size:15px!important;line-height:1.25!important}
+  .display-choose{width:100%!important;justify-content:center;padding:10px 12px!important;font-size:13.5px!important}
+  .display-section .section-heading::after,.display-section>h2+p::after{content:"Geser untuk lihat desain lain →";display:block;margin-top:10px;font:600 11px/1 var(--s-mono);letter-spacing:.04em;color:var(--s-blue)}
+
+  /* produk: kartu ringkas */
+  .products{gap:12px!important}
+  .product-info{padding:12px 6px 6px!important}
+  .product-info h3{font-size:15px!important;line-height:1.25!important;margin-bottom:4px!important}
+  .product-info>p:not(.vx-from),.product-info .catalog-jump{display:none!important}
+  .product-info .vx-from{font-size:12.5px!important;margin-bottom:10px!important}
+  .product-info button{width:100%;min-height:40px}
+  .filters{gap:8px!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--m-pad)*-1) 18px!important;padding:4px var(--m-pad) 10px!important}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:0 0 auto;white-space:nowrap}
+
+  /* ulasan: geser ke samping */
+  .testimonial-grid{display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--m-pad)*-1)!important;padding:6px var(--m-pad) 22px!important;scrollbar-width:none}
+  .testimonial-grid::-webkit-scrollbar{display:none}
+  .testimonial-grid>.testimonial-card{flex:0 0 82%!important;scroll-snap-align:start;scroll-margin-left:var(--m-pad)}
+  .testimonial-grid .g-reveal{opacity:1!important;transform:none!important}
+  .testimonial-card{padding:20px!important}
+
+  /* langkah: 2 kolom ringkas */
+  .steps{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+  .steps article{padding:18px 16px!important}
+  .steps article span{font-size:34px!important}
+  .steps article h3{font-size:15px!important}
+  .steps article p{font-size:13px!important;line-height:1.45!important}
+
+  /* kartu umum */
+  .vx-fav-card,.product,.display-card,.vx-cat-card,.testimonial-card,.vx-show-card,.review-trust-item,.vx-loc-grid article,.payment-card,.shipping-service-grid article{border-radius:18px!important}
+  .vx-fav-img,.product-art,.vx-show-media,.display-card .display-open{border-radius:13px!important}
+  .faq summary{font-size:15.5px!important;padding:16px 0!important}
+  .faq details{padding:0 16px!important}
+
+  /* CTA penutup & footer */
+  .order-cta{width:calc(100% - 2*var(--m-pad))!important;padding:32px 22px!important;border-radius:24px!important}
+  .order-cta h2{font-size:30px!important}
+  footer.vx-footer{border-radius:26px 26px 0 0}
+
+  /* tombol WA melayang sedikit lebih kecil supaya tidak menutupi konten */
+  .vx-chat-btn,.vx-wa-float{transform:scale(.88);transform-origin:bottom right}
+}
+/* logo footer di atas latar gelap */
+.vx-footer .vx-brand span{color:#fff!important}
+.vx-footer .vx-brand b{color:var(--s-blue-l)!important}
+@media (max-width:640px){
+  .product-info button{white-space:nowrap;font-size:13px!important;padding:9px 10px!important;min-height:40px}
+  /* langkah: 1 kolom, angka di kiri */
+  .steps{grid-template-columns:1fr!important;gap:10px!important}
+  .steps article{display:grid!important;grid-template-columns:52px 1fr;column-gap:12px;align-items:start;padding:16px 18px!important}
+  .steps article span{grid-row:1/span 2;font-size:34px!important;line-height:1!important}
+  .steps article h3{margin:2px 0 4px!important}
+  .steps article p{margin:0!important}
+  /* poin kepercayaan ulasan */
+  .review-trust-item{padding:16px 16px!important;box-sizing:border-box;max-width:100%}
+  .review-trust-item p,.review-trust-item strong{overflow-wrap:anywhere}
+  .customer-review-layout{gap:16px!important}
+}
+@media (max-width:640px){
+  .product-info button{font-size:0!important}
+  .product-info button::after{font-size:13px}
+  .steps article span{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--s-blue)!important;-webkit-text-fill-color:var(--s-blue);position:static!important;display:block!important;width:auto!important;height:auto!important}
+}
+@media (max-width:640px){.steps article>span{margin:0!important;align-self:center;font-size:32px!important}}
