@@ -295,3 +295,16 @@ footer.vx-footer,.vx-footer{background:var(--s-ink)!important;border-top:0!impor
 }
 .order-cta{max-width:1320px;width:calc(100% - 48px);margin-left:auto!important;margin-right:auto!important}
 @media (max-width:640px){.order-cta{width:calc(100% - 28px)}}
+
+/* ---------- garis biru yang mengikuti scroll (scroll-line.js) ---------- */
+body{background:transparent!important}
+#vx-line{position:absolute;top:0;left:0;z-index:-1;pointer-events:none;overflow:visible}
+#vx-line path{fill:none;stroke:var(--s-blue);stroke-linecap:round;stroke-linejoin:round}
+#vx-line .trk{stroke-width:2;stroke-dasharray:2 9;opacity:.22}
+#vx-line .ink{stroke-width:3}
+#vx-line .tip{fill:var(--s-blue)}
+#vx-line .halo{fill:var(--s-blue);opacity:.16;transform-box:fill-box;transform-origin:center;animation:sHalo 1.8s ease-in-out infinite}
+@keyframes sHalo{50%{transform:scale(1.45);opacity:.06}}
+/* ruang samping untuk garis */
+@media (min-width:900px){.vx-wrap{padding-left:clamp(24px,5vw,76px)!important;padding-right:clamp(24px,5vw,76px)!important}}
+@media (max-width:899px){.vx-wrap{padding-left:max(24px,env(safe-area-inset-left))!important;padding-right:max(24px,env(safe-area-inset-right))!important}}
