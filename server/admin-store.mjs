@@ -11,7 +11,8 @@ const MAX_AGE = 60 * 60 * 24 * 7; // 7 hari
 export const env = () => ({
   user: process.env.ADMIN_USERNAME || '',
   pass: process.env.ADMIN_PASSWORD || '',
-  blob: process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID || ''
+  blob: process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID || '',
+  reset: String(process.env.ADMIN_RESET_CODE || '').trim()
 });
 // Akun admin: dari Environment Variables (jika diisi) atau dibuat sekali lewat /admin (disimpan ter-hash di Blob).
 let credCache = null, credAt = 0;
@@ -38,11 +39,18 @@ export async function configured() {
   const e = env();
   const envLogin = !!(e.user && e.pass);
   const cred = envLogin ? null : await storedCred();
-  return {login: envLogin || !!cred, storage: !!e.blob, canSetup: !envLogin && !cred && !!e.blob};
+  return {login: envLogin || !!cred, storage: !!e.blob, canSetup: !envLogin && !cred && !!e.blob,
+    envLogin, canReset: !envLogin && !!cred && !!e.blob && e.reset.length >= 8};
 }
-export async function createAdmin(username, password) {
+// Reset akun: hanya dengan ADMIN_RESET_CODE yang dipasang pemilik di Environment Variables Vercel.
+export function resetCodeOk(code) {
+  const r = env().reset;
+  return r.length >= 8 && timingSafeEqual(h(code), h(r));
+}
+export async function createAdmin(username, password, resetCode) {
   const c = await configured();
-  if (!c.canSetup) throw new Error('Akun admin sudah ada.');
+  const viaReset = !c.canSetup && c.canReset && resetCodeOk(resetCode);
+  if (!c.canSetup && !viaReset) throw new Error(resetCode != null ? 'Kode reset salah.' : 'Akun admin sudah ada.');
   username = String(username || '').trim();
   if (!/^[\w.\-]{3,40}$/.test(username)) throw new Error('Username 3–40 karakter (huruf, angka, titik, strip).');
   if (String(password || '').length < 8) throw new Error('Password minimal 8 karakter.');

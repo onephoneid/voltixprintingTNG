@@ -27,6 +27,17 @@ async function POST(request) {
       try { await createAdmin(body.username, body.password); } catch (e) { return json({error: e instanceof Error ? e.message : 'Gagal membuat akun.'}, 400); }
       return json({ok: true}, 200, {'Set-Cookie': await sessionCookie()});
     }
+    case 'reset': {
+      if (cfg.envLogin) return json({error: 'Akun admin diatur lewat ADMIN_USERNAME & ADMIN_PASSWORD di Vercel. Ganti di sana, lalu Redeploy.'}, 400);
+      if (!cfg.canReset) return json({error: 'Reset belum aktif. Pasang ADMIN_RESET_CODE di Vercel, lalu Redeploy.'}, 503);
+      const ip = ipOf(request), f = fails.get(ip) || {n: 0, t: Date.now()};
+      if (Date.now() - f.t > 15 * 60 * 1000) { f.n = 0; f.t = Date.now(); }
+      if (f.n >= 8) return json({error: 'Terlalu banyak percobaan. Coba lagi 15 menit lagi.'}, 429);
+      try { await createAdmin(body.username, body.password, String(body.code || '')); }
+      catch (e) { f.n++; fails.set(ip, f); await sleep(900); return json({error: e instanceof Error ? e.message : 'Gagal reset.'}, 400); }
+      fails.delete(ip);
+      return json({ok: true}, 200, {'Set-Cookie': await sessionCookie()});
+    }
     case 'logout':
       return json({ok: true}, 200, {'Set-Cookie': clearCookie()});
   }

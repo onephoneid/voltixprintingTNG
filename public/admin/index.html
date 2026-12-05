@@ -99,6 +99,20 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
  <div class="row" style="margin-top:14px"><button class="btn y" id="btn-login" type="submit">Masuk</button><span id="login-msg"></span></div>
  </form>
  <div class="help hidden" id="setup-help" style="margin-top:18px"></div>
+ <p style="margin:18px 0 0;font-size:13px"><a href="#" id="go-reset">Lupa password / ganti akun admin?</a></p>
+</section>
+<section class="card hidden" id="reset" style="max-width:460px;margin:40px auto">
+ <h2>Reset akun admin</h2>
+ <p class="sub">Buat username &amp; password baru. Akun lama langsung tidak bisa dipakai, dan semua sesi login lama otomatis keluar.</p>
+ <div class="help" id="reset-help" style="margin-bottom:16px"></div>
+ <form id="reset-form" class="hidden">
+ <label>Kode reset (ADMIN_RESET_CODE dari Vercel)<input type="password" id="rs-code" autocomplete="off" required minlength="8"></label>
+ <label>Username baru<input type="text" id="rs-user" autocomplete="username" required minlength="3" maxlength="40"></label>
+ <label>Password baru (min. 8 karakter)<input type="password" id="rs-pass" autocomplete="new-password" required minlength="8"></label>
+ <label>Ulangi password baru<input type="password" id="rs-pass2" autocomplete="new-password" required minlength="8"></label>
+ <div class="row" style="margin-top:14px"><button class="btn y" id="btn-reset" type="submit">Reset &amp; masuk</button><span id="reset-msg"></span></div>
+ </form>
+ <p style="margin:16px 0 0;font-size:13px"><a href="#" id="back-login">← Kembali ke halaman masuk</a></p>
 </section>
 <section class="card hidden" id="setup" style="max-width:460px;margin:40px auto">
  <h2>Buat akun admin</h2>
@@ -190,7 +204,7 @@ function markDirty(){dirty=true;$('#btn-save').disabled=false;status('Ada peruba
 async function api(action,extra={}){
  const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({action,...extra})});
  let j={};try{j=await r.json();}catch(e){}
- if(r.status===401&&action!=='login'){showLogin('Sesi berakhir. Silakan masuk lagi.');}
+ if(r.status===401&&action!=='login'&&action!=='reset'){showLogin('Sesi berakhir. Silakan masuk lagi.');}
  if(!r.ok)throw new Error(j.error||('Server '+r.status));
  return j;
 }
@@ -395,10 +409,33 @@ $('#setup-form').addEventListener('submit',async e=>{
  catch(err){m.textContent=err.message;m.style.color='var(--bad)';}
  $('#btn-setup').disabled=false;
 });
+let lastStatus=null;
+const STEPS='<ol><li>Buka <b>vercel.com</b> → project website ini → <b>Settings → Environment Variables</b>.</li><li>Tambah variable <b>ADMIN_RESET_CODE</b>, isi kode rahasia buatanmu sendiri (min. 8 karakter, misalnya kombinasi huruf &amp; angka acak). Centang Production.</li><li>Buka tab <b>Deployments</b> → titik tiga di deployment teratas → <b>Redeploy</b>.</li><li>Kembali ke halaman ini, isi kode tadi dan akun baru.</li></ol>';
+function showReset(){
+ $('#login').classList.add('hidden');$('#reset').classList.remove('hidden');
+ const c=(lastStatus&&lastStatus.configured)||{};const help=$('#reset-help'),form=$('#reset-form');
+ if(c.envLogin){help.innerHTML='Akun admin website ini diatur lewat <b>ADMIN_USERNAME</b> dan <b>ADMIN_PASSWORD</b> di Vercel. Untuk menggantinya: Vercel → project → <b>Settings → Environment Variables</b> → ubah kedua nilai itu → <b>Redeploy</b>. Kalau kedua variable itu dihapus, kamu bisa membuat akun baru dari halaman ini.';form.classList.add('hidden');}
+ else if(c.canReset){help.innerHTML='<b>Reset aktif.</b> Isi kode reset yang kamu pasang di Vercel. <b>Setelah berhasil, hapus ADMIN_RESET_CODE dari Vercel</b> lalu Redeploy, supaya kode itu tidak bisa dipakai lagi.';form.classList.remove('hidden');$('#rs-code').focus();}
+ else if(c.canSetup){help.innerHTML='Belum ada akun admin. Kembali ke halaman masuk untuk membuat akun baru.';form.classList.add('hidden');}
+ else{help.innerHTML='<b>Reset belum aktif.</b> Supaya orang lain tidak bisa mereset akunmu, reset hanya bisa dengan kode rahasia dari Vercel:'+STEPS;form.classList.add('hidden');}
+}
+$('#go-reset').addEventListener('click',async e=>{e.preventDefault();try{lastStatus=await api('status');}catch(err){}showReset();});
+$('#back-login').addEventListener('click',e=>{e.preventDefault();$('#reset').classList.add('hidden');$('#login').classList.remove('hidden');});
+$('#reset-form').addEventListener('submit',async e=>{
+ e.preventDefault();const m=$('#reset-msg');m.style.color='var(--bad)';
+ if($('#rs-pass').value!==$('#rs-pass2').value){m.textContent='Password tidak sama.';return;}
+ $('#btn-reset').disabled=true;m.style.color='';m.textContent='Mereset akun…';
+ try{await api('reset',{code:$('#rs-code').value,username:$('#rs-user').value.trim(),password:$('#rs-pass').value});
+  $('#rs-code').value=$('#rs-pass').value=$('#rs-pass2').value='';$('#reset').classList.add('hidden');await enter();
+  status('Akun admin berhasil direset ✓ Jangan lupa hapus ADMIN_RESET_CODE dari Vercel lalu Redeploy.','ok');}
+ catch(err){m.textContent=err.message;m.style.color='var(--bad)';}
+ $('#btn-reset').disabled=false;
+});
 $('#btn-logout').addEventListener('click',async()=>{if(dirty&&!confirm('Ada perubahan belum disimpan. Tetap keluar?'))return;dirty=false;try{await api('logout');}catch(e){}location.reload();});
 (async()=>{
  try{
-  const st=await api('status');
+  const st=await api('status');lastStatus=st;
+  if(location.hash==='#reset'){showReset();return;}
   if(st.configured.canSetup){$('#login').classList.add('hidden');$('#setup').classList.remove('hidden');return;}
   const miss=[];if(!st.configured.storage)miss.push('Penyimpanan <b>Vercel Blob</b> belum dihubungkan (Vercel → project → Storage → Create → Blob → Connect), lalu Redeploy.');
   if(miss.length){$('#setup-help').innerHTML='<b>Dashboard belum siap:</b><ul style="margin:6px 0 0;padding-left:18px">'+miss.map(m=>'<li>'+m+'</li>').join('')+'</ul>';$('#setup-help').classList.remove('hidden');}
