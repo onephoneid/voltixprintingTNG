@@ -72,8 +72,8 @@ main>section h2::after,.vs-head h2::after{
 /* ---------- header melayang ---------- */
 header.vx-header{
   top:12px!important;margin:12px auto 0!important;width:min(1340px,calc(100% - 24px));
-  background:rgba(238,241,247,.82)!important;border:1px solid rgba(255,255,255,.7)!important;border-radius:24px!important;
-  -webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);
+  background:rgba(238,241,247,.93)!important;border:1px solid rgba(255,255,255,.7)!important;border-radius:24px!important;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   box-shadow:var(--s-out-lg)!important;overflow:hidden;
 }
 /* garis progres scroll di bawah header */
@@ -272,8 +272,8 @@ footer.vx-footer,.vx-footer{background:var(--s-ink)!important;border-top:0!impor
 .vx-foot-bottom span:last-child{color:#ffd35c!important}
 
 /* ---------- muncul saat scroll: blur ke tajam ---------- */
-.g-reveal{opacity:0;transform:translateY(22px);filter:blur(10px);transition:opacity .8s var(--s-ease),transform .8s var(--s-ease),filter .8s var(--s-ease);transition-delay:var(--g-d,0ms)}
-.g-reveal.g-in{opacity:1;transform:none;filter:none}
+.g-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--s-ease),transform .7s var(--s-ease);transition-delay:var(--g-d,0ms)}
+.g-reveal.g-in{opacity:1;transform:none}
 
 @media (hover:hover){
   ::-webkit-scrollbar{width:11px}
@@ -297,14 +297,16 @@ footer.vx-footer,.vx-footer{background:var(--s-ink)!important;border-top:0!impor
 @media (max-width:640px){.order-cta{width:calc(100% - 28px)}}
 
 /* ---------- garis biru yang mengikuti scroll (scroll-line.js) ---------- */
-body{background:transparent!important}
-#vx-line{position:absolute;top:0;left:0;z-index:-1;pointer-events:none;overflow:visible}
+#vx-line{position:absolute;top:0;left:0;z-index:3;pointer-events:none;overflow:hidden;contain:strict}
+#vx-line svg{position:absolute;top:0;left:0;overflow:visible}
+.vx-line-seg{will-change:transform}
 #vx-line path{fill:none;stroke:var(--s-blue);stroke-linecap:round;stroke-linejoin:round}
-#vx-line .trk{stroke-width:2;stroke-dasharray:2 9;opacity:.22}
-#vx-line .ink{stroke-width:3}
-#vx-line .tip{fill:var(--s-blue)}
-#vx-line .halo{fill:var(--s-blue);opacity:.16;transform-box:fill-box;transform-origin:center;animation:sHalo 1.8s ease-in-out infinite}
+.vx-line-trk path{stroke-width:2;stroke-dasharray:2 9;opacity:.22}
+.vx-line-seg path{stroke-width:3}
+.vx-line-tip{position:absolute;top:0;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--s-blue);will-change:transform}
+.vx-line-tip::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:var(--s-blue);opacity:.16;animation:sHalo 1.8s ease-in-out infinite}
 @keyframes sHalo{50%{transform:scale(1.45);opacity:.06}}
+
 /* ruang samping untuk garis */
 @media (min-width:900px){.vx-wrap{padding-left:clamp(24px,5vw,76px)!important;padding-right:clamp(24px,5vw,76px)!important}}
 @media (max-width:899px){.vx-wrap{padding-left:max(24px,env(safe-area-inset-left))!important;padding-right:max(24px,env(safe-area-inset-right))!important}}
