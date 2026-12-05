@@ -2,7 +2,7 @@
 import {createHmac, createHash, timingSafeEqual, scryptSync, randomBytes} from 'node:crypto';
 import {put, get, list} from '@vercel/blob';
 
-export const DEFAULT_CONTENT = {showDefaultBanners: true, banners: [], products: [], templates: []};
+export const DEFAULT_CONTENT = {showDefaultBanners: true, banners: [], products: [], templates: [], affiliates: []};
 export const TEMPLATE_CATS = ['wisuda', 'ulang-tahun'];
 export const PRODUCTS = ['Banner Ulang Tahun','Banner Usaha','Banner Wisuda','Banner Acara','Stiker','Gantungan Kunci','Baju Custom','Kartu Undangan','Poster Custom','Neon Box','Google Review Card'];
 const COOKIE = 'vx_admin';
@@ -152,5 +152,10 @@ export function clean(d) {
     category: TEMPLATE_CATS.includes(t && t.category) ? t.category : 'ulang-tahun', badge: str(t && t.badge, 16),
     active: !(t && t.active === false)
   })).filter(t => validImage(t.image) && t.title);
-  return {showDefaultBanners: d.showDefaultBanners !== false, banners, products, templates};
+  const affiliates = (Array.isArray(d.affiliates) ? d.affiliates : []).slice(0, 20).map(a => ({
+    image: str(a && a.image, 400), title: str(a && a.title, 80), label: str(a && a.label, 20),
+    link: /^https:\/\/[^\s"'<>]{3,500}$/i.test(str(a && a.link, 520)) ? str(a.link, 520) : '',
+    active: !(a && a.active === false)
+  })).filter(a => validImage(a.image) && a.link);
+  return {showDefaultBanners: d.showDefaultBanners !== false, banners, products, templates, affiliates};
 }

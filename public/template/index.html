@@ -157,6 +157,41 @@ dialog[open]{animation:dIn .35s var(--ease)}
   .lb-img{max-height:58dvh}.lb-img img{max-height:58dvh}
   .lb-side{padding:20px}.lb-side h2{font-size:24px}
 }
+
+/* slot iklan affiliate (paling atas) */
+.aff{padding:28px 0 0}
+.aff-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.aff-head .kicker{margin:0;display:inline-flex;align-items:center;gap:8px}
+.aff-head .kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 3px rgba(245,183,0,.25)}
+.aff-head small{font:500 11.5px/1.4 var(--mono);color:var(--sub)}
+.aff-nav{display:flex;gap:6px}.aff-nav[hidden],.aff[hidden]{display:none!important}
+.aff-nav button{width:36px;height:36px;border:0;border-radius:12px;background:var(--bg2);box-shadow:var(--out);color:var(--ink);cursor:pointer;font-size:16px}
+.aff-nav button:hover{color:var(--blue)}
+.aff-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 4px 18px;margin:0 -4px;overscroll-behavior-x:contain}
+.aff-row::-webkit-scrollbar{display:none}
+.aff-card{position:relative;flex:0 0 clamp(300px,42%,560px);scroll-snap-align:start;display:block;text-decoration:none;color:inherit;
+  background:var(--bg2);border:1px solid rgba(255,255,255,.75);border-radius:22px;padding:8px;box-shadow:var(--out);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.aff-row.solo .aff-card{flex-basis:100%}
+@media (hover:hover){.aff-card:hover{transform:translateY(-4px);box-shadow:var(--out-lg)}}
+.aff-img{border-radius:16px;overflow:hidden;background:#dde3ee;aspect-ratio:2/1;display:grid;place-items:center}
+.aff-row.solo .aff-img{aspect-ratio:auto;max-height:380px}
+.aff-img img{width:100%;height:100%;object-fit:contain}
+.aff-row.solo .aff-img img{height:auto;max-height:380px}
+.aff-meta{display:flex;align-items:center;gap:10px;padding:10px 6px 4px}
+.aff-label{flex:0 0 auto;padding:5px 9px;border-radius:9px;background:var(--yellow);color:var(--ink);font:700 10.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.aff-title{flex:1;min-width:0;font:600 14.5px/1.3 var(--body);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aff-go{flex:0 0 auto;font:600 13px var(--body);color:var(--blue)}
+.aff+.hero{padding-top:36px}
+@media (max-width:720px){
+  .aff{padding-top:18px}
+  .aff-head small{display:none}.aff-nav{display:none}
+  .aff-row{gap:12px;margin:0 calc(var(--pad)*-1);padding:6px var(--pad) 16px;scroll-padding-left:var(--pad)}
+  .aff-card{flex-basis:86%;border-radius:18px;padding:6px}
+  .aff-row.solo .aff-card{flex-basis:100%}
+  .aff-img{border-radius:13px}
+  .aff-title{font-size:13.5px}
+  .aff+.hero{padding-top:26px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
 </style>
 </head>
@@ -168,6 +203,10 @@ dialog[open]{animation:dIn .35s var(--ease)}
 </div></header>
 
 <main class="wrap">
+  <section class="aff" id="aff" aria-label="Iklan affiliate" hidden>
+    <div class="aff-head"><span class="kicker">Iklan · Affiliate</span><small>Voltix bisa mendapat komisi dari pembelian lewat link ini.</small><div class="aff-nav" id="aff-nav" hidden><button type="button" data-d="-1" aria-label="Iklan sebelumnya">‹</button><button type="button" data-d="1" aria-label="Iklan berikutnya">›</button></div></div>
+    <div class="aff-row" id="aff-row"></div>
+  </section>
   <section class="hero">
     <span class="kicker">Voltix · Katalog template</span>
     <h1>Pilih template, kami <em>sesuaikan.</em></h1>
@@ -295,8 +334,34 @@ dialog[open]{animation:dIn .35s var(--ease)}
   document.querySelectorAll('.seg [data-cat]').forEach(function(b){b.addEventListener('click',function(){setCat(b.dataset.cat,true)})});
   var qt=0;$('#q').addEventListener('input',function(e){clearTimeout(qt);qt=setTimeout(function(){q=e.target.value;render()},120)});
 
+
+  function affiliates(list){
+    var items=(list||[]).filter(function(a){return a&&a.active!==false&&okImg(a.image)&&/^https:\/\/[^\s"'<>]{3,500}$/i.test(String(a.link||''))}).slice(0,20);
+    if(!items.length)return;
+    var row=$('#aff-row');
+    row.classList.toggle('solo',items.length===1);
+    row.innerHTML=items.map(function(a){
+      var t=String(a.title||'').slice(0,80),l=String(a.label||'').slice(0,20);
+      return '<a class="aff-card" href="'+esc(a.link)+'" target="_blank" rel="sponsored nofollow noopener noreferrer">'+
+        '<div class="aff-img"><img src="'+esc(okImg(a.image))+'" alt="'+esc(t||'Banner affiliate')+'" loading="eager" decoding="async"></div>'+
+        '<div class="aff-meta">'+(l?'<span class="aff-label">'+esc(l)+'</span>':'')+'<span class="aff-title">'+esc(t||'Lihat produk')+'</span><span class="aff-go">Lihat ↗</span></div></a>';
+    }).join('');
+    $('#aff').hidden=false;
+    if(items.length>1){
+      $('#aff-nav').hidden=false;
+      var step=function(d){var c=row.querySelector('.aff-card');var w=c?c.getBoundingClientRect().width+16:row.clientWidth;
+        var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;
+        if(d>0&&end)row.scrollTo({left:0,behavior:'smooth'});else row.scrollBy({left:d*w,behavior:'smooth'})};
+      document.querySelectorAll('#aff-nav [data-d]').forEach(function(b){b.addEventListener('click',function(){step(+b.dataset.d)})});
+      var paused=false,reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      ['pointerenter','touchstart','focusin'].forEach(function(ev){row.addEventListener(ev,function(){paused=true},{passive:true})});
+      row.addEventListener('pointerleave',function(){paused=false});
+      if(!reduce)setInterval(function(){if(!paused&&!document.hidden&&row.getBoundingClientRect().bottom>0)step(1)},5000);
+    }
+  }
   function get(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.ok&&/json/.test(r.headers.get('content-type')||'')?r.json():null}).catch(function(){return null})}
   Promise.all([get('/api/content'),get('/templates.json')]).then(function(r){
+    affiliates(r[0]&&r[0].affiliates);
     var admin=norm(r[0]&&r[0].templates,'admin'),base=norm(r[1]&&r[1].templates,'base');
     var seen={};all=admin.concat(base).filter(function(t){var k=t.category+'|'+(t.code||t.image);if(seen[k])return false;seen[k]=1;return true});
     counts();

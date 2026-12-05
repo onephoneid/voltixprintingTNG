@@ -52,6 +52,7 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
 .thumb.sq{width:150px;aspect-ratio:1}
 .thumb.tp{width:120px;aspect-ratio:3/4;background:#eef0f3}.thumb.tp img{object-fit:contain}
 .item.tpl{grid-template-columns:auto 120px 1fr auto}
+.thumb.af{width:220px;aspect-ratio:2/1;background:#eef0f3}.thumb.af img{object-fit:contain}
 .guide{display:flex;gap:16px;align-items:flex-start;background:#fff8dc;border:1px solid #f3dd8a;border-radius:10px;padding:14px 16px;margin:0 0 16px}
 .guide ul{margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:#3d4250}
 .guide li+li{margin-top:3px}
@@ -111,7 +112,7 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
 </section>
 
 <div id="app" class="hidden">
- <div class="tabs"><button class="on" data-tab="banners">Banner promo atas</button><button data-tab="products">Foto produk</button><button data-tab="templates">Template banner</button><button class="btn ghost sm" id="btn-logout" style="margin-left:auto">Keluar</button></div>
+ <div class="tabs"><button class="on" data-tab="banners">Banner promo atas</button><button data-tab="products">Foto produk</button><button data-tab="templates">Template banner</button><button data-tab="affiliates">Affiliate</button><button class="btn ghost sm" id="btn-logout" style="margin-left:auto">Keluar</button></div>
 
  <section class="card" data-panel="banners">
   <h2>Banner promo atas</h2>
@@ -156,7 +157,21 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
   <div class="tabs" id="tpl-filter" style="margin:4px 0 14px"><button class="on" data-f="all">Semua</button><button data-f="wisuda">Wisuda</button><button data-f="ulang-tahun">Ulang Tahun</button></div>
   <div class="list" id="template-list"></div>
  </section>
+
+ <section class="card hidden" data-panel="affiliates">
+  <h2>Banner affiliate</h2>
+  <p class="sub">Tampil di <b>slot paling atas</b> halaman <a href="/template" target="_blank" rel="noopener"><b>/template</b> ↗</a>, dengan label <b>"Iklan · Affiliate"</b>. Saat diklik, pengunjung dibawa ke link affiliate kamu di tab baru. Kalau tidak ada yang aktif, slotnya otomatis tersembunyi.</p>
+  <div class="guide"><div class="guide-shape wide" aria-hidden="true"><span>1200 × 600</span></div><ul>
+   <li><b>Ukuran ideal: 1200 × 600 px</b> (melebar 2 : 1). Ukuran lain tetap tampil utuh, tidak dipotong.</li>
+   <li>Format JPG / PNG / WEBP, otomatis dikecilkan agar ringan.</li>
+   <li><b>Link wajib diawali https://</b>, misalnya link affiliate Shopee, TikTok Shop, atau Tokopedia.</li>
+   <li>Pakai gambar produk dari program affiliate-nya, atau foto milikmu sendiri.</li>
+  </ul></div>
+  <div class="drop" data-drop="affiliate"><b>Klik atau seret banner affiliate ke sini</b><br>JPG / PNG / WEBP — bisa beberapa sekaligus</div>
+  <div class="list" id="affiliate-list"></div>
+ </section>
 </div>
+<datalist id="af-labels"><option>Shopee</option><option>TikTok Shop</option><option>Tokopedia</option><option>Lazada</option></datalist>
 <input type="file" id="file" accept="image/*" multiple class="hidden">
 </main>
 
@@ -183,9 +198,9 @@ async function api(action,extra={}){
 async function load(){
  status('Memuat data…');
  const j=await api('load');data=j.content;
- data.banners=data.banners||[];data.products=data.products||[];data.templates=data.templates||[];
+ data.banners=data.banners||[];data.products=data.products||[];data.templates=data.templates||[];data.affiliates=data.affiliates||[];
  if(typeof data.showDefaultBanners!=='boolean')data.showDefaultBanners=true;
- pending={};dirty=false;$('#btn-save').disabled=true;render();status('Data dimuat. '+data.banners.length+' banner, '+data.products.length+' produk, '+data.templates.length+' template.');
+ pending={};dirty=false;$('#btn-save').disabled=true;render();status('Data dimuat. '+data.banners.length+' banner, '+data.products.length+' produk, '+data.templates.length+' template, '+data.affiliates.length+' affiliate.');
 }
 
 function imgSrc(p){return pending[p]?pending[p].url:previews[p]||(/^uploads\//.test(p)?'/'+p:p);}
@@ -233,6 +248,18 @@ function render(){
   <div class="acts"><label class="switch"><input type="checkbox" data-k="active" ${t.active!==false?'checked':''}> Tampil</label><button class="btn ghost sm" data-act="tphoto">Ganti gambar</button><button class="btn red sm" data-act="del">Hapus</button></div>`;
   wire(el,data.templates,i,'template');tl.appendChild(el);
  });
+ const al=$('#affiliate-list');
+ al.innerHTML=data.affiliates.length?'':'<p class="empty">Belum ada banner affiliate. Slot di /template tersembunyi.</p>';
+ data.affiliates.forEach((a,i)=>{
+  const el=document.createElement('div');el.className='item'+(a.active===false?' off':'');
+  el.innerHTML=`<div class="ord"><button title="Naik" data-act="up">▲</button><button title="Turun" data-act="down">▼</button></div>
+  <div class="thumb af">${pending[a.image]?'<span class="pending">BARU</span>':''}<img src="${esc(imgSrc(a.image))}" alt=""></div>
+  <div class="fields"><label style="grid-column:1/-1">Link affiliate * (https://…)<input type="url" data-k="link" value="${esc(a.link||'')}" maxlength="500" placeholder="https://s.shopee.co.id/..."></label>
+  <label>Judul / keterangan gambar<input type="text" data-k="title" value="${esc(a.title||'')}" maxlength="80" placeholder="Printer foto mini, diskon 20%"></label>
+  <label>Label toko (opsional)<input type="text" data-k="label" value="${esc(a.label||'')}" maxlength="20" placeholder="Shopee / TikTok Shop" list="af-labels"></label></div>
+  <div class="acts"><label class="switch"><input type="checkbox" data-k="active" ${a.active!==false?'checked':''}> Tampil</label><button class="btn ghost sm" data-act="aphoto">Ganti gambar</button><button class="btn red sm" data-act="del">Hapus</button></div>`;
+  wire(el,data.affiliates,i,'affiliate');al.appendChild(el);
+ });
 }
 let tplFilter='all';
 function wire(el,arr,i,kind){
@@ -252,6 +279,7 @@ function wire(el,arr,i,kind){
   else if(a==='up'&&i>0)[arr[i-1],arr[i]]=[arr[i],arr[i-1]];
   else if(a==='down'&&i<arr.length-1)[arr[i+1],arr[i]]=[arr[i],arr[i+1]];
   else if(a==='photo'){replaceIdx=i;dropTarget='replace';$('#file').multiple=false;$('#file').click();return;}
+  else if(a==='aphoto'){replaceIdx=i;dropTarget='replace-af';$('#file').multiple=false;$('#file').click();return;}
   else if(a==='tphoto'){replaceIdx=i;dropTarget='replace-tpl';$('#file').multiple=false;$('#file').click();return;}
   else return;
   markDirty();render();
@@ -277,18 +305,22 @@ async function addFiles(files){
  const warns=[];
  for(const f of files){
   try{
-   const isBanner=dropTarget==='banner',isTpl=dropTarget.startsWith('tpl-')||dropTarget==='replace-tpl';
+   const isAf=dropTarget==='affiliate'||dropTarget==='replace-af';
+   const isBanner=dropTarget==='banner'||isAf,isTpl=dropTarget.startsWith('tpl-')||dropTarget==='replace-tpl';
    const img=await processImage(f,isBanner?1600:isTpl?1400:1000,isBanner?1000:isTpl?2400:1000);
    const dim=await new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{res({w:im.naturalWidth,h:im.naturalHeight});URL.revokeObjectURL(u);};im.onerror=()=>{res(null);URL.revokeObjectURL(u);};im.src=u;});
-   if(dim&&isTpl){if(Math.max(dim.w,dim.h)<1000)warns.push(f.name+' ('+dim.w+'×'+dim.h+'): agak kecil, bisa buram saat diperbesar — usahakan sisi terpanjang minimal 1500 px.');}
+   if(dim&&isAf){if(dim.w<800)warns.push(f.name+' ('+dim.w+'×'+dim.h+'): agak kecil — idealnya 1200 × 600.');}
+   else if(dim&&isTpl){if(Math.max(dim.w,dim.h)<1000)warns.push(f.name+' ('+dim.w+'×'+dim.h+'): agak kecil, bisa buram saat diperbesar — usahakan sisi terpanjang minimal 1500 px.');}
    else if(dim){const r=dim.w/dim.h;
     if(isBanner&&(r<1.9||r>2.8))warns.push(f.name+' ('+dim.w+'×'+dim.h+'): rasio kurang pas, idealnya 1500×650 — di slider akan ada bidang blur di sisi gambar.');
     else if(isBanner&&dim.w<1200)warns.push(f.name+' ('+dim.w+'×'+dim.h+'): terlalu kecil, bisa buram — minimal 1200×520.');
     else if(!isBanner&&(r<.9||r>1.1))warns.push(f.name+' ('+dim.w+'×'+dim.h+'): bukan persegi — tepi foto akan terpotong. Idealnya 1000×1000.');
     else if(!isBanner&&dim.w<600)warns.push(f.name+' ('+dim.w+'×'+dim.h+'): terlalu kecil, bisa buram — minimal 600×600.');}
    const path='pending:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-   img.name=(isBanner?'banner-':isTpl?'template-':'produk-')+slug(f.name);pending[path]=img;
-   if(dropTarget==='banner')data.banners.unshift({image:path,alt:'',link:'?pesan=1',active:true});
+   img.name=(isAf?'affiliate-':isBanner?'banner-':isTpl?'template-':'produk-')+slug(f.name);pending[path]=img;
+   if(dropTarget==='affiliate')data.affiliates.unshift({image:path,title:'',label:'Shopee',link:'',active:true});
+   else if(dropTarget==='replace-af'&&data.affiliates[replaceIdx])data.affiliates[replaceIdx].image=path;
+   else if(dropTarget==='banner')data.banners.unshift({image:path,alt:'',link:'?pesan=1',active:true});
    else if(dropTarget==='replace'&&data.products[replaceIdx])data.products[replaceIdx].image=path;
    else if(dropTarget==='replace-tpl'&&data.templates[replaceIdx])data.templates[replaceIdx].image=path;
    else if(dropTarget.startsWith('tpl-')){const cat=dropTarget.slice(4);const base=f.name.replace(/\.[a-z0-9]+$/i,'');
@@ -299,17 +331,20 @@ async function addFiles(files){
  $('#file').multiple=true;markDirty();render();
  if(warns.length){status('⚠ '+warns.join(' · ')+' Tetap bisa disimpan.','bad');}
  if(dropTarget==='product'||dropTarget==='replace'){const first=document.querySelector('#product-list [data-k=name]');if(first&&!first.value)first.focus();}
+ if(dropTarget==='affiliate'){const first=document.querySelector('#affiliate-list [data-k=link]');if(first&&!first.value)first.focus();}
  if(dropTarget.startsWith('tpl-')){tplFilter='all';document.querySelectorAll('#tpl-filter [data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));render();const first=document.querySelector('#template-list [data-k=title]');if(first&&!first.value)first.focus();}
 }
 
 async function save(){
+ const amiss=data.affiliates.findIndex(a=>!/^https:\/\/[^\s"'<>]{3,500}$/i.test(a.link||''));
+ if(amiss>-1){status('Isi link affiliate yang diawali https:// (banner affiliate ke-'+(amiss+1)+').','bad');switchTab('affiliates');document.querySelectorAll('#affiliate-list [data-k=link]')[amiss]?.focus();return;}
  const tmiss=data.templates.findIndex(t=>!t.title);
  if(tmiss>-1){status('Isi nama template dulu (template ke-'+(tmiss+1)+').','bad');switchTab('templates');tplFilter='all';document.querySelectorAll('#tpl-filter [data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));render();document.querySelectorAll('#template-list [data-k=title]')[tmiss]?.focus();return;}
  const missing=data.products.findIndex(p=>!p.name);
  if(missing>-1){status('Isi nama produk dulu (produk ke-'+(missing+1)+').','bad');switchTab('products');document.querySelectorAll('#product-list [data-k=name]')[missing]?.focus();return;}
  $('#btn-save').disabled=true;
  try{
-  const used=new Set([...data.banners.map(b=>b.image),...data.products.map(p=>p.image),...data.templates.map(t=>t.image)]);
+  const used=new Set([...data.banners.map(b=>b.image),...data.products.map(p=>p.image),...data.templates.map(t=>t.image),...data.affiliates.map(a=>a.image)]);
   const map={};let n=0;const total=Object.keys(pending).filter(k=>used.has(k)).length;
   for(const [key,img] of Object.entries(pending)){
    if(!used.has(key))continue;
@@ -320,6 +355,7 @@ async function save(){
   data.banners.forEach(b=>{if(map[b.image])b.image=map[b.image];});
   data.products.forEach(p=>{if(map[p.image])p.image=map[p.image];});
   data.templates.forEach(t=>{if(map[t.image])t.image=map[t.image];});
+  data.affiliates.forEach(a=>{if(map[a.image])a.image=map[a.image];});
   pending={};
   status('Menyimpan…');
   const j=await api('save',{content:data});
