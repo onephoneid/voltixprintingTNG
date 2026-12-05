@@ -1,0 +1,100 @@
+{
+ "_info": "Produk halaman /produk. Produk upload dari /admin (Cetak Favorit) ikut tampil paling depan.",
+ "categories": {
+  "banner": "Banner",
+  "merch": "Cetak & merchandise",
+  "sign": "Signage"
+ },
+ "products": [
+  {
+   "name": "Banner Ulang Tahun",
+   "category": "banner",
+   "image": "/assets/display/97.jpg",
+   "price": "Mulai Rp32.000 · 50×50 cm",
+   "desc": "Nama, usia, foto, dan tema favorit si kecil.",
+   "product": "Banner Ulang Tahun",
+   "w": 2048,
+   "h": 2048
+  },
+  {
+   "name": "Banner Usaha",
+   "category": "banner",
+   "image": "/assets/umkm/UM02.webp",
+   "price": "Mulai Rp33.500 · 50×50 cm",
+   "desc": "Kenalkan usaha, menu, dan promo andalan.",
+   "product": "Banner Usaha",
+   "w": 1774,
+   "h": 887
+  },
+  {
+   "name": "Banner Wisuda",
+   "category": "banner",
+   "image": "/assets/wisuda/P306.webp",
+   "price": "Mulai Rp79.000",
+   "desc": "Momen lulus jadi lebih berkesan dan personal.",
+   "product": "Banner Wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "name": "Stiker & Gantungan Kunci",
+   "category": "merch",
+   "image": "/assets/stiker/ST02.webp",
+   "price": "Stiker mulai Rp1.000",
+   "desc": "Sentuhan kecil untuk brand dan souvenir kamu.",
+   "product": "Stiker",
+   "w": 1152,
+   "h": 2048
+  },
+  {
+   "name": "Kartu Undangan Ulang Tahun Anak",
+   "category": "merch",
+   "image": "/assets/undangan/UD01.webp",
+   "price": "Mulai Rp1.000/lembar · 50 lembar Rp43.000",
+   "desc": "Pilih tema favorit, lalu sesuaikan nama dan detail acara si kecil.",
+   "product": "Kartu Undangan",
+   "w": 1024,
+   "h": 1536
+  },
+  {
+   "name": "Cetak Poster Custom",
+   "category": "merch",
+   "image": "/assets/poster/PS01.webp",
+   "price": "Mulai Rp5.000",
+   "desc": "Ukuran A4, A3, A2, dan A0 untuk promosi, edukasi, atau dekorasi.",
+   "product": "Poster Custom",
+   "w": 1054,
+   "h": 1492
+  },
+  {
+   "name": "Cetak Baju Custom",
+   "category": "merch",
+   "image": "/assets/baju/BJ01.webp",
+   "price": "Harga dikonfirmasi admin",
+   "desc": "Desain depan dan belakang untuk acara, komunitas, atau keluarga.",
+   "product": "Baju Custom",
+   "w": 1254,
+   "h": 1254
+  },
+  {
+   "name": "Google Review Card",
+   "category": "merch",
+   "image": "/assets/google-review-card.webp",
+   "price": "Mulai Rp10.000 (NFC)",
+   "desc": "Kartu QR untuk memudahkan pelanggan memberi ulasan di Google, dengan logo usahamu.",
+   "product": "Google Review Card",
+   "w": 1536,
+   "h": 1024
+  },
+  {
+   "name": "Neon Box",
+   "category": "sign",
+   "image": "/assets/neon-voltix.svg",
+   "price": "Harga dikonfirmasi admin",
+   "desc": "Buat nama usahamu lebih mudah terlihat.",
+   "product": "Neon Box",
+   "w": 0,
+   "h": 0
+  }
+ ]
+}

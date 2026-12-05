@@ -111,6 +111,7 @@ document.getElementById('display-use').addEventListener('click',()=>{const butto
 
 {const q=new URLSearchParams(location.search);const PR=['Banner Ulang Tahun','Banner Wisuda','Banner Usaha','Banner Acara'];
 if(q.get('produk')&&PR.includes(q.get('produk'))&&q.get('tema')){selectReference(q.get('produk'),q.get('tema').slice(0,150));invalidateSummary();}
+else if(q.get('produk')&&[...product.options].some(o=>o.value===q.get('produk'))){product.value=q.get('produk');syncProduct();invalidateSummary();}
 if(location.hash==='#pesan'||q.get('pesan')==='1')openOrder();}
 
 const reviewForm=document.getElementById('customer-review-form');
