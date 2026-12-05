@@ -303,3 +303,125 @@ footer.vx-footer::before{content:"";position:absolute;left:0;right:0;top:0;heigh
   .vx-brand span{font-size:19px}
 }
 @media (max-width:640px){.vx-hero-cta{white-space:nowrap}}
+
+/* =========================================================
+   v2 — lebih berani: judul poster tebal, label stiker, pita berjalan,
+   latar selang-seling, crop mark cetak di kartu, bayangan tinta.
+   ========================================================= */
+:root{
+  --c-display:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;
+  --c-cream:#fbf3df;
+  --c-band:#f1e6cf;
+}
+body::before{opacity:.35}
+
+/* ritme section + latar selang-seling selebar layar */
+main>section:not(.vx-hero):not(.order-cta):not([hidden]){padding-top:84px!important;padding-bottom:84px!important;position:relative}
+main>section:not(.vx-hero):not(.order-cta):nth-of-type(odd){background:var(--c-band)!important;box-shadow:0 0 0 100vmax var(--c-band);clip-path:inset(0 -100vmax)}
+.vx-footer,footer.vx-footer{margin-top:0!important}
+
+/* judul poster */
+main>section h2,.vs-head h2{
+  font-family:var(--c-display)!important;font-weight:800!important;
+  font-size:clamp(34px,4.6vw,68px)!important;line-height:.98!important;letter-spacing:-.035em!important;
+}
+main>section h2::after,.vs-head h2::after{display:none!important}
+/* label stiker miring, warna bergiliran */
+main>section h2::before,.vs-head h2::before{
+  content:"No." counter(sec,decimal-leading-zero) "  ✦";display:inline-flex;width:max-content;
+  margin:0 0 18px;padding:7px 12px;border:1.5px solid var(--c-ink);border-radius:999px;
+  background:var(--c-yellow);color:var(--c-ink);font:500 12px/1 var(--c-mono);letter-spacing:.1em;
+  transform:rotate(-3deg);box-shadow:3px 3px 0 var(--c-ink);
+}
+main>section:nth-of-type(3n) h2::before{background:#ff8fbf}
+main>section:nth-of-type(3n+1) h2::before{background:#7fd6f2;transform:rotate(2deg)}
+.section-heading>p,.vx-head>p,.vs-head>p{font-size:17px!important;color:#5a5348!important}
+
+/* brand */
+.vx-brand span{font-family:var(--c-display)!important;font-weight:800!important;letter-spacing:-.03em!important}
+.vx-brand b{font-weight:800!important}
+nav.vx-nav a{font-weight:600}
+
+/* hero: bayangan tinta tegas */
+.vx-carousel{border:2px solid var(--c-ink)!important;border-radius:16px!important;box-shadow:8px 8px 0 var(--c-ink)!important}
+.vx-arrow{border:1.5px solid var(--c-ink)!important;box-shadow:2px 2px 0 var(--c-ink)!important}
+
+/* pita teks berjalan */
+.c-marquee{margin:48px 0 0;background:var(--c-ink);color:var(--c-cream);overflow:hidden;transform:rotate(-1.2deg);border-block:2px solid var(--c-ink);position:relative;z-index:2}
+.c-marquee:nth-of-type(n){box-shadow:0 6px 0 var(--c-yellow)}
+.c-track{display:flex;width:max-content;animation:cMarq 32s linear infinite}
+.c-track span{display:inline-flex;align-items:center;gap:22px;padding:16px 11px;font:800 clamp(18px,2.2vw,28px)/1 var(--c-display);letter-spacing:-.02em;white-space:nowrap;text-transform:uppercase}
+.c-track i{font-style:normal;color:var(--c-yellow)}
+.c-track span:nth-child(3n+2) i{color:#ff8fbf}
+.c-track span:nth-child(3n) i{color:#7fd6f2}
+@keyframes cMarq{to{transform:translateX(-50%)}}
+
+/* kartu: garis tinta + bayangan offset saat disentuh + crop mark */
+.vx-fav-card,.product,.display-card,.vx-cat-card,.testimonial-card,.vx-show-card,.vx-pick-card,.steps article,.review-trust-item,.vx-loc-grid article,.payment-card,.faq-items,.vs-layout{
+  border:1.5px solid var(--c-ink)!important;border-radius:10px!important;position:relative;overflow:visible!important;
+}
+.display-card .display-open,.product .product-art,.vx-show-media{border-bottom:1.5px solid var(--c-ink)!important;border-radius:8px 8px 0 0!important;overflow:hidden}
+.vx-pick-card{overflow:hidden!important}
+:is(.vx-fav-card,.product,.display-card,.vx-cat-card,.testimonial-card,.vx-show-card)::after{
+  content:"";position:absolute;inset:-12px;pointer-events:none;opacity:0;transition:opacity .3s,inset .3s var(--c-ease);
+  background:
+    linear-gradient(var(--c-ink),var(--c-ink)) 0 0/14px 1.5px,linear-gradient(var(--c-ink),var(--c-ink)) 0 0/1.5px 14px,
+    linear-gradient(var(--c-ink),var(--c-ink)) 100% 0/14px 1.5px,linear-gradient(var(--c-ink),var(--c-ink)) 100% 0/1.5px 14px,
+    linear-gradient(var(--c-ink),var(--c-ink)) 0 100%/14px 1.5px,linear-gradient(var(--c-ink),var(--c-ink)) 0 100%/1.5px 14px,
+    linear-gradient(var(--c-ink),var(--c-ink)) 100% 100%/14px 1.5px,linear-gradient(var(--c-ink),var(--c-ink)) 100% 100%/1.5px 14px;
+  background-repeat:no-repeat;
+}
+@media (hover:hover){
+  :is(.vx-fav-card,.product,.display-card,.vx-cat-card,.testimonial-card,.vx-show-card):hover{
+    transform:translate(-3px,-3px)!important;box-shadow:6px 6px 0 var(--c-ink)!important;border-color:var(--c-ink)!important;
+  }
+  :is(.vx-fav-card,.product,.display-card,.vx-cat-card,.testimonial-card,.vx-show-card):hover::after{opacity:1;inset:-9px}
+  .vx-pick-card:hover{transform:translate(-3px,-3px)!important;box-shadow:6px 6px 0 var(--c-ink)!important}
+}
+:is(.vx-fav-card,.product,.display-card,.vx-cat-card,.testimonial-card,.vx-show-card,.vx-loc-grid article,.payment-card,.shipping-service-grid article,.steps article,.testimonial-heading,.courier-partners-heading) h3{font-family:var(--c-display)!important;font-weight:700!important;letter-spacing:-.02em!important}
+.vx-price,.vx-from b,.product-info strong{color:var(--c-red)!important;font-weight:800}
+
+/* kategori: ikon dalam lingkaran warna */
+.vx-cat-card svg{padding:10px;width:48px;height:48px;border-radius:50%;background:var(--c-yellow);color:var(--c-ink)!important;border:1.5px solid var(--c-ink);box-sizing:border-box}
+.vx-cat-card:nth-child(2) svg{background:#ff8fbf}.vx-cat-card:nth-child(3) svg{background:#7fd6f2}.vx-cat-card:nth-child(4) svg{background:#a6e3a1}
+
+/* langkah: kartu berwarna dengan angka serif */
+.steps article:nth-child(1){background:#fff3c4!important}.steps article:nth-child(2){background:#ffe0ec!important}
+.steps article:nth-child(3){background:#dcf3fb!important}.steps article:nth-child(4){background:#e3f5df!important}
+.steps article{box-shadow:5px 5px 0 var(--c-ink)!important}
+.steps article span{color:var(--c-ink)!important;font-size:60px!important}
+
+/* promo */
+.vx-subscribe{border:2px solid var(--c-ink)!important;border-radius:18px!important;box-shadow:8px 8px 0 var(--c-ink)!important;
+  background:radial-gradient(rgba(27,25,22,.14) 1.4px,transparent 1.6px) 0 0/14px 14px,var(--c-yellow)!important}
+.vx-subscribe h2::before{background:#fff!important}
+
+/* tombol */
+.button,.display-choose,.vx-show-cta,.vx-hero-cta,.vx-sub-form button,button.full,.vs-cta{box-shadow:3px 3px 0 var(--c-yellow)!important}
+@media (hover:hover){:is(.button,.display-choose,.vx-show-cta,.vx-hero-cta,.vx-sub-form button,button.full,.vs-cta):hover{box-shadow:3px 3px 0 var(--c-ink)!important}}
+.filters button{border:1.5px solid var(--c-ink)!important;font-weight:600!important}
+
+/* CTA penutup: poster besar */
+.order-cta{border-radius:20px!important;padding:72px 60px!important;margin-top:84px!important;margin-bottom:84px!important;
+  background:radial-gradient(rgba(255,255,255,.08) 1.4px,transparent 1.6px) 0 0/16px 16px,var(--c-ink)!important;box-shadow:10px 10px 0 var(--c-yellow)!important}
+.order-cta h2{font-size:clamp(38px,5.4vw,76px)!important}
+.order-cta h2::before{content:"✦ Siap cetak?"!important;background:var(--c-yellow)!important;color:var(--c-ink)!important}
+
+/* FAQ */
+.faq summary{font-family:var(--c-display)!important;font-weight:700;letter-spacing:-.01em}
+.testimonial-card{box-shadow:4px 4px 0 var(--c-ink)!important}
+
+@media (max-width:640px){
+  main>section:not(.vx-hero):not(.order-cta):not([hidden]){padding-top:60px!important;padding-bottom:60px!important}
+  .vx-carousel{box-shadow:5px 5px 0 var(--c-ink)!important}
+  .order-cta{padding:40px 22px!important;margin:60px 14px!important}
+  .c-marquee{margin-top:32px}
+}
+@media (prefers-reduced-motion:reduce){.c-track{animation:none}}
+/* label di baris sendiri */
+main>section h2::before,.vs-head h2::before{display:block!important;width:max-content!important}
+.order-cta{max-width:1320px;margin-left:auto!important;margin-right:auto!important;width:calc(100% - 48px)}
+@media (max-width:640px){.order-cta{width:calc(100% - 28px)}}
+/* tombol harga: kuning di atas hitam supaya terbaca */
+button.vx-price{background:var(--c-ink)!important;color:var(--c-yellow)!important;border:1.5px solid var(--c-ink)!important;border-radius:999px!important;font-weight:700!important;transition:background .2s,color .2s,transform .2s!important}
+@media (hover:hover){button.vx-price:hover{background:var(--c-yellow)!important;color:var(--c-ink)!important}}
