@@ -92,6 +92,26 @@ function invalidateSummary(){document.getElementById('summary').hidden=true;docu
 form.addEventListener('input',invalidateSummary);form.addEventListener('change',invalidateSummary);
 form.querySelectorAll('input:not([type=number]),select,textarea').forEach(field=>field.addEventListener('input',()=>field.setCustomValidity(field.required&&!field.value.trim()?'Isi kolom ini terlebih dahulu.':'')));
 form.addEventListener('submit',event=>{event.preventDefault();form.querySelectorAll('[required]:not([type=number])').forEach(field=>field.setCustomValidity(field.value.trim()?'':'Isi kolom ini terlebih dahulu.'));if(!form.reportValidity())return;const d=new FormData(form);const date=d.get('date');const formatted=date?new Date(date+'T12:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'Akan dikonsultasikan';summary=['KEBUTUHAN CETAK — VOLTIX PRINTING','',`Nama: ${String(d.get('name')).trim()}`,`Produk: ${d.get('product')}`,`Ukuran: ${d.get('size')==='Ukuran custom'?String(d.get('customSize')).trim():d.get('size')}`,`Jumlah: ${d.get('quantity')}`,...(d.get('product')==='Baju Custom'?[`Cetak depan: ${d.get('printFront')}`,`Cetak belakang: ${d.get('printBack')}`]:[]),`Tema: ${String(d.get('theme')).trim()||'Akan dikonsultasikan'}`,`Dibutuhkan: ${formatted}`,...shippingSummary(d),'','Teks desain & catatan:',String(d.get('notes')).trim(),'','Mohon konfirmasi harga, bahan, jadwal pengerjaan, dan pengiriman. Foto/referensi menyusul.'].join('\n');document.getElementById('summary-text').textContent=summary;document.getElementById('send-whatsapp').href='https://wa.me/6283893793285?text='+encodeURIComponent(summary);document.getElementById('summary').hidden=false;document.getElementById('copy-status').textContent='';document.getElementById('summary').scrollIntoView({behavior:'smooth',block:'nearest'});});
+// Nomor order: diminta ke Kantor AI Voltix lalu ditulis di ringkasan & pesan WhatsApp (mis. VX-1206-03).
+let orderReq=0;
+form.addEventListener('submit',async()=>{
+  if(!summary||document.getElementById('summary').hidden)return;
+  const req=++orderReq,link=document.getElementById('send-whatsapp'),label=link.textContent;
+  link.removeAttribute('href');link.setAttribute('aria-disabled','true');link.textContent='Menyiapkan nomor order…';
+  let no='';
+  try{
+    const ctl=new AbortController();setTimeout(()=>ctl.abort(),4000);
+    const r=await fetch('https://voltix-ai-office.vercel.app/api/telegram/order',{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({register:true,text:summary}),signal:ctl.signal});
+    if(r.ok)no=(await r.json()).no||'';
+  }catch{}
+  if(req!==orderReq||!summary)return;
+  if(no&&!summary.includes('No. Order:')){
+    summary=summary.replace('KEBUTUHAN CETAK — VOLTIX PRINTING','KEBUTUHAN CETAK — VOLTIX PRINTING\nNo. Order: '+no);
+    document.getElementById('summary-text').textContent=summary;
+  }
+  link.href='https://wa.me/6283893793285?text='+encodeURIComponent(summary);
+  link.removeAttribute('aria-disabled');link.textContent=label;
+});
 document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary);document.getElementById('copy-status').textContent='Ringkasan berhasil disalin. Belum dikirim ke admin.';}catch{document.getElementById('copy-status').textContent='Salin otomatis tidak tersedia. Pilih teks ringkasan lalu salin secara manual, atau unduh file.';}});
 document.getElementById('download').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([summary],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Ringkasan-Pesanan-Voltix.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 
