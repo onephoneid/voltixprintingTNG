@@ -428,3 +428,7 @@ footer.vx-footer,.vx-footer{background:var(--s-ink)!important;border-top:0!impor
   .steps article span{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--s-blue)!important;-webkit-text-fill-color:var(--s-blue);position:static!important;display:block!important;width:auto!important;height:auto!important}
 }
 @media (max-width:640px){.steps article>span{margin:0!important;align-self:center;font-size:32px!important}}
+/* link ke halaman /template */
+.vx-all-tpl{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:10px 16px;border-radius:14px;background:var(--s-bg-2);box-shadow:var(--s-out);color:var(--s-blue)!important;font-weight:700;font-size:14px;text-decoration:none!important;transition:transform .25s var(--s-ease)}
+.vx-all-tpl:hover{transform:translateY(-2px)}
+@media (max-width:640px){#galeri-wisuda .section-heading::after,#inspirasi .section-heading::after{display:none!important}.vx-all-tpl{font-size:13px;padding:9px 14px;margin-top:12px}}

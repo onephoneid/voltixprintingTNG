@@ -109,7 +109,9 @@ document.getElementById('display-next').addEventListener('click',()=>renderDispl
 displayDialog.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'){event.preventDefault();renderDisplay(activeDisplay-1);}else if(event.key==='ArrowRight'){event.preventDefault();renderDisplay(activeDisplay+1);}});
 document.getElementById('display-use').addEventListener('click',()=>{const button=displayButtons[activeDisplay];selectReference(button.dataset.orderProduct||(button.dataset.displayCode==='208'?'Banner Acara':'Banner Ulang Tahun'),`${button.dataset.displayTitle} — Referensi #${button.dataset.displayCode}`);invalidateSummary();displayDialog.close();openOrder();});
 
-if(location.hash==='#pesan'||new URLSearchParams(location.search).get('pesan')==='1')openOrder();
+{const q=new URLSearchParams(location.search);const PR=['Banner Ulang Tahun','Banner Wisuda','Banner Usaha','Banner Acara'];
+if(q.get('produk')&&PR.includes(q.get('produk'))&&q.get('tema')){selectReference(q.get('produk'),q.get('tema').slice(0,150));invalidateSummary();}
+if(location.hash==='#pesan'||q.get('pesan')==='1')openOrder();}
 
 const reviewForm=document.getElementById('customer-review-form');
 const reviewPreview=document.getElementById('customer-review-preview');

@@ -2,7 +2,8 @@
 import {createHmac, createHash, timingSafeEqual, scryptSync, randomBytes} from 'node:crypto';
 import {put, get, list} from '@vercel/blob';
 
-export const DEFAULT_CONTENT = {showDefaultBanners: true, banners: [], products: []};
+export const DEFAULT_CONTENT = {showDefaultBanners: true, banners: [], products: [], templates: []};
+export const TEMPLATE_CATS = ['wisuda', 'ulang-tahun'];
 export const PRODUCTS = ['Banner Ulang Tahun','Banner Usaha','Banner Wisuda','Banner Acara','Stiker','Gantungan Kunci','Baju Custom','Kartu Undangan','Poster Custom','Neon Box','Google Review Card'];
 const COOKIE = 'vx_admin';
 const MAX_AGE = 60 * 60 * 24 * 7; // 7 hari
@@ -146,5 +147,10 @@ export function clean(d) {
     shopee: /^https:\/\/([\w-]+\.)*shopee\.co\.id\/[^\s"'<>]{0,300}$/i.test(str(p && p.shopee, 320)) ? str(p.shopee, 320) : '',
     active: !(p && p.active === false)
   })).filter(p => validImage(p.image) && p.name);
-  return {showDefaultBanners: d.showDefaultBanners !== false, banners, products};
+  const templates = (Array.isArray(d.templates) ? d.templates : []).slice(0, 400).map(t => ({
+    image: str(t && t.image, 400), title: str(t && t.title, 80), code: str(t && t.code, 24).replace(/[^\w.\-#]/g, ''),
+    category: TEMPLATE_CATS.includes(t && t.category) ? t.category : 'ulang-tahun', badge: str(t && t.badge, 16),
+    active: !(t && t.active === false)
+  })).filter(t => validImage(t.image) && t.title);
+  return {showDefaultBanners: d.showDefaultBanners !== false, banners, products, templates};
 }

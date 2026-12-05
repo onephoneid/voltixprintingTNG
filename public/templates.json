@@ -1,0 +1,285 @@
+{
+ "_info": "Template bawaan halaman /template. Template baru lebih mudah ditambah lewat /admin → Template banner.",
+ "templates": [
+  {
+   "image": "/assets/wisuda/P35.webp",
+   "title": "Banner Wisuda P35",
+   "code": "P35",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P36.webp",
+   "title": "Banner Wisuda P36",
+   "code": "P36",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P38.webp",
+   "title": "Banner Wisuda P38",
+   "code": "P38",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P48.webp",
+   "title": "Banner Wisuda P48",
+   "code": "P48",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P130.webp",
+   "title": "Banner Wisuda P130",
+   "code": "P130",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P134.webp",
+   "title": "Banner Wisuda P134",
+   "code": "P134",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P163.webp",
+   "title": "Banner Wisuda P163",
+   "code": "P163",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P188.webp",
+   "title": "Banner Wisuda P188",
+   "code": "P188",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P232.webp",
+   "title": "Banner Wisuda P232",
+   "code": "P232",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P265.webp",
+   "title": "Banner Wisuda P265",
+   "code": "P265",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P274.webp",
+   "title": "Banner Wisuda P274",
+   "code": "P274",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P278.webp",
+   "title": "Banner Wisuda P278",
+   "code": "P278",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P282.webp",
+   "title": "Banner Wisuda P282",
+   "code": "P282",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P304.webp",
+   "title": "Banner Wisuda P304",
+   "code": "P304",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P305.webp",
+   "title": "Banner Wisuda P305",
+   "code": "P305",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P306.webp",
+   "title": "Banner Wisuda P306",
+   "code": "P306",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P307.webp",
+   "title": "Banner Wisuda P307",
+   "code": "P307",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P308.webp",
+   "title": "Banner Wisuda P308",
+   "code": "P308",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P316.webp",
+   "title": "Banner Wisuda P316",
+   "code": "P316",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P345.webp",
+   "title": "Banner Wisuda P345",
+   "code": "P345",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/display/165.jpg",
+   "title": "Roblox",
+   "code": "165",
+   "category": "ulang-tahun",
+   "w": 2048,
+   "h": 2048
+  },
+  {
+   "image": "/assets/display/173.jpg",
+   "title": "Minecraft",
+   "code": "173",
+   "category": "ulang-tahun",
+   "w": 2048,
+   "h": 2048
+  },
+  {
+   "image": "/assets/display/180.jpg",
+   "title": "Hot Wheels",
+   "code": "180",
+   "category": "ulang-tahun",
+   "w": 2048,
+   "h": 2048
+  },
+  {
+   "image": "/assets/display/181.jpg",
+   "title": "Thomas & Friends",
+   "code": "181",
+   "category": "ulang-tahun",
+   "w": 2048,
+   "h": 2048
+  },
+  {
+   "image": "/assets/display/183.jpg",
+   "title": "Hewan Peternakan",
+   "code": "183",
+   "category": "ulang-tahun",
+   "w": 2048,
+   "h": 2048
+  },
+  {
+   "image": "/assets/display/186.jpg",
+   "title": "Pororo",
+   "code": "186",
+   "category": "ulang-tahun",
+   "w": 2048,
+   "h": 2048
+  },
+  {
+   "image": "/assets/display/190.jpg",
+   "title": "Kereta Thomas",
+   "code": "190",
+   "category": "ulang-tahun",
+   "w": 2048,
+   "h": 2048
+  },
+  {
+   "image": "/assets/display/205.jpg",
+   "title": "Pokémon",
+   "code": "205",
+   "category": "ulang-tahun",
+   "w": 2048,
+   "h": 2048
+  },
+  {
+   "image": "/assets/display/208.jpg",
+   "title": "Mobil — Tasyakuran Khitan",
+   "code": "208",
+   "category": "ulang-tahun",
+   "w": 2048,
+   "h": 2048
+  },
+  {
+   "image": "/assets/display/220.jpg",
+   "title": "Astronot",
+   "code": "220",
+   "category": "ulang-tahun",
+   "w": 2048,
+   "h": 2048
+  },
+  {
+   "image": "/assets/display/223.jpg",
+   "title": "Mobil & Konstruksi",
+   "code": "223",
+   "category": "ulang-tahun",
+   "w": 2048,
+   "h": 2048
+  },
+  {
+   "image": "/assets/display/82.jpg",
+   "title": "Tayo",
+   "code": "82",
+   "category": "ulang-tahun",
+   "w": 2048,
+   "h": 2048
+  },
+  {
+   "image": "/assets/display/84.jpg",
+   "title": "Safari — Tedak Siten",
+   "code": "84",
+   "category": "ulang-tahun",
+   "w": 2048,
+   "h": 2048
+  },
+  {
+   "image": "/assets/display/97.jpg",
+   "title": "Cars — Balap Mobil",
+   "code": "97",
+   "category": "ulang-tahun",
+   "w": 2048,
+   "h": 2048
+  },
+  {
+   "image": "/assets/display/104.jpg",
+   "title": "Kereta Api — Masinis",
+   "code": "104",
+   "category": "ulang-tahun",
+   "w": 2048,
+   "h": 2048
+  }
+ ]
+}

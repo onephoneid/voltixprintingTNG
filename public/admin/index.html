@@ -50,6 +50,8 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
 .thumb{width:220px;aspect-ratio:1500/650;border-radius:8px;overflow:hidden;background:#eef0f3;display:grid;place-items:center;position:relative}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .thumb.sq{width:150px;aspect-ratio:1}
+.thumb.tp{width:120px;aspect-ratio:3/4;background:#eef0f3}.thumb.tp img{object-fit:contain}
+.item.tpl{grid-template-columns:auto 120px 1fr auto}
 .guide{display:flex;gap:16px;align-items:flex-start;background:#fff8dc;border:1px solid #f3dd8a;border-radius:10px;padding:14px 16px;margin:0 0 16px}
 .guide ul{margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:#3d4250}
 .guide li+li{margin-top:3px}
@@ -73,7 +75,8 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
 #status.ok{color:var(--ok);font-weight:600}#status.bad{color:var(--bad);font-weight:600}
 .dirty{background:#e5007e;color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:3px 10px}
 @media(max-width:820px){
- .item,.item.prod{grid-template-columns:1fr;gap:10px}
+ .item,.item.prod,.item.tpl{grid-template-columns:1fr;gap:10px}
+ .thumb.tp{width:160px}
  .item .ord{flex-direction:row}
  .thumb,.thumb.sq{width:100%}
  .thumb.sq{max-width:220px}
@@ -83,7 +86,7 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><img src="../assets/voltix-logo.png" alt=""><h1>Dashboard Voltix Printing<small>Kelola banner promo &amp; foto produk</small></h1><a href="/" target="_blank" rel="noopener">Lihat situs ↗</a></div></header>
+<header class="top"><div class="in"><img src="../assets/voltix-logo.png" alt=""><h1>Dashboard Voltix Printing<small>Kelola banner promo, foto produk &amp; template</small></h1><a href="/" target="_blank" rel="noopener">Lihat situs ↗</a></div></header>
 <main>
 
 <section class="card" id="login" style="max-width:460px;margin:40px auto">
@@ -108,7 +111,7 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
 </section>
 
 <div id="app" class="hidden">
- <div class="tabs"><button class="on" data-tab="banners">Banner promo atas</button><button data-tab="products">Foto produk</button><button class="btn ghost sm" id="btn-logout" style="margin-left:auto">Keluar</button></div>
+ <div class="tabs"><button class="on" data-tab="banners">Banner promo atas</button><button data-tab="products">Foto produk</button><button data-tab="templates">Template banner</button><button class="btn ghost sm" id="btn-logout" style="margin-left:auto">Keluar</button></div>
 
  <section class="card" data-panel="banners">
   <h2>Banner promo atas</h2>
@@ -135,6 +138,23 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
   </ul></div>
   <div class="drop" data-drop="product"><b>Klik atau seret foto produk ke sini</b><br>JPG / PNG / WEBP — bisa beberapa sekaligus</div>
   <div class="list" id="product-list"></div>
+ </section>
+
+ <section class="card hidden" data-panel="templates">
+  <h2>Template banner</h2>
+  <p class="sub">Template tampil di halaman <a href="/template" target="_blank" rel="noopener"><b>/template</b> ↗</a>, paling depan sebelum template bawaan. Pelanggan bisa langsung pesan atau tanya via WhatsApp dari template yang dipilih.</p>
+  <div class="guide"><div class="guide-shape square" aria-hidden="true" style="width:46px;height:110px"><span>roll</span></div><ul>
+   <li><b>Wisuda (roll banner):</b> ideal 768 × 2048 px (60 × 160 cm). <b>Ulang tahun:</b> bebas, misalnya 2048 × 2048 atau 2000 × 1000.</li>
+   <li>Gambar tampil utuh, tidak dipotong. Format JPG / PNG / WEBP, otomatis dikecilkan agar ringan.</li>
+   <li>Isi <b>Nama template</b> dan <b>Kode</b> (misalnya P320 atau UT-21). Kode ikut terkirim di pesan pelanggan, jadi gampang dicari.</li>
+   <li>Pakai contoh nama, foto, dan teks rekaan. Jangan pakai foto atau data pelanggan asli tanpa izin.</li>
+  </ul></div>
+  <div class="row" style="gap:14px;align-items:stretch">
+   <div class="drop" data-drop="tpl-wisuda" style="flex:1 1 260px"><b>+ Template Banner Wisuda</b><br>Klik atau seret gambar ke sini</div>
+   <div class="drop" data-drop="tpl-ulang-tahun" style="flex:1 1 260px"><b>+ Template Banner Ulang Tahun</b><br>Klik atau seret gambar ke sini</div>
+  </div>
+  <div class="tabs" id="tpl-filter" style="margin:4px 0 14px"><button class="on" data-f="all">Semua</button><button data-f="wisuda">Wisuda</button><button data-f="ulang-tahun">Ulang Tahun</button></div>
+  <div class="list" id="template-list"></div>
  </section>
 </div>
 <input type="file" id="file" accept="image/*" multiple class="hidden">
@@ -163,9 +183,9 @@ async function api(action,extra={}){
 async function load(){
  status('Memuat data…');
  const j=await api('load');data=j.content;
- data.banners=data.banners||[];data.products=data.products||[];
+ data.banners=data.banners||[];data.products=data.products||[];data.templates=data.templates||[];
  if(typeof data.showDefaultBanners!=='boolean')data.showDefaultBanners=true;
- pending={};dirty=false;$('#btn-save').disabled=true;render();status('Data dimuat. '+data.banners.length+' banner, '+data.products.length+' produk.');
+ pending={};dirty=false;$('#btn-save').disabled=true;render();status('Data dimuat. '+data.banners.length+' banner, '+data.products.length+' produk, '+data.templates.length+' template.');
 }
 
 function imgSrc(p){return pending[p]?pending[p].url:previews[p]||(/^uploads\//.test(p)?'/'+p:p);}
@@ -199,7 +219,22 @@ function render(){
   <div class="acts"><label class="switch"><input type="checkbox" data-k="active" ${p.active!==false?'checked':''}> Tampil</label><button class="btn ghost sm" data-act="photo">Ganti foto</button><button class="btn red sm" data-act="del">Hapus</button></div>`;
   wire(el,data.products,i,'product');pl.appendChild(el);
  });
+ const tl=$('#template-list');
+ const shown=data.templates.map((t,i)=>[t,i]).filter(([t])=>tplFilter==='all'||t.category===tplFilter);
+ tl.innerHTML=shown.length?'':'<p class="empty">Belum ada template tambahan'+(tplFilter==='all'?'':' di kategori ini')+'. Halaman /template tetap menampilkan template bawaan.</p>';
+ shown.forEach(([t,i])=>{
+  const el=document.createElement('div');el.className='item tpl'+(t.active===false?' off':'');
+  el.innerHTML=`<div class="ord"><button title="Naik" data-act="up">▲</button><button title="Turun" data-act="down">▼</button></div>
+  <div class="thumb tp">${pending[t.image]?'<span class="pending">BARU</span>':''}<img src="${esc(imgSrc(t.image))}" alt=""></div>
+  <div class="fields"><label>Nama template *<input type="text" data-k="title" value="${esc(t.title||'')}" maxlength="80" placeholder="Wisuda Elegan Navy Gold"></label>
+  <label>Kode<input type="text" data-k="code" value="${esc(t.code||'')}" maxlength="24" placeholder="P320 / UT-21"></label>
+  <label>Kategori<select data-k="category"><option value="wisuda" ${t.category==='wisuda'?'selected':''}>Banner Wisuda</option><option value="ulang-tahun" ${t.category!=='wisuda'?'selected':''}>Banner Ulang Tahun</option></select></label>
+  <label>Label pojok (opsional)<input type="text" data-k="badge" value="${esc(t.badge||'')}" maxlength="16" placeholder="BARU / TERLARIS"></label></div>
+  <div class="acts"><label class="switch"><input type="checkbox" data-k="active" ${t.active!==false?'checked':''}> Tampil</label><button class="btn ghost sm" data-act="tphoto">Ganti gambar</button><button class="btn red sm" data-act="del">Hapus</button></div>`;
+  wire(el,data.templates,i,'template');tl.appendChild(el);
+ });
 }
+let tplFilter='all';
 function wire(el,arr,i,kind){
  const it=arr[i];
  el.querySelectorAll('[data-k]').forEach(inp=>{
@@ -217,6 +252,7 @@ function wire(el,arr,i,kind){
   else if(a==='up'&&i>0)[arr[i-1],arr[i]]=[arr[i],arr[i-1]];
   else if(a==='down'&&i<arr.length-1)[arr[i+1],arr[i]]=[arr[i],arr[i+1]];
   else if(a==='photo'){replaceIdx=i;dropTarget='replace';$('#file').multiple=false;$('#file').click();return;}
+  else if(a==='tphoto'){replaceIdx=i;dropTarget='replace-tpl';$('#file').multiple=false;$('#file').click();return;}
   else return;
   markDirty();render();
  }));
@@ -241,32 +277,39 @@ async function addFiles(files){
  const warns=[];
  for(const f of files){
   try{
-   const isBanner=dropTarget==='banner';
-   const img=await processImage(f,isBanner?1600:1000,isBanner?1000:1000);
+   const isBanner=dropTarget==='banner',isTpl=dropTarget.startsWith('tpl-')||dropTarget==='replace-tpl';
+   const img=await processImage(f,isBanner?1600:isTpl?1400:1000,isBanner?1000:isTpl?2400:1000);
    const dim=await new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{res({w:im.naturalWidth,h:im.naturalHeight});URL.revokeObjectURL(u);};im.onerror=()=>{res(null);URL.revokeObjectURL(u);};im.src=u;});
-   if(dim){const r=dim.w/dim.h;
+   if(dim&&isTpl){if(Math.max(dim.w,dim.h)<1000)warns.push(f.name+' ('+dim.w+'×'+dim.h+'): agak kecil, bisa buram saat diperbesar — usahakan sisi terpanjang minimal 1500 px.');}
+   else if(dim){const r=dim.w/dim.h;
     if(isBanner&&(r<1.9||r>2.8))warns.push(f.name+' ('+dim.w+'×'+dim.h+'): rasio kurang pas, idealnya 1500×650 — di slider akan ada bidang blur di sisi gambar.');
     else if(isBanner&&dim.w<1200)warns.push(f.name+' ('+dim.w+'×'+dim.h+'): terlalu kecil, bisa buram — minimal 1200×520.');
     else if(!isBanner&&(r<.9||r>1.1))warns.push(f.name+' ('+dim.w+'×'+dim.h+'): bukan persegi — tepi foto akan terpotong. Idealnya 1000×1000.');
     else if(!isBanner&&dim.w<600)warns.push(f.name+' ('+dim.w+'×'+dim.h+'): terlalu kecil, bisa buram — minimal 600×600.');}
    const path='pending:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-   img.name=(isBanner?'banner-':'produk-')+slug(f.name);pending[path]=img;
+   img.name=(isBanner?'banner-':isTpl?'template-':'produk-')+slug(f.name);pending[path]=img;
    if(dropTarget==='banner')data.banners.unshift({image:path,alt:'',link:'?pesan=1',active:true});
    else if(dropTarget==='replace'&&data.products[replaceIdx])data.products[replaceIdx].image=path;
-   else data.products.unshift({image:path,name:'',price:'',category:'',product:'Banner Ulang Tahun',badge:'BARU',shopee:'',active:true});
+   else if(dropTarget==='replace-tpl'&&data.templates[replaceIdx])data.templates[replaceIdx].image=path;
+   else if(dropTarget.startsWith('tpl-')){const cat=dropTarget.slice(4);const base=f.name.replace(/\.[a-z0-9]+$/i,'');
+    data.templates.unshift({image:path,title:'',code:base.replace(/[^\w.\-#]/g,'').slice(0,24),category:cat,badge:'BARU',active:true});}
+   else if(dropTarget==='product')data.products.unshift({image:path,name:'',price:'',category:'',product:'Banner Ulang Tahun',badge:'BARU',shopee:'',active:true});
   }catch(e){alert('Gagal memproses '+f.name+': '+e.message);}
  }
  $('#file').multiple=true;markDirty();render();
  if(warns.length){status('⚠ '+warns.join(' · ')+' Tetap bisa disimpan.','bad');}
  if(dropTarget==='product'||dropTarget==='replace'){const first=document.querySelector('#product-list [data-k=name]');if(first&&!first.value)first.focus();}
+ if(dropTarget.startsWith('tpl-')){tplFilter='all';document.querySelectorAll('#tpl-filter [data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));render();const first=document.querySelector('#template-list [data-k=title]');if(first&&!first.value)first.focus();}
 }
 
 async function save(){
+ const tmiss=data.templates.findIndex(t=>!t.title);
+ if(tmiss>-1){status('Isi nama template dulu (template ke-'+(tmiss+1)+').','bad');switchTab('templates');tplFilter='all';document.querySelectorAll('#tpl-filter [data-f]').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));render();document.querySelectorAll('#template-list [data-k=title]')[tmiss]?.focus();return;}
  const missing=data.products.findIndex(p=>!p.name);
  if(missing>-1){status('Isi nama produk dulu (produk ke-'+(missing+1)+').','bad');switchTab('products');document.querySelectorAll('#product-list [data-k=name]')[missing]?.focus();return;}
  $('#btn-save').disabled=true;
  try{
-  const used=new Set([...data.banners.map(b=>b.image),...data.products.map(p=>p.image)]);
+  const used=new Set([...data.banners.map(b=>b.image),...data.products.map(p=>p.image),...data.templates.map(t=>t.image)]);
   const map={};let n=0;const total=Object.keys(pending).filter(k=>used.has(k)).length;
   for(const [key,img] of Object.entries(pending)){
    if(!used.has(key))continue;
@@ -276,6 +319,7 @@ async function save(){
   }
   data.banners.forEach(b=>{if(map[b.image])b.image=map[b.image];});
   data.products.forEach(p=>{if(map[p.image])p.image=map[p.image];});
+  data.templates.forEach(t=>{if(map[t.image])t.image=map[t.image];});
   pending={};
   status('Menyimpan…');
   const j=await api('save',{content:data});
@@ -293,6 +337,7 @@ document.querySelectorAll('[data-drop]').forEach(d=>{
  d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('over');dropTarget=d.dataset.drop;addFiles(e.dataTransfer.files);});
 });
 $('#file').addEventListener('change',e=>{addFiles(e.target.files);e.target.value='';});
+document.querySelectorAll('#tpl-filter [data-f]').forEach(b=>b.addEventListener('click',()=>{tplFilter=b.dataset.f;document.querySelectorAll('#tpl-filter [data-f]').forEach(x=>x.classList.toggle('on',x===b));render();}));
 $('#show-default').addEventListener('change',e=>{data.showDefaultBanners=e.target.checked;markDirty();});
 $('#btn-save').addEventListener('click',save);
 $('#btn-reload').addEventListener('click',()=>{if(dirty&&!confirm('Buang perubahan yang belum disimpan?'))return;load().catch(e=>status(e.message,'bad'));});
