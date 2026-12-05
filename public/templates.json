@@ -2,6 +2,166 @@
  "_info": "Template bawaan halaman /template. Template baru lebih mudah ditambah lewat /admin → Template banner.",
  "templates": [
   {
+   "image": "/assets/wisuda/W24.webp",
+   "title": "Girls Goes to Sarjana — Sidang Card",
+   "code": "W24",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W25.webp",
+   "title": "Kartu Prioritas Hitam",
+   "code": "W25",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W26.webp",
+   "title": "Kartu Prioritas Biru Emas",
+   "code": "W26",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W27.webp",
+   "title": "Graduation License Bawah Laut",
+   "code": "W27",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W29.webp",
+   "title": "Officially Signing Out",
+   "code": "W29",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W37.webp",
+   "title": "The Graduates Princess",
+   "code": "W37",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W42.webp",
+   "title": "These Kids Finally Graduated",
+   "code": "W42",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W43.webp",
+   "title": "Surat Suara Wisuda — Gang",
+   "code": "W43",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W45.webp",
+   "title": "Princess Graduated Sayap",
+   "code": "W45",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W47.webp",
+   "title": "WACANA Wanita Cantik Sarjana",
+   "code": "W47",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W48.webp",
+   "title": "These Kids Bachelor Degree Pink",
+   "code": "W48",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W49.webp",
+   "title": "We Made It! Polaroid",
+   "code": "W49",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W50.webp",
+   "title": "Unofficially Sarjana Kartu",
+   "code": "W50",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W51.webp",
+   "title": "Osidang",
+   "code": "W51",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W52.webp",
+   "title": "Mojeng Around the World",
+   "code": "W52",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W53.webp",
+   "title": "Jasjem OTW Wisuda",
+   "code": "W53",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W57.webp",
+   "title": "4our Plenger Graduation",
+   "code": "W57",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W58.webp",
+   "title": "Caleg Goes to Sarjana",
+   "code": "W58",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W59.webp",
+   "title": "Skripsi Not Forever",
+   "code": "W59",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/W21.webp",
+   "title": "The Princess and the Final Presentation",
+   "code": "W21",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
    "image": "/assets/wisuda/P35.webp",
    "title": "Banner Wisuda P35",
    "code": "P35",
