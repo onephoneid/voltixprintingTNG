@@ -29,7 +29,12 @@ async function POST(request) {
     }
     case 'reset': {
       if (cfg.envLogin) return json({error: 'Akun admin diatur lewat ADMIN_USERNAME & ADMIN_PASSWORD di Vercel. Ganti di sana, lalu Redeploy.'}, 400);
-      if (!cfg.canReset) return json({error: 'Reset belum aktif. Pasang ADMIN_RESET_CODE di Vercel, lalu Redeploy.'}, 503);
+      if (!cfg.canReset) {
+        const len = String(process.env.ADMIN_RESET_CODE || '').trim().length;
+        const why = !('ADMIN_RESET_CODE' in process.env) ? 'ADMIN_RESET_CODE belum terbaca di deployment ini (cek nama variable & environment Production, lalu Redeploy).'
+          : len < 8 ? 'ADMIN_RESET_CODE terbaca tapi kurang dari 8 karakter.' : 'Reset belum aktif.';
+        return json({error: why}, 503);
+      }
       const ip = ipOf(request), f = fails.get(ip) || {n: 0, t: Date.now()};
       if (Date.now() - f.t > 15 * 60 * 1000) { f.n = 0; f.t = Date.now(); }
       if (f.n >= 8) return json({error: 'Terlalu banyak percobaan. Coba lagi 15 menit lagi.'}, 429);
