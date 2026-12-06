@@ -133,8 +133,14 @@ export async function saveImage(name, type, base64) {
   const pathname = `uploads/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}-${base}.${ext}`;
   return putAny(pathname, buf, type, false);
 }
+// Desain customer dari /desain (Studio Desain). Disimpan terpisah dari upload admin.
+export async function saveDesign(buf, type) {
+  const ext = type === 'image/png' ? 'png' : 'jpg';
+  const d = new Date(), day = d.getUTCFullYear() + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0');
+  return putAny(`designs/${day}-${randomBytes(8).toString('hex')}.${ext}`, buf, type, false);
+}
 export async function readMedia(pathname) {
-  if (!/^uploads\/[\w.\-]+$/.test(pathname)) return null;
+  if (!/^(uploads|designs)\/[\w.\-]+$/.test(pathname)) return null;
   for (const access of ['private', 'public']) {
     try { const r = await get(pathname, {access}); if (r) return r; } catch (e) {}
   }

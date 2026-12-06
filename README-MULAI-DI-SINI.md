@@ -67,3 +67,11 @@ Jalankan `npm test` menggunakan Node.js 22+. Tidak ada dependensi runtime tambah
 - https://vercel.com/docs/builds/configure-a-build
 
 Sumber: Voltix Printing Sites versi 29, commit 77b8eb015f0f850068bfe662108492052d21681b. Paket ini menyesuaikan runtime untuk Vercel tanpa mengubah website live di ChatGPT Sites.
+
+## Studio Desain (desain sendiri oleh customer)
+
+- Halaman: `/desain`. Customer memilih desain siap edit atau template katalog, mengubah teks, foto, warna, bentuk, dan ukuran, lalu menekan **Pakai desain**.
+- Hasil desain diunggah lewat `api/design.js` ke Vercel Blob (folder `designs/`), lalu form pesanan terbuka dengan produk, ukuran, tema, dan link desain terisi. Link ikut di ringkasan WhatsApp.
+- Butuh Vercel Blob yang sama dengan dashboard admin (`BLOB_READ_WRITE_TOKEN`). Tanpa Blob, customer diminta mengunduh file desain dan melampirkannya di chat WhatsApp.
+- Batas unggah: PNG/JPG maksimal 3 MB, 30 unggahan per jam per IP.
+- Menambah desain siap edit: `public/desain/templates.js` (format cetak dan daftar `TEMPLATES`). Logika editor: `public/desain/studio.js`. Library kanvas Fabric.js 7.4.0 (MIT) disimpan di `public/vendor/`.
