@@ -65,5 +65,23 @@ try{
  }finally{globalThis.fetch=saved;}
  for(const file of ['api/recent-orders.js','server/recent-orders.mjs','public/recent-orders.js'])assert.equal(spawnSync(process.execPath,['--check',file]).status,0,`Syntax: ${file}`);
 }
+// Studio Desain: unggah desain customer hanya PNG/JPG asli, dari origin sendiri, dan butuh Blob.
+{
+ const designApi=(await import('../api/design.js')).default;
+ const dhtml=await readFile('public/desain/index.html','utf8');
+ for(const [,value] of dhtml.matchAll(/(?:src|href)="(\/[^"]+)"/g)){const path=value.split(/[?#]/)[0].replace(/^\//,'');if(!path)continue;const st=await stat(resolve('public',path));assert(st.isFile()||st.isDirectory(),path);}
+ const post=(body,origin='https://voltix.test')=>designApi.fetch(new Request('https://voltix.test/api/design',{method:'POST',headers:{origin,'Content-Type':'application/json'},body:typeof body==='string'?body:JSON.stringify(body)}));
+ const jpg=Buffer.from([0xff,0xd8,0xff,0xe0,1,2,3,4]).toString('base64'),png=Buffer.from([0x89,0x50,0x4e,0x47,13,10,26,10,0,0,0,13]).toString('base64');
+ assert.equal((await designApi.fetch(new Request('https://voltix.test/api/design'))).status,405);
+ assert.equal((await post({type:'image/jpeg',data:jpg},'https://other.test')).status,403);
+ assert.equal((await post('{broken')).status,400);
+ assert.equal((await post({type:'image/gif',data:jpg})).status,400);
+ assert.equal((await post({type:'image/png',data:jpg})).status,400);
+ assert.equal((await post({type:'image/jpeg',data:''})).status,413);
+ const saved={a:process.env.BLOB_READ_WRITE_TOKEN,b:process.env.BLOB_STORE_ID};delete process.env.BLOB_READ_WRITE_TOKEN;delete process.env.BLOB_STORE_ID;
+ assert.equal((await post({type:'image/png',data:png})).status,503);
+ if(saved.a)process.env.BLOB_READ_WRITE_TOKEN=saved.a;if(saved.b)process.env.BLOB_STORE_ID=saved.b;
+ for(const file of ['api/design.js','public/desain/studio.js','public/desain/templates.js'])assert.equal(spawnSync(process.execPath,['--check',file]).status,0,`Syntax: ${file}`);
+}
 const listed=await readdir('.');assert(!listed.includes('.openai'));assert(!listed.includes('.env'));assert(!listed.includes('node_modules'));
 console.log('PASS — static assets, hero image, unique IDs, JS syntax, tariffs, safe pin redirects, routes, Vercel endpoint, HTTP errors.');

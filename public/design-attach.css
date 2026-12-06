@@ -1,0 +1,13 @@
+/* Lampiran desain dari Studio Desain (/desain) di form pesanan */
+.design-attach{display:flex;gap:14px;align-items:center;padding:12px;border-radius:16px;background:#eef6ff;border:1.5px solid #bcd6ff}
+.design-attach[hidden],.design-cta[hidden],.design-attach img[hidden],.design-attach a[hidden]{display:none}
+.design-attach img{width:84px;height:84px;object-fit:contain;border-radius:10px;background:repeating-conic-gradient(#e2e7f0 0 25%,#fff 0 50%) 0 0/12px 12px;flex:0 0 auto}
+.design-attach b{display:block;color:#0d1a30;font-size:15px}
+.design-attach small{display:block;color:#5b6880;font-size:13px;line-height:1.45;margin:2px 0 6px}
+.design-acts{display:flex;gap:14px;flex-wrap:wrap}
+.design-acts a,.design-acts button{font:600 13px/1.2 inherit;color:#1668e8;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.design-acts button{color:#d7261e}
+.design-cta{display:block;padding:12px 14px;border-radius:16px;border:1.5px dashed #9fbdf0;background:#f5f9ff;text-decoration:none;color:#22304a}
+.design-cta b{display:block;color:#1668e8;font-size:14.5px}
+.design-cta span{font-size:13px;color:#5b6880;line-height:1.45}
+.design-cta:hover{border-color:#1668e8}
