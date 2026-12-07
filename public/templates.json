@@ -482,9 +482,97 @@
    "h": 2048
   },
   {
+   "image": "/assets/wisuda/P64.webp",
+   "title": "Our Story Koboi & Cowgirl",
+   "code": "P64",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P65.webp",
+   "title": "Akhirnya Lulus Playlist Kenangan",
+   "code": "P65",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P68.webp",
+   "title": "Es Kopi Gang Wisuda Edition",
+   "code": "P68",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P71.webp",
+   "title": "Kartu UNO Kapan Lulus",
+   "code": "P71",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P76.webp",
+   "title": "Chairmates Day One to Graduation",
+   "code": "P76",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P89.webp",
+   "title": "Fantastica 4 Lulus",
+   "code": "P89",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P112.webp",
+   "title": "Tolak Tolakkin Jamu Sobat Dosq",
+   "code": "P112",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P113.webp",
+   "title": "Keranjang Belanja Harapan Orang Tua",
+   "code": "P113",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P127.webp",
+   "title": "It's Finally Our Turn Foto Kecil",
+   "code": "P127",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P129.webp",
+   "title": "S.S Story Astronot Mainan",
+   "code": "P129",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
    "image": "/assets/wisuda/P130.webp",
-   "title": "Banner Wisuda P130",
+   "title": "Finally Proudly Present Officially",
    "code": "P130",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P131.webp",
+   "title": "Short Story Per-skripsian",
+   "code": "P131",
    "category": "wisuda",
    "w": 768,
    "h": 2048
@@ -493,6 +581,30 @@
    "image": "/assets/wisuda/P134.webp",
    "title": "Banner Wisuda P134",
    "code": "P134",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P138.webp",
+   "title": "Pengolah Akhirnya Sarjana",
+   "code": "P138",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P156.webp",
+   "title": "Not Yet in Forbes 30 Under 30",
+   "code": "P156",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P161.webp",
+   "title": "Wanted by Companies",
+   "code": "P161",
    "category": "wisuda",
    "w": 768,
    "h": 2048
@@ -509,6 +621,22 @@
    "image": "/assets/wisuda/P188.webp",
    "title": "Banner Wisuda P188",
    "code": "P188",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P220.webp",
+   "title": "Bukan Cuma Wacana Komik",
+   "code": "P220",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P222.webp",
+   "title": "Find Who's Graduate Peta",
+   "code": "P222",
    "category": "wisuda",
    "w": 768,
    "h": 2048
@@ -531,7 +659,7 @@
   },
   {
    "image": "/assets/wisuda/P274.webp",
-   "title": "Banner Wisuda P274",
+   "title": "Cerita Kita Jadi Sarjana",
    "code": "P274",
    "category": "wisuda",
    "w": 768,
@@ -541,6 +669,22 @@
    "image": "/assets/wisuda/P278.webp",
    "title": "Banner Wisuda P278",
    "code": "P278",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P280.webp",
+   "title": "Ubur Ubur Ikan Lele Sarjana Lee",
+   "code": "P280",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P281.webp",
+   "title": "Akhirnya Sarjana Scrapbook Denim",
+   "code": "P281",
    "category": "wisuda",
    "w": 768,
    "h": 2048
