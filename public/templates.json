@@ -691,15 +691,119 @@
   },
   {
    "image": "/assets/wisuda/P282.webp",
-   "title": "Banner Wisuda P282",
+   "title": "DPO Daftar Pencarian Orang Wisuda",
    "code": "P282",
    "category": "wisuda",
    "w": 768,
    "h": 2048
   },
   {
+   "image": "/assets/wisuda/P283.webp",
+   "title": "Wisuda Kampus Barokalloh Biru Emas",
+   "code": "P283",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P285.webp",
+   "title": "Lambe Gosip Hot News Lulus Sarjana",
+   "code": "P285",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P286.webp",
+   "title": "Unofficially Sarjana Loker Pink",
+   "code": "P286",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P288.webp",
+   "title": "Gaspol Dangak Geng Motor Skuter",
+   "code": "P288",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P291.webp",
+   "title": "Bismillah Generasi Kaya Raya Koran",
+   "code": "P291",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P292.webp",
+   "title": "Happy Graduation Hijau Emas Elegan",
+   "code": "P292",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P293.webp",
+   "title": "IndoSarjana Bungkus Mi Instan",
+   "code": "P293",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P294.webp",
+   "title": "Nanti Kita Cerita Tentang Masa Kita — Duo",
+   "code": "P294",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P295.webp",
+   "title": "Ultrawomen Sarjana",
+   "code": "P295",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P296.webp",
+   "title": "Chapter Complete Playlist Graduation Day",
+   "code": "P296",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P297.webp",
+   "title": "Finisher Marathon Wisuda 2026",
+   "code": "P297",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P298.webp",
+   "title": "Finally Graduated Officially Signing Out",
+   "code": "P298",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P303.webp",
+   "title": "Sarjana.com Masuk–Wisuda",
+   "code": "P303",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
    "image": "/assets/wisuda/P304.webp",
-   "title": "Banner Wisuda P304",
+   "title": "Goes to S.Tr. Foto Seragam",
    "code": "P304",
    "category": "wisuda",
    "w": 768,
@@ -707,7 +811,7 @@
   },
   {
    "image": "/assets/wisuda/P305.webp",
-   "title": "Banner Wisuda P305",
+   "title": "Walid & Dayang Dayang",
    "code": "P305",
    "category": "wisuda",
    "w": 768,
@@ -715,7 +819,7 @@
   },
   {
    "image": "/assets/wisuda/P306.webp",
-   "title": "Banner Wisuda P306",
+   "title": "Room 325 Survived the Academic Trauma",
    "code": "P306",
    "category": "wisuda",
    "w": 768,
@@ -723,7 +827,7 @@
   },
   {
    "image": "/assets/wisuda/P307.webp",
-   "title": "Banner Wisuda P307",
+   "title": "Streaming KKM Poster Angkatan",
    "code": "P307",
    "category": "wisuda",
    "w": 768,
@@ -731,8 +835,16 @@
   },
   {
    "image": "/assets/wisuda/P308.webp",
-   "title": "Banner Wisuda P308",
+   "title": "This Cruel World Need Girls — Superhero",
    "code": "P308",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P309.webp",
+   "title": "Video Viral Top Members Magang",
+   "code": "P309",
    "category": "wisuda",
    "w": 768,
    "h": 2048
