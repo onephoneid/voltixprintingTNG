@@ -850,9 +850,153 @@
    "h": 2048
   },
   {
+   "image": "/assets/wisuda/P312.webp",
+   "title": "HaHa Hihi Konvoi Skuter",
+   "code": "P312",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P313.webp",
+   "title": "Unofficially Sarjana Karikatur Ungu",
+   "code": "P313",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P314.webp",
+   "title": "Officially Signing Out Putri Duyung",
+   "code": "P314",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
    "image": "/assets/wisuda/P316.webp",
-   "title": "Banner Wisuda P316",
+   "title": "College Pass 4 Tahun Ngang Ngong",
    "code": "P316",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P317.webp",
+   "title": "Sat Set OTW Sidang Angkot",
+   "code": "P317",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P318.webp",
+   "title": "Tunggu Aku Wisuda Nanti Hijau Emas",
+   "code": "P318",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P320.webp",
+   "title": "Four Seasons of Us Piknik",
+   "code": "P320",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P321.webp",
+   "title": "Unofficially Sarjana Kartu Uno",
+   "code": "P321",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P322.webp",
+   "title": "Gudang Omzet Foto Kecil Merah Emas",
+   "code": "P322",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P323.webp",
+   "title": "Happy Graduation Scrapbook Ceria",
+   "code": "P323",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P325.webp",
+   "title": "Kelar Oii Karakter Emosi",
+   "code": "P325",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P326.webp",
+   "title": "Goes to Sarjana Kartun Anak",
+   "code": "P326",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P327.webp",
+   "title": "Sibuk Ngoding Game MOBA",
+   "code": "P327",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P328.webp",
+   "title": "Cewe Anti Selingkuh ID Card Loker",
+   "code": "P328",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P330.webp",
+   "title": "Sarjana Universe Superhero",
+   "code": "P330",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P331.webp",
+   "title": "Pulang atau Ulang Poster Horor",
+   "code": "P331",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P332.webp",
+   "title": "OTW Summit Game Blok",
+   "code": "P332",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P333.webp",
+   "title": "Herowati Ranger 5 Warna",
+   "code": "P333",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P335.webp",
+   "title": "Girlz We Did It ID Card Pink",
+   "code": "P335",
    "category": "wisuda",
    "w": 768,
    "h": 2048
@@ -983,6 +1127,14 @@
    "code": "104",
    "category": "ulang-tahun",
    "w": 2048,
+   "h": 2048
+  },
+  {
+   "image": "/assets/ultah/P334.webp",
+   "title": "Happy Birthday Founder Krem Emas",
+   "code": "P334",
+   "category": "ulang-tahun",
+   "w": 768,
    "h": 2048
   }
  ]
