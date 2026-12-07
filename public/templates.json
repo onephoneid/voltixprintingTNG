@@ -1002,9 +1002,153 @@
    "h": 2048
   },
   {
+   "image": "/assets/wisuda/P338.webp",
+   "title": "Duo Sejoli Obat Lambung OTW Sarjana",
+   "code": "P338",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P341.webp",
+   "title": "1 Dosen 6 Anak Poster Film",
+   "code": "P341",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P342.webp",
+   "title": "MBG Masa Bebas Gangguan Streaming",
+   "code": "P342",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
    "image": "/assets/wisuda/P345.webp",
    "title": "Banner Wisuda P345",
    "code": "P345",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P346.webp",
+   "title": "Matcha Depan Mu Soon to be S.Pd",
+   "code": "P346",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P347.webp",
+   "title": "Siap Smackdown Dunia Koas",
+   "code": "P347",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P353.webp",
+   "title": "Overstay Izin Tinggal Kampus Berakhir",
+   "code": "P353",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P354.webp",
+   "title": "Sarjana Prioritas Kartu Hitam",
+   "code": "P354",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P355.webp",
+   "title": "Legend Akhirnya Lulus College Pass",
+   "code": "P355",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P356.webp",
+   "title": "Finally Lulus Balap F1 8 Orang",
+   "code": "P356",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P357.webp",
+   "title": "Sejauh Ini Playlist Pink",
+   "code": "P357",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P358.webp",
+   "title": "Obat Pusing Revisi dan Sidang",
+   "code": "P358",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P359.webp",
+   "title": "Happy Graduation Hitam Putih Elegan",
+   "code": "P359",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P360.webp",
+   "title": "Menuju Sarjana Mobil Pink",
+   "code": "P360",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P361.webp",
+   "title": "Kaya Raya Tujuh Turunan Kartu Hitam",
+   "code": "P361",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P362.webp",
+   "title": "These Two Kids Have Finally Graduated",
+   "code": "P362",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P363.webp",
+   "title": "Final Lap Balap F1 Duo",
+   "code": "P363",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P364.webp",
+   "title": "Unofficially Sarjana Kartu Uno Kucing",
+   "code": "P364",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/P365.webp",
+   "title": "Officially Sarjana Scrapbook Pink Foto Kecil",
+   "code": "P365",
    "category": "wisuda",
    "w": 768,
    "h": 2048
@@ -1133,6 +1277,22 @@
    "image": "/assets/ultah/P334.webp",
    "title": "Happy Birthday Founder Krem Emas",
    "code": "P334",
+   "category": "ulang-tahun",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/ultah/P349.webp",
+   "title": "Happy Birthday Papa Bajak Laut",
+   "code": "P349",
+   "category": "ulang-tahun",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/ultah/P350.webp",
+   "title": "Happy Birthday Halloween Labu",
+   "code": "P350",
    "category": "ulang-tahun",
    "w": 768,
    "h": 2048
