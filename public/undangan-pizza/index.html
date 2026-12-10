@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Let's Make Pizza Together – Undangan</title>
-<meta name="description" content="Sabtu, 20 Februari 2027 • 11.00 • Pizza Hut Harapan Indah">
+<title>Kenneth Switanto is Amazing 9 – Let's Make Pizza Together</title>
+<meta name="description" content="You are invited to Kenneth Switanto is Amazing 9 • Saturday, 20 February 2027 • 11.00 AM • Pizza Hut Harapan Indah">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#c8102e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,6 +94,19 @@
   .cover small{display:block;font-weight:600;color:#9a4b3a;font-size:.75em;letter-spacing:.04em}
   .cover h1{font-size:1.75em;line-height:1.05;color:var(--red);margin:.25em 0 .2em;text-shadow:0 .06em 0 #ffd2c8}
   .cover h1 b{color:#f0a400;display:block;font-size:1.25em}
+  .cover .kid{font-weight:700;font-size:1.55em;line-height:1.05;color:var(--ink);margin-top:.25em}
+  .cover .amazing{display:inline-flex;align-items:center;gap:.25em;margin:.2em 0 .1em;font-weight:700;font-size:1.05em;color:#fff;
+    background:var(--red);padding:.15em .7em .15em .8em;border-radius:99px;box-shadow:0 .15em 0 var(--red-dark);transform:rotate(-2deg)}
+  .cover .amazing span{background:var(--yellow);color:var(--red-dark);border-radius:50%;width:1.55em;height:1.55em;display:grid;place-items:center;
+    font-size:1.25em;animation:glow 1.6s ease-in-out infinite}
+  .cover h1.sm{font-size:1.15em;margin-top:.35em}
+  .ribbon{position:absolute;left:50%;top:1.6%;transform:translateX(-50%);z-index:2;white-space:nowrap;text-align:center;
+    background:var(--red);color:#fff;font-weight:700;font-size:.82em;padding:.3em 1.1em;border-radius:.5em;border:.12em solid #fff;
+    box-shadow:0 .2em 0 var(--red-dark),0 .4em .8em rgba(0,0,0,.25);opacity:0}
+  .ribbon b{color:var(--yellow)}
+  .opened .ribbon{animation:ribbonIn .8s cubic-bezier(.3,1.6,.5,1) .4s both, ribWob 3.5s ease-in-out 2s infinite}
+  @keyframes ribWob{0%,100%{transform:translateX(-50%) rotate(0)}25%{transform:translateX(-50%) rotate(-2deg) scale(1.04)}75%{transform:translateX(-50%) rotate(2deg) scale(1.04)}}
+  @keyframes ribbonIn{from{opacity:0;transform:translate(-50%,-150%) scale(.6)}to{opacity:1;transform:translateX(-50%)}}
   .cover .guest{margin:.6em 0 0;font-size:.8em;color:#6b3a2c}
   .cover .guest strong{display:block;font-size:1.25em;color:var(--ink)}
   .btn{display:inline-flex;align-items:center;gap:.4em;justify-content:center;border:0;cursor:pointer;
@@ -170,8 +183,10 @@
   <section class="cover" id="cover">
     <div class="box">
       <span class="hat">👨‍🍳</span>
-      <small id="coverKicker">KAMU DIUNDANG KE ACARA</small>
-      <h1>Let's Make <b>Pizza</b> Together</h1>
+      <small>YOU ARE INVITED TO</small>
+      <div class="kid">Kenneth Switanto</div>
+      <div class="amazing">is Amazing <span>9</span></div>
+      <h1 class="sm">Let's Make <b>Pizza</b> Together</h1>
       <form class="login" id="loginForm" novalidate>
         <label for="inName">Nama kamu</label>
         <input id="inName" autocomplete="name" placeholder="contoh: Budi Sekeluarga" maxlength="60" required>
@@ -202,14 +217,15 @@
     <i class="sparkle" style="left:30%;top:31%;animation-delay:.7s"></i>
     <i class="sparkle" style="left:68%;top:33%;animation-delay:1.7s"></i>
     <i class="sparkle" style="left:46%;top:9%;animation-delay:1.4s"></i>
+    <div class="ribbon">🎉 Kenneth Switanto is Amazing <b>9</b> 🎉</div>
     <canvas id="fx"></canvas>
     <button class="next" id="nextBtn">Detail &amp; RSVP ⌄</button>
   </section>
 
   <!-- HALAMAN 2: DETAIL -->
   <section class="page down detail" id="p2">
-    <h2>Yuk, bikin pizza bareng! 🍕</h2>
-    <p class="sub" id="subText">Kami tunggu kedatanganmu</p>
+    <h2>Kenneth is Amazing 9! 🎉</h2>
+    <p class="sub" id="subText">Let's Make Pizza Together 🍕</p>
     <div class="count" id="count">
       <div><b id="d">0</b><span>hari</span></div>
       <div><b id="h">0</b><span>jam</span></div>
@@ -245,11 +261,11 @@
 <script>
 /* ================= CONFIG — cukup ubah bagian ini ================= */
 const CONFIG = {
-  namaAnak: "",            // contoh: "Ashraf"  (kosongkan kalau tidak perlu)
-  umur: "",                // contoh: "6"       (kosongkan kalau bukan ulang tahun)
+  namaAnak: "Kenneth Switanto",
+  umur: "9",
   event: "pizza-2027",      // ID acara di server (jangan diubah)
-  tanggalTeks: "Sabtu, 20 Februari 2027",
-  jamTeks: "11.00 WIB – selesai",
+  tanggalTeks: "Saturday, 20 February 2027",
+  jamTeks: "11.00 AM",
   tempat: "Pizza Hut Harapan Indah",
   mapsQuery: "Pizza Hut Harapan Indah Bekasi",
   waktuAcara: "2027-02-20T11:00:00+07:00",
@@ -297,12 +313,6 @@ $("openBtn2").onclick = async () => {
   catch(err){ $("helloErr").textContent = err.message; }
   btn.disabled = false;
 };
-if (CONFIG.namaAnak){
-  $("coverKicker").textContent = CONFIG.umur
-    ? `ULANG TAHUN ${CONFIG.namaAnak.toUpperCase()} YANG KE-${CONFIG.umur}`
-    : `${CONFIG.namaAnak.toUpperCase()} MENGUNDANGMU KE ACARA`;
-  $("subText").textContent = `${CONFIG.namaAnak} tunggu kedatanganmu ya!`;
-}
 $("tDate").textContent = CONFIG.tanggalTeks;
 $("tTime").textContent = CONFIG.jamTeks;
 $("tPlace").textContent = CONFIG.tempat;
@@ -335,7 +345,7 @@ $("mapBtn").href = "https://www.google.com/maps/search/?api=1&query=" + encodeUR
 const start = new Date(CONFIG.waktuAcara), end = new Date(start.getTime() + CONFIG.durasiJam*3600e3);
 const g = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
 $("calBtn").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
-  + "&text=" + encodeURIComponent(judul + (CONFIG.namaAnak ? " – " + CONFIG.namaAnak : ""))
+  + "&text=" + encodeURIComponent(CONFIG.namaAnak + " is Amazing " + CONFIG.umur + " – " + judul)
   + "&dates=" + g(start) + "/" + g(end)
   + "&location=" + encodeURIComponent(CONFIG.tempat);
 
