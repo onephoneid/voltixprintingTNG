@@ -100,6 +100,33 @@
   .cover .amazing span{background:var(--yellow);color:var(--red-dark);border-radius:50%;width:1.55em;height:1.55em;display:grid;place-items:center;
     font-size:1.25em;animation:glow 1.6s ease-in-out infinite}
   .cover h1.sm{font-size:1.15em;margin-top:.35em}
+  /* judul baru di poster (menutup judul bawaan gambar) */
+  .ptitle{position:absolute;left:10%;top:8%;width:80%;height:29.5%;z-index:2;text-align:center;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05em;
+    background:radial-gradient(120% 90% at 50% 25%,#a23a18,#5a1a0a 60%,#3a0f05);border-radius:1.2em;
+    border:.22em solid #fff3d6;box-shadow:0 0 0 .2em #5a1a0a,0 .5em 1.2em rgba(0,0,0,.45),inset 0 0 1.5em rgba(255,180,80,.25);
+    transform-origin:50% 60%;opacity:0;overflow:visible}
+  .opened .ptitle{animation:titleIn .9s cubic-bezier(.3,1.6,.5,1) .6s both, wobble 3.4s ease-in-out 2s infinite}
+  .ptitle .phat{position:absolute;top:-.95em;font-size:2.6em;filter:drop-shadow(0 .1em .1em rgba(0,0,0,.35))}
+  .ptitle > div{opacity:0;line-height:1.05}
+  .opened .ptitle > div{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+  .opened .ptitle .l1{animation-delay:.9s}.opened .ptitle .l2{animation-delay:1.05s}
+  .opened .ptitle .l3{animation-delay:1.2s}.opened .ptitle .l4{animation-delay:1.35s}
+  .ptitle .l1{color:#ffe7b8;font-weight:600;font-size:1.15em;letter-spacing:.03em;margin-top:.5em}
+  .ptitle .l2{color:#fff;font-weight:700;font-size:2em;white-space:nowrap;
+    text-shadow:0 .06em 0 #c0392b,0 .12em 0 #6e1a0a,0 0 .4em rgba(255,200,120,.6)}
+  .ptitle .l3{font-weight:700;font-size:2.05em;color:#ffc928;display:flex;align-items:center;gap:.2em;
+    text-shadow:0 .06em 0 #b36b00,0 .12em 0 #5a1a0a}
+  .ptitle .l3 i{font-style:normal;background:#d0142c;color:#fff;border:.1em solid #fff;border-radius:50%;
+    width:1.45em;height:1.45em;display:grid;place-items:center;font-size:1.05em;text-shadow:none;
+    box-shadow:0 .1em 0 #8f0b1d;animation:glow 1.4s ease-in-out infinite}
+  .ptitle .l4{color:#fff;font-weight:700;font-size:1.35em;margin-top:.2em;
+    text-shadow:0 .08em 0 #6e1a0a}
+  .ptitle .l4 b{color:#ffc928}
+  .pshine{position:absolute;inset:0;border-radius:1em;overflow:hidden;pointer-events:none}
+  .pshine::before{content:"";position:absolute;top:-20%;bottom:-20%;width:28%;left:-40%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);
+    animation:sweep 3.5s ease-in-out 2.5s infinite}
   .ribbon{position:absolute;left:50%;top:1.6%;transform:translateX(-50%);z-index:2;white-space:nowrap;text-align:center;
     background:var(--red);color:#fff;font-weight:700;font-size:.82em;padding:.3em 1.1em;border-radius:.5em;border:.12em solid #fff;
     box-shadow:0 .2em 0 var(--red-dark),0 .4em .8em rgba(0,0,0,.25);opacity:0}
@@ -207,8 +234,14 @@
   <!-- HALAMAN 1: POSTER BERGERAK -->
   <section class="page" id="p1">
     <div class="poster"></div>
-    <div class="crop title" id="cTitle"></div>
-    <div class="shine"></div>
+    <div class="ptitle" id="ptitle">
+      <span class="phat">👨‍🍳</span>
+      <div class="l1">You are invited to</div>
+      <div class="l2">Kenneth Switanto</div>
+      <div class="l3">is Amazing <i>9</i></div>
+      <div class="l4">Let's Make <b>Pizza</b> Together</div>
+      <span class="pshine"></span>
+    </div>
     <div class="crop card c1"></div>
     <div class="crop card c2"></div>
     <div class="crop card c3"></div>
@@ -217,7 +250,6 @@
     <i class="sparkle" style="left:30%;top:31%;animation-delay:.7s"></i>
     <i class="sparkle" style="left:68%;top:33%;animation-delay:1.7s"></i>
     <i class="sparkle" style="left:46%;top:9%;animation-delay:1.4s"></i>
-    <div class="ribbon">🎉 Kenneth Switanto is Amazing <b>9</b> 🎉</div>
     <canvas id="fx"></canvas>
     <button class="next" id="nextBtn">Detail &amp; RSVP ⌄</button>
   </section>
