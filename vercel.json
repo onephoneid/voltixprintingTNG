@@ -7,5 +7,11 @@
     "api/**/*.js": {
       "maxDuration": 60
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/u/:id",
+      "destination": "/undangan-digital/ulang-tahun/index.html"
+    }
+  ]
 }

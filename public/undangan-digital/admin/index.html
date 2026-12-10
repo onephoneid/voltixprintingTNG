@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pesanan Undangan Digital | Admin Voltix</title>
+<link rel="icon" type="image/png" href="/assets/voltix-logo.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f8fafc;color:#1f2937}
+a{color:inherit}
+header{background:#1668e8;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:18px}header a{color:#fff;font-weight:600;font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:20px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar select,.bar input{border:1.5px solid #d1d5db;border-radius:8px;padding:9px 10px;font:inherit;background:#fff}
+.bar input{flex:1;min-width:180px}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.sum div{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px 16px;font-size:13px;color:#6b7280}
+.sum b{display:block;font-size:20px;color:#111827}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:14px;margin-bottom:10px;display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center}
+.card img{width:64px;height:85px;object-fit:cover;border-radius:10px;background:#f3f4f6}
+.card h3{margin:0 0 4px;font-size:16px}
+.card p{margin:2px 0;font-size:13px;color:#4b5563}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:3px 8px;margin-left:6px;vertical-align:middle}
+.tag.menunggu{background:#fef3c7;color:#92400e}.tag.lunas{background:#dcfce7;color:#166534}
+.act{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.act a,.act button{border:1.5px solid #d1d5db;background:#fff;border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;font-weight:600;text-align:center;text-decoration:none;cursor:pointer}
+.act .pay{background:#16a34a;border-color:#16a34a;color:#fff}
+.empty,.login{text-align:center;padding:50px 20px;color:#6b7280}
+.login a{display:inline-block;margin-top:12px;background:#1668e8;color:#fff;border-radius:10px;padding:11px 18px;font-weight:700;text-decoration:none}
+@media (max-width:640px){.card{grid-template-columns:56px 1fr}.act{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.act>*{flex:1}}
+</style>
+</head>
+<body>
+<header><b>⚡ Pesanan Undangan Digital</b><nav><a href="/admin">Dashboard admin</a> · <a href="/undangan-digital/buat" target="_blank">Buat undangan</a></nav></header>
+<main id="main"><div class="empty">Memuat…</div></main>
+<script>
+'use strict';
+(function(){
+  var items=[],PAKET={},filter='semua',q='';
+  var $=function(s){return document.querySelector(s)};
+  var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var rp=function(n){return 'Rp'+Number(n||0).toLocaleString('id-ID')};
+  var tgl=function(s){if(!s)return '-';var d=new Date(s.length===10?s+'T00:00':s);return d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})};
+
+  function load(){
+    fetch('/api/undangan?list=1',{cache:'no-store'}).then(function(r){return r.json().then(function(x){return [r.status,x]})}).then(function(a){
+      if(a[0]===401){$('#main').innerHTML='<div class="login"><b>Masuk sebagai admin dulu.</b><br><a href="/admin">Masuk di dashboard admin</a><p>Setelah masuk, buka lagi halaman ini.</p></div>';return}
+      if(a[0]!==200){$('#main').innerHTML='<div class="empty">'+esc(a[1].error||'Gagal memuat.')+'</div>';return}
+      items=a[1].items||[];PAKET=a[1].paket||{};render();
+    }).catch(function(){$('#main').innerHTML='<div class="empty">Gagal memuat. Coba muat ulang.</div>'});
+  }
+  function render(){
+    var wait=items.filter(function(i){return i.status!=='lunas'}),paid=items.filter(function(i){return i.status==='lunas'});
+    var income=paid.reduce(function(s,i){return s+((PAKET[i.data.paket]||{}).price||0)},0);
+    var k=q.toLowerCase();
+    var list=items.filter(function(i){return (filter==='semua'||i.status===filter)&&(!k||(i.id+' '+i.data.nama+' '+(i.data.pemesan||'')+' '+(i.data.waPemesan||'')).toLowerCase().indexOf(k)>-1)});
+    $('#main').innerHTML='<div class="sum"><div><b>'+wait.length+'</b>Menunggu bayar</div><div><b>'+paid.length+'</b>Lunas</div><div><b>'+rp(income)+'</b>Total lunas</div></div>'+
+      '<div class="bar"><select id="flt"><option value="semua">Semua</option><option value="menunggu">Menunggu bayar</option><option value="lunas">Lunas</option></select><input id="q" type="search" placeholder="Cari kode, nama anak, pemesan, WA" value="'+esc(q)+'"></div>'+
+      (list.length?list.map(function(i){var d=i.data,p=PAKET[d.paket]||{};
+        var img=d.foto&&d.paket!=='basic'?d.foto:'/assets/undangan-digital/ultah/'+encodeURIComponent(d.tema)+'.webp';
+        return '<div class="card"><img src="'+esc(img)+'" alt="" loading="lazy"><div><h3>'+esc(d.judul||'Ulang Tahun')+' '+esc(d.nama)+(d.usia?' ke-'+esc(d.usia):'')+'<span class="tag '+esc(i.status)+'">'+(i.status==='lunas'?'LUNAS':'MENUNGGU BAYAR')+'</span></h3>'+
+          '<p><b>'+esc(i.id)+'</b> · '+esc(p.name||d.paket)+' '+rp(p.price)+' · tema '+esc(d.tema)+'</p>'+
+          '<p>Acara '+tgl(d.tanggal)+' · '+esc(d.tempat||'-')+'</p>'+
+          '<p>Pemesan: '+esc(d.pemesan||'-')+' · '+esc(d.waPemesan||'-')+' · dibuat '+tgl(i.createdAt)+'</p></div>'+
+          '<div class="act"><a href="/u/'+esc(i.id)+'" target="_blank" rel="noopener">Buka</a>'+
+          (d.waPemesan?'<a href="https://wa.me/'+esc(d.waPemesan)+'?text='+encodeURIComponent('Halo '+(d.pemesan||'Kak')+', ini Voltix Printing soal undangan digital '+d.nama+' (kode '+i.id+').')+'" target="_blank" rel="noopener">Chat WA</a>':'')+
+          (i.status==='lunas'?'<button data-st="menunggu" data-id="'+esc(i.id)+'">Batalkan lunas</button>':'<button class="pay" data-st="lunas" data-id="'+esc(i.id)+'">Tandai lunas</button>')+'</div></div>';
+      }).join(''):'<div class="empty">Belum ada pesanan.</div>');
+    $('#flt').value=filter;
+  }
+  document.addEventListener('change',function(e){if(e.target.id==='flt'){filter=e.target.value;render()}});
+  document.addEventListener('input',function(e){if(e.target.id==='q'){q=e.target.value;render();var i=$('#q');i.focus();i.setSelectionRange(q.length,q.length)}});
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(!b)return;
+    b.disabled=true;b.textContent='Menyimpan…';
+    fetch('/api/undangan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'status',id:b.dataset.id,status:b.dataset.st})})
+      .then(function(r){return r.json()}).then(function(x){if(x.error)throw new Error(x.error);items.forEach(function(i){if(i.id===x.id)i.status=x.status});render()})
+      .catch(function(err){b.disabled=false;b.textContent='Gagal, coba lagi';console.log(err)});
+  });
+  load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+// API undangan digital self-service: pelanggan membuat & mengedit undangan, admin menandai lunas.
+import {PAKET, storageReady, cleanData, getPublic, create, update, checkKey, listAll, setStatus, validId} from '../server/undangan-store.mjs';
+import {isAuthed, saveImage} from '../server/admin-store.mjs';
+
+// harus sama dengan id di public/undangan-digital/tema-ultah.json
+const THEMES = ['dinosaurus', 'luar-angkasa', 'putri-kastil', 'unicorn-pelangi', 'bawah-laut', 'safari', 'konstruksi', 'superhero', 'balap-mobil', 'kereta-api'];
+const json = (data, status = 200) => Response.json(data, {status, headers: {'Cache-Control': 'no-store'}});
+const ipOf = r => (r.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'x';
+const hits = new Map();
+function limited(ip, kind, max, ms) {
+  const k = kind + '|' + ip, h = hits.get(k) || {n: 0, t: Date.now()};
+  if (Date.now() - h.t > ms) { h.n = 0; h.t = Date.now(); }
+  h.n++; hits.set(k, h);
+  return h.n > max;
+}
+
+async function savePhoto(photo) {
+  const m = /^data:(image\/(?:webp|jpeg|png));base64,([A-Za-z0-9+/=]+)$/.exec(String(photo || ''));
+  if (!m) throw new Error('Format foto tidak dikenali.');
+  if (m[2].length > 1.4 * 1024 * 1024) throw new Error('Foto terlalu besar.');
+  const r = await saveImage('ud-foto', m[1], m[2]);
+  return r.url;
+}
+
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    if (!storageReady()) return json({error: 'Penyimpanan belum siap. Hubungi admin Voltix.'}, 503);
+
+    if (request.method === 'GET') {
+      if (url.searchParams.get('list') === '1') {
+        if (!(await isAuthed(request))) return json({error: 'Silakan masuk sebagai admin.'}, 401);
+        return json({items: await listAll(), paket: PAKET});
+      }
+      const id = url.searchParams.get('id');
+      const key = url.searchParams.get('key');
+      if (key) { const r = await checkKey(id, key); return r ? json(r) : json({error: 'Link edit tidak valid.'}, 404); }
+      const r = await getPublic(id);
+      return r ? json(r) : json({error: 'Undangan tidak ditemukan.'}, 404);
+    }
+    if (request.method !== 'POST') return new Response(null, {status: 405, headers: {Allow: 'GET, POST'}});
+    const origin = request.headers.get('origin');
+    if (origin && origin !== url.origin) return json({error: 'Permintaan tidak diizinkan.'}, 403);
+    const raw = await request.text();
+    if (raw.length > 1.6 * 1024 * 1024) return json({error: 'Data terlalu besar. Coba foto lain.'}, 413);
+    let b; try { b = JSON.parse(raw || '{}'); } catch { return json({error: 'Data tidak valid.'}, 400); }
+    const ip = ipOf(request);
+
+    try {
+      if (b.action === 'status') {
+        if (!(await isAuthed(request))) return json({error: 'Silakan masuk sebagai admin.'}, 401);
+        const r = await setStatus(b.id, b.status);
+        return json({ok: true, id: r.id, status: r.status});
+      }
+      if (b.action !== 'create' && b.action !== 'update') return json({error: 'Aksi tidak dikenal.'}, 400);
+      if (limited(ip, b.action, b.action === 'create' ? 8 : 60, 60 * 60 * 1000)) return json({error: 'Terlalu sering. Coba lagi nanti.'}, 429);
+      if (b.action === 'update' && !validId(b.id)) return json({error: 'Undangan tidak ditemukan.'}, 404);
+      if (b.action === 'update' && !(await checkKey(b.id, b.key))) return json({error: 'Link edit tidak valid.'}, 403);
+
+      const d = b.data && typeof b.data === 'object' ? {...b.data} : {};
+      if (b.photo) d.foto = await savePhoto(b.photo);
+      const data = cleanData(d, THEMES);
+      if (data.nama.length < 2) return json({error: 'Isi nama anak dulu.'}, 400);
+      if (!data.tanggal) return json({error: 'Isi tanggal acara dulu.'}, 400);
+      if (!data.waPemesan) return json({error: 'Nomor WhatsApp pemesan belum benar (contoh 0812xxxxxxx).'}, 400);
+
+      if (b.action === 'create') { const r = await create(data); return json({ok: true, id: r.id, key: r.key, invite: r.rec}); }
+      return json({ok: true, id: b.id, invite: await update(b.id, b.key, data)});
+    } catch (e) {
+      return json({error: e instanceof Error ? e.message : 'Gagal menyimpan. Coba lagi.'}, 400);
+    }
+  }
+};

@@ -78,19 +78,31 @@ input,select{width:100%;border:2px solid rgba(0,0,0,.1);border-radius:14px;paddi
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.pesan{white-space:pre-line}
+.dari{margin-top:10px;font-size:14px;opacity:.8}
+.wm{position:fixed;inset:0;z-index:24;pointer-events:none;display:flex;justify-content:center;overflow:hidden}
+.wm div{width:100%;max-width:460px;background:repeating-linear-gradient(-30deg,transparent 0 120px,rgba(0,0,0,.06) 120px 122px);display:grid;place-items:center}
+.wm span{transform:rotate(-30deg);font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:30px;letter-spacing:.06em;color:rgba(220,38,38,.28);text-align:center;line-height:1.2}
+.notice{position:sticky;top:0;z-index:26;background:#b91c1c;color:#fff;font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:1.4;padding:9px 14px;text-align:center}
+.notice a{text-decoration:underline;font-weight:700}
+.err{min-height:100dvh;display:grid;place-items:center;text-align:center;padding:30px;font-family:Inter,system-ui,sans-serif;color:#fff}
+.err a{display:inline-block;margin-top:14px;background:#1668e8;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="stage" id="stage">
-  <div class="demo" id="demo"><a class="home" href="/undangan-digital">← Voltix</a><label class="sr" for="pick" style="position:absolute;left:-9999px">Pilih tema</label><select id="pick" aria-label="Pilih tema"></select><a class="order" id="order" target="_blank" rel="noopener noreferrer">Pesan tema ini</a></div>
+  <div class="notice" id="notice" hidden>Undangan ini <b>belum aktif</b>. Tanda "CONTOH" hilang setelah pembayaran dikonfirmasi Voltix Printing.</div>
+  <div class="demo" id="demo"><a class="home" href="/undangan-digital">← Voltix</a><select id="pick" aria-label="Pilih tema"></select><a class="order" id="order" href="/undangan-digital/buat">Buat undanganku</a></div>
   <div class="deco" id="deco" aria-hidden="true"></div>
 
   <section class="sec hero reveal">
     <div class="art" id="art"></div>
-    <small>Ulang Tahun</small>
+    <small id="judul">Ulang Tahun</small>
     <h2 id="nm">Aiman</h2>
-    <div class="age">yang ke-5 🎂</div>
-    <p>Hore! Aku berulang tahun.<br>Ayo datang dan rayakan bersamaku!</p>
+    <div class="age" id="age">yang ke-5 🎂</div>
+    <p class="pesan" id="pesan"></p>
+    <p class="dari" id="dari"></p>
   </section>
 
   <section class="sec reveal"><div class="card">
@@ -101,85 +113,128 @@ input,select{width:100%;border:2px solid rgba(0,0,0,.1);border-radius:14px;paddi
   <section class="sec reveal"><div class="card">
     <h3>Acara</h3>
     <div class="row"><span>📅</span><div id="tgl"></div></div>
-    <div class="row"><span>⏰</span><div>11.00 – 14.00 WIB</div></div>
-    <div class="row"><span>📍</span><div>Rumah Aiman<br><small>Jl. Contoh No. 12, Ciledug, Tangerang</small></div></div>
-    <div class="btns"><a class="b o" href="https://maps.google.com/?q=Ciledug+Tangerang" target="_blank" rel="noopener noreferrer">📍 Peta</a><button class="b" type="button" id="cal">📅 Simpan</button></div>
+    <div class="row"><span>⏰</span><div id="jam"></div></div>
+    <div class="row"><span>📍</span><div><span id="tempat" style="font-size:inherit;width:auto"></span><br><small id="alamat" style="white-space:pre-line"></small></div></div>
+    <div class="btns"><a class="b o" id="maps" target="_blank" rel="noopener noreferrer">📍 Peta</a><button class="b" type="button" id="cal">📅 Simpan</button></div>
   </div></section>
 
-  <section class="sec reveal"><div class="card">
+  <section class="sec reveal" id="rsvpSec"><div class="card">
     <h3>Konfirmasi Hadir</h3>
     <form id="rsvp">
       <label>Nama<input name="n" required maxlength="40" placeholder="Nama kamu"></label>
       <label>Jumlah yang hadir<select name="j"><option>1 orang</option><option selected>2 orang</option><option>3 orang</option><option>4 orang</option><option>5 orang atau lebih</option></select></label>
       <label>Kehadiran<select name="h"><option>Insya Allah hadir</option><option>Maaf, tidak bisa hadir</option></select></label>
       <button class="b" type="submit">Kirim via WhatsApp</button>
-      <p class="thanks">Ini contoh. Pada undangan asli, jawaban tamu masuk ke WhatsApp orang tua.</p>
+      <p class="thanks" id="rsvpNote">Jawabanmu dikirim lewat WhatsApp ke keluarga yang berulang tahun.</p>
     </form>
   </div></section>
 
-  <div class="foot">Contoh undangan digital oleh <a href="/undangan-digital">Voltix Printing</a> · Mulai Rp20.000</div>
+  <div class="foot" id="foot">Undangan digital oleh <a href="/undangan-digital">Voltix Printing</a> · Mulai Rp20.000</div>
 </div>
 
+<div class="wm" id="wm" hidden aria-hidden="true"><div><span>CONTOH<br>BELUM AKTIF</span></div></div>
 <button class="music" id="music" type="button" aria-label="Putar musik">♪</button>
-<div class="fab"><a class="x" href="/undangan-digital#tema">Tema lain</a><a class="y" id="order2" target="_blank" rel="noopener noreferrer">Pesan undangan ini</a></div>
+<div class="fab" id="fab"><a class="x" href="/undangan-digital#tema-ultah">Tema lain</a><a class="y" id="order2" href="/undangan-digital/buat">Buat undanganku</a></div>
 
 <div class="cover" id="cover"><div class="cover-in">
   <div class="deco" id="deco2" aria-hidden="true"></div>
-  <small>Undangan Ulang Tahun</small>
-  <h1>Aiman</h1>
-  <div class="to">Kepada Yth.<b id="to">Bapak/Ibu/Teman</b></div>
+  <small id="cjudul">Undangan Ulang Tahun</small>
+  <h1 id="cnm">Aiman</h1>
+  <div class="to">Kepada Yth.<b id="to">Bapak/Ibu/Saudara/i</b></div>
   <button class="open" id="open" type="button">💌 Buka Undangan</button>
 </div></div>
 
 <script>
 'use strict';
 (function(){
-  var WA='6283893793285',themes=[],cur=null;
+  var VOLTIX_WA='6283893793285',themes=[],D=null,status='demo';
   var $=function(s){return document.querySelector(s)};
-  var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var params=new URLSearchParams(location.search);
-  var to=(params.get('to')||'').slice(0,40);if(to)$('#to').textContent=to;
+  var pm=location.pathname.match(/^\/u\/([a-z0-9]{6,12})\/?$/);
+  var inviteId=pm?pm[1]:(params.get('id')||'');
+  var MODE=params.get('preview')==='1'?'preview':inviteId?'invite':'demo';
 
-  // tanggal contoh: 12 hari dari sekarang, 11.00 WIB
-  var target=new Date();target.setDate(target.getDate()+12);target.setHours(11,0,0,0);
+  function demoData(){var t=new Date();t.setDate(t.getDate()+12);
+    return {paket:'premium',tema:params.get('tema')||'dinosaurus',nama:'Aiman',usia:'5',judul:'Ulang Tahun',pesan:'Hore! Aku berulang tahun.\nAyo datang dan rayakan bersamaku!',dari:'',
+      tanggal:t.toISOString().slice(0,10),jamMulai:'11:00',jamSelesai:'14:00',tempat:'Rumah Aiman',alamat:'Jl. Contoh No. 12, Ciledug, Tangerang',maps:'',waRsvp:VOLTIX_WA,foto:'',musik:true}}
+
   var bulan=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
-  $('#tgl').textContent=hari[target.getDay()]+', '+target.getDate()+' '+bulan[target.getMonth()]+' '+target.getFullYear();
-  function tick(){var d=Math.max(0,target-new Date()),v={d:Math.floor(d/864e5),h:Math.floor(d/36e5)%24,m:Math.floor(d/6e4)%60,s:Math.floor(d/1e3)%60};
+  function target(){if(!D||!D.tanggal)return null;var p=D.tanggal.split('-'),j=(D.jamMulai||'00:00').split(':');return new Date(+p[0],+p[1]-1,+p[2],+j[0],+j[1])}
+  function tick(){var t=target(),d=t?Math.max(0,t-new Date()):0,v={d:Math.floor(d/864e5),h:Math.floor(d/36e5)%24,m:Math.floor(d/6e4)%60,s:Math.floor(d/1e3)%60};
     Object.keys(v).forEach(function(k){$('[data-cd="'+k+'"]').textContent=String(v[k]).padStart(2,'0')})}
-  tick();setInterval(tick,1000);
+  setInterval(tick,1000);
 
   var pos=[['6%','14%'],['82%','22%'],['10%','58%'],['84%','66%'],['46%','88%']];
   function deco(el,t){el.innerHTML=t.emo.concat(t.emo[0]).slice(0,5).map(function(e,i){return '<i style="left:'+pos[i][0]+';top:'+pos[i][1]+';animation-delay:'+(i*.8)+'s">'+e+'</i>'}).join('')}
+  var lastArt='';
+  function setArt(src,fallback){
+    if(src===lastArt)return;lastArt=src;var art=$('#art');art.innerHTML='<div class="big">'+fallback+'</div>';
+    var img=new Image();img.alt='';img.decoding='async';img.onload=function(){if(lastArt===src){art.innerHTML='';art.appendChild(img)}};img.src=src;
+  }
+  var safeUrl=function(u){return /^https:\/\//i.test(u||'')?u:''};
 
-  function apply(t){
-    cur=t;var r=document.documentElement.style;
+  function render(){
+    var t=themes.filter(function(x){return x.id===D.tema})[0]||themes[0];if(!t)return;
+    var r=document.documentElement.style;
     ['bg','bg2','ink','acc','btn','card'].forEach(function(k){r.setProperty('--'+k,t[k])});
     r.setProperty('--f',(t.font||'Fredoka')+',system-ui,sans-serif');
     deco($('#deco'),t);deco($('#deco2'),t);
-    var art=$('#art');art.innerHTML='<div class="big">'+t.emo[0]+'</div>';
-    var img=new Image();img.alt='Ilustrasi tema '+t.name;img.decoding='async';
-    img.onload=function(){art.innerHTML='';art.appendChild(img)};
-    img.src='/assets/undangan-digital/ultah/'+encodeURIComponent(t.id)+'.webp';
-    $('#pick').value=t.id;
-    var msg='Halo Voltix Printing, saya mau pesan Undangan Digital Ulang Tahun.\nTema: '+t.name+'\nPaket: (Basic Rp20.000 / Premium Rp39.000 / Spesial Rp59.000)\nNama anak & usia: \nTanggal acara: ';
-    $('#order').href=$('#order2').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
-    document.title='Undangan Ulang Tahun Tema '+t.name+' | Voltix Printing';
-    var u=new URL(location.href);u.searchParams.set('tema',t.id);history.replaceState(null,'',u);
+    var premium=D.paket&&D.paket!=='basic';
+    var foto=premium&&D.foto?D.foto:'';
+    setArt(foto||('/assets/undangan-digital/ultah/'+encodeURIComponent(t.id)+'.webp'),t.emo[0]);
+    $('#judul').textContent=D.judul||'Ulang Tahun';$('#cjudul').textContent='Undangan '+(D.judul||'Ulang Tahun');
+    $('#nm').textContent=$('#cnm').textContent=D.nama||'Nama Anak';
+    $('#age').hidden=!D.usia;$('#age').textContent='yang ke-'+D.usia+' 🎂';
+    $('#pesan').textContent=D.pesan||'';$('#dari').textContent=D.dari?'Dari: '+D.dari:'';
+    var tg=target();$('#tgl').textContent=tg?hari[tg.getDay()]+', '+tg.getDate()+' '+bulan[tg.getMonth()]+' '+tg.getFullYear():'Tanggal belum diisi';
+    $('#jam').textContent=(D.jamMulai?D.jamMulai.replace(':','.'):'--.--')+(D.jamSelesai?' – '+D.jamSelesai.replace(':','.'):'')+' WIB';
+    $('#tempat').textContent=D.tempat||'Tempat acara';$('#alamat').textContent=D.alamat||'';
+    var mp=safeUrl(D.maps)||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((D.tempat||'')+' '+(D.alamat||'')));
+    $('#maps').href=mp;
+    $('#cal').hidden=!premium;$('#music').hidden=!(premium&&D.musik!==false);
+    $('#rsvpSec').hidden=!D.waRsvp;
+    if(MODE!=='demo')$('#rsvpNote').textContent='Jawabanmu dikirim lewat WhatsApp ke keluarga '+(D.nama||'')+'.';
+    tick();
+    if(MODE==='demo'){$('#pick').value=t.id;var u=new URL(location.href);u.searchParams.set('tema',t.id);history.replaceState(null,'',u);
+      $('#order').href=$('#order2').href='/undangan-digital/buat?tema='+t.id}
+    document.title=(MODE==='demo'?'Contoh Undangan Tema '+t.name:'Undangan '+(D.judul||'Ulang Tahun')+' '+(D.nama||''))+' | Voltix Printing';
   }
 
-  fetch('/undangan-digital/tema-ultah.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-    themes=(j.themes||[]).filter(function(t){return t&&/^[a-z0-9-]+$/.test(t.id)});
-    $('#pick').innerHTML=themes.map(function(t){return '<option value="'+t.id+'">Tema: '+esc(t.name)+'</option>'}).join('');
-    var want=params.get('tema');apply(themes.filter(function(t){return t.id===want})[0]||themes[0]);
-  });
-  $('#pick').addEventListener('change',function(e){var t=themes.filter(function(x){return x.id===e.target.value})[0];if(t)apply(t)});
+  function setMode(){
+    var inv=MODE!=='demo';
+    $('#demo').hidden=inv;$('#fab').hidden=inv;
+    if(MODE==='preview'){$('#cover').classList.add('gone');document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')});$('#music').hidden=true}
+    var unpaid=MODE==='invite'&&status!=='lunas';
+    $('#wm').hidden=!(unpaid||MODE==='preview');$('#notice').hidden=!unpaid;
+    if(MODE==='invite'&&status==='lunas')$('#foot').innerHTML='Undangan digital oleh <a href="/undangan-digital">Voltix Printing</a>';
+    var to=(params.get('to')||'').slice(0,40);
+    if(to&&D&&D.paket!=='basic')$('#to').textContent=to;
+  }
 
-  // buka undangan
+  function fail(msg){document.body.innerHTML='<div class="err"><div><b style="font-size:20px">'+msg+'</b><br><a href="/undangan-digital">Ke Undangan Digital Voltix</a></div></div>'}
+
+  fetch('/undangan-digital/tema-ultah.json').then(function(r){return r.json()}).then(function(j){
+    themes=(j.themes||[]).filter(function(t){return t&&/^[a-z0-9-]+$/.test(t.id)});
+    $('#pick').innerHTML=themes.map(function(t){return '<option value="'+t.id+'">Tema: '+t.name.replace(/</g,'')+'</option>'}).join('');
+    if(MODE==='invite'){
+      return fetch('/api/undangan?id='+encodeURIComponent(inviteId),{cache:'no-store'}).then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){
+        if(!a[0]){fail(a[1].error||'Undangan tidak ditemukan.');return}
+        D=a[1].data;status=a[1].status;setMode();render();
+      }).catch(function(){fail('Undangan belum bisa dibuka. Coba lagi.')});
+    }
+    D=demoData();setMode();render();
+    if(MODE==='preview')parent.postMessage({type:'vx-preview-ready'},location.origin);
+  });
+  window.addEventListener('message',function(e){
+    if(MODE!=='preview'||e.origin!==location.origin||!e.data||e.data.type!=='vx-preview')return;
+    D=e.data.data;setMode();render();
+  });
+  $('#pick').addEventListener('change',function(e){D.tema=e.target.value;render()});
+
   var obs='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})},{threshold:.15}):null;
-  $('#open').addEventListener('click',function(){$('#cover').classList.add('gone');startMusic();
+  $('#open').addEventListener('click',function(){$('#cover').classList.add('gone');if(D&&D.paket!=='basic'&&D.musik!==false)startMusic();
     document.querySelectorAll('.reveal').forEach(function(el){obs?obs.observe(el):el.classList.add('in')})});
 
-  // musik contoh: melodi "selamat ulang tahun" sederhana dengan Web Audio
   var ac=null,playing=false,timer=0;
   var notes=[[392,.5],[392,.5],[440,1],[392,1],[523,1],[494,2],[392,.5],[392,.5],[440,1],[392,1],[587,1],[523,2]];
   function playLoop(){if(!playing)return;var t=ac.currentTime+.05;
@@ -191,18 +246,20 @@ input,select{width:100%;border:2px solid rgba(0,0,0,.1);border-radius:14px;paddi
   function stopMusic(){playing=false;clearTimeout(timer);$('#music').classList.remove('on')}
   $('#music').addEventListener('click',function(){playing?stopMusic():startMusic()});
 
-  // simpan ke kalender (.ics)
   $('#cal').addEventListener('click',function(){
+    var t0=target();if(!t0)return;
     var f=function(d){return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')};
-    var end=new Date(target.getTime()+3*36e5);
-    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Voltix//Undangan//ID','BEGIN:VEVENT','UID:'+Date.now()+'@voltix','DTSTAMP:'+f(new Date()),'DTSTART:'+f(target),'DTEND:'+f(end),'SUMMARY:Ulang Tahun Aiman ke-5','LOCATION:Ciledug\\, Tangerang','END:VEVENT','END:VCALENDAR'].join('\r\n');
-    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='ulang-tahun-aiman.ics';a.click();
+    var end=new Date(t0.getTime()+3*36e5);
+    var esc=function(s){return String(s||'').replace(/[\\,;]/g,function(c){return '\\'+c}).replace(/\n/g,' ')};
+    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Voltix//Undangan//ID','BEGIN:VEVENT','UID:'+Date.now()+'@voltix','DTSTAMP:'+f(new Date()),'DTSTART:'+f(t0),'DTEND:'+f(end),
+      'SUMMARY:'+esc((D.judul||'Ulang Tahun')+' '+D.nama),'LOCATION:'+esc((D.tempat||'')+' '+(D.alamat||'')),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='undangan.ics';a.click();
   });
 
-  // RSVP
   $('#rsvp').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(e.target);
-    var msg='Halo, saya '+d.get('n')+' ('+d.get('j')+'). '+d.get('h')+' di ulang tahun Aiman. (Contoh RSVP dari undangan digital Voltix)';
-    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener')});
+    var msg='Halo, saya '+d.get('n')+' ('+d.get('j')+'). '+d.get('h')+' di acara '+(D.judul||'ulang tahun')+' '+D.nama+'.';
+    if(MODE==='demo')msg+=' (Contoh RSVP dari undangan digital Voltix)';
+    window.open('https://wa.me/'+(D.waRsvp||VOLTIX_WA)+'?text='+encodeURIComponent(msg),'_blank','noopener')});
 })();
 </script>
 </body>

@@ -1,0 +1,117 @@
+// Undangan digital buatan pelanggan (self-service), disimpan di Vercel Blob.
+// Satu file JSON per undangan: undangan/<id>.json. Foto disimpan lewat saveImage (folder uploads/).
+// Pelanggan memegang "kunci edit" (acak); yang disimpan hanya hash-nya.
+import {createHash, randomBytes, timingSafeEqual} from 'node:crypto';
+import {put, get, list} from '@vercel/blob';
+
+export const PAKET = {basic: {name: 'Basic', price: 20000}, premium: {name: 'Premium', price: 39000}, spesial: {name: 'Spesial', price: 59000}};
+export const storageReady = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
+
+const str = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, ' ').replace(/[ \t]+/g, ' ').trim().slice(0, n);
+const text = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u0009\u000b-\u001f<>]/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, n);
+const hash = v => createHash('sha256').update(String(v)).digest('hex');
+const same = (a, b) => { const x = Buffer.from(hash(a)), y = Buffer.from(String(b)); return x.length === y.length && timingSafeEqual(x, y); };
+export const validId = id => /^[a-z0-9]{6,12}$/.test(String(id || ''));
+const fileOf = id => `undangan/${id}.json`;
+
+function normWa(v) {
+  let d = String(v || '').replace(/\D/g, '');
+  if (d.startsWith('0')) d = '62' + d.slice(1); else if (d.startsWith('8')) d = '62' + d;
+  return /^62\d{8,13}$/.test(d) ? d : '';
+}
+const okPhoto = u => u === '' || /^https:\/\/[a-z0-9-]+\.(public|private)\.blob\.vercel-storage\.com\/uploads\/[\w.\-]+$/i.test(u) || /^\/api\/media\?p=uploads%2F[\w.\-]+$/i.test(u);
+
+// Bersihkan isian pelanggan.
+export function cleanData(d, themes) {
+  d = d && typeof d === 'object' ? d : {};
+  const paket = PAKET[d.paket] ? d.paket : 'premium';
+  const maps = str(d.maps, 400);
+  return {
+    paket,
+    tema: themes.includes(d.tema) ? d.tema : themes[0],
+    nama: str(d.nama, 40) || 'Nama Anak',
+    usia: str(d.usia, 3).replace(/\D/g, ''),
+    judul: str(d.judul, 40) || 'Ulang Tahun',
+    pesan: text(d.pesan, 300),
+    dari: str(d.dari, 80),
+    tanggal: /^\d{4}-\d{2}-\d{2}$/.test(d.tanggal) ? d.tanggal : '',
+    jamMulai: /^\d{2}:\d{2}$/.test(d.jamMulai) ? d.jamMulai : '',
+    jamSelesai: /^\d{2}:\d{2}$/.test(d.jamSelesai) ? d.jamSelesai : '',
+    tempat: str(d.tempat, 80),
+    alamat: text(d.alamat, 200),
+    maps: /^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)[^\s"'<>]*$/i.test(maps) ? maps : '',
+    waRsvp: normWa(d.waRsvp),
+    pemesan: str(d.pemesan, 60),
+    waPemesan: normWa(d.waPemesan),
+    foto: paket === 'basic' ? '' : (okPhoto(str(d.foto, 400)) ? str(d.foto, 400) : ''),
+    musik: paket !== 'basic' && d.musik !== false
+  };
+}
+
+async function readBlob(pathname) {
+  for (const access of ['private', 'public']) {
+    try { const r = await get(pathname, {access, useCache: false}); if (r) return JSON.parse(await new Response(r.stream).text()); }
+    catch (e) { if (e && e.name === 'BlobNotFoundError') return null; }
+  }
+  return null;
+}
+async function writeBlob(pathname, data) {
+  const opts = {contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true, cacheControlMaxAge: 60};
+  let last;
+  for (const access of ['private', 'public']) {
+    try { await put(pathname, JSON.stringify(data), {...opts, access}); return; }
+    catch (e) { last = e; if (!/private|public|access/i.test(String(e && e.message))) throw e; }
+  }
+  throw last;
+}
+
+const pub = r => r && {id: r.id, status: r.status, data: {...r.data, waPemesan: undefined, pemesan: undefined}, updatedAt: r.updatedAt};
+
+export async function getPublic(id) { return validId(id) ? pub(await readBlob(fileOf(id))) : null; }
+
+export async function create(data) {
+  let id;
+  for (let i = 0; i < 5; i++) { id = randomBytes(6).toString('base64').replace(/[^a-z0-9]/gi, '').toLowerCase().slice(0, 7); if (id.length === 7 && !(await readBlob(fileOf(id)))) break; }
+  const key = randomBytes(18).toString('base64url');
+  const now = new Date().toISOString();
+  const rec = {id, keyHash: hash(key), status: 'menunggu', data, createdAt: now, updatedAt: now};
+  await writeBlob(fileOf(id), rec);
+  return {id, key, rec: pub(rec)};
+}
+
+export async function update(id, key, data) {
+  if (!validId(id)) throw new Error('Undangan tidak ditemukan.');
+  const rec = await readBlob(fileOf(id));
+  if (!rec) throw new Error('Undangan tidak ditemukan.');
+  if (!same(key, rec.keyHash)) throw new Error('Link edit tidak valid.');
+  // setelah lunas, paket tidak bisa diganti sendiri (hubungi admin)
+  if (rec.status === 'lunas' && data.paket !== rec.data.paket) { data.paket = rec.data.paket; if (data.paket === 'basic') { data.foto = ''; data.musik = false; } }
+  rec.data = data; rec.updatedAt = new Date().toISOString();
+  await writeBlob(fileOf(id), rec);
+  return pub(rec);
+}
+
+export async function checkKey(id, key) {
+  const rec = validId(id) ? await readBlob(fileOf(id)) : null;
+  return rec && same(key, rec.keyHash) ? {...pub(rec), data: rec.data} : null;
+}
+
+// ---------- admin ----------
+export async function listAll() {
+  const out = []; let cursor;
+  do {
+    const r = await list({prefix: 'undangan/', limit: 1000, cursor});
+    const recs = await Promise.all(r.blobs.map(b => readBlob(b.pathname)));
+    out.push(...recs.filter(Boolean).map(x => ({id: x.id, status: x.status, data: x.data, createdAt: x.createdAt, updatedAt: x.updatedAt, paidAt: x.paidAt || ''})));
+    cursor = r.hasMore ? r.cursor : undefined;
+  } while (cursor);
+  return out.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+}
+export async function setStatus(id, status) {
+  if (!validId(id) || !['menunggu', 'lunas'].includes(status)) throw new Error('Data tidak valid.');
+  const rec = await readBlob(fileOf(id));
+  if (!rec) throw new Error('Undangan tidak ditemukan.');
+  rec.status = status; rec.paidAt = status === 'lunas' ? new Date().toISOString() : '';
+  await writeBlob(fileOf(id), rec);
+  return rec;
+}
