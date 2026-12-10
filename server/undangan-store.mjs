@@ -2,7 +2,7 @@
 // Satu file JSON per undangan: undangan/<id>.json. Foto disimpan lewat saveImage (folder uploads/).
 // Pelanggan memegang "kunci edit" (acak); yang disimpan hanya hash-nya.
 import {createHash, randomBytes, timingSafeEqual} from 'node:crypto';
-import {put, get, list} from '@vercel/blob';
+import {put, get, list, del} from '@vercel/blob';
 
 export const PAKET = {basic: {name: 'Basic', price: 20000}, premium: {name: 'Premium', price: 39000}, spesial: {name: 'Spesial', price: 59000}};
 export const storageReady = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
@@ -13,6 +13,10 @@ const hash = v => createHash('sha256').update(String(v)).digest('hex');
 const same = (a, b) => { const x = Buffer.from(hash(a)), y = Buffer.from(String(b)); return x.length === y.length && timingSafeEqual(x, y); };
 export const validId = id => /^[a-z0-9]{6,12}$/.test(String(id || ''));
 const fileOf = id => `undangan/${id}.json`;
+const slugFile = slug => `undangan-slug/${slug}.json`;
+const RESERVED = ['admin', 'api', 'buat', 'baru', 'contoh', 'voltix', 'undangan', 'test'];
+export const validSlug = s => /^[a-z0-9](?:[a-z0-9-]{1,38}[a-z0-9])$/.test(String(s || '')) && !/--/.test(s) && !RESERVED.includes(s);
+export const slugify = v => String(v || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
 
 function normWa(v) {
   let d = String(v || '').replace(/\D/g, '');
@@ -65,9 +69,18 @@ async function writeBlob(pathname, data) {
   throw last;
 }
 
-const pub = r => r && {id: r.id, status: r.status, data: {...r.data, waPemesan: undefined, pemesan: undefined}, updatedAt: r.updatedAt};
+const pub = r => r && {id: r.id, slug: r.status === 'lunas' ? (r.slug || '') : '', status: r.status, data: {...r.data, waPemesan: undefined, pemesan: undefined}, updatedAt: r.updatedAt};
 
-export async function getPublic(id) { return validId(id) ? pub(await readBlob(fileOf(id))) : null; }
+// Bisa dibuka dengan kode (sebelum/sesudah bayar) atau link nama (setelah lunas).
+export async function getPublic(idOrSlug) {
+  const k = String(idOrSlug || '').toLowerCase();
+  if (validId(k)) { const r = await readBlob(fileOf(k)); if (r) return pub(r); }
+  if (!validSlug(k)) return null;
+  const ix = await readBlob(slugFile(k));
+  if (!ix || !validId(ix.id)) return null;
+  const r = await readBlob(fileOf(ix.id));
+  return r && r.status === 'lunas' && r.slug === k ? pub(r) : null;
+}
 
 export async function create(data) {
   let id;
@@ -102,15 +115,28 @@ export async function listAll() {
   do {
     const r = await list({prefix: 'undangan/', limit: 1000, cursor});
     const recs = await Promise.all(r.blobs.map(b => readBlob(b.pathname)));
-    out.push(...recs.filter(Boolean).map(x => ({id: x.id, status: x.status, data: x.data, createdAt: x.createdAt, updatedAt: x.updatedAt, paidAt: x.paidAt || ''})));
+    out.push(...recs.filter(Boolean).map(x => ({id: x.id, slug: x.slug || '', status: x.status, data: x.data, createdAt: x.createdAt, updatedAt: x.updatedAt, paidAt: x.paidAt || ''})));
     cursor = r.hasMore ? r.cursor : undefined;
   } while (cursor);
   return out.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 }
-export async function setStatus(id, status) {
+export async function setStatus(id, status, slug) {
   if (!validId(id) || !['menunggu', 'lunas'].includes(status)) throw new Error('Data tidak valid.');
   const rec = await readBlob(fileOf(id));
   if (!rec) throw new Error('Undangan tidak ditemukan.');
+  if (status === 'lunas') {
+    slug = slugify(slug || rec.slug || (rec.data.nama + (rec.data.usia ? '-' + rec.data.usia : '')));
+    if (!validSlug(slug)) throw new Error('Link nama harus 3–40 huruf kecil/angka/strip, contoh: raka-6.');
+    if (validId(slug) && slug !== id && (await readBlob(fileOf(slug)))) throw new Error('Link itu sudah dipakai. Coba nama lain.');
+    const ix = await readBlob(slugFile(slug));
+    if (ix && ix.id !== id) {
+      const other = await readBlob(fileOf(ix.id));
+      if (other && other.slug === slug) throw new Error('Link "' + slug + '" sudah dipakai undangan lain. Coba tambahkan angka, misalnya ' + slug + '-2.');
+    }
+    if (rec.slug && rec.slug !== slug) { try { await del(slugFile(rec.slug)); } catch (e) {} }
+    await writeBlob(slugFile(slug), {id});
+    rec.slug = slug;
+  }
   rec.status = status; rec.paidAt = status === 'lunas' ? new Date().toISOString() : '';
   await writeBlob(fileOf(id), rec);
   return rec;

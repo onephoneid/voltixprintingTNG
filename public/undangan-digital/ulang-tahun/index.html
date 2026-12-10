@@ -150,7 +150,7 @@ input,select{width:100%;border:2px solid rgba(0,0,0,.1);border-radius:14px;paddi
   var VOLTIX_WA='6283893793285',themes=[],D=null,status='demo';
   var $=function(s){return document.querySelector(s)};
   var params=new URLSearchParams(location.search);
-  var pm=location.pathname.match(/^\/u\/([a-z0-9]{6,12})\/?$/);
+  var pm=location.pathname.match(/^\/u\/([a-z0-9-]{3,40})\/?$/i);
   var inviteId=pm?pm[1]:(params.get('id')||'');
   var MODE=params.get('preview')==='1'?'preview':inviteId?'invite':'demo';
 
@@ -219,7 +219,9 @@ input,select{width:100%;border:2px solid rgba(0,0,0,.1);border-radius:14px;paddi
     if(MODE==='invite'){
       return fetch('/api/undangan?id='+encodeURIComponent(inviteId),{cache:'no-store'}).then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){
         if(!a[0]){fail(a[1].error||'Undangan tidak ditemukan.');return}
-        D=a[1].data;status=a[1].status;setMode();render();
+        D=a[1].data;status=a[1].status;
+        if(a[1].slug&&pm&&pm[1].toLowerCase()!==a[1].slug)history.replaceState(null,'','/u/'+a[1].slug+location.search);
+        setMode();render();
       }).catch(function(){fail('Undangan belum bisa dibuka. Coba lagi.')});
     }
     D=demoData();setMode();render();

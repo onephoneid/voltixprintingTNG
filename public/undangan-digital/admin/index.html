@@ -30,6 +30,14 @@ main{max-width:1100px;margin:0 auto;padding:20px}
 .act .pay{background:#16a34a;border-color:#16a34a;color:#fff}
 .empty,.login{text-align:center;padding:50px 20px;color:#6b7280}
 .login a{display:inline-block;margin-top:12px;background:#1668e8;color:#fff;border-radius:10px;padding:11px 18px;font-weight:700;text-decoration:none}
+.dlg{position:fixed;inset:0;background:rgba(17,24,39,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.dlg-in{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:440px}
+.dlg-in h3{margin:0 0 6px}.dlg-in p{font-size:14px;color:#4b5563;margin:0 0 10px;word-break:break-all}
+.dlg-in input{width:100%;border:1.5px solid #d1d5db;border-radius:10px;padding:11px 12px;font:inherit}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.chips button{border:1px solid #d1d5db;background:#f3f4f6;border-radius:99px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.se{color:#dc2626!important;min-height:1em}
+.dlg-in .row{display:flex;gap:8px;justify-content:flex-end}.dlg-in .row button{border:1.5px solid #d1d5db;background:#fff;border-radius:8px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+.dlg-in .row .pay{background:#16a34a;border-color:#16a34a;color:#fff}
 @media (max-width:640px){.card{grid-template-columns:56px 1fr}.act{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.act>*{flex:1}}
 </style>
 </head>
@@ -62,22 +70,45 @@ main{max-width:1100px;margin:0 auto;padding:20px}
       (list.length?list.map(function(i){var d=i.data,p=PAKET[d.paket]||{};
         var img=d.foto&&d.paket!=='basic'?d.foto:'/assets/undangan-digital/ultah/'+encodeURIComponent(d.tema)+'.webp';
         return '<div class="card"><img src="'+esc(img)+'" alt="" loading="lazy"><div><h3>'+esc(d.judul||'Ulang Tahun')+' '+esc(d.nama)+(d.usia?' ke-'+esc(d.usia):'')+'<span class="tag '+esc(i.status)+'">'+(i.status==='lunas'?'LUNAS':'MENUNGGU BAYAR')+'</span></h3>'+
-          '<p><b>'+esc(i.id)+'</b> · '+esc(p.name||d.paket)+' '+rp(p.price)+' · tema '+esc(d.tema)+'</p>'+
+          '<p>'+(i.status==='lunas'&&i.slug?'🔗 <a href="/u/'+esc(i.slug)+'" target="_blank" rel="noopener"><b>/u/'+esc(i.slug)+'</b></a> · kode ':'<b>')+esc(i.id)+(i.status==='lunas'&&i.slug?'':'</b>')+' · '+esc(p.name||d.paket)+' '+rp(p.price)+' · tema '+esc(d.tema)+'</p>'+
           '<p>Acara '+tgl(d.tanggal)+' · '+esc(d.tempat||'-')+'</p>'+
           '<p>Pemesan: '+esc(d.pemesan||'-')+' · '+esc(d.waPemesan||'-')+' · dibuat '+tgl(i.createdAt)+'</p></div>'+
-          '<div class="act"><a href="/u/'+esc(i.id)+'" target="_blank" rel="noopener">Buka</a>'+
-          (d.waPemesan?'<a href="https://wa.me/'+esc(d.waPemesan)+'?text='+encodeURIComponent('Halo '+(d.pemesan||'Kak')+', ini Voltix Printing soal undangan digital '+d.nama+' (kode '+i.id+').')+'" target="_blank" rel="noopener">Chat WA</a>':'')+
-          (i.status==='lunas'?'<button data-st="menunggu" data-id="'+esc(i.id)+'">Batalkan lunas</button>':'<button class="pay" data-st="lunas" data-id="'+esc(i.id)+'">Tandai lunas</button>')+'</div></div>';
+          '<div class="act"><a href="/u/'+esc(i.status==='lunas'&&i.slug?i.slug:i.id)+'" target="_blank" rel="noopener">Buka</a>'+
+          (d.waPemesan?'<a href="https://wa.me/'+esc(d.waPemesan)+'?text='+encodeURIComponent(i.status==='lunas'&&i.slug?'Halo '+(d.pemesan||'Kak')+', pembayaran undangan digital '+d.nama+' sudah kami terima. Terima kasih! 🎉\n\nLink undangan resmi untuk dibagikan:\n'+location.origin+'/u/'+i.slug+'\n\nUntuk tamu dengan nama: tambahkan ?to=Nama di akhir link (paket Premium/Spesial).':'Halo '+(d.pemesan||'Kak')+', ini Voltix Printing soal undangan digital '+d.nama+' (kode '+i.id+').')+'" target="_blank" rel="noopener">Chat WA</a>':'')+
+          (i.status==='lunas'?'<button data-slug="'+esc(i.id)+'">Ganti link</button><button data-st="menunggu" data-id="'+esc(i.id)+'">Batalkan lunas</button>':'<button class="pay" data-st="lunas" data-id="'+esc(i.id)+'">Tandai lunas</button>')+'</div></div>';
       }).join(''):'<div class="empty">Belum ada pesanan.</div>');
     $('#flt').value=filter;
   }
   document.addEventListener('change',function(e){if(e.target.id==='flt'){filter=e.target.value;render()}});
   document.addEventListener('input',function(e){if(e.target.id==='q'){q=e.target.value;render();var i=$('#q');i.focus();i.setSelectionRange(q.length,q.length)}});
-  document.addEventListener('click',function(e){var b=e.target.closest('[data-st]');if(!b)return;
-    b.disabled=true;b.textContent='Menyimpan…';
-    fetch('/api/undangan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'status',id:b.dataset.id,status:b.dataset.st})})
-      .then(function(r){return r.json()}).then(function(x){if(x.error)throw new Error(x.error);items.forEach(function(i){if(i.id===x.id)i.status=x.status});render()})
-      .catch(function(err){b.disabled=false;b.textContent='Gagal, coba lagi';console.log(err)});
+  var slugify=function(v){return String(v||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)};
+  var dlg=null;
+  function askSlug(it,cb){
+    var d=it.data,opts=[slugify(d.nama+(d.usia?'-'+d.usia:'')),slugify(d.nama),slugify(d.pemesan||'')].filter(function(x,i,a){return x.length>2&&a.indexOf(x)===i});
+    if(it.slug&&opts.indexOf(it.slug)<0)opts.unshift(it.slug);
+    if(dlg)dlg.remove();dlg=document.createElement('div');dlg.className='dlg';
+    dlg.innerHTML='<div class="dlg-in"><h3>Link resmi undangan</h3><p>Tamu akan membuka: <b>'+esc(location.host)+'/u/<span id="sv">'+esc(opts[0]||'')+'</span></b></p>'+
+      '<input id="si" value="'+esc(opts[0]||'')+'" maxlength="40" autocomplete="off">'+
+      '<div class="chips">'+opts.map(function(o){return '<button type="button" data-chip="'+esc(o)+'">'+esc(o)+'</button>'}).join('')+'</div>'+
+      '<p class="se" id="se"></p><div class="row"><button type="button" id="sc">Batal</button><button type="button" class="pay" id="sok">'+(it.status==='lunas'?'Simpan link':'Tandai lunas')+'</button></div></div>';
+    document.body.appendChild(dlg);
+    var si=dlg.querySelector('#si');si.focus();si.select();
+    var sync=function(){var v=slugify(si.value);dlg.querySelector('#sv').textContent=v};
+    si.addEventListener('input',sync);
+    dlg.addEventListener('click',function(e){var c=e.target.closest('[data-chip]');if(c){si.value=c.dataset.chip;sync()}if(e.target.id==='sc'||e.target===dlg){dlg.remove();dlg=null}
+      if(e.target.id==='sok'){cb(slugify(si.value),function(err){dlg.querySelector('#se').textContent=err})}});
+  }
+  function setSt(id,st,slug,onErr,btn){
+    if(btn){btn.disabled=true;btn.textContent='Menyimpan…'}
+    fetch('/api/undangan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'status',id:id,status:st,slug:slug})})
+      .then(function(r){return r.json()}).then(function(x){if(x.error)throw new Error(x.error);items.forEach(function(i){if(i.id===x.id){i.status=x.status;i.slug=x.slug||i.slug}});if(dlg){dlg.remove();dlg=null}render()})
+      .catch(function(err){if(onErr)onErr(err.message);if(btn){btn.disabled=false;btn.textContent='Gagal, coba lagi'}});
+  }
+  document.addEventListener('click',function(e){
+    var g=e.target.closest('[data-slug]');if(g){var it=items.filter(function(i){return i.id===g.dataset.slug})[0];askSlug(it,function(sl,err){setSt(it.id,'lunas',sl,err)});return}
+    var b=e.target.closest('[data-st]');if(!b)return;
+    if(b.dataset.st==='lunas'){var it2=items.filter(function(i){return i.id===b.dataset.id})[0];askSlug(it2,function(sl,err){setSt(it2.id,'lunas',sl,err)});return}
+    setSt(b.dataset.id,b.dataset.st,'',null,b);
   });
   load();
 })();

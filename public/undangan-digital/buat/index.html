@@ -158,14 +158,14 @@ Ayo datang dan rayakan bersamaku!</textarea></label>
   <section class="box done" id="done" hidden>
     <h2>✅ Undanganmu sudah dibuat</h2>
     <p class="hint" id="doneStatus">Statusnya <b>belum aktif</b>: ada tanda "CONTOH" sampai pembayaran dikonfirmasi.</p>
-    <label class="f">Link undangan (untuk tamu)</label>
+    <label class="f" id="lnkLabel">Link undangan</label>
     <div class="linkrow"><input id="lnk" readonly><button class="btn ghost sm" type="button" data-copy="lnk">Salin</button><a class="btn ghost sm" id="openLnk" target="_blank" rel="noopener">Buka</a></div>
     <label class="f">Link edit (rahasia, simpan baik-baik)</label>
     <div class="linkrow"><input id="edt" readonly><button class="btn ghost sm" type="button" data-copy="edt">Salin</button></div>
     <ol class="steps" id="paySteps">
       <li>Cek undangannya lewat tombol <b>Buka</b>. Mau ubah? Edit form di atas lalu simpan lagi.</li>
       <li>Kalau sudah sesuai, klik <b>Bayar &amp; aktifkan</b> untuk kirim pesanan ke admin Voltix via WhatsApp.</li>
-      <li>Setelah pembayaran dikonfirmasi, tanda "CONTOH" hilang dan link siap dibagikan.</li>
+      <li>Setelah pembayaran dikonfirmasi, tanda "CONTOH" hilang dan kamu mendapat <b>link resmi dengan nama</b>, misalnya <i>/u/raka-6</i>. Link resmi juga muncul di halaman edit ini.</li>
     </ol>
     <a class="btn wa" id="pay" target="_blank" rel="noopener noreferrer">Bayar &amp; aktifkan via WhatsApp</a>
   </section>
@@ -186,7 +186,7 @@ Ayo datang dan rayakan bersamaku!</textarea></label>
   var WA='6283893793285',PRICE={basic:20000,premium:39000,spesial:59000},NAMES={basic:'Basic',premium:'Premium',spesial:'Spesial'};
   var $=function(s){return document.querySelector(s)};
   var f=$('#f'),params=new URLSearchParams(location.search);
-  var state={id:params.get('id')||'',key:params.get('key')||'',foto:'',photo:'',status:''};
+  var state={id:params.get('id')||'',key:params.get('key')||'',foto:'',photo:'',status:'',slug:''};
   var themes=[],tema=params.get('tema')||'dinosaurus';
   var rp=function(n){return 'Rp'+n.toLocaleString('id-ID')};
 
@@ -249,7 +249,9 @@ Ayo datang dan rayakan bersamaku!</textarea></label>
 
   function showDone(){
     var base=location.origin;
-    $('#lnk').value=base+'/u/'+state.id;$('#openLnk').href='/u/'+state.id;
+    var path='/u/'+(state.status==='lunas'&&state.slug?state.slug:state.id);
+    $('#lnk').value=base+path;$('#openLnk').href=path;
+    $('#lnkLabel').textContent=state.status==='lunas'&&state.slug?'Link undangan resmi (bagikan ke tamu)':'Link undangan sementara (link resmi dengan nama diberikan setelah lunas)';
     $('#edt').value=base+'/undangan-digital/buat?id='+state.id+'&key='+encodeURIComponent(state.key);
     var lunas=state.status==='lunas';
     $('#doneStatus').innerHTML=lunas?'Status: <b>aktif</b>. Link siap dibagikan ke tamu. Perubahan yang kamu simpan langsung tampil.':'Statusnya <b>belum aktif</b>: ada tanda "CONTOH" sampai pembayaran dikonfirmasi.';
@@ -279,7 +281,7 @@ Ayo datang dan rayakan bersamaku!</textarea></label>
       .then(function(a){
         if(!a[0])throw new Error(a[1].error||'Gagal menyimpan.');
         if(a[1].key)state.key=a[1].key;state.id=a[1].id;
-        state.foto=(a[1].invite&&a[1].invite.data&&a[1].invite.data.foto)||'';state.photo='';state.status=(a[1].invite&&a[1].invite.status)||state.status;
+        state.foto=(a[1].invite&&a[1].invite.data&&a[1].invite.data.foto)||'';state.photo='';state.status=(a[1].invite&&a[1].invite.status)||state.status;state.slug=(a[1].invite&&a[1].invite.slug)||state.slug;
         remember();history.replaceState(null,'','/undangan-digital/buat?id='+state.id+'&key='+encodeURIComponent(state.key));
         msg('Tersimpan.');$('#save').textContent='Simpan perubahan';showDone();
         $('#done').scrollIntoView({behavior:'smooth',block:'start'});push();
@@ -294,7 +296,7 @@ Ayo datang dan rayakan bersamaku!</textarea></label>
     fetch('/api/undangan?id='+encodeURIComponent(state.id)+'&key='+encodeURIComponent(state.key),{cache:'no-store'})
       .then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){
         if(!a[0]){msg(a[1].error||'Link edit tidak valid.',true);state.id=state.key='';return}
-        var d=a[1].data;tema=d.tema;state.foto=d.foto||'';state.status=a[1].status;
+        var d=a[1].data;tema=d.tema;state.foto=d.foto||'';state.status=a[1].status;state.slug=a[1].slug||'';
         Object.keys(d).forEach(function(k){if(f[k]&&k!=='paket')f[k].value=d[k]||''});
         f.paket.value=d.paket;
         if(state.foto){$('#pv').style.backgroundImage='url("'+state.foto.replace(/"/g,'')+'")';$('#pv').textContent=''}

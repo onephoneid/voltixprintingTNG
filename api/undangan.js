@@ -49,8 +49,8 @@ export default {
     try {
       if (b.action === 'status') {
         if (!(await isAuthed(request))) return json({error: 'Silakan masuk sebagai admin.'}, 401);
-        const r = await setStatus(b.id, b.status);
-        return json({ok: true, id: r.id, status: r.status});
+        const r = await setStatus(b.id, b.status, b.slug);
+        return json({ok: true, id: r.id, status: r.status, slug: r.slug || ''});
       }
       if (b.action !== 'create' && b.action !== 'update') return json({error: 'Aksi tidak dikenal.'}, 400);
       if (limited(ip, b.action, b.action === 'create' ? 8 : 60, 60 * 60 * 1000)) return json({error: 'Terlalu sering. Coba lagi nanti.'}, 429);
