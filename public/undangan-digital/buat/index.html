@@ -30,7 +30,7 @@ h1{font-size:32px;letter-spacing:-.02em;color:var(--ink);margin:0 0 6px}
 .box .hint{font-size:13.5px;color:var(--sub);margin:0 0 14px}
 .themes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .th{border:2px solid var(--line);border-radius:12px;overflow:hidden;padding:0;background:#fff;cursor:pointer;text-align:left}
-.th img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--soft)}
+.th img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:var(--soft)}
 .th span{display:block;font-size:12px;font-weight:600;padding:6px 8px}
 .th[aria-pressed="true"]{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,104,232,.2)}
 .pakets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -219,7 +219,7 @@ Ayo datang dan rayakan bersamaku!</textarea></label>
   fetch('/undangan-digital/tema-ultah.json').then(function(r){return r.json()}).then(function(j){
     themes=j.themes||[];
     if(!themes.some(function(t){return t.id===tema}))tema=themes[0].id;
-    $('#themes').innerHTML=themes.map(function(t){return '<button type="button" class="th" data-id="'+t.id+'" aria-pressed="false"><img src="/assets/undangan-digital/ultah/'+t.id+'.webp" alt="" loading="lazy"><span>'+t.name.replace(/</g,'')+'</span></button>'}).join('');
+    $('#themes').innerHTML=themes.map(function(t){return '<button type="button" class="th" data-id="'+t.id+'" aria-pressed="false"><img src="/assets/undangan-digital/poster/'+t.id+'.webp" alt="" loading="lazy"><span>'+t.name.replace(/</g,'')+'</span></button>'}).join('');
     push();
   });
   $('#themes').addEventListener('click',function(e){var b=e.target.closest('.th');if(!b)return;tema=b.dataset.id;push()});
