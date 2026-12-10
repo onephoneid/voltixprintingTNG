@@ -7,5 +7,27 @@
     "api/**/*.js": {
       "maxDuration": 60
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:lets-make-pizza-together|letsmakepizzatogether|pizza-together)\\.vercel\\.app"
+        }
+      ],
+      "destination": "/undangan-pizza/index.html"
+    },
+    {
+      "source": "/tamu",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:lets-make-pizza-together|letsmakepizzatogether|pizza-together)\\.vercel\\.app"
+        }
+      ],
+      "destination": "/undangan-pizza/tamu/index.html"
+    }
+  ]
 }
