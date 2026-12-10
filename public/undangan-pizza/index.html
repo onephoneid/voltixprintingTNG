@@ -17,6 +17,7 @@
     --W:min(100vw, calc(100dvh * 9 / 16));
     --H:calc(var(--W) * 16 / 9);
   }
+  [hidden]{display:none!important}
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{height:100%;background:#2a0a0f;overflow:hidden;font-family:'Fredoka',system-ui,sans-serif;color:var(--ink)}
   body{display:grid;place-items:center}
@@ -112,14 +113,14 @@
   .detail::before{top:0}.detail::after{bottom:0}
   .detail h2{color:var(--red);font-size:1.4em;line-height:1.1;margin-top:.6em}
   .detail .sub{color:#8a5a4a;font-size:.72em;margin-top:.2em}
-  .count{display:flex;gap:.45em;margin:.9em 0 .7em}
+  .count{display:flex;gap:.45em;margin:.7em 0 .5em}
   .count div{background:var(--red);color:#fff;border-radius:.6em;width:3.1em;padding:.35em 0 .3em;
     box-shadow:0 .2em 0 var(--red-dark)}
   .count b{display:block;font-size:1.3em;line-height:1}
   .count span{font-size:.5em;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
-  .info{width:100%;display:grid;gap:.5em;margin:.3em 0 .9em}
+  .info{width:100%;display:grid;gap:.35em;margin:.2em 0 .6em}
   .info div{display:flex;align-items:center;gap:.6em;background:#fff;border:.12em solid var(--red);border-radius:.8em;
-    padding:.5em .8em;text-align:left;font-weight:600;font-size:.78em;box-shadow:0 .2em 0 #f3c3bb}
+    padding:.35em .8em;text-align:left;font-weight:600;font-size:.7em;box-shadow:0 .2em 0 #f3c3bb}
   .info i{font-style:normal;font-size:1.5em}
   .actions{display:grid;gap:.55em;width:100%}
   .actions .btn{width:100%;font-size:.82em}
@@ -132,6 +133,28 @@
   .detail.in > *:nth-child(6){animation-delay:.5s}
   @keyframes pop{from{opacity:0;transform:translateY(30%) scale(.9)}to{opacity:1;transform:none}}
 
+  .login{display:grid;gap:.45em;margin-top:.8em;text-align:left}
+  .login label{font-size:.6em;font-weight:600;color:#8a5a4a;margin-bottom:-.3em;padding-left:.3em}
+  .login input{font:600 .78em 'Fredoka',system-ui,sans-serif;padding:.6em .8em;border-radius:.7em;border:.12em solid #f0c4bb;
+    background:#fff;color:var(--ink);outline:none;width:100%}
+  .login input:focus{border-color:var(--red)}
+  .login .btn{margin-top:.4em}
+  .err{color:#c0001a;font-size:.62em;min-height:1.1em;text-align:center;font-weight:600}
+  .hello{margin-top:.6em;font-size:.8em;color:#6b3a2c}
+  .hello strong{display:block;font-size:1.25em;color:var(--ink)}
+  .linkish{background:none;border:0;color:var(--red);font:600 .6em 'Fredoka',system-ui,sans-serif;cursor:pointer;text-decoration:underline;margin-top:.5em}
+  .rsvp{width:100%;background:#fff;border:.12em dashed var(--red);border-radius:.9em;padding:.6em .7em .7em;margin-bottom:.7em}
+  .rsvp p{font-weight:700;font-size:.8em;color:var(--red);margin-bottom:.45em}
+  .rsvp .row{display:grid;grid-template-columns:1fr 1fr;gap:.45em}
+  .rsvp .btn{font-size:.72em;padding:.55em .5em;width:100%}
+  .rsvp .btn.sel{outline:.18em solid var(--ink);outline-offset:.08em}
+  .btn.grey{background:#eee;color:#555;box-shadow:0 .22em 0 #bbb}
+  .qty{display:flex;align-items:center;justify-content:center;gap:.6em;margin:.55em 0 .1em;font-size:.72em;font-weight:600}
+  .qty button{width:1.9em;height:1.9em;border-radius:50%;border:0;background:var(--red);color:#fff;font:700 1em 'Fredoka',system-ui,sans-serif;cursor:pointer}
+  .qty b{font-size:1.3em;min-width:1.2em;text-align:center}
+  .saved{font-size:.66em;color:#1a7f3c;font-weight:700;margin-top:.45em;min-height:1em}
+  .actions.two{grid-template-columns:1fr 1fr}
+  .actions.two .btn{font-size:.68em;padding:.6em .4em}
   .music{position:absolute;left:3%;bottom:.8%;z-index:30;width:2em;height:2em;border-radius:50%;border:.1em solid #fff;
     background:var(--red);color:#fff;font-size:.8em;cursor:pointer;display:none;box-shadow:0 .15em .4em rgba(0,0,0,.3)}
   .music.on{animation:spin 3s linear infinite}
@@ -149,8 +172,20 @@
       <span class="hat">👨‍🍳</span>
       <small id="coverKicker">KAMU DIUNDANG KE ACARA</small>
       <h1>Let's Make <b>Pizza</b> Together</h1>
-      <p class="guest" id="guestBox" hidden>Kepada Yth.<strong id="guestName"></strong></p>
-      <button class="btn" id="openBtn">🍕 Buka Undangan</button>
+      <form class="login" id="loginForm" novalidate>
+        <label for="inName">Nama kamu</label>
+        <input id="inName" autocomplete="name" placeholder="contoh: Budi Sekeluarga" maxlength="60" required>
+        <label for="inWa">Nomor WhatsApp</label>
+        <input id="inWa" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812xxxxxxx" maxlength="18" required>
+        <div class="err" id="loginErr"></div>
+        <button class="btn" id="openBtn" type="submit">🍕 Masuk &amp; Buka Undangan</button>
+      </form>
+      <div id="helloBox" hidden>
+        <p class="hello">Halo,<strong id="helloName"></strong></p>
+        <div class="err" id="helloErr"></div>
+        <button class="btn" id="openBtn2">🍕 Buka Undangan</button><br>
+        <button class="linkish" id="switchBtn" type="button">Bukan kamu? Ganti nama</button>
+      </div>
     </div>
   </section>
 
@@ -186,10 +221,20 @@
       <div><i>⏰</i><span id="tTime"></span></div>
       <div><i>📍</i><span id="tPlace"></span></div>
     </div>
-    <div class="actions">
-      <a class="btn green" id="waBtn" target="_blank" rel="noopener">💬 Konfirmasi Hadir (WhatsApp)</a>
-      <a class="btn red" id="mapBtn" target="_blank" rel="noopener">🗺️ Buka Google Maps</a>
-      <a class="btn" id="calBtn" target="_blank" rel="noopener">🗓️ Simpan ke Kalender</a>
+    <div class="rsvp" id="rsvpBox">
+      <p>Kamu bisa datang?</p>
+      <div class="row">
+        <button class="btn green" id="yesBtn">✅ Hadir</button>
+        <button class="btn grey" id="noBtn">😢 Tidak bisa</button>
+      </div>
+      <div class="qty" id="qtyBox" hidden>Jumlah yang datang:
+        <button id="minus" aria-label="kurangi">−</button><b id="qty">1</b><button id="plus" aria-label="tambah">+</button>
+      </div>
+      <div class="saved" id="saved"></div>
+    </div>
+    <div class="actions two">
+      <a class="btn red" id="mapBtn" target="_blank" rel="noopener">🗺️ Maps</a>
+      <a class="btn" id="calBtn" target="_blank" rel="noopener">🗓️ Kalender</a>
     </div>
     <button class="back" id="backBtn">⌃ Lihat poster lagi</button>
   </section>
@@ -202,7 +247,7 @@
 const CONFIG = {
   namaAnak: "",            // contoh: "Ashraf"  (kosongkan kalau tidak perlu)
   umur: "",                // contoh: "6"       (kosongkan kalau bukan ulang tahun)
-  nomorWA: "6281234567890",// nomor WA tujuan RSVP, format 62xxxx tanpa + / 0
+  event: "pizza-2027",      // ID acara di server (jangan diubah)
   tanggalTeks: "Sabtu, 20 Februari 2027",
   jamTeks: "11.00 WIB – selesai",
   tempat: "Pizza Hut Harapan Indah",
@@ -216,9 +261,42 @@ const CONFIG = {
 const $ = id => document.getElementById(id);
 const judul = "Let's Make Pizza Together";
 
-// nama tamu dari link: namadomain.vercel.app/?to=Budi+Sekeluarga
+// nama tamu dari link: .../undangan-pizza?to=Budi+Sekeluarga (mengisi kolom nama otomatis)
 const tamu = new URLSearchParams(location.search).get("to");
-if (tamu){ $("guestName").textContent = tamu; $("guestBox").hidden = false; }
+if (tamu) $("inName").value = tamu;
+
+// ===== login tamu (nama + WA) — tersimpan di HP supaya tidak perlu isi ulang =====
+const LS = "vx-rsvp-" + CONFIG.event;
+let guest = null;
+try { guest = JSON.parse(localStorage.getItem(LS) || "null"); } catch(e){}
+async function api(body){
+  const r = await fetch("/api/rsvp", {method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({event: CONFIG.event, ...body})});
+  const j = await r.json().catch(()=>({error:"Koneksi bermasalah, coba lagi."}));
+  if (!r.ok || !j.ok) throw new Error(j.error || "Gagal, coba lagi.");
+  return j.guest;
+}
+function remember(g){ guest = {name:g.name, wa:g.wa, status:g.status, count:g.count};
+  try { localStorage.setItem(LS, JSON.stringify(guest)); } catch(e){} }
+function showHello(){
+  $("loginForm").hidden = true; $("helloBox").hidden = false; $("helloName").textContent = guest.name;
+}
+if (guest && guest.wa) showHello();
+$("switchBtn").onclick = () => { try{localStorage.removeItem(LS)}catch(e){} guest = null;
+  $("helloBox").hidden = true; $("loginForm").hidden = false; $("inName").focus(); };
+$("loginForm").onsubmit = async e => {
+  e.preventDefault();
+  const btn = $("openBtn"); btn.disabled = true; btn.textContent = "Sebentar…"; $("loginErr").textContent = "";
+  try { remember(await api({action:"login", name:$("inName").value, wa:$("inWa").value})); openInvite(); }
+  catch(err){ $("loginErr").textContent = err.message; }
+  btn.disabled = false; btn.innerHTML = "🍕 Masuk &amp; Buka Undangan";
+};
+$("openBtn2").onclick = async () => {
+  const btn = $("openBtn2"); btn.disabled = true; $("helloErr").textContent = "";
+  try { remember(await api({action:"login", name:guest.name, wa:guest.wa})); openInvite(); }
+  catch(err){ $("helloErr").textContent = err.message; }
+  btn.disabled = false;
+};
 if (CONFIG.namaAnak){
   $("coverKicker").textContent = CONFIG.umur
     ? `ULANG TAHUN ${CONFIG.namaAnak.toUpperCase()} YANG KE-${CONFIG.umur}`
@@ -229,10 +307,31 @@ $("tDate").textContent = CONFIG.tanggalTeks;
 $("tTime").textContent = CONFIG.jamTeks;
 $("tPlace").textContent = CONFIG.tempat;
 
+// ===== konfirmasi hadir =====
+let qty = 1;
+function paintRsvp(){
+  const st = guest && guest.status;
+  $("yesBtn").classList.toggle("sel", st === "hadir");
+  $("noBtn").classList.toggle("sel", st === "tidak");
+  $("qtyBox").hidden = st !== "hadir";
+  $("qty").textContent = qty;
+  $("saved").textContent = st === "hadir" ? `✔ Tercatat hadir ${guest.count} orang. Sampai ketemu!`
+    : st === "tidak" ? "✔ Tercatat tidak bisa hadir. Terima kasih kabarnya!" : "";
+}
+async function sendRsvp(status){
+  $("saved").textContent = "Menyimpan…";
+  try { remember(await api({action:"rsvp", name:guest.name, wa:guest.wa, status, count:qty})); paintRsvp(); if (status==="hadir") burst(40); }
+  catch(err){ $("saved").textContent = "⚠ " + err.message; }
+}
+$("yesBtn").onclick = () => sendRsvp("hadir");
+$("noBtn").onclick = () => sendRsvp("tidak");
+let qtyTimer;
+const setQty = d => { qty = Math.max(1, Math.min(10, qty + d)); $("qty").textContent = qty;
+  clearTimeout(qtyTimer); qtyTimer = setTimeout(()=>sendRsvp("hadir"), 700); };
+$("minus").onclick = () => setQty(-1); $("plus").onclick = () => setQty(1);
+
 // tautan
 $("mapBtn").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.mapsQuery);
-const pesan = `Halo! Saya${tamu ? " " + tamu : ""} konfirmasi hadir di acara "${judul}"${CONFIG.namaAnak ? " " + CONFIG.namaAnak : ""} — ${CONFIG.tanggalTeks}, ${CONFIG.jamTeks} di ${CONFIG.tempat}. Jumlah yang hadir: ...`;
-$("waBtn").href = `https://wa.me/${CONFIG.nomorWA}?text=${encodeURIComponent(pesan)}`;
 const start = new Date(CONFIG.waktuAcara), end = new Date(start.getTime() + CONFIG.durasiJam*3600e3);
 const g = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
 $("calBtn").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
@@ -333,13 +432,15 @@ function stopMusic(){ clearInterval(timer); musicOn = false; $("musicBtn").class
 $("musicBtn").onclick = () => musicOn ? stopMusic() : startMusic();
 
 // ===== buka undangan =====
-$("openBtn").onclick = () => {
+function openInvite(){
+  if (guest && guest.status === "hadir") qty = guest.count || 1;
+  paintRsvp();
   $("cover").classList.add("gone");
   $("stage").classList.add("opened");
   placeCrops(); sizeCanvas(); running = true; loop();
   setTimeout(()=>burst(70), 900);
   if (CONFIG.musik){ $("musicBtn").style.display = "block"; startMusic(); }
-};
+}
 
 // ===== pindah halaman (tombol + swipe) =====
 function goDetail(){ $("p1").classList.add("up"); const d=$("p2"); d.classList.remove("down"); d.classList.remove("in"); void d.offsetWidth; d.classList.add("in"); }
