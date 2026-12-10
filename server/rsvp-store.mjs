@@ -64,3 +64,43 @@ export async function listGuests(event) {
   } while (cursor);
   return out.sort((a, b) => String(b.lastAt).localeCompare(String(a.lastAt)));
 }
+
+// ---------- Akun penyelenggara (dibuat sendiri oleh penyelenggara, terpisah dari admin Voltix) ----------
+import {createHash, scryptSync, randomBytes, timingSafeEqual} from 'node:crypto';
+const hostFile = event => `rsvp-host/${createHmac('sha256', key()).update('host|' + event).digest('hex').slice(0, 32)}.json`;
+const hashPw = (pw, salt) => scryptSync(String(pw), Buffer.from(salt, 'base64'), 32).toString('base64');
+const eq = (a, b) => { const x = createHash('sha256').update(String(a)).digest(), y = createHash('sha256').update(String(b)).digest(); return timingSafeEqual(x, y); };
+const HOST_AGE = 60 * 60 * 24 * 30; // 30 hari
+const cookieName = event => 'vx_host_' + event.replace(/[^\w]/g, '_');
+
+export async function hostCred(event) { return readBlob(hostFile(event)); }
+export async function createHost(event, username, password) {
+  if (await hostCred(event)) throw new Error('Akun penyelenggara sudah dibuat. Silakan masuk.');
+  username = String(username || '').trim();
+  if (!/^[\w.\-]{3,30}$/.test(username)) throw new Error('Username 3–30 karakter (huruf, angka, titik, strip, garis bawah).');
+  if (String(password || '').length < 6) throw new Error('Password minimal 6 karakter.');
+  const salt = randomBytes(16).toString('base64');
+  const rec = {u: username, salt, hash: hashPw(password, salt), at: new Date().toISOString()};
+  await writeBlob(hostFile(event), rec);
+  return rec;
+}
+export function checkHost(cred, username, password) {
+  if (!cred) return false;
+  const okU = eq(String(username || '').trim().toLowerCase(), cred.u.toLowerCase());
+  const okP = eq(hashPw(password, cred.salt), cred.hash);
+  return okU && okP;
+}
+const sign = (cred, exp) => createHmac('sha256', key() + '|' + cred.hash).update(exp).digest('base64url');
+export function hostCookie(event, cred) {
+  const exp = String(Math.floor(Date.now() / 1000) + HOST_AGE);
+  return `${cookieName(event)}=${exp}.${sign(cred, exp)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${HOST_AGE}`;
+}
+export const clearHostCookie = event => `${cookieName(event)}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+export async function isHost(request, event) {
+  const raw = (request.headers.get('cookie') || '').split(/;\s*/).find(c => c.startsWith(cookieName(event) + '='));
+  if (!raw) return false;
+  const [exp, sig] = raw.slice(cookieName(event).length + 1).split('.');
+  if (!exp || !sig || !/^\d+$/.test(exp) || Number(exp) < Date.now() / 1000) return false;
+  const cred = await hostCred(event);
+  return !!cred && eq(sig, sign(cred, exp));
+}

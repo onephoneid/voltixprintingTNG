@@ -51,12 +51,13 @@
 </header>
 <main>
   <form class="card login" id="loginForm" hidden>
-    <h2>Masuk penyelenggara</h2>
-    <small>Pakai akun admin website Voltix.</small>
+    <h2 id="lTitle">Masuk penyelenggara</h2>
+    <small id="lHint">Masuk dengan username &amp; password yang kamu buat.</small>
     <input id="u" placeholder="Username" autocomplete="username" required>
     <input id="p" type="password" placeholder="Password" autocomplete="current-password" required>
+    <input id="p2" type="password" placeholder="Ulangi password" autocomplete="new-password" hidden>
     <div class="err" id="err"></div>
-    <button class="btn" type="submit">Masuk</button>
+    <button class="btn" type="submit" id="lBtn">Masuk</button>
   </form>
 
   <section id="app" hidden>
@@ -93,7 +94,8 @@ const label = g => g.status === "hadir" ? `Hadir · ${g.count} org` : g.status =
 async function load(){
   $("appErr").textContent = "";
   const r = await fetch("/api/rsvp?event=" + EVENT, {cache:"no-store"});
-  if (r.status === 401){ $("app").hidden = true; $("loginForm").hidden = false; return; }
+  if (r.status === 401){ const j = await r.json().catch(()=>({})); setMode(j.hasAccount === false ? "setup" : "login");
+    $("app").hidden = true; $("loginForm").hidden = false; return; }
   const j = await r.json().catch(()=>({}));
   if (!r.ok){ $("app").hidden = false; $("appErr").textContent = j.error || "Gagal memuat."; return; }
   guests = j.guests || []; $("loginForm").hidden = true; $("app").hidden = false; render();
@@ -126,13 +128,23 @@ $("csv").onclick = () => {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));
   a.download = "daftar-tamu-pizza.csv"; a.click();
 };
-$("logout").onclick = async () => { await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json"},body:'{"action":"logout"}'}); load(); };
+let mode = "login";
+function setMode(m){
+  mode = m; const s = m === "setup";
+  $("lTitle").textContent = s ? "Buat akun penyelenggara" : "Masuk penyelenggara";
+  $("lHint").innerHTML = s ? "Pertama kali? Buat username &amp; password sendiri untuk melihat daftar tamu. Simpan baik-baik ya."
+                           : "Masuk dengan username &amp; password yang kamu buat.";
+  $("p2").hidden = !s; $("p").autocomplete = s ? "new-password" : "current-password";
+  $("lBtn").textContent = s ? "Buat Akun & Masuk" : "Masuk";
+}
+const post = body => fetch("/api/rsvp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event:EVENT,...body})});
+$("logout").onclick = async () => { await post({action:"host-logout"}); load(); };
 $("loginForm").onsubmit = async e => {
   e.preventDefault(); $("err").textContent = "";
-  const r = await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json"},
-    body: JSON.stringify({action:"login", username:$("u").value, password:$("p").value})});
+  if (mode === "setup" && $("p").value !== $("p2").value){ $("err").textContent = "Password tidak sama."; return; }
+  const r = await post({action: mode === "setup" ? "host-setup" : "host-login", username:$("u").value, password:$("p").value});
   const j = await r.json().catch(()=>({}));
-  if (!r.ok){ $("err").textContent = j.error || "Gagal masuk."; return; }
+  if (!r.ok){ if (j.hasAccount === false) setMode("setup"); $("err").textContent = j.error || "Gagal masuk."; return; }
   load();
 };
 load(); setInterval(() => { if (!$("app").hidden) load(); }, 60000);
