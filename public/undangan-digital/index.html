@@ -141,6 +141,18 @@ section.sec.alt{background:#f8fafc;border-top:1px solid var(--line);border-botto
 .close p{margin:0;opacity:.9}
 .close .btn.wh{background:#fff;color:var(--blue)}
 
+.ultah{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.ut{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.ut:hover{transform:translateY(-3px);box-shadow:0 14px 28px -14px rgba(0,0,0,.25)}
+.ut .pv{aspect-ratio:3/4;display:grid;place-items:center;position:relative;overflow:hidden}
+.ut .pv b{font-size:64px;line-height:1}
+.ut .pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ut .pv i{position:absolute;font-style:normal;font-size:22px}
+.ut .nm{padding:10px 12px 12px}
+.ut h3{margin:0;font-size:15px;color:var(--ink)}
+.ut span{font-size:12.5px;font-weight:700;color:var(--blue)}
+@media (max-width:1000px){.ultah{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.ultah{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .fab{position:fixed;right:28px;bottom:28px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px -6px rgba(0,0,0,.35);z-index:40}
 .fab svg{width:30px;height:30px;color:#fff}
 footer{border-top:1px solid var(--line);padding:26px 0;font-size:13.5px;color:var(--sub);margin-top:64px}
@@ -214,7 +226,12 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
   <div class="themes" id="themes"></div>
 </div></section>
 
-<section class="sec alt"><div class="wrap">
+<section class="sec alt" id="tema-ultah"><div class="wrap">
+  <div class="sec-h"><span class="k">TEMA ULANG TAHUN ANAK</span><h2>Pilih tema, buka contohnya langsung.</h2><p>Setiap tema punya contoh undangan yang bisa kamu coba di HP: buka undangan, hitung mundur, peta, simpan ke kalender, dan konfirmasi hadir. Punya tema lain yang diinginkan si kecil? Tanyakan ke admin.</p></div>
+  <div class="ultah" id="ultah"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
   <div class="sec-h"><span class="k">YANG KAMU DAPAT</span><h2>Lebih dari sekadar gambar undangan.</h2></div>
   <div class="feats">
     <div class="feat"><div class="ic">🔗</div><h3>Link pribadi</h3><p>Satu alamat web untuk acaramu, bisa dibuka di HP mana pun tanpa aplikasi.</p></div>
@@ -279,7 +296,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
 (function(){
   var WA='6283893793285';
   var THEMES=[
-    {id:'ultah',name:'Ulang Tahun Anak',desc:'Ceria dan penuh warna, cocok untuk tema karakter favorit.',label:'Ulang Tahun ke-5',title:'Aiman',sub:'Ayo datang ke pesta ulang tahunku!',bg:'#fff4d6',ink:'#3b2a10',acc:'#ff6b35',btn:'#fff',card:'rgba(255,255,255,.75)',font:"Fredoka,system-ui,sans-serif",emo:['🎈','🎉','🎂','⭐']},
+    {id:'ultah',name:'Ulang Tahun Anak',desc:'10 tema siap pakai: dinosaurus, luar angkasa, putri, unicorn, dan lainnya.',label:'Ulang Tahun ke-5',title:'Aiman',sub:'Ayo datang ke pesta ulang tahunku!',bg:'#fff4d6',ink:'#3b2a10',acc:'#ff6b35',btn:'#fff',card:'rgba(255,255,255,.75)',font:"Fredoka,system-ui,sans-serif",emo:['🎈','🎉','🎂','⭐']},
     {id:'nikah',name:'Pernikahan',desc:'Elegan dan tenang, dengan nama kedua mempelai.',label:'The Wedding of',title:'Rani &amp; Dimas',sub:'Dengan memohon rahmat Allah SWT, kami mengundang Anda.',bg:'#f6efe6',ink:'#4a3b2c',acc:'#9a7b4f',btn:'#fff',card:'rgba(255,255,255,.7)',font:"'Playfair Display',Georgia,serif",emo:['🌿','🤍','🌸','🌿']},
     {id:'khitan',name:'Khitanan',desc:'Syukuran khitan dengan nuansa hijau yang segar.',label:'Tasyakuran Khitan',title:'M. Rafa',sub:'Mohon doa restu atas khitanan putra kami.',bg:'#e7f5ec',ink:'#123d27',acc:'#15803d',btn:'#fff',card:'rgba(255,255,255,.75)',font:"Fredoka,system-ui,sans-serif",emo:['🌙','⭐','🕌','✨']},
     {id:'aqiqah',name:'Aqiqah &amp; Tedak Siten',desc:'Lembut dan manis untuk menyambut si kecil.',label:'Syukuran Aqiqah',title:'Baby Alesha',sub:'Alhamdulillah, telah lahir putri kami.',bg:'#fdeef3',ink:'#4a2433',acc:'#e0608a',btn:'#fff',card:'rgba(255,255,255,.75)',font:"Fredoka,system-ui,sans-serif",emo:['🍼','🎀','☁️','💗']},
@@ -330,6 +347,18 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
     var name=t.name.replace(/&amp;/g,'&');
     a.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Halo Voltix Printing, saya mau pesan '+a.dataset.wa+'.\nTema: '+name+'\nJenis acara: \nTanggal acara: ');
   });
+
+  // galeri tema ulang tahun (data: /undangan-digital/tema-ultah.json, gambar: /assets/undangan-digital/ultah/<id>.webp)
+  fetch('/undangan-digital/tema-ultah.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    var list=(j.themes||[]).filter(function(t){return t&&/^[a-z0-9-]+$/.test(t.id)});
+    var e=function(v){return String(v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+    $('#ultah').innerHTML=list.map(function(t){
+      return '<a class="ut" href="/undangan-digital/ulang-tahun?tema='+t.id+'"><div class="pv" style="background:linear-gradient(180deg,'+e(t.bg)+','+e(t.bg2)+')">'+
+        '<i style="left:10px;top:8px">'+e(t.emo[1])+'</i><i style="right:10px;bottom:8px">'+e(t.emo[2])+'</i><b>'+e(t.emo[0])+'</b>'+
+        '<img src="/assets/undangan-digital/ultah/'+t.id+'.webp" alt="Tema '+e(t.name)+'" loading="lazy" onerror="this.remove()"></div>'+
+        '<div class="nm"><h3>'+e(t.name)+'</h3><span>Coba contoh ↗</span></div></a>';
+    }).join('');
+  }).catch(function(){});
 
   document.getElementById('yr').textContent=new Date().getFullYear();
   var k=new URLSearchParams(location.search).get('tema');
