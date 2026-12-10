@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://voltixprintingtng.vercel.app/undangan-digital/ulang-tahun">
 <link rel="icon" type="image/png" href="/assets/voltix-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Fredoka:wght@500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap">
 <style>
 :root{--bg:#e9f6dc;--bg2:#bfe3a1;--ink:#1f3a12;--acc:#3f8f1f;--btn:#fff;--card:rgba(255,255,255,.75);--f:Fredoka,system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
@@ -78,6 +78,45 @@ input,select{width:100%;border:2px solid rgba(0,0,0,.1);border-radius:14px;paddi
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@font-face{font-family:'Lilita One';src:url(/assets/fonts/lilita-one.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Fredoka;src:url(/assets/fonts/fredoka-600.woff2) format('woff2');font-weight:500 600;font-display:swap}
+@font-face{font-family:Fredoka;src:url(/assets/fonts/fredoka-700.woff2) format('woff2');font-weight:700;font-display:swap}
+/* ===== poster 9:16 (gambar dari ChatGPT + tulisan otomatis) ===== */
+body{background:#111}
+.bgblur{position:fixed;inset:-40px;background:var(--bg2) center/cover no-repeat;filter:blur(26px) brightness(.6) saturate(1.2);z-index:0}
+.stage{max-width:min(460px,calc(100dvh * 9 / 16));z-index:1;box-shadow:0 20px 80px rgba(0,0,0,.55)}
+.poster{position:relative;width:100%;aspect-ratio:9/16;container-type:inline-size;overflow:hidden;background:linear-gradient(180deg,var(--bg),var(--bg2));z-index:1}
+.poster .pbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 60%,rgba(0,0,0,.18) 100%)}
+.pt{position:absolute;left:0;right:0;top:3.5cqw;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 6cqw}
+.ribbon{background:var(--acc);color:var(--btn);font-family:'Lilita One',var(--f);font-size:4.8cqw;letter-spacing:.03em;padding:1.4cqw 6cqw;border-radius:2cqw;box-shadow:0 1.2cqw 0 rgba(0,0,0,.18);border:.8cqw solid #fff;position:relative;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pname{font-family:'Lilita One',var(--f);font-size:var(--nsz,15cqw);line-height:.98;color:#fff;margin:2.4cqw 0 0;
+  -webkit-text-stroke:2.4cqw var(--acc);paint-order:stroke fill;filter:drop-shadow(0 1.2cqw 0 rgba(0,0,0,.25));word-break:break-word;max-width:100%}
+.pname span{display:block}
+.page-row{display:flex;align-items:center;gap:2cqw;margin-top:1cqw}
+.page-row small{font-family:'Lilita One',var(--f);font-size:6cqw;color:#fff;-webkit-text-stroke:1.4cqw var(--acc);paint-order:stroke fill}
+.page-row b{font-family:'Lilita One',var(--f);font-size:18cqw;line-height:.9;color:#ffd21f;-webkit-text-stroke:2.6cqw #1f3fbf;paint-order:stroke fill;filter:drop-shadow(0 1.2cqw 0 rgba(0,0,0,.25))}
+.tagline{margin-top:1.6cqw;background:#fff7df;color:var(--acc);font-family:'Lilita One',var(--f);font-size:5.4cqw;line-height:1.1;padding:2cqw 5cqw;border-radius:3cqw;border:.8cqw solid var(--acc);max-width:86%;box-shadow:0 1cqw 0 rgba(0,0,0,.15)}
+.pphoto{position:absolute;right:5cqw;top:62cqw;width:23cqw;aspect-ratio:1;border-radius:50%;border:1.4cqw solid #fff;box-shadow:0 0 0 1cqw var(--acc),0 2cqw 4cqw rgba(0,0,0,.3);background:#fff center/cover;transform:rotate(6deg)}
+.pills{position:absolute;left:9cqw;right:9cqw;bottom:5cqw;display:flex;flex-direction:column;gap:2cqw}
+.pill{display:flex;align-items:center;gap:3cqw;background:rgba(255,255,255,.96);border:1cqw solid var(--acc);border-radius:99px;padding:1.4cqw 4cqw 1.4cqw 1.8cqw;box-shadow:0 1.4cqw 0 rgba(0,0,0,.18);color:#1f1f1f}
+.pill i{flex:0 0 auto;width:8.4cqw;height:8.4cqw;border-radius:50%;background:var(--acc);display:grid;place-items:center;font-style:normal;font-size:4.6cqw}
+.pill span{font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:4.3cqw;line-height:1.15;text-align:left}
+.pill span small{display:block;font-weight:600;font-size:3.2cqw;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scroll-hint{position:absolute;left:50%;bottom:1.2cqw;transform:translateX(-50%);color:#fff;font-size:4cqw;animation:bob 1.6s ease-in-out infinite;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+@keyframes bob{50%{transform:translate(-50%,1.2cqw)}}
+.cover-in{background:var(--cover,linear-gradient(180deg,var(--bg),var(--bg2)))}
+.cover-in::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.cover-in>*{position:relative}
+.cover-in small,.cover-in h1{color:#fff}
+.cover-in h1{font-family:'Lilita One',var(--f);-webkit-text-stroke:1.6px var(--acc);paint-order:stroke fill}
+.cover-in .to{background:rgba(255,255,255,.92);color:#222}
+.cover{background:transparent}
+#deco2{display:none}
+.music{top:58px;bottom:auto!important;right:max(12px,calc(50% - min(230px,28.125dvh) + 12px))!important;box-shadow:0 0 0 3px #fff,0 8px 20px -8px rgba(0,0,0,.5)}
+.stage{border-radius:0}
+@media (min-width:600px){.stage{margin:12px auto;border-radius:28px;min-height:calc(100dvh - 24px)}.poster{border-radius:28px 28px 0 0}}
+.cover-in{max-width:min(460px,calc(100dvh * 9 / 16))}
 .pesan{white-space:pre-line}
 .dari{margin-top:10px;font-size:14px;opacity:.8}
 .wm{position:fixed;inset:0;z-index:24;pointer-events:none;display:flex;justify-content:center;overflow:hidden}
@@ -91,19 +130,34 @@ input,select{width:100%;border:2px solid rgba(0,0,0,.1);border-radius:14px;paddi
 </style>
 </head>
 <body>
+<div class="bgblur" id="bgblur"></div>
 <div class="stage" id="stage">
   <div class="notice" id="notice" hidden>Undangan ini <b>belum aktif</b>. Tanda "CONTOH" hilang setelah pembayaran dikonfirmasi Voltix Printing.</div>
   <div class="demo" id="demo"><a class="home" href="/undangan-digital">← Voltix</a><select id="pick" aria-label="Pilih tema"></select><a class="order" id="order" href="/undangan-digital/buat">Buat undanganku</a></div>
   <div class="deco" id="deco" aria-hidden="true"></div>
 
-  <section class="sec hero reveal">
-    <div class="art" id="art"></div>
-    <small id="judul">Ulang Tahun</small>
-    <h2 id="nm">Aiman</h2>
-    <div class="age" id="age">yang ke-5 🎂</div>
-    <p class="pesan" id="pesan"></p>
-    <p class="dari" id="dari"></p>
+  <section class="poster" id="poster" aria-label="Poster undangan">
+    <img class="pbg" id="pbg" alt="">
+    <div class="shade"></div>
+    <div class="pt">
+      <div class="ribbon" id="pribbon">Undangan Ulang Tahun</div>
+      <h2 class="pname" id="pname"></h2>
+      <div class="page-row" id="page"><small>yang ke-</small><b id="pnum">5</b></div>
+      <div class="tagline" id="ptag"></div>
+    </div>
+    <div class="pphoto" id="pphoto" hidden></div>
+    <div class="pills">
+      <div class="pill"><i>📅</i><span id="pdate"></span></div>
+      <div class="pill"><i>⏰</i><span id="ptime"></span></div>
+      <div class="pill"><i>📍</i><span id="pplace"></span></div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">▼</div>
   </section>
+
+  <section class="sec reveal" id="msgSec"><div class="card">
+    <p class="pesan" id="pesan" style="font-size:17px;line-height:1.55"></p>
+    <p class="dari" id="dari"></p>
+  </div></section>
 
   <section class="sec reveal"><div class="card">
     <h3>Hitung Mundur</h3>
@@ -166,11 +220,6 @@ input,select{width:100%;border:2px solid rgba(0,0,0,.1);border-radius:14px;paddi
 
   var pos=[['6%','14%'],['82%','22%'],['10%','58%'],['84%','66%'],['46%','88%']];
   function deco(el,t){el.innerHTML=t.emo.concat(t.emo[0]).slice(0,5).map(function(e,i){return '<i style="left:'+pos[i][0]+';top:'+pos[i][1]+';animation-delay:'+(i*.8)+'s">'+e+'</i>'}).join('')}
-  var lastArt='';
-  function setArt(src,fallback){
-    if(src===lastArt)return;lastArt=src;var art=$('#art');art.innerHTML='<div class="big">'+fallback+'</div>';
-    var img=new Image();img.alt='';img.decoding='async';img.onload=function(){if(lastArt===src){art.innerHTML='';art.appendChild(img)}};img.src=src;
-  }
   var safeUrl=function(u){return /^https:\/\//i.test(u||'')?u:''};
 
   function render(){
@@ -181,17 +230,31 @@ input,select{width:100%;border:2px solid rgba(0,0,0,.1);border-radius:14px;paddi
     deco($('#deco'),t);deco($('#deco2'),t);
     var premium=D.paket&&D.paket!=='basic';
     var foto=premium&&D.foto?D.foto:'';
-    setArt(foto||('/assets/undangan-digital/ultah/'+encodeURIComponent(t.id)+'.webp'),t.emo[0]);
-    $('#judul').textContent=D.judul||'Ulang Tahun';$('#cjudul').textContent='Undangan '+(D.judul||'Ulang Tahun');
-    $('#nm').textContent=$('#cnm').textContent=D.nama||'Nama Anak';
-    $('#age').hidden=!D.usia;$('#age').textContent='yang ke-'+D.usia+' 🎂';
+    var bgUrl='/assets/undangan-digital/poster/'+encodeURIComponent(t.id)+'.webp';
+    if($('#pbg').getAttribute('src')!==bgUrl){$('#pbg').src=bgUrl;$('#pbg').onerror=function(){this.removeAttribute('src')}}
+    var cssUrl='url("'+bgUrl+'")';$('#bgblur').style.backgroundImage=cssUrl;
+    document.querySelector('.cover-in').style.setProperty('--cover',cssUrl+' center/cover');
+    $('#pphoto').hidden=!foto;if(foto)$('#pphoto').style.backgroundImage='url("'+String(foto).replace(/["\\]/g,'')+'")';
+    $('#pribbon').textContent='Undangan '+(D.judul||'Ulang Tahun');
+    var nm=(D.nama||'Nama Anak').trim(),words=nm.split(/\s+/),longest=Math.max.apply(null,words.map(function(w){return w.length}));
+    $('#pname').innerHTML='';words.slice(0,3).forEach(function(w){var sp=document.createElement('span');sp.textContent=w;$('#pname').appendChild(sp)});
+    var sz=Math.min(17,92/Math.max(longest,4)*1.55);if(words.length>2)sz=Math.min(sz,12);$('#pname').style.setProperty('--nsz',sz.toFixed(1)+'cqw');
+    $('#page').hidden=!D.usia;$('#pnum').textContent=D.usia||'';
+    var tag=String(D.pesan||'').split('\n')[0].trim();$('#ptag').hidden=true;$('#ptag').textContent=tag;
+    var tg0=target();$('#pdate').textContent=tg0?hari[tg0.getDay()]+', '+tg0.getDate()+' '+bulan[tg0.getMonth()]+' '+tg0.getFullYear():'Tanggal acara';
+    $('#ptime').textContent=(D.jamMulai?D.jamMulai.replace(':','.'):'--.--')+(D.jamSelesai?' – '+D.jamSelesai.replace(':','.'):'')+' WIB';
+    $('#pplace').innerHTML='';$('#pplace').appendChild(document.createTextNode(D.tempat||'Tempat acara'));
+    if(D.alamat){var sm=document.createElement('small');sm.textContent=String(D.alamat).split('\n')[0].slice(0,48);$('#pplace').appendChild(sm)}
+    $('#msgSec').hidden=!(D.pesan||D.dari);
+    $('#cjudul').textContent='Undangan '+(D.judul||'Ulang Tahun');
+    $('#cnm').textContent=D.nama||'Nama Anak';
     $('#pesan').textContent=D.pesan||'';$('#dari').textContent=D.dari?'Dari: '+D.dari:'';
     var tg=target();$('#tgl').textContent=tg?hari[tg.getDay()]+', '+tg.getDate()+' '+bulan[tg.getMonth()]+' '+tg.getFullYear():'Tanggal belum diisi';
     $('#jam').textContent=(D.jamMulai?D.jamMulai.replace(':','.'):'--.--')+(D.jamSelesai?' – '+D.jamSelesai.replace(':','.'):'')+' WIB';
     $('#tempat').textContent=D.tempat||'Tempat acara';$('#alamat').textContent=D.alamat||'';
     var mp=safeUrl(D.maps)||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((D.tempat||'')+' '+(D.alamat||'')));
     $('#maps').href=mp;
-    $('#cal').hidden=!premium;$('#music').hidden=!(premium&&D.musik!==false);
+    $('#cal').hidden=!premium;$('#music').hidden=MODE==='preview'||!(premium&&D.musik!==false);
     $('#rsvpSec').hidden=!D.waRsvp;
     if(MODE!=='demo')$('#rsvpNote').textContent='Jawabanmu dikirim lewat WhatsApp ke keluarga '+(D.nama||'')+'.';
     tick();

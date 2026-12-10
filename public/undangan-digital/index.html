@@ -355,7 +355,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
     $('#ultah').innerHTML=list.map(function(t){
       return '<a class="ut" href="/undangan-digital/ulang-tahun?tema='+t.id+'"><div class="pv" style="background:linear-gradient(180deg,'+e(t.bg)+','+e(t.bg2)+')">'+
         '<i style="left:10px;top:8px">'+e(t.emo[1])+'</i><i style="right:10px;bottom:8px">'+e(t.emo[2])+'</i><b>'+e(t.emo[0])+'</b>'+
-        '<img src="/assets/undangan-digital/ultah/'+t.id+'.webp" alt="Tema '+e(t.name)+'" loading="lazy" onerror="this.remove()"></div>'+
+        '<img src="/assets/undangan-digital/poster/'+t.id+'.webp" alt="Tema '+e(t.name)+'" loading="lazy" onerror="this.remove()"></div>'+
         '<div class="nm"><h3>'+e(t.name)+'</h3><span>Lihat contoh ↗</span></div></a>';
     }).join('');
   }).catch(function(){});

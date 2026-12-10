@@ -44,3 +44,13 @@ Tambah satu baris di `public/undangan-digital/tema-ultah.json`, contoh:
 - `emo`: 4 emoji hiasan; yang pertama jadi gambar cadangan sebelum ada file gambar.
 
 Gunakan karakter dan desain orisinal. Karakter film, game, atau merek (misalnya dari game online atau film animasi) dilindungi hak cipta dan merek dagang, jadi jangan dipajang sebagai contoh tema di website.
+
+## Poster undangan (gambar utama 9:16)
+
+Undangan pelanggan memakai poster `public/assets/undangan-digital/poster/<id>.webp` (720 × 1280).
+Tulisan (judul, nama, usia, tanggal, jam, tempat) dipasang otomatis oleh website, jadi gambarnya harus **tanpa tulisan**.
+Prompt yang dipakai di ChatGPT:
+
+> Buat gambar BACKGROUND poster undangan ulang tahun anak, format potret vertikal, gaya ilustrasi 3D kartun chibi cerah dan meriah. Sama sekali tanpa tulisan, huruf, angka, logo, merek, atau papan nama. Sepertiga atas langit/latar cerah yang relatif kosong; bagian tengah karakter orisinal dan dekorasi tema; sepertiga bawah meja/lantai/tanah yang tenang. Elemen penting jangan di pinggir kiri-kanan. Tema: …
+
+Gambar ChatGPT (potret 3:4) dipotong tengah menjadi 9:16.
