@@ -53,8 +53,8 @@
   <form class="card login" id="loginForm" hidden>
     <h2 id="lTitle">Masuk penyelenggara</h2>
     <small id="lHint">Masuk dengan username &amp; password yang kamu buat.</small>
-    <input id="u" placeholder="Username" autocomplete="username" required>
-    <input id="p" type="password" placeholder="Password" autocomplete="current-password" required>
+    <input id="u" placeholder="Username (huruf/angka)" autocapitalize="off" autocomplete="username" required>
+    <input id="p" type="password" placeholder="Password (huruf/angka, min. 4)" autocomplete="current-password" required>
     <input id="p2" type="password" placeholder="Ulangi password" autocomplete="new-password" hidden>
     <div class="err" id="err"></div>
     <button class="btn" type="submit" id="lBtn">Masuk</button>
@@ -132,7 +132,7 @@ let mode = "login";
 function setMode(m){
   mode = m; const s = m === "setup";
   $("lTitle").textContent = s ? "Buat akun penyelenggara" : "Masuk penyelenggara";
-  $("lHint").innerHTML = s ? "Pertama kali? Buat username &amp; password sendiri untuk melihat daftar tamu. Simpan baik-baik ya."
+  $("lHint").innerHTML = s ? "Pertama kali? Buat username &amp; password sendiri (cukup huruf dan angka) untuk melihat daftar tamu. Simpan baik-baik ya."
                            : "Masuk dengan username &amp; password yang kamu buat.";
   $("p2").hidden = !s; $("p").autocomplete = s ? "new-password" : "current-password";
   $("lBtn").textContent = s ? "Buat Akun & Masuk" : "Masuk";

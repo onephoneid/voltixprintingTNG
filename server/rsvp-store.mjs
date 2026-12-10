@@ -77,8 +77,8 @@ export async function hostCred(event) { return readBlob(hostFile(event)); }
 export async function createHost(event, username, password) {
   if (await hostCred(event)) throw new Error('Akun penyelenggara sudah dibuat. Silakan masuk.');
   username = String(username || '').trim();
-  if (!/^[\w.\-]{3,30}$/.test(username)) throw new Error('Username 3–30 karakter (huruf, angka, titik, strip, garis bawah).');
-  if (String(password || '').length < 6) throw new Error('Password minimal 6 karakter.');
+  if (!/^[A-Za-z0-9]{3,30}$/.test(username)) throw new Error('Username cukup huruf dan/atau angka, minimal 3 karakter (tanpa spasi).');
+  if (!/^[A-Za-z0-9]{4,30}$/.test(String(password || ''))) throw new Error('Password cukup huruf dan/atau angka, minimal 4 karakter.');
   const salt = randomBytes(16).toString('base64');
   const rec = {u: username, salt, hash: hashPw(password, salt), at: new Date().toISOString()};
   await writeBlob(hostFile(event), rec);
