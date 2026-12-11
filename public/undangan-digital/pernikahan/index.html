@@ -124,6 +124,32 @@ textarea{min-height:80px;resize:vertical}
 .bnav a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--acc)}
 .bnav a svg{width:21px;height:21px}
 .bnav a.on{background:var(--acc);color:#fff}
+/* ===== motion ===== */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:23}
+.poster .pbg{animation:kb 18s ease-in-out infinite alternate;transform-origin:50% 50%}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
+.poster .pc>*{opacity:0;transform:translateY(14px)}
+.poster.play .pc>*{animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.poster.play .pc>*:nth-child(2){animation-delay:.15s}.poster.play .pc>*:nth-child(3){animation-delay:.45s}.poster.play .pc>*:nth-child(4){animation-delay:.75s}
+.poster.play .pc>*:nth-child(5){animation-delay:1.05s}.poster.play .pc>*:nth-child(6){animation-delay:1.35s}.poster.play .pc>*:nth-child(7){animation-delay:1.55s}
+@keyframes up{to{opacity:1;transform:none}}
+.amp{animation:beat 2.4s ease-in-out 2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.18)}24%{transform:scale(1)}36%{transform:scale(1.1)}}
+.couple{position:relative;width:min(230px,58%);margin:0 auto;aspect-ratio:1/1.1}
+.couple img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:sway 3.2s ease-in-out infinite;transform-origin:50% 95%;filter:drop-shadow(0 12px 14px rgba(0,0,0,.18))}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(-6px)}}
+.couple .ht{position:absolute;left:50%;bottom:55%;font-size:18px;color:#ff6b8b;opacity:0;animation:rise 3.6s ease-out infinite;pointer-events:none}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,0) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-120px) scale(1.1) rotate(var(--rt,0deg))}}
+.couple::after{content:"";position:absolute;left:18%;right:18%;bottom:2%;height:8%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.18),transparent 70%);animation:shadow 3.2s ease-in-out infinite}
+@keyframes shadow{50%{transform:scaleX(.88);opacity:.7}}
+.cover .couple{width:min(210px,52%);margin-bottom:6px}
+.burst{position:fixed;z-index:40;pointer-events:none;font-size:20px;animation:burst 1.4s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.6);opacity:0}}
+.cover.gone .cover-in{transform:scale(1.08)}
+.cover-in{transition:transform .9s}
+.open{animation:pulse2 2s ease-in-out infinite}
+@keyframes pulse2{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}50%{box-shadow:0 0 0 12px transparent}}
+@media (prefers-reduced-motion:reduce){.poster .pc>*{opacity:1;transform:none}#fx{display:none}}
 .err{min-height:100dvh;display:grid;place-items:center;text-align:center;padding:30px;font-family:Inter,system-ui,sans-serif;color:#fff}
 .err a{display:inline-block;margin-top:14px;background:#1668e8;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
@@ -131,6 +157,7 @@ textarea{min-height:80px;resize:vertical}
 </head>
 <body>
 <div class="bgblur" id="bgblur"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
 <div class="stage" id="stage">
   <div class="notice" id="notice" hidden>Undangan ini <b>belum aktif</b>. Tanda "CONTOH" hilang setelah pembayaran dikonfirmasi Voltix Printing.</div>
   <div class="demo" id="demo"><a class="home" href="/undangan-digital#pernikahan">← Voltix</a><select id="pick" aria-label="Pilih tema"></select><a class="order" id="order" href="/undangan-digital/buat-nikah">Buat undanganku</a></div>
@@ -157,7 +184,7 @@ textarea{min-height:80px;resize:vertical}
     <div><div class="mp-foto" id="f2" hidden></div><div class="mp-name" id="m2"></div><div class="mp-full" id="m2f"></div><div class="mp-ortu" id="m2o"></div><a class="ig" id="ig2" target="_blank" rel="noopener noreferrer" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span></span></a></div>
   </div></section>
 
-  <section class="sec reveal" id="home2"><h3>Menuju Hari Bahagia</h3>
+  <section class="sec reveal" id="home2"><div class="couple" data-couple hidden style="width:min(170px,44%);margin-bottom:6px"><img alt="" decoding="async"></div><h3>Menuju Hari Bahagia</h3>
     <div class="cd"><div><b data-cd="d">00</b><span>Hari</span></div><div><b data-cd="h">00</b><span>Jam</span></div><div><b data-cd="m">00</b><span>Menit</span></div><div><b data-cd="s">00</b><span>Detik</span></div></div>
     <div class="btns"><button class="b o" type="button" id="cal">📅 Simpan di Kalender</button></div>
   </section>
@@ -188,7 +215,7 @@ textarea{min-height:80px;resize:vertical}
     <div class="wishes" id="wlist"></div>
   </div></section>
 
-  <section class="sec reveal closing"><div class="orn"></div>
+  <section class="sec reveal closing"><div class="couple" data-couple hidden style="margin-bottom:10px"><img alt="" decoding="async"></div><div class="orn"></div>
     <p style="font-size:18px;line-height:1.6">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
     <p style="margin-top:18px;font-size:16px;letter-spacing:.1em">Kami yang berbahagia</p>
     <div class="mp-name" id="closeNames" style="margin-top:6px"></div>
@@ -204,6 +231,7 @@ textarea{min-height:80px;resize:vertical}
 <div class="fab" id="fab"><a class="x" href="/undangan-digital#pernikahan">Tema lain</a><a class="y" id="order2" href="/undangan-digital/buat-nikah">Buat undanganku</a></div>
 
 <div class="cover" id="cover"><div class="cover-in">
+  <div class="couple" data-couple hidden><img alt="" decoding="async"></div>
   <div class="k">The Wedding of</div>
   <div class="cn" id="cn"></div>
   <div class="to">Kepada Yth.<b id="to">Bapak/Ibu/Saudara/i</b></div>
@@ -213,7 +241,7 @@ textarea{min-height:80px;resize:vertical}
 <script>
 'use strict';
 (function(){
-  var VOLTIX_WA='6283893793285',themes=[],D=null,status='demo',GB=false,realId='',wishes=[];
+  var VOLTIX_WA='6283893793285',themes=[],D=null,status='demo',GB=false,realId='',wishes=[],FXC=['#c06c84','#fff','#f6b8c8'];
   var $=function(s){return document.querySelector(s)};
   var params=new URLSearchParams(location.search);
   var pm=location.pathname.match(/^\/w\/([a-z0-9-]{3,40})\/?$/i);
@@ -225,7 +253,7 @@ textarea{min-height:80px;resize:vertical}
   function demoData(){var t=new Date();t.setDate(t.getDate()+30);var s=t.toISOString().slice(0,10);
     return {jenis:'nikah',paket:'premium',tema:params.get('tema')||'rustic-boho',pria:'Dimas',priaLengkap:'Dimas Pratama, S.T.',ortuPria:'Putra dari Bapak Hendra & Ibu Sari',wanita:'Rani',wanitaLengkap:'Rani Lestari, S.Pd.',ortuWanita:'Putri dari Bapak Budi & Ibu Wati',
       quote:'Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.',quoteSumber:'QS. Ar-Rum: 21',
-      arab:true,igWanita:'',igPria:'',fotoWanita:'',fotoPria:'',bank1:'BCA',rek1:'1234567890',an1:'Rani Lestari',bank2:'',rek2:'',an2:'',alamatKado:'Jl. Melati No. 5, Ciledug, Tangerang 15151',musikUrl:'',mapsAkad:'',mapsResepsi:'',
+      karakter:'modern',arab:true,igWanita:'',igPria:'',fotoWanita:'',fotoPria:'',bank1:'BCA',rek1:'1234567890',an1:'Rani Lestari',bank2:'',rek2:'',an2:'',alamatKado:'Jl. Melati No. 5, Ciledug, Tangerang 15151',musikUrl:'',mapsAkad:'',mapsResepsi:'',
       akadTanggal:s,akadMulai:'08:00',akadSelesai:'10:00',akadTempat:'Masjid Al-Ikhlas',akadAlamat:'Jl. Melati No. 5, Ciledug, Tangerang',
       resepsiTanggal:s,resepsiMulai:'11:00',resepsiSelesai:'14:00',resepsiTempat:'Gedung Serbaguna Ciledug',resepsiAlamat:'Jl. HOS Cokroaminoto, Ciledug, Tangerang',maps:'',waRsvp:VOLTIX_WA,foto:'',musik:true}}
 
@@ -286,6 +314,9 @@ textarea{min-height:80px;resize:vertical}
     $('#rsvpNote').textContent=GB?'Ucapanmu akan tampil di bawah ini.':'Jawaban dan ucapanmu dikirim lewat WhatsApp ke keluarga mempelai.';
     $('#wishes').hidden=!GB&&!D.waRsvp;
     if(D.musikUrl&&$('#song').getAttribute('src')!==D.musikUrl)$('#song').src=D.musikUrl;
+    var kar=D.karakter==='hijab'||D.karakter==='modern'?D.karakter:(D.karakter===undefined?'modern':'');
+    document.querySelectorAll('[data-couple]').forEach(function(c){c.hidden=!kar;if(kar){var im=c.querySelector('img'),u='/assets/undangan-digital/motion/couple-'+kar+'.webp';if(im.getAttribute('src')!==u)im.src=u}});
+    FXC=[t.acc,t.dark?'#f4e7c5':'#ffffff','#f6b8c8'];
     $('#closeNames').textContent=p1+' & '+p2;$('#closeNames').style.fontFamily=t.name_font==='serif'?"'Playfair Display',Georgia,serif":'';
     tick();
     if(MODE==='demo'){$('#pick').value=t.id;var u=new URL(location.href);u.searchParams.set('tema',t.id);history.replaceState(null,'',u);
@@ -295,7 +326,7 @@ textarea{min-height:80px;resize:vertical}
 
   function setMode(){
     var inv=MODE!=='demo';$('#demo').hidden=inv;$('#fab').hidden=true;
-    if(MODE==='preview'){$('#cover').classList.add('gone');document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')})}
+    if(MODE==='preview'){$('.poster').classList.add('play');$('#cover').classList.add('gone');document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')})}
     var unpaid=MODE==='invite'&&status!=='lunas';
     $('#wm').hidden=!(unpaid||(MODE==='preview'&&!SHOW));$('#notice').hidden=!unpaid;
     if(MODE==='invite'&&status==='lunas')$('#foot').innerHTML='Undangan digital oleh <a href="/undangan-digital">Voltix Printing</a>';
@@ -322,7 +353,7 @@ textarea{min-height:80px;resize:vertical}
   $('#pick').addEventListener('change',function(e){D.tema=e.target.value;render()});
 
   var obs='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})},{threshold:.12}):null;
-  $('#open').addEventListener('click',function(){$('#cover').classList.add('gone');$('#bnav').hidden=false;if(D&&D.paket!=='basic'&&D.musik!==false)startMusic();
+  $('#open').addEventListener('click',function(ev){burst(ev.clientX,ev.clientY);setTimeout(function(){$('.poster').classList.add('play')},350);$('#cover').classList.add('gone');$('#bnav').hidden=false;if(D&&D.paket!=='basic'&&D.musik!==false)startMusic();
     document.querySelectorAll('.reveal').forEach(function(el){obs?obs.observe(el):el.classList.add('in')})});
 
   // musik lembut (progresi akor klasik, Web Audio)
@@ -369,6 +400,27 @@ textarea{min-height:80px;resize:vertical}
   document.addEventListener('click',function(e){var b=e.target.closest('.cp,#cpKado');if(!b)return;var v=b.id==='cpKado'?D.alamatKado:b.dataset.copy;
     (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).catch(function(){var t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()});
     var o=b.textContent;b.textContent='Tersalin ✓';setTimeout(function(){b.textContent=o},1500)});
+  // ===== motion: hati melayang, ledakan hati, kelopak jatuh =====
+  setInterval(function(){if(document.hidden)return;document.querySelectorAll('[data-couple]:not([hidden])').forEach(function(c){
+    var h=document.createElement('span');h.className='ht';h.textContent=Math.random()<.75?'❤':'✨';
+    h.style.setProperty('--dx',(Math.random()*80-40)+'px');h.style.setProperty('--rt',(Math.random()*40-20)+'deg');h.style.fontSize=(12+Math.random()*12)+'px';
+    c.appendChild(h);setTimeout(function(){h.remove()},3700)})},900);
+  function burst(x,y){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(var i=0;i<26;i++){var h=document.createElement('span');h.className='burst';h.textContent=['❤','💕','✨','🌸'][i%4];
+    var a=Math.random()*Math.PI*2,d=90+Math.random()*170;h.style.left=x+'px';h.style.top=y+'px';h.style.setProperty('--x',Math.cos(a)*d+'px');h.style.setProperty('--y',Math.sin(a)*d-60+'px');h.style.setProperty('--r',(Math.random()*360)+'deg');
+    h.style.fontSize=(14+Math.random()*14)+'px';document.body.appendChild(h);setTimeout(function(){h.remove()},1500)}}
+  (function(){var cv=$('#fx'),cx=cv.getContext('2d'),W=0,H=0,ps=[],dpr=Math.min(2,window.devicePixelRatio||1);
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}size();addEventListener('resize',size);
+    function make(top){var sw=Math.min(W,460),x0=(W-sw)/2;return {x:x0+Math.random()*sw,y:top?-20:Math.random()*H,r:5+Math.random()*6,vy:.35+Math.random()*.6,vx:-.2+Math.random()*.4,a:Math.random()*6.28,va:-.02+Math.random()*.04,w:Math.random()*6.28,c:FXC[Math.floor(Math.random()*FXC.length)],sp:Math.random()<.22}}
+    for(var i=0;i<22;i++)ps.push(make(false));
+    function petal(p){cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=.75;
+      if(p.sp){cx.fillStyle='#fff8dc';cx.beginPath();for(var k=0;k<4;k++){cx.rotate(Math.PI/2);cx.moveTo(0,0);cx.quadraticCurveTo(1.2,-1.2,0,-p.r*.9);cx.quadraticCurveTo(-1.2,-1.2,0,0)}cx.fill()}
+      else{cx.fillStyle=p.c;cx.beginPath();cx.moveTo(0,-p.r);cx.bezierCurveTo(p.r*.9,-p.r*.6,p.r*.7,p.r*.7,0,p.r);cx.bezierCurveTo(-p.r*.7,p.r*.7,-p.r*.9,-p.r*.6,0,-p.r);cx.fill();
+        cx.globalAlpha=.25;cx.fillStyle='#fff';cx.beginPath();cx.ellipse(-p.r*.15,-p.r*.2,p.r*.18,p.r*.45,0,0,6.28);cx.fill()}
+      cx.restore()}
+    function step(){if(!document.hidden){cx.clearRect(0,0,W,H);ps.forEach(function(p,i){p.w+=.02;p.x+=p.vx+Math.sin(p.w)*.5;p.y+=p.vy;p.a+=p.va;if(p.y>H+20)ps[i]=make(true);petal(p)})}requestAnimationFrame(step)}
+    requestAnimationFrame(step)})();
+
   // menu bawah
   $('#bnav').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();var el=document.getElementById(a.dataset.s);if(el)el.scrollIntoView({behavior:'smooth'})});
   var secs=['top','couple','event','gift','wishes'];

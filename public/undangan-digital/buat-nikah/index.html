@@ -145,6 +145,7 @@ label.f small{font-weight:400;color:var(--sub)}
       </div>
       <label class="f">Kutipan / ayat <small>(opsional)</small><textarea name="quote" maxlength="400">Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.</textarea></label>
       <label class="f">Sumber kutipan <small>(opsional)</small><input name="quoteSumber" maxlength="60" value="QS. Ar-Rum: 21"></label>
+      <label class="f">Karakter animasi pengantin<select name="karakter"><option value="modern">Pengantin modern (gaun &amp; jas)</option><option value="hijab">Pengantin berhijab</option><option value="none">Tanpa karakter</option></select></label>
       <label class="chk"><input type="checkbox" name="arab" checked> Tampilkan salam Islami &amp; ayat dalam huruf Arab (untuk QS. Ar-Rum: 21)</label>
     </div>
   </section>
@@ -246,7 +247,7 @@ label.f small{font-weight:400;color:var(--sub)}
   function data(){
     var o={jenis:'nikah',tema:tema,paket:f.paket.value};
     ['pria','priaLengkap','ortuPria','wanita','wanitaLengkap','ortuWanita','quote','quoteSumber','akadTanggal','akadMulai','akadSelesai','akadTempat','akadAlamat','resepsiTanggal','resepsiMulai','resepsiSelesai','resepsiTempat','resepsiAlamat','mapsAkad','mapsResepsi','waRsvp','pemesan','waPemesan','igWanita','igPria','bank1','rek1','an1','bank2','rek2','an2','alamatKado'].forEach(function(k){o[k]=f[k].value});
-    o.arab=f.arab.checked;o.foto=state.photo||state.foto;o.fotoWanita=state.phWanita||state.fotoWanita;o.fotoPria=state.phPria||state.fotoPria;
+    o.arab=f.arab.checked;o.karakter=f.karakter.value;o.foto=state.photo||state.foto;o.fotoWanita=state.phWanita||state.fotoWanita;o.fotoPria=state.phPria||state.fotoPria;
     o.musik=true;o.musikUrl=f.musikMode.value==='upload'?state.musikUrl:'';return o;
   }
   function normWa(v){var d=String(v||'').replace(/\D/g,'');if(d.indexOf('0')===0)d='62'+d.slice(1);else if(d.indexOf('8')===0)d='62'+d;return /^62\d{8,13}$/.test(d)?d:''}
@@ -373,7 +374,7 @@ label.f small{font-weight:400;color:var(--sub)}
         if(!a[0]){msg(a[1].error||'Link edit tidak valid.',true);state.id=state.key='';return}
         var d=a[1].data;if(d.jenis!=='nikah'){location.replace('/undangan-digital/buat?id='+encodeURIComponent(state.id)+'&key='+encodeURIComponent(state.key));return}tema=d.tema;state.foto=d.foto||'';state.status=a[1].status;state.slug=a[1].slug||'';
         Object.keys(d).forEach(function(k){if(f[k]&&f[k].type!=='checkbox'&&!f[k].length&&k!=='paket')f[k].value=d[k]||''});
-        f.arab.checked=d.arab!==false;state.fotoWanita=d.fotoWanita||'';state.fotoPria=d.fotoPria||'';state.musikUrl=d.musikUrl||'';
+        f.arab.checked=d.arab!==false;f.karakter.value=d.karakter||'modern';state.fotoWanita=d.fotoWanita||'';state.fotoPria=d.fotoPria||'';state.musikUrl=d.musikUrl||'';
         [['#pvW',state.fotoWanita],['#pvP',state.fotoPria]].forEach(function(x){if(x[1]){$(x[0]).style.backgroundImage='url("'+x[1].replace(/"/g,'')+'")';$(x[0]).textContent=''}});
         if(state.musikUrl){f.musikMode.value='upload';$('#songBox').hidden=false;$('#songName').textContent='✓ Lagu tersimpan';$('#songPrev').src=state.musikUrl;$('#songPrev').hidden=false}
         f.paket.value=d.paket;

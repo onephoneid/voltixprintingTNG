@@ -47,6 +47,7 @@ export function cleanNikah(d, themes) {
     musik: paket !== 'basic' && d.musik !== false,
     musikUrl: paket === 'basic' ? '' : (okAudio(str(d.musikUrl, 400)) ? str(d.musikUrl, 400) : ''),
     arab: d.arab !== false,
+    karakter: ['modern', 'hijab', 'none'].includes(d.karakter) ? d.karakter : 'modern',
     fotoPria: paket === 'basic' ? '' : (okPhoto(str(d.fotoPria, 400)) ? str(d.fotoPria, 400) : ''),
     fotoWanita: paket === 'basic' ? '' : (okPhoto(str(d.fotoWanita, 400)) ? str(d.fotoWanita, 400) : ''),
     igPria: str(d.igPria, 40).replace(/^@/, '').replace(/[^A-Za-z0-9._]/g, ''),
