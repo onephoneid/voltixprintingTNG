@@ -75,7 +75,8 @@ export default {
       const data = ucapan ? cleanUcapan(d, Object.keys(UCAPAN), t => UCAPAN[t]) : nikah ? cleanNikah(d, THEMES_NIKAH) : khitan ? cleanKhitan(d, THEMES_KHITAN) : cleanData(d, THEMES);
       if (ucapan) {
         if (!data.dari) return json({error: 'Isi nama pengirim dulu.'}, 400);
-        if (data.amplopAktif && !data.waPengirim) return json({error: 'Isi nomor WhatsApp pengirim untuk klaim amplop.'}, 400);
+        if (data.amplopAktif && data.amplopMode === 'dana' && !data.danaKaget) return json({error: 'Tempel link DANA Kaget (https://link.dana.id/...) dulu.'}, 400);
+        if (data.amplopAktif && data.amplopMode !== 'dana' && !data.waPengirim) return json({error: 'Isi nomor WhatsApp pengirim untuk klaim amplop.'}, 400);
       } else if (khitan) {
         if (!d.nama || String(d.nama).trim().length < 2) return json({error: 'Isi nama anak dulu.'}, 400);
         if (!data.tanggal) return json({error: 'Isi tanggal acara dulu.'}, 400);

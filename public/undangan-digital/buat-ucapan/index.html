@@ -47,6 +47,7 @@ label.f small{font-weight:400;color:var(--sub)}
 .f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,104,232,.15)}
 .stack{display:flex;flex-direction:column;gap:12px}
 .photo{display:flex;gap:14px;align-items:center}
+.danahelp{background:#eef6ff;border:1px solid #bfdbfe;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:#1e3a5f}.danahelp ol{margin:6px 0 0;padding-left:18px}
 .occ{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}.occ button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer}.occ button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
 .th small{display:block;font-size:11px;color:var(--sub);padding:0 8px 6px;font-weight:500}
 .chk{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;font-weight:500;color:var(--text);cursor:pointer}.chk input{margin-top:2px}
@@ -144,6 +145,11 @@ label.f small{font-weight:400;color:var(--sub)}
         <div class="music-pick" style="margin:0">
           <label class="chk"><input type="radio" name="amplopMode" value="tetap" checked> Nominal sama untuk semua penerima</label>
           <label class="chk"><input type="radio" name="amplopMode" value="acak"> Nominal acak (seru! tiap nama dapat isi berbeda)</label>
+          <label class="chk"><input type="radio" name="amplopMode" value="dana"> <span><b>DANA Kaget</b>: saldo langsung masuk ke akun DANA penerima (tanpa transfer manual)</span></label>
+        </div>
+        <div id="danaBox" class="stack" hidden>
+          <div class="danahelp"><b>Cara membuat link DANA Kaget:</b><ol><li>Buka aplikasi DANA → cari menu <b>DANA Kaget</b>.</li><li>Isi total saldo, jumlah penerima, dan pilih <b>sama rata</b> atau <b>acak</b>.</li><li>Bayar dengan saldo DANA-mu, lalu <b>salin link</b>-nya.</li><li>Tempel link di bawah ini.</li></ol></div>
+          <label class="f">Link DANA Kaget<input name="danaKaget" inputmode="url" placeholder="https://link.dana.id/kaget?..."></label>
         </div>
         <label class="f" id="fixBox">Nominal (Rp)<input name="nominal" inputmode="numeric" value="50.000"></label>
         <div class="grid2" id="rndBox" hidden><label class="f">Minimal (Rp)<input name="nominalMin" inputmode="numeric" value="10.000"></label><label class="f">Maksimal (Rp)<input name="nominalMax" inputmode="numeric" value="100.000"></label></div>
@@ -217,7 +223,7 @@ label.f small{font-weight:400;color:var(--sub)}
   function data(){
     var num=function(v){return +String(v||'').replace(/[^0-9]/g,'')||0};
     var o={jenis:'ucapan',tema:tema,paket:f.paket.value};
-    ['judul','sub','pesan','dari','waPengirim','pemesan','waPemesan','amplopPesan'].forEach(function(k){o[k]=f[k].value});
+    ['judul','sub','pesan','dari','waPengirim','pemesan','waPemesan','amplopPesan','danaKaget'].forEach(function(k){o[k]=f[k].value});
     o.amplopAktif=f.amplopAktif.checked;o.amplopMode=f.amplopMode.value;o.nominal=num(f.nominal.value);o.nominalMin=num(f.nominalMin.value);o.nominalMax=num(f.nominalMax.value);
     o.foto=state.photo||state.foto;o.musik=true;o.musikUrl=f.musikMode.value==='upload'?state.musikUrl:'';return o;
   }
@@ -256,7 +262,7 @@ label.f small{font-weight:400;color:var(--sub)}
   $('#occ').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setOcc(b.dataset.occ)});
   $('#themes').addEventListener('click',function(e){var b=e.target.closest('.th');if(!b)return;tema=b.dataset.id;push()});
   f.amplopAktif.addEventListener('change',function(){$('#ampBox').hidden=!f.amplopAktif.checked;if(f.amplopAktif.checked&&f.paket.value==='basic'){f.paket.value='premium';msg('Paket diganti ke Premium agar amplop digital bisa dipakai.')}});
-  document.querySelectorAll('[name=amplopMode]').forEach(function(r){r.addEventListener('change',function(){$('#fixBox').hidden=f.amplopMode.value!=='tetap';$('#rndBox').hidden=f.amplopMode.value!=='acak'})});
+  document.querySelectorAll('[name=amplopMode]').forEach(function(r){r.addEventListener('change',function(){$('#fixBox').hidden=f.amplopMode.value!=='tetap';$('#rndBox').hidden=f.amplopMode.value!=='acak';$('#danaBox').hidden=f.amplopMode.value!=='dana'})});
   ['nominal','nominalMin','nominalMax'].forEach(function(k){f[k].addEventListener('input',function(){var v=f[k].value.replace(/[^0-9]/g,'');f[k].value=v?(+v).toLocaleString('id-ID'):''})});
 
   // foto: diperkecil di HP sebelum dikirim (maks 900px, WEBP)
@@ -325,7 +331,8 @@ label.f small{font-weight:400;color:var(--sub)}
   f.addEventListener('submit',function(e){
     e.preventDefault();var o=data();
     if(o.dari.trim().length<2){msg('Isi nama pengirim dulu.',true);f.dari.focus();return}
-    if(o.amplopAktif&&o.paket!=='basic'&&!normWa(o.waPengirim)){msg('Isi WhatsApp pengirim agar penerima bisa klaim amplop.',true);f.waPengirim.focus();return}
+    if(o.amplopAktif&&o.amplopMode==='dana'&&!/^https:\/\/link\.dana\.id\//.test(o.danaKaget.trim())){msg('Tempel link DANA Kaget yang diawali https://link.dana.id/',true);f.danaKaget.focus();return}
+    if(o.amplopAktif&&o.amplopMode!=='dana'&&o.paket!=='basic'&&!normWa(o.waPengirim)){msg('Isi WhatsApp pengirim agar penerima bisa klaim amplop.',true);f.waPengirim.focus();return}
     if(o.amplopAktif&&o.amplopMode==='acak'&&o.nominalMax<o.nominalMin){msg('Nominal maksimal harus lebih besar dari minimal.',true);return}
     if(!normWa(o.waPemesan)){msg('Nomor WhatsApp pemesan belum benar (contoh 0812xxxxxxx).',true);f.waPemesan.focus();return}
     if(o.paket==='basic'){o.foto=''}
@@ -355,7 +362,7 @@ label.f small{font-weight:400;color:var(--sub)}
         if(!a[0]){msg(a[1].error||'Link edit tidak valid.',true);state.id=state.key='';return}
         var d=a[1].data;if(d.jenis!=='ucapan'){location.replace(({nikah:'/undangan-digital/buat-nikah',khitan:'/undangan-digital/buat-khitan'}[d.jenis]||'/undangan-digital/buat')+'?id='+encodeURIComponent(state.id)+'&key='+encodeURIComponent(state.key));return}tema=d.tema;state.foto=d.foto||'';state.status=a[1].status;state.slug=a[1].slug||'';
         Object.keys(d).forEach(function(k){if(f[k]&&f[k].type!=='checkbox'&&!f[k].length&&k!=='paket')f[k].value=d[k]||''});
-        occ=themeOcc(d.tema);setOcc(occ,true);['judul','sub','pesan'].forEach(function(k){f[k].value=d[k]||''});f.amplopAktif.checked=!!d.amplopAktif;$('#ampBox').hidden=!d.amplopAktif;f.amplopMode.value=d.amplopMode||'tetap';$('#fixBox').hidden=f.amplopMode.value!=='tetap';$('#rndBox').hidden=f.amplopMode.value!=='acak';['nominal','nominalMin','nominalMax'].forEach(function(k){f[k].value=d[k]?(+d[k]).toLocaleString('id-ID'):''});state.musikUrl=d.musikUrl||'';
+        occ=themeOcc(d.tema);setOcc(occ,true);['judul','sub','pesan'].forEach(function(k){f[k].value=d[k]||''});f.amplopAktif.checked=!!d.amplopAktif;$('#ampBox').hidden=!d.amplopAktif;f.amplopMode.value=d.amplopMode||'tetap';$('#fixBox').hidden=f.amplopMode.value!=='tetap';$('#rndBox').hidden=f.amplopMode.value!=='acak';$('#danaBox').hidden=f.amplopMode.value!=='dana';f.danaKaget.value=d.danaKaget||'';['nominal','nominalMin','nominalMax'].forEach(function(k){f[k].value=d[k]?(+d[k]).toLocaleString('id-ID'):''});state.musikUrl=d.musikUrl||'';
         if(state.musikUrl){f.musikMode.value='upload';$('#songBox').hidden=false;$('#songName').textContent='✓ Lagu tersimpan';$('#songPrev').src=state.musikUrl;$('#songPrev').hidden=false}
         f.paket.value=d.paket;
         if(state.foto){$('#pv').style.backgroundImage='url("'+state.foto.replace(/"/g,'')+'")';$('#pv').textContent=''}

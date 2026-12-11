@@ -303,11 +303,11 @@ textarea{min-height:80px;resize:vertical}
     $('#cn').textContent=D.dari||'Seseorang yang sayang kamu';$('#cn').style.fontFamily=nameFont(t);$('#cEmoji').textContent=(o.emoji||['💌'])[0];
     txt('#letter',D.pesan);txt('#sign',D.dari);$('#sign').style.fontFamily=nameFont(t);
     // amplop digital
-    var on=premium&&D.amplopAktif&&(D.amplopMode==='acak'?D.nominalMax>0:D.nominal>0);$('#amplop').hidden=!on;
+    var dana=D.amplopMode==='dana';var on=premium&&D.amplopAktif&&(dana?/^https:\/\/link\.dana\.id\//.test(D.danaKaget||''):D.amplopMode==='acak'?D.nominalMax>0:D.nominal>0);$('#amplop').hidden=!on;
     var lbl=o.amplop||'Amplop';$('#ampTitle').textContent=lbl+' Untukmu';$('#noteLbl').textContent=lbl;
     var e=ENV[OC]||ENV.imlek;$('#env').style.setProperty('--envc',e[0]);$('#env').style.setProperty('--envf',e[1]);$('#seal').textContent=e[2];
-    $('#ampNote').textContent=D.amplopPesan||(D.amplopMode==='acak'?'Isi '+lbl.toLowerCase()+' ini acak, semoga beruntung! Ketuk amplopnya untuk melihat isinya.':'Ada '+lbl.toLowerCase()+' kecil untukmu. Ketuk amplopnya untuk membuka.');
-    $('#whoBox').hidden=!(D.amplopMode==='acak'&&!toName());
+    $('#ampNote').textContent=D.amplopPesan||(dana?'Ada '+lbl.toLowerCase()+' untukmu lewat DANA Kaget! Ketuk amplopnya, lalu ambil saldonya di aplikasi DANA.':D.amplopMode==='acak'?'Isi '+lbl.toLowerCase()+' ini acak, semoga beruntung! Ketuk amplopnya untuk melihat isinya.':'Ada '+lbl.toLowerCase()+' kecil untukmu. Ketuk amplopnya untuk membuka.');
+    $('#whoBox').hidden=!(D.amplopMode==='acak'&&!toName());if(dana)$('#seal').textContent='💙';
     // balasan
     GB=premium;$('#rsvpBtn').textContent=GB?'Kirim ucapan':'Balas via WhatsApp';
     $('#rsvpNote').textContent=GB?'Ucapanmu akan tampil di bawah ini.':'Balasanmu dikirim lewat WhatsApp ke pengirim kartu.';
@@ -337,6 +337,10 @@ textarea{min-height:80px;resize:vertical}
   $('#env').addEventListener('click',function(ev){
     var env=$('#env');if(env.classList.contains('opened'))return;
     var name=toName()||$('#who').value.trim();
+    if(D.amplopMode==='dana'){env.classList.add('opened');$('#tap').hidden=true;$('#noteLbl').textContent='DANA Kaget';$('#amt').textContent='Saldo DANA';$('#amt').style.color='#118ee9';$('#noteFor').textContent=name?'untuk '+name:'langsung ke akun DANA-mu';
+      var rr=env.getBoundingClientRect();setTimeout(function(){burst(rr.left+rr.width/2,rr.top+20,true)},700);
+      $('#claimWa').href=D.danaKaget;$('#claimWa').textContent='💙 Ambil saldo di DANA';$('#claimWa').style.background='#118ee9';$('#claimWa').style.borderColor='#118ee9';
+      $('#claimNote').textContent='Saldo masuk ke akun DANA sesuai nomor HP-mu yang terdaftar. Kuota dan nominal sesuai pengaturan pengirim. Jangan pernah bagikan PIN atau kode OTP DANA kepada siapa pun.';return}
     if(D.amplopMode==='acak'&&!name){$('#who').focus();$('#who').placeholder='Tulis namamu dulu ya 🙂';return}
     var v=amount(name),lbl=$('#noteLbl').textContent;
     $('#amt').textContent=rp(v);$('#noteFor').textContent=name?'untuk '+name:'';
