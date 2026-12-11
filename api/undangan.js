@@ -3,7 +3,7 @@ import {PAKET, storageReady, cleanData, getPublic, create, update, checkKey, lis
 import {isAuthed, saveImage} from '../server/admin-store.mjs';
 
 // harus sama dengan id di public/undangan-digital/tema-ultah.json
-const THEMES = ['dinosaurus', 'luar-angkasa', 'putri-kastil', 'unicorn-pelangi', 'bawah-laut', 'safari', 'konstruksi', 'superhero', 'balap-mobil', 'kereta-api'];
+const THEMES = ['dinosaurus', 'luar-angkasa', 'putri-kastil', 'unicorn-pelangi', 'bawah-laut', 'safari', 'konstruksi', 'superhero', 'balap-mobil', 'kereta-api', 'pesta-gamer'];
 const json = (data, status = 200) => Response.json(data, {status, headers: {'Cache-Control': 'no-store'}});
 const ipOf = r => (r.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'x';
 const hits = new Map();

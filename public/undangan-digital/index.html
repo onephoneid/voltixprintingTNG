@@ -76,7 +76,7 @@ section.sec.alt{background:#f8fafc;border-top:1px solid var(--line);border-botto
 .sec-h p{margin:0;color:var(--sub);font-size:17px;line-height:1.6}
 
 /* gallery */
-.gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;max-width:1080px;margin:0 auto}
 .card{display:flex;flex-direction:column;gap:12px}
 .card .mp{border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 36px -20px rgba(15,23,42,.45);transition:transform .25s,box-shadow .25s}
 .card:hover .mp{transform:translateY(-6px);box-shadow:0 30px 50px -24px rgba(15,23,42,.55)}
@@ -137,7 +137,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:13.5px;color:va
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)}
 
-@media (max-width:1100px){.gal{grid-template-columns:repeat(4,minmax(0,1fr))}.f1,.f3{left:-2%}.f2{right:-4%}}
+@media (max-width:1100px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.f1,.f3{left:-2%}.f2{right:-4%}}
 @media (max-width:980px){
   .hero .wrap{grid-template-columns:1fr;text-align:center;padding-top:44px;padding-bottom:48px}
   .lead{margin-left:auto;margin-right:auto}.cta,.stats{justify-content:center}
@@ -186,10 +186,10 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
     <p class="lead">Pilih tema poster 3D, masukkan nama dan foto si kecil, lalu bagikan satu link lewat WhatsApp. Tamu bisa lihat hitung mundur, buka peta lokasi, dan konfirmasi hadir. Bayar setelah hasilnya sesuai.</p>
     <div class="cta">
       <a class="btn gold" href="/undangan-digital/buat">Buat undangan sekarang →</a>
-      <a class="btn line" href="#tema">Lihat 10 tema</a>
+      <a class="btn line" href="#tema">Lihat 11 tema</a>
     </div>
     <div class="stats">
-      <div><b>10 tema</b>poster 3D siap pakai</div>
+      <div><b>11 tema</b>poster 3D siap pakai</div>
       <div><b>± 5 menit</b>isi sendiri, langsung jadi</div>
       <div><b>Bayar</b>setelah jadi</div>
     </div>
@@ -204,7 +204,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
 </div></section>
 
 <section class="sec" id="tema"><div class="wrap">
-  <div class="sec-h"><span class="k">PILIHAN TEMA</span><h2>10 tema poster, tinggal ganti nama &amp; foto.</h2><p>Semua tulisan di poster otomatis menyesuaikan isianmu: nama anak, usia, tanggal, jam, dan tempat acara.</p></div>
+  <div class="sec-h"><span class="k">PILIHAN TEMA</span><h2>11 tema poster, tinggal ganti nama &amp; foto.</h2><p>Semua tulisan di poster otomatis menyesuaikan isianmu: nama anak, usia, tanggal, jam, dan tempat acara.</p></div>
   <div class="gal" id="gal"></div>
   <p class="note">Butuh tema lain, atau undangan pernikahan, khitanan, aqiqah, dan wisuda? <a href="https://wa.me/6283893793285?text=Halo%20Voltix%20Printing%2C%20saya%20mau%20tanya%20undangan%20digital%20custom." target="_blank" rel="noopener noreferrer">Chat admin untuk desain custom →</a></p>
 </div></section>
@@ -274,7 +274,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
 (function(){
   var WA='6283893793285';
   var $=function(s){return document.querySelector(s)};
-  var SAMPLE={'dinosaurus':['Raka','5'],'luar-angkasa':['Arka','6'],'putri-kastil':['Alesha','4'],'unicorn-pelangi':['Kirana','3'],'bawah-laut':['Naura','5'],'safari':['Bima','2'],'konstruksi':['Dafa','4'],'superhero':['Rayyan','6'],'balap-mobil':['Zidan','7'],'kereta-api':['Arsen','3']};
+  var SAMPLE={'dinosaurus':['Raka','5'],'luar-angkasa':['Arka','6'],'putri-kastil':['Alesha','4'],'unicorn-pelangi':['Kirana','3'],'bawah-laut':['Naura','5'],'safari':['Bima','2'],'konstruksi':['Dafa','4'],'superhero':['Rayyan','6'],'balap-mobil':['Zidan','7'],'kereta-api':['Arsen','3'],'pesta-gamer':['Kenzo','8']};
   var e=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var d=new Date();d.setDate(d.getDate()+14);var bln=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],hr=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
   var tgl=hr[d.getDay()]+', '+d.getDate()+' '+bln[d.getMonth()]+' '+d.getFullYear();
