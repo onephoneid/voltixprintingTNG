@@ -184,6 +184,9 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
 }
 @media (max-width:480px){.feats{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.hero{position:relative}.hero>.wrap{position:relative;z-index:1}#birds{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+@media (prefers-reduced-motion:reduce){#birds{display:none}}
 </style>
 <script defer src="/order-notify.js?v=1"></script>
 </head>
@@ -198,7 +201,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
 </div></div></header>
 
 <main>
-<section class="hero"><div class="wrap">
+<section class="hero"><canvas id="birds" aria-hidden="true"></canvas><div class="wrap">
   <div>
     <span class="chip"><i></i>ULANG TAHUN · KHITANAN · PERNIKAHAN · KARTU UCAPAN · MULAI RP20.000</span>
     <h1>Undangan ulang tahun yang <em>bikin tamu langsung datang.</em></h1>
@@ -463,6 +466,48 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
     rp.hidden=false;document.getElementById('rpOwn').focus()});
   rp.addEventListener('click',function(e){if(e.target.closest('[data-x]'))rp.hidden=true});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')rp.hidden=true});
+})();
+</script>
+
+<script>
+/* burung-burung lucu terbang di tampilan awal */
+(function(){
+  var cv=document.getElementById('birds');if(!cv||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var x=cv.getContext('2d'),W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),bs=[],far=[],on=true,last=0;
+  var COL=[['#7cc4ff','#4a9ee8'],['#ffd166','#f4a300'],['#ff8fab','#e05780'],['#80ed99','#38b000'],['#c8b6ff','#8e7dff'],['#ffffff','#cfd8e6']];
+  function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function bird(init,lead){var dir=Math.random()<.65?1:-1,s=rnd(.7,1.35),c=COL[Math.floor(Math.random()*COL.length)];
+    return {dir:dir,x:init?rnd(0,W):(dir>0?-40:W+40),y:rnd(H*.06,H*.7),s:s,v:rnd(.9,1.7)*s,ph:rnd(0,6.28),fr:rnd(.16,.24),bob:rnd(.6,1.4),c:c,t:0}}
+  function flock(){var dir=Math.random()<.65?1:-1,y=rnd(H*.1,H*.55),c=COL[Math.floor(Math.random()*COL.length)],n=3+Math.floor(Math.random()*3);
+    for(var i=0;i<n;i++){var b=bird(false);b.dir=dir;b.x=(dir>0?-40:W+40)-dir*Math.abs(i-(n-1)/2)*38-dir*i*6;b.y=y+Math.abs(i-(n-1)/2)*22;b.s=.85;b.v=1.25;b.c=c;b.ph=i*.9;bs.push(b)}}
+  function make(){bs=[];far=[];for(var i=0;i<5;i++)bs.push(bird(true));for(var j=0;j<9;j++)far.push({x:rnd(0,W),y:rnd(H*.05,H*.45),v:rnd(.25,.5),ph:rnd(0,6.28),s:rnd(4,7)})}
+  function drawBird(b){var flap=Math.sin(b.ph),s=(W<700?13:18)*b.s;x.save();x.translate(b.x,b.y);x.scale(b.dir,1);x.rotate(Math.sin(b.t*.05)*.06);
+    // sayap belakang
+    x.fillStyle=b.c[1];x.save();x.translate(-s*.1,-s*.15);x.rotate(-.5-flap*.7);x.beginPath();x.ellipse(-s*.2,-s*.55,s*.35,s*.75,-.3,0,6.28);x.fill();x.restore();
+    // ekor
+    x.fillStyle=b.c[1];x.beginPath();x.moveTo(-s*.8,0);x.lineTo(-s*1.45,-s*.35);x.lineTo(-s*1.35,s*.3);x.closePath();x.fill();
+    // badan
+    x.fillStyle=b.c[0];x.beginPath();x.ellipse(0,0,s*.95,s*.62,0,0,6.28);x.fill();
+    x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(s*.1,s*.22,s*.55,s*.3,0,0,6.28);x.fill();
+    // kepala
+    x.fillStyle=b.c[0];x.beginPath();x.arc(s*.78,-s*.32,s*.48,0,6.28);x.fill();
+    x.fillStyle='#ff9f1c';x.beginPath();x.moveTo(s*1.18,-s*.38);x.lineTo(s*1.55,-s*.22);x.lineTo(s*1.16,-s*.12);x.closePath();x.fill();
+    x.fillStyle='#1b1b2f';x.beginPath();x.arc(s*.92,-s*.42,s*.11,0,6.28);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(s*.95,-s*.46,s*.04,0,6.28);x.fill();
+    x.fillStyle='rgba(255,120,150,.55)';x.beginPath();x.arc(s*.82,-s*.18,s*.1,0,6.28);x.fill();
+    // sayap depan
+    x.fillStyle=b.c[1];x.save();x.translate(-s*.05,-s*.1);x.rotate(-.3-flap*.95);x.beginPath();x.ellipse(-s*.15,-s*.6,s*.38,s*.82,-.25,0,6.28);x.fill();
+    x.fillStyle='rgba(255,255,255,.25)';x.beginPath();x.ellipse(-s*.1,-s*.75,s*.14,s*.4,-.25,0,6.28);x.fill();x.restore();
+    x.restore()}
+  function drawFar(f){var w=Math.sin(f.ph)*f.s*.6;x.strokeStyle='rgba(226,232,240,.55)';x.lineWidth=1.4;x.lineCap='round';x.beginPath();x.moveTo(f.x-f.s,f.y-w);x.quadraticCurveTo(f.x-f.s*.4,f.y-f.s*.4,f.x,f.y);x.quadraticCurveTo(f.x+f.s*.4,f.y-f.s*.4,f.x+f.s,f.y-w);x.stroke()}
+  function step(ts){requestAnimationFrame(step);if(!on||document.hidden)return;var dt=Math.min(3,(ts-(last||ts))/16.7)||1;last=ts;x.clearRect(0,0,W,H);
+    far.forEach(function(f){f.x+=f.v*dt;f.ph+=.12*dt;if(f.x>W+20){f.x=-20;f.y=rnd(H*.05,H*.45)}drawFar(f)});
+    for(var i=bs.length-1;i>=0;i--){var b=bs[i];b.t+=dt;b.ph+=b.fr*dt*(1+.6*Math.max(0,Math.sin(b.t*.02)));b.x+=b.v*b.dir*dt;b.y+=Math.sin(b.t*.04)*b.bob*.5*dt;
+      if(b.x<-80||b.x>W+80)bs.splice(i,1);else drawBird(b)}
+    if(bs.length<6&&Math.random()<.012*dt){Math.random()<.3?flock():bs.push(bird(false))}}
+  size();make();addEventListener('resize',function(){size();make()});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(cv);
+  requestAnimationFrame(step);
 })();
 </script>
 </body>
