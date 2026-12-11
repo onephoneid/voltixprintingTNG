@@ -372,7 +372,7 @@ label.f small{font-weight:400;color:var(--sub)}
     fetch('/api/undangan?id='+encodeURIComponent(state.id)+'&key='+encodeURIComponent(state.key),{cache:'no-store'})
       .then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){
         if(!a[0]){msg(a[1].error||'Link edit tidak valid.',true);state.id=state.key='';return}
-        var d=a[1].data;if(d.jenis!=='nikah'){location.replace('/undangan-digital/buat?id='+encodeURIComponent(state.id)+'&key='+encodeURIComponent(state.key));return}tema=d.tema;state.foto=d.foto||'';state.status=a[1].status;state.slug=a[1].slug||'';
+        var d=a[1].data;if(d.jenis!=='nikah'){location.replace((d.jenis==='khitan'?'/undangan-digital/buat-khitan':'/undangan-digital/buat')+'?id='+encodeURIComponent(state.id)+'&key='+encodeURIComponent(state.key));return}tema=d.tema;state.foto=d.foto||'';state.status=a[1].status;state.slug=a[1].slug||'';
         Object.keys(d).forEach(function(k){if(f[k]&&f[k].type!=='checkbox'&&!f[k].length&&k!=='paket')f[k].value=d[k]||''});
         f.arab.checked=d.arab!==false;f.karakter.value=d.karakter||'modern';state.fotoWanita=d.fotoWanita||'';state.fotoPria=d.fotoPria||'';state.musikUrl=d.musikUrl||'';
         [['#pvW',state.fotoWanita],['#pvP',state.fotoPria]].forEach(function(x){if(x[1]){$(x[0]).style.backgroundImage='url("'+x[1].replace(/"/g,'')+'")';$(x[0]).textContent=''}});

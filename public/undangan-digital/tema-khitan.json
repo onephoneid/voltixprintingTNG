@@ -1,0 +1,13 @@
+{
+  "_info": "Tema undangan digital khitanan. Poster: /assets/undangan-digital/khitan/<id>.webp (720x1280, tanpa tulisan). name_font: 'script' | 'serif' | 'fun'. Tambah tema = tambah objek di sini + id di api/undangan.js (THEMES_KHITAN).",
+  "themes": [
+    {"id":"hijau-islami","name":"Hijau Islami","desc":"Arabesque hijau zamrud, emas, dan lentera.","bg":"#f6f1e3","bg2":"#e9efe1","ink":"#1d3b2a","acc":"#1f7a4d","card":"rgba(255,255,255,.75)","dark":false,"name_font":"serif"},
+    {"id":"biru-langit","name":"Biru Langit Ceria","desc":"Langit cerah, awan, bulan, dan bintang.","bg":"#e8f4ff","bg2":"#d6ecff","ink":"#123a63","acc":"#1d6fd1","card":"rgba(255,255,255,.78)","dark":false,"name_font":"fun"},
+    {"id":"navy-gold","name":"Navy Gold","desc":"Biru tua mewah dengan bulan sabit emas.","bg":"#0f1b33","bg2":"#13213f","ink":"#f4e7c5","acc":"#c9a45c","card":"rgba(255,255,255,.06)","dark":true,"name_font":"script"},
+    {"id":"lentera-malam","name":"Lentera Malam","desc":"Lentera hangat di langit malam berbintang.","bg":"#241a4a","bg2":"#1b1438","ink":"#fde9b8","acc":"#f2a93b","card":"rgba(255,255,255,.07)","dark":true,"name_font":"serif"},
+    {"id":"mint-pastel","name":"Mint Pastel","desc":"Hijau mint lembut dengan cat air.","bg":"#eefaf4","bg2":"#e0f4ea","ink":"#1f4a3c","acc":"#3a9c7a","card":"rgba(255,255,255,.78)","dark":false,"name_font":"script"},
+    {"id":"superhero-cilik","name":"Superhero Cilik","desc":"Kota kartun, kilat, dan jubah merah.","bg":"#e6f0ff","bg2":"#ffe9e9","ink":"#13204a","acc":"#e0262f","card":"rgba(255,255,255,.8)","dark":false,"name_font":"fun"},
+    {"id":"astronot-cilik","name":"Astronot Cilik","desc":"Roket, planet, dan bintang luar angkasa.","bg":"#13163d","bg2":"#251a52","ink":"#eef1ff","acc":"#f5b700","card":"rgba(255,255,255,.08)","dark":true,"name_font":"fun"},
+    {"id":"safari-ceria","name":"Safari Ceria","desc":"Hewan imut berpeci di hutan tropis.","bg":"#fbf4dc","bg2":"#eef6d8","ink":"#3b3410","acc":"#4f8a1f","card":"rgba(255,255,255,.8)","dark":false,"name_font":"fun"}
+  ]
+}

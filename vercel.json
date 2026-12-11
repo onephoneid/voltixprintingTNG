@@ -16,6 +16,10 @@
     {
       "source": "/w/:id",
       "destination": "/undangan-digital/pernikahan/index.html"
+    },
+    {
+      "source": "/k/:id",
+      "destination": "/undangan-digital/khitanan/index.html"
     }
   ]
 }

@@ -36,3 +36,11 @@
 .mw-d::before,.mw-d::after{content:"";width:9cqw;height:1px;background:var(--acc)}
 .mw.serif .mw-a{margin:2.4cqw 0 1cqw;line-height:1}
 .mw.serif .mw-n+.mw-a+.mw-n{margin-top:0}
+
+/* poster mini khitanan */
+.mw-badge{display:inline-block;background:var(--acc);color:#fff;font-family:Cormorant,Georgia,serif;font-weight:600;font-size:3.8cqw;letter-spacing:.22em;text-transform:uppercase;border-radius:99px;padding:1.6cqw 5cqw;box-shadow:0 1cqw 0 rgba(0,0,0,.15)}
+.mw.fun .mw-n{font-family:'Lilita One',system-ui,sans-serif;font-size:17cqw;color:#fff;-webkit-text-stroke:2.2cqw var(--acc);paint-order:stroke fill;filter:drop-shadow(0 1.2cqw 0 rgba(0,0,0,.2));margin-top:3cqw}
+.mw-age{display:inline-block;margin-top:2cqw;font-family:'Lilita One',system-ui,sans-serif;font-size:5cqw;color:#ffd21f;-webkit-text-stroke:1.2cqw #1f3fbf;paint-order:stroke fill}
+.mw-kid{position:absolute;right:3cqw;bottom:3cqw;width:30cqw;animation:mwsway 3.2s ease-in-out infinite;transform-origin:50% 95%}
+@keyframes mwsway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-1.5cqw)}}
+@media (prefers-reduced-motion:reduce){.mw-kid{animation:none}}

@@ -1,10 +1,11 @@
 // API undangan digital self-service: pelanggan membuat & mengedit undangan, admin menandai lunas.
-import {PAKET, storageReady, cleanData, cleanNikah, listUcapan, addUcapan, getPublic, create, update, checkKey, listAll, setStatus, validId} from '../server/undangan-store.mjs';
+import {PAKET, storageReady, cleanData, cleanNikah, cleanKhitan, listUcapan, addUcapan, getPublic, create, update, checkKey, listAll, setStatus, validId} from '../server/undangan-store.mjs';
 import {isAuthed, saveImage} from '../server/admin-store.mjs';
 
 // harus sama dengan id di public/undangan-digital/tema-ultah.json
 const THEMES = ['dinosaurus', 'luar-angkasa', 'putri-kastil', 'unicorn-pelangi', 'bawah-laut', 'safari', 'konstruksi', 'superhero', 'balap-mobil', 'kereta-api', 'pesta-gamer'];
 // harus sama dengan id di public/undangan-digital/tema-nikah.json
+const THEMES_KHITAN = ['hijau-islami', 'biru-langit', 'navy-gold', 'lentera-malam', 'mint-pastel', 'superhero-cilik', 'astronot-cilik', 'safari-ceria'];
 const THEMES_NIKAH = ['rustic-boho', 'sage-garden', 'blush-rose', 'navy-gold', 'emerald-luxe', 'jawa-klasik', 'tropis-pantai', 'islami-elegan', 'putih-minimalis', 'lavender-dream'];
 const json = (data, status = 200) => Response.json(data, {status, headers: {'Cache-Control': 'no-store'}});
 const ipOf = r => (r.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'x';
@@ -68,9 +69,12 @@ export default {
       if (b.photo) d.foto = await savePhoto(b.photo);
       if (b.photoPria) d.fotoPria = await savePhoto(b.photoPria);
       if (b.photoWanita) d.fotoWanita = await savePhoto(b.photoWanita);
-      const nikah = d.jenis === 'nikah';
-      const data = nikah ? cleanNikah(d, THEMES_NIKAH) : cleanData(d, THEMES);
-      if (nikah) {
+      const nikah = d.jenis === 'nikah', khitan = d.jenis === 'khitan';
+      const data = nikah ? cleanNikah(d, THEMES_NIKAH) : khitan ? cleanKhitan(d, THEMES_KHITAN) : cleanData(d, THEMES);
+      if (khitan) {
+        if (!d.nama || String(d.nama).trim().length < 2) return json({error: 'Isi nama anak dulu.'}, 400);
+        if (!data.tanggal) return json({error: 'Isi tanggal acara dulu.'}, 400);
+      } else if (nikah) {
         if (!d.pria || !d.wanita) return json({error: 'Isi nama kedua mempelai dulu.'}, 400);
         if (!data.tanggal) return json({error: 'Isi tanggal akad atau resepsi dulu.'}, 400);
       } else {
