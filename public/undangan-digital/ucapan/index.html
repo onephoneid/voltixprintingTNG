@@ -267,9 +267,11 @@ textarea{min-height:80px;resize:vertical}
   <button class="open" id="open" type="button">💌 Buka Kartu</button>
 </div></div>
 
+<script src="/undangan-digital/vx-fx.js?v=1"></script>
 <script>
 'use strict';
 (function(){
+  var VXK='ucapan';
   var VOLTIX_WA='6283893793285',themes=[],OCC={},D=null,status='demo',GB=false,realId='',wishes=[],OC='natal',FXC=['#fff'];
   var $=function(s){return document.querySelector(s)};
   var params=new URLSearchParams(location.search);
@@ -288,7 +290,7 @@ textarea{min-height:80px;resize:vertical}
       amplopAktif:true,amplopMode:'acak',nominal:50000,nominalMin:20000,nominalMax:100000,amplopPesan:'',waPengirim:VOLTIX_WA,musik:true,musikUrl:''}}
 
   function render(){
-    var t=themes.filter(function(x){return x.id===D.tema})[0]||themes[0];if(!t)return;var o=OCC[t.occasion]||{};OC=t.occasion;
+    var t=themes.filter(function(x){return x.id===D.tema})[0]||themes[0];if(!t)return;VXK='ucapan:'+t.id;if(window.VXFX){VXFX.motion($('#fx'),VXK);if(VXFX.playing()&&VXFX.key()!==VXK)VXFX.play(VXK)}var o=OCC[t.occasion]||{};OC=t.occasion;
     var r=document.documentElement.style;['bg','bg2','ink','acc','card'].forEach(function(k){r.setProperty('--'+k,t[k])});r.setProperty('--name',nameFont(t));
     var bgUrl='/assets/undangan-digital/ucapan/'+encodeURIComponent(t.id)+'.webp';
     if($('#pbg').getAttribute('src')!==bgUrl){$('#pbg').src=bgUrl;$('#pbg').onerror=function(){this.removeAttribute('src')}}
@@ -388,8 +390,8 @@ textarea{min-height:80px;resize:vertical}
     timer=setTimeout(loop,(t-ac.currentTime+.6)*1000)}
   function startMusic(){var au=$('#song');
     if(D&&D.musikUrl){playing=true;$('#music').classList.add('on');au.play().catch(function(){playing=false;$('#music').classList.remove('on')});return}
-    try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();playing=true;$('#music').classList.add('on');loop()}catch(e){}}
-  function stopMusic(){playing=false;clearTimeout(timer);$('#song').pause();$('#music').classList.remove('on')}
+    if(window.VXFX&&VXFX.play(VXK)){playing=true;$('#music').classList.add('on')}}
+  function stopMusic(){playing=false;clearTimeout(timer);if(window.VXFX)VXFX.stop();$('#song').pause();$('#music').classList.remove('on')}
   document.addEventListener('visibilitychange',function(){if(document.hidden&&playing)$('#song').pause();else if(!document.hidden&&playing&&D&&D.musikUrl)$('#song').play().catch(function(){})});
   $('#music').addEventListener('click',function(){playing?stopMusic():startMusic()});
 
@@ -414,20 +416,6 @@ textarea{min-height:80px;resize:vertical}
     for(var i=0;i<28;i++){var h=document.createElement('span');h.className='burst';h.textContent=set[i%4];
     var a=Math.random()*Math.PI*2,d=90+Math.random()*170;h.style.left=x+'px';h.style.top=y+'px';h.style.setProperty('--x',Math.cos(a)*d+'px');h.style.setProperty('--y',Math.sin(a)*d-60+'px');h.style.setProperty('--r',(Math.random()*360)+'deg');
     h.style.fontSize=(14+Math.random()*14)+'px';document.body.appendChild(h);setTimeout(function(){h.remove()},1500)}}
-  (function(){var cv=$('#fx'),cx=cv.getContext('2d'),W=0,H=0,ps=[],dpr=Math.min(2,window.devicePixelRatio||1);
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}size();addEventListener('resize',size);
-    function make(top){var sw=Math.min(W,460),x0=(W-sw)/2;return {x:x0+Math.random()*sw,y:top?-20:Math.random()*H,r:3+Math.random()*6,vy:.3+Math.random()*.7,vx:-.2+Math.random()*.4,a:Math.random()*6.28,va:-.02+Math.random()*.04,w:Math.random()*6.28,k:Math.random()}}
-    for(var i=0;i<30;i++)ps.push(make(false));
-    function draw(p){var c=FXC[Math.floor(p.k*FXC.length)];cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);
-      if(OC==='natal'){cx.globalAlpha=.85;cx.fillStyle=c;cx.beginPath();cx.arc(0,0,p.r*.55,0,6.28);cx.fill();if(p.k>.7){cx.strokeStyle='#fff';cx.lineWidth=1.2;for(var q=0;q<3;q++){cx.rotate(Math.PI/3);cx.beginPath();cx.moveTo(-p.r*1.4,0);cx.lineTo(p.r*1.4,0);cx.stroke()}}}
-      else if(OC==='ramadhan'){cx.globalAlpha=.8;cx.fillStyle=c;if(p.k>.8){cx.beginPath();cx.arc(0,0,p.r,0,6.28);cx.fill();cx.globalCompositeOperation='destination-out';cx.beginPath();cx.arc(p.r*.45,-p.r*.25,p.r*.85,0,6.28);cx.fill()}
-        else{cx.beginPath();for(var q2=0;q2<10;q2++){var rr=q2%2?p.r*.42:p.r;cx.lineTo(Math.cos(q2*Math.PI/5-Math.PI/2)*rr,Math.sin(q2*Math.PI/5-Math.PI/2)*rr)}cx.closePath();cx.fill()}}
-      else{cx.globalAlpha=.85;if(p.k<.55){cx.fillStyle='#f2c14e';cx.beginPath();cx.ellipse(0,0,p.r,p.r*Math.abs(Math.cos(p.w*2))+.6,0,0,6.28);cx.fill();cx.fillStyle='#b8860b';cx.fillRect(-p.r*.25,-p.r*.25*Math.abs(Math.cos(p.w*2)),p.r*.5,p.r*.5*Math.abs(Math.cos(p.w*2)))}
-        else{cx.fillStyle='#f8a5b8';for(var q3=0;q3<5;q3++){cx.rotate(Math.PI*2/5);cx.beginPath();cx.ellipse(0,-p.r*.6,p.r*.42,p.r*.62,0,0,6.28);cx.fill()}cx.fillStyle='#f2c14e';cx.beginPath();cx.arc(0,0,p.r*.22,0,6.28);cx.fill()}}
-      cx.restore()}
-    function step(){if(!document.hidden){cx.clearRect(0,0,W,H);ps.forEach(function(p,i){p.w+=.02;p.x+=p.vx+Math.sin(p.w)*.5;p.y+=p.vy;p.a+=p.va;if(p.y>H+20)ps[i]=make(true);draw(p)})}requestAnimationFrame(step)}
-    requestAnimationFrame(step)})();
 })();
 </script>
 </body>
