@@ -47,6 +47,11 @@ label.f small{font-weight:400;color:var(--sub)}
 .f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,104,232,.15)}
 .stack{display:flex;flex-direction:column;gap:12px}
 .photo{display:flex;gap:14px;align-items:center}
+.chk{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;font-weight:500;color:var(--text);cursor:pointer}.chk input{margin-top:2px}
+.grid3{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:10px}
+.music-pick{display:flex;flex-direction:column;gap:8px;margin-top:8px;font-weight:400}
+.photo .pv.sm{width:64px;height:84px;font-size:24px}
+@media (max-width:620px){.grid3{grid-template-columns:1fr}}
 .photo .pv{width:84px;height:112px;border-radius:12px;background:var(--soft) center/cover;border:1.5px dashed #cbd5e1;flex:0 0 auto;display:grid;place-items:center;font-size:28px}
 .photo .act{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px;border:0;cursor:pointer}
@@ -127,11 +132,20 @@ label.f small{font-weight:400;color:var(--sub)}
         <label class="f">Nama lengkap pria<input name="priaLengkap" maxlength="60" placeholder="Dimas Pratama, S.T."></label>
       </div>
       <div class="grid2">
+        <div class="f">Foto wanita <small>(opsional)</small><div class="photo" style="margin-top:6px"><div class="pv sm" id="pvW">👰</div><div class="act"><input type="file" accept="image/*" data-ph="Wanita" hidden><button type="button" class="btn ghost sm" data-pick="Wanita">Pilih foto</button></div></div></div>
+        <div class="f">Foto pria <small>(opsional)</small><div class="photo" style="margin-top:6px"><div class="pv sm" id="pvP">🤵</div><div class="act"><input type="file" accept="image/*" data-ph="Pria" hidden><button type="button" class="btn ghost sm" data-pick="Pria">Pilih foto</button></div></div></div>
+      </div>
+      <div class="grid2">
+        <label class="f">Instagram wanita <small>(opsional)</small><input name="igWanita" maxlength="40" placeholder="@username"></label>
+        <label class="f">Instagram pria <small>(opsional)</small><input name="igPria" maxlength="40" placeholder="@username"></label>
+      </div>
+      <div class="grid2">
         <label class="f">Orang tua wanita<input name="ortuWanita" maxlength="120" placeholder="Putri dari Bapak Budi &amp; Ibu Wati"></label>
         <label class="f">Orang tua pria<input name="ortuPria" maxlength="120" placeholder="Putra dari Bapak Hendra &amp; Ibu Sari"></label>
       </div>
       <label class="f">Kutipan / ayat <small>(opsional)</small><textarea name="quote" maxlength="400">Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.</textarea></label>
       <label class="f">Sumber kutipan <small>(opsional)</small><input name="quoteSumber" maxlength="60" value="QS. Ar-Rum: 21"></label>
+      <label class="chk"><input type="checkbox" name="arab" checked> Tampilkan salam Islami &amp; ayat dalam huruf Arab (untuk QS. Ar-Rum: 21)</label>
     </div>
   </section>
 
@@ -151,12 +165,33 @@ label.f small{font-weight:400;color:var(--sub)}
       </div>
       <label class="f">Tempat resepsi<input name="resepsiTempat" maxlength="80" placeholder="Contoh: Gedung Serbaguna"></label>
       <label class="f">Alamat resepsi<textarea name="resepsiAlamat" maxlength="200" style="min-height:56px"></textarea></label>
-      <label class="f">Link Google Maps <small>(opsional, tempel dari tombol Bagikan di Maps)</small><input name="maps" inputmode="url" placeholder="https://maps.app.goo.gl/..."></label>
+      <div class="grid2">
+        <label class="f">Link Maps akad <small>(opsional)</small><input name="mapsAkad" inputmode="url" placeholder="https://maps.app.goo.gl/..."></label>
+        <label class="f">Link Maps resepsi <small>(opsional)</small><input name="mapsResepsi" inputmode="url" placeholder="https://maps.app.goo.gl/..."></label>
+      </div>
       <label class="f">Nomor WhatsApp untuk konfirmasi hadir &amp; ucapan<input name="waRsvp" inputmode="tel" placeholder="0812xxxxxxx"></label>
     </div>
   </section>
 
-  <section class="box"><h2><i>5</i>Data pemesan</h2><p class="hint">Dipakai Voltix untuk konfirmasi pembayaran. Tidak tampil di undangan.</p>
+  <section class="box"><h2><i>5</i>Amplop digital, kado &amp; musik</h2><p class="hint">Tersedia di paket Premium &amp; Spesial. Kosongkan jika tidak dipakai.</p>
+    <div class="stack">
+      <div class="grid3"><label class="f">Bank / e-wallet 1<input name="bank1" maxlength="30" placeholder="BCA"></label><label class="f">No. rekening<input name="rek1" maxlength="30" inputmode="numeric" placeholder="1234567890"></label><label class="f">Atas nama<input name="an1" maxlength="60"></label></div>
+      <div class="grid3"><label class="f">Bank / e-wallet 2<input name="bank2" maxlength="30" placeholder="Mandiri / DANA"></label><label class="f">No. rekening<input name="rek2" maxlength="30" inputmode="numeric"></label><label class="f">Atas nama<input name="an2" maxlength="60"></label></div>
+      <label class="f">Alamat kirim kado<textarea name="alamatKado" maxlength="200" style="min-height:56px" placeholder="Nama penerima, alamat lengkap, nomor HP"></textarea></label>
+      <div class="f">Musik latar
+        <div class="music-pick">
+          <label class="chk"><input type="radio" name="musikMode" value="bawaan" checked> Musik instrumental bawaan</label>
+          <label class="chk"><input type="radio" name="musikMode" value="upload"> Unggah lagu sendiri (MP3/M4A, maks 4 MB)</label>
+          <div id="songBox" hidden><input type="file" id="songFile" accept="audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/ogg,.mp3,.m4a,.ogg" hidden>
+            <button type="button" class="btn ghost sm" id="pickSong">Pilih file lagu</button> <span id="songName" class="hint" style="margin:0"></span>
+            <audio id="songPrev" controls hidden style="width:100%;margin-top:8px"></audio>
+            <p class="hint" style="margin:6px 0 0">Pastikan kamu berhak memakai lagu yang diunggah.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="box"><h2><i>6</i>Data pemesan</h2><p class="hint">Dipakai Voltix untuk konfirmasi pembayaran. Tidak tampil di undangan.</p>
     <div class="grid2">
       <label class="f">Nama pemesan<input name="pemesan" maxlength="60" placeholder="Nama kamu"></label>
       <label class="f">WhatsApp pemesan<input name="waPemesan" inputmode="tel" required placeholder="0812xxxxxxx"></label>
@@ -200,7 +235,7 @@ label.f small{font-weight:400;color:var(--sub)}
   var WA='6283893793285',PRICE={basic:20000,premium:39000,spesial:59000},NAMES={basic:'Basic',premium:'Premium',spesial:'Spesial'};
   var $=function(s){return document.querySelector(s)};
   var f=$('#f'),params=new URLSearchParams(location.search);
-  var state={id:params.get('id')||'',key:params.get('key')||'',foto:'',photo:'',status:'',slug:''};
+  var state={id:params.get('id')||'',key:params.get('key')||'',foto:'',photo:'',status:'',slug:'',fotoWanita:'',fotoPria:'',phWanita:'',phPria:'',musikUrl:''};
   var themes=[],tema=params.get('tema')||'rustic-boho';
   var rp=function(n){return 'Rp'+n.toLocaleString('id-ID')};
 
@@ -210,8 +245,9 @@ label.f small{font-weight:400;color:var(--sub)}
 
   function data(){
     var o={jenis:'nikah',tema:tema,paket:f.paket.value};
-    ['pria','priaLengkap','ortuPria','wanita','wanitaLengkap','ortuWanita','quote','quoteSumber','akadTanggal','akadMulai','akadSelesai','akadTempat','akadAlamat','resepsiTanggal','resepsiMulai','resepsiSelesai','resepsiTempat','resepsiAlamat','maps','waRsvp','pemesan','waPemesan'].forEach(function(k){o[k]=f[k].value});
-    o.foto=state.photo||state.foto;o.musik=true;return o;
+    ['pria','priaLengkap','ortuPria','wanita','wanitaLengkap','ortuWanita','quote','quoteSumber','akadTanggal','akadMulai','akadSelesai','akadTempat','akadAlamat','resepsiTanggal','resepsiMulai','resepsiSelesai','resepsiTempat','resepsiAlamat','mapsAkad','mapsResepsi','waRsvp','pemesan','waPemesan','igWanita','igPria','bank1','rek1','an1','bank2','rek2','an2','alamatKado'].forEach(function(k){o[k]=f[k].value});
+    o.arab=f.arab.checked;o.foto=state.photo||state.foto;o.fotoWanita=state.phWanita||state.fotoWanita;o.fotoPria=state.phPria||state.fotoPria;
+    o.musik=true;o.musikUrl=f.musikMode.value==='upload'?state.musikUrl:'';return o;
   }
   function normWa(v){var d=String(v||'').replace(/\D/g,'');if(d.indexOf('0')===0)d='62'+d.slice(1);else if(d.indexOf('8')===0)d='62'+d;return /^62\d{8,13}$/.test(d)?d:''}
   var frame=$('#prev'),ready=false,timer=0;
@@ -261,6 +297,26 @@ label.f small{font-weight:400;color:var(--sub)}
     img.src=url;e.target.value='';
   });
 
+  function shrink(file,W,H,cb){var img=new Image(),url=URL.createObjectURL(file);
+    img.onload=function(){var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');var s=Math.max(W/img.width,H/img.height);x.fillStyle='#fff';x.fillRect(0,0,W,H);
+      x.drawImage(img,(W-img.width*s)/2,(H-img.height*s)/2.6,img.width*s,img.height*s);var out=c.toDataURL('image/webp',.82);if(out.indexOf('data:image/webp')!==0)out=c.toDataURL('image/jpeg',.85);URL.revokeObjectURL(url);cb(out)};
+    img.onerror=function(){msg('Foto tidak bisa dibaca. Coba foto lain (JPG/PNG).',true)};img.src=url}
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-pick]');if(b)document.querySelector('[data-ph="'+b.dataset.pick+'"]').click()});
+  document.querySelectorAll('[data-ph]').forEach(function(inp){inp.addEventListener('change',function(e){var file=e.target.files&&e.target.files[0];if(!file)return;var who=inp.dataset.ph;
+    shrink(file,480,600,function(out){state['ph'+who]=out;var pv=$(who==='Wanita'?'#pvW':'#pvP');pv.style.backgroundImage='url('+out+')';pv.textContent='';
+      if(f.paket.value==='basic'){f.paket.value='premium';msg('Paket diganti ke Premium agar foto mempelai bisa tampil.')}push()});e.target.value=''})});
+  // musik
+  document.querySelectorAll('[name=musikMode]').forEach(function(r){r.addEventListener('change',function(){$('#songBox').hidden=f.musikMode.value!=='upload';if(f.musikMode.value==='upload'&&f.paket.value==='basic'){f.paket.value='premium';msg('Paket diganti ke Premium agar musik bisa dipakai.')}push()})});
+  $('#pickSong').addEventListener('click',function(){$('#songFile').click()});
+  $('#songFile').addEventListener('change',function(e){var file=e.target.files&&e.target.files[0];if(!file)return;e.target.value='';
+    if(file.size>4.3*1024*1024){msg('Ukuran lagu maksimal 4 MB. Coba kompres ke MP3 128 kbps.',true);return}
+    var type=file.type||(/\.m4a$/i.test(file.name)?'audio/mp4':/\.ogg$/i.test(file.name)?'audio/ogg':'audio/mpeg');
+    $('#songName').textContent='Mengunggah '+file.name+'…';
+    fetch('/api/undangan-musik',{method:'POST',headers:{'Content-Type':type},body:file}).then(function(r){return r.json()}).then(function(x){
+      if(x.error)throw new Error(x.error);state.musikUrl=x.url;$('#songName').textContent='✓ '+file.name;var a=$('#songPrev');a.src=x.url;a.hidden=false;push()})
+      .catch(function(err){$('#songName').textContent='';msg(err.message||'Gagal mengunggah lagu.',true)});
+  });
+
   function msg(t,err){var m=$('#msg');m.textContent=t||'';m.className='msg'+(err?' err':'')}
 
   function showDone(){
@@ -291,13 +347,16 @@ label.f small{font-weight:400;color:var(--sub)}
     if(o.paket==='basic'){o.foto=''}
     var body={action:state.id?'update':'create',id:state.id,key:state.key,data:o};
     if(state.photo&&o.paket!=='basic'){body.photo=state.photo;delete o.foto}
+    if(state.phWanita&&o.paket!=='basic'){body.photoWanita=state.phWanita;delete o.fotoWanita}
+    if(state.phPria&&o.paket!=='basic'){body.photoPria=state.phPria;delete o.fotoPria}
+    if(f.musikMode.value==='upload'&&!state.musikUrl){msg('Pilih file lagu dulu, atau pakai musik bawaan.',true);return}
     var btn=$('#save');btn.disabled=true;msg('Menyimpan…');
     fetch('/api/undangan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(x){return [r.ok,x]})})
       .then(function(a){
         if(!a[0])throw new Error(a[1].error||'Gagal menyimpan.');
         if(a[1].key)state.key=a[1].key;state.id=a[1].id;
-        state.foto=(a[1].invite&&a[1].invite.data&&a[1].invite.data.foto)||'';state.photo='';state.status=(a[1].invite&&a[1].invite.status)||state.status;state.slug=(a[1].invite&&a[1].invite.slug)||state.slug;
+        var dd=(a[1].invite&&a[1].invite.data)||{};state.foto=dd.foto||'';state.fotoWanita=dd.fotoWanita||'';state.fotoPria=dd.fotoPria||'';state.photo=state.phWanita=state.phPria='';state.status=(a[1].invite&&a[1].invite.status)||state.status;state.slug=(a[1].invite&&a[1].invite.slug)||state.slug;
         remember();history.replaceState(null,'','/undangan-digital/buat-nikah?id='+state.id+'&key='+encodeURIComponent(state.key));
         msg('Tersimpan.');$('#save').textContent='Simpan perubahan';showDone();
         $('#done').scrollIntoView({behavior:'smooth',block:'start'});push();
@@ -313,7 +372,10 @@ label.f small{font-weight:400;color:var(--sub)}
       .then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){
         if(!a[0]){msg(a[1].error||'Link edit tidak valid.',true);state.id=state.key='';return}
         var d=a[1].data;if(d.jenis!=='nikah'){location.replace('/undangan-digital/buat?id='+encodeURIComponent(state.id)+'&key='+encodeURIComponent(state.key));return}tema=d.tema;state.foto=d.foto||'';state.status=a[1].status;state.slug=a[1].slug||'';
-        Object.keys(d).forEach(function(k){if(f[k]&&k!=='paket')f[k].value=d[k]||''});
+        Object.keys(d).forEach(function(k){if(f[k]&&f[k].type!=='checkbox'&&!f[k].length&&k!=='paket')f[k].value=d[k]||''});
+        f.arab.checked=d.arab!==false;state.fotoWanita=d.fotoWanita||'';state.fotoPria=d.fotoPria||'';state.musikUrl=d.musikUrl||'';
+        [['#pvW',state.fotoWanita],['#pvP',state.fotoPria]].forEach(function(x){if(x[1]){$(x[0]).style.backgroundImage='url("'+x[1].replace(/"/g,'')+'")';$(x[0]).textContent=''}});
+        if(state.musikUrl){f.musikMode.value='upload';$('#songBox').hidden=false;$('#songName').textContent='✓ Lagu tersimpan';$('#songPrev').src=state.musikUrl;$('#songPrev').hidden=false}
         f.paket.value=d.paket;
         if(state.foto){$('#pv').style.backgroundImage='url("'+state.foto.replace(/"/g,'')+'")';$('#pv').textContent=''}
         $('#save').textContent='Simpan perubahan';showDone();push();

@@ -23,6 +23,7 @@ function normWa(v) {
   if (d.startsWith('0')) d = '62' + d.slice(1); else if (d.startsWith('8')) d = '62' + d;
   return /^62\d{8,13}$/.test(d) ? d : '';
 }
+const okAudio = u => u === '' || /^https:\/\/[a-z0-9-]+\.(public|private)\.blob\.vercel-storage\.com\/uploads\/ud-musik-[\w.\-]+\.(mp3|m4a|ogg)$/i.test(u) || /^\/api\/media\?p=uploads%2Fud-musik-[\w.\-]+\.(mp3|m4a|ogg)$/i.test(u);
 const okPhoto = u => u === '' || /^https:\/\/[a-z0-9-]+\.(public|private)\.blob\.vercel-storage\.com\/uploads\/[\w.\-]+$/i.test(u) || /^\/api\/media\?p=uploads%2F[\w.\-]+$/i.test(u);
 
 // Bersihkan isian pelanggan.
@@ -44,6 +45,16 @@ export function cleanNikah(d, themes) {
     waRsvp: normWa(d.waRsvp), pemesan: str(d.pemesan, 60), waPemesan: normWa(d.waPemesan),
     foto: paket === 'basic' ? '' : (okPhoto(str(d.foto, 400)) ? str(d.foto, 400) : ''),
     musik: paket !== 'basic' && d.musik !== false,
+    musikUrl: paket === 'basic' ? '' : (okAudio(str(d.musikUrl, 400)) ? str(d.musikUrl, 400) : ''),
+    arab: d.arab !== false,
+    fotoPria: paket === 'basic' ? '' : (okPhoto(str(d.fotoPria, 400)) ? str(d.fotoPria, 400) : ''),
+    fotoWanita: paket === 'basic' ? '' : (okPhoto(str(d.fotoWanita, 400)) ? str(d.fotoWanita, 400) : ''),
+    igPria: str(d.igPria, 40).replace(/^@/, '').replace(/[^A-Za-z0-9._]/g, ''),
+    igWanita: str(d.igWanita, 40).replace(/^@/, '').replace(/[^A-Za-z0-9._]/g, ''),
+    mapsAkad: okMaps(str(d.mapsAkad, 400)), mapsResepsi: okMaps(str(d.mapsResepsi, 400)),
+    bank1: str(d.bank1, 30), rek1: str(d.rek1, 30).replace(/[^0-9 \-]/g, ''), an1: str(d.an1, 60),
+    bank2: str(d.bank2, 30), rek2: str(d.rek2, 30).replace(/[^0-9 \-]/g, ''), an2: str(d.an2, 60),
+    alamatKado: text(d.alamatKado, 200),
     // dipakai admin & usulan link
     nama: (str(d.wanita, 30) || 'Wanita') + ' & ' + (str(d.pria, 30) || 'Pria'),
     tanggal: tgl(d.akadTanggal) || tgl(d.resepsiTanggal),
@@ -165,4 +176,42 @@ export async function setStatus(id, status, slug) {
   rec.status = status; rec.paidAt = status === 'lunas' ? new Date().toISOString() : '';
   await writeBlob(fileOf(id), rec);
   return rec;
+}
+
+// ---------- musik unggahan ----------
+export async function saveAudio(buf, type) {
+  const ext = {'audio/mpeg': 'mp3', 'audio/mp3': 'mp3', 'audio/mp4': 'm4a', 'audio/x-m4a': 'm4a', 'audio/aac': 'm4a', 'audio/ogg': 'ogg'}[type];
+  if (!ext) throw new Error('Format lagu harus MP3, M4A, atau OGG.');
+  if (!buf.length || buf.length > 4.3 * 1024 * 1024) throw new Error('Ukuran lagu maksimal 4 MB.');
+  const pathname = `uploads/ud-musik-${Date.now().toString(36)}-${randomBytes(3).toString('hex')}.${ext}`;
+  const ct = ext === 'mp3' ? 'audio/mpeg' : ext === 'm4a' ? 'audio/mp4' : 'audio/ogg';
+  let last;
+  for (const access of ['public', 'private']) {
+    try { const r = await put(pathname, buf, {contentType: ct, access, addRandomSuffix: false, cacheControlMaxAge: 31536000}); return access === 'public' ? r.url : '/api/media?p=' + encodeURIComponent(pathname); }
+    catch (e) { last = e; if (!/private|public|access/i.test(String(e && e.message))) throw e; }
+  }
+  throw last;
+}
+
+// ---------- buku tamu (ucapan) ----------
+const ucFile = id => `undangan-ucapan/${id}.json`;
+export async function listUcapan(id) {
+  if (!validId(id)) return [];
+  const r = await readBlob(ucFile(id));
+  return Array.isArray(r) ? r : [];
+}
+export async function addUcapan(id, e) {
+  if (!validId(id)) throw new Error('Undangan tidak ditemukan.');
+  const rec = await readBlob(fileOf(id));
+  if (!rec || rec.data.jenis !== 'nikah') throw new Error('Undangan tidak ditemukan.');
+  if (rec.data.paket === 'basic') throw new Error('Buku tamu tidak tersedia di undangan ini.');
+  const item = {
+    nama: str(e.nama, 40), hadir: ['hadir', 'ragu', 'tidak'].includes(e.hadir) ? e.hadir : 'hadir',
+    jumlah: Math.max(0, Math.min(10, parseInt(e.jumlah, 10) || 0)), pesan: text(e.pesan, 300), at: new Date().toISOString()
+  };
+  if (item.nama.length < 2) throw new Error('Isi nama dulu.');
+  const list = await listUcapan(id);
+  list.unshift(item);
+  await writeBlob(ucFile(id), list.slice(0, 500));
+  return item;
 }

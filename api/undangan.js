@@ -1,5 +1,5 @@
 // API undangan digital self-service: pelanggan membuat & mengedit undangan, admin menandai lunas.
-import {PAKET, storageReady, cleanData, cleanNikah, getPublic, create, update, checkKey, listAll, setStatus, validId} from '../server/undangan-store.mjs';
+import {PAKET, storageReady, cleanData, cleanNikah, listUcapan, addUcapan, getPublic, create, update, checkKey, listAll, setStatus, validId} from '../server/undangan-store.mjs';
 import {isAuthed, saveImage} from '../server/admin-store.mjs';
 
 // harus sama dengan id di public/undangan-digital/tema-ultah.json
@@ -34,6 +34,7 @@ export default {
         if (!(await isAuthed(request))) return json({error: 'Silakan masuk sebagai admin.'}, 401);
         return json({items: await listAll(), paket: PAKET});
       }
+      if (url.searchParams.get('ucapan')) return json({items: await listUcapan(url.searchParams.get('ucapan'))});
       const id = url.searchParams.get('id');
       const key = url.searchParams.get('key');
       if (key) { const r = await checkKey(id, key); return r ? json(r) : json({error: 'Link edit tidak valid.'}, 404); }
@@ -44,7 +45,7 @@ export default {
     const origin = request.headers.get('origin');
     if (origin && origin !== url.origin) return json({error: 'Permintaan tidak diizinkan.'}, 403);
     const raw = await request.text();
-    if (raw.length > 1.6 * 1024 * 1024) return json({error: 'Data terlalu besar. Coba foto lain.'}, 413);
+    if (raw.length > 4.2 * 1024 * 1024) return json({error: 'Data terlalu besar. Coba foto lain.'}, 413);
     let b; try { b = JSON.parse(raw || '{}'); } catch { return json({error: 'Data tidak valid.'}, 400); }
     const ip = ipOf(request);
 
@@ -54,6 +55,10 @@ export default {
         const r = await setStatus(b.id, b.status, b.slug);
         return json({ok: true, id: r.id, status: r.status, slug: r.slug || ''});
       }
+      if (b.action === 'ucapan') {
+        if (limited(ip, 'ucapan', 12, 60 * 60 * 1000)) return json({error: 'Terlalu sering. Coba lagi nanti.'}, 429);
+        return json({ok: true, item: await addUcapan(b.id, b)});
+      }
       if (b.action !== 'create' && b.action !== 'update') return json({error: 'Aksi tidak dikenal.'}, 400);
       if (limited(ip, b.action, b.action === 'create' ? 8 : 60, 60 * 60 * 1000)) return json({error: 'Terlalu sering. Coba lagi nanti.'}, 429);
       if (b.action === 'update' && !validId(b.id)) return json({error: 'Undangan tidak ditemukan.'}, 404);
@@ -61,6 +66,8 @@ export default {
 
       const d = b.data && typeof b.data === 'object' ? {...b.data} : {};
       if (b.photo) d.foto = await savePhoto(b.photo);
+      if (b.photoPria) d.fotoPria = await savePhoto(b.photoPria);
+      if (b.photoWanita) d.fotoWanita = await savePhoto(b.photoWanita);
       const nikah = d.jenis === 'nikah';
       const data = nikah ? cleanNikah(d, THEMES_NIKAH) : cleanData(d, THEMES);
       if (nikah) {
