@@ -206,7 +206,8 @@ body{background:#111}
   var params=new URLSearchParams(location.search);
   var pm=location.pathname.match(/^\/u\/([a-z0-9-]{3,40})\/?$/i);
   var inviteId=pm?pm[1]:(params.get('id')||'');
-  var MODE=params.get('preview')==='1'?'preview':inviteId?'invite':'demo';
+  var SHOW=params.get('showcase')==='1';
+  var MODE=(params.get('preview')==='1'||SHOW)?'preview':inviteId?'invite':'demo';
 
   function demoData(){var t=new Date();t.setDate(t.getDate()+12);
     return {paket:'premium',tema:params.get('tema')||'dinosaurus',nama:'Aiman',usia:'5',judul:'Ulang Tahun',pesan:'Hore! Aku berulang tahun.\nAyo datang dan rayakan bersamaku!',dari:'',
@@ -268,7 +269,7 @@ body{background:#111}
     $('#demo').hidden=inv;$('#fab').hidden=inv;
     if(MODE==='preview'){$('#cover').classList.add('gone');document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')});$('#music').hidden=true}
     var unpaid=MODE==='invite'&&status!=='lunas';
-    $('#wm').hidden=!(unpaid||MODE==='preview');$('#notice').hidden=!unpaid;
+    $('#wm').hidden=!(unpaid||(MODE==='preview'&&!SHOW));if(SHOW)document.documentElement.style.scrollbarWidth='none';$('#notice').hidden=!unpaid;
     if(MODE==='invite'&&status==='lunas')$('#foot').innerHTML='Undangan digital oleh <a href="/undangan-digital">Voltix Printing</a>';
     var to=(params.get('to')||'').slice(0,40);
     if(to&&D&&D.paket!=='basic')$('#to').textContent=to;
