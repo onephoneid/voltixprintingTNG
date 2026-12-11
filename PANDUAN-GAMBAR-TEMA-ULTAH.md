@@ -54,3 +54,11 @@ Prompt yang dipakai di ChatGPT:
 > Buat gambar BACKGROUND poster undangan ulang tahun anak, format potret vertikal, gaya ilustrasi 3D kartun chibi cerah dan meriah. Sama sekali tanpa tulisan, huruf, angka, logo, merek, atau papan nama. Sepertiga atas langit/latar cerah yang relatif kosong; bagian tengah karakter orisinal dan dekorasi tema; sepertiga bawah meja/lantai/tanah yang tenang. Elemen penting jangan di pinggir kiri-kanan. Tema: …
 
 Gambar ChatGPT (potret 3:4) dipotong tengah menjadi 9:16.
+
+## Undangan pernikahan
+
+- Halaman contoh: `/undangan-digital/pernikahan?tema=<id>`, pembuat: `/undangan-digital/buat-nikah`, link pelanggan: `/w/<kode atau nama>`.
+- Tema: `public/undangan-digital/tema-nikah.json` + id di `api/undangan.js` (THEMES_NIKAH).
+- Poster: `public/assets/undangan-digital/nikah/<id>.webp` (720 × 1280). Prompt ChatGPT:
+
+> Buat gambar BACKGROUND undangan pernikahan digital, format potret vertikal, kualitas premium dan elegan. Sama sekali tanpa tulisan, huruf, angka, monogram, logo, atau orang. Ornamen hanya di tepi atas dan bawah (serta sedikit di sudut); area tengah (sekitar 55% tinggi) polos, bersih, dan lembut. Tema: …

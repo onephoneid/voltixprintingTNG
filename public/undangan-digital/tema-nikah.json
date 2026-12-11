@@ -1,0 +1,15 @@
+{
+  "_info": "Tema undangan digital pernikahan. Poster: /assets/undangan-digital/nikah/<id>.webp (720x1280, tanpa tulisan). name: 'script' (Great Vibes) atau 'serif' (Playfair Display). Tambah tema baru = tambah objek di 'themes' + id di api/undangan.js (THEMES_NIKAH).",
+  "themes": [
+    {"id":"rustic-boho","name":"Rustic Boho","desc":"Bunga kering dan pampas yang hangat.","bg":"#f6efe4","bg2":"#efe3d0","ink":"#5a4030","acc":"#a0673f","card":"rgba(255,255,255,.72)","dark":false,"name_font":"script"},
+    {"id":"sage-garden","name":"Sage Garden","desc":"Daun eucalyptus cat air yang segar.","bg":"#eef3ec","bg2":"#e2ebe0","ink":"#33473a","acc":"#6b8a6e","card":"rgba(255,255,255,.72)","dark":false,"name_font":"script"},
+    {"id":"blush-rose","name":"Blush Rose","desc":"Peony dan mawar merah muda romantis.","bg":"#fbeff1","bg2":"#f6e1e6","ink":"#6b3a4a","acc":"#c06c84","card":"rgba(255,255,255,.72)","dark":false,"name_font":"script"},
+    {"id":"navy-gold","name":"Navy & Gold","desc":"Biru tua mewah dengan garis emas art-deco.","bg":"#0f1b33","bg2":"#13213f","ink":"#f4e7c5","acc":"#c9a45c","card":"rgba(255,255,255,.06)","dark":true,"name_font":"serif"},
+    {"id":"emerald-luxe","name":"Emerald Luxe","desc":"Hijau zamrud, marmer, dan bingkai emas.","bg":"#0d2b22","bg2":"#103529","ink":"#f2e6c4","acc":"#c9a45c","card":"rgba(255,255,255,.06)","dark":true,"name_font":"script"},
+    {"id":"jawa-klasik","name":"Adat Jawa Klasik","desc":"Batik, gunungan, melati, dan janur.","bg":"#f5ecd9","bg2":"#eadcbf","ink":"#4a2a12","acc":"#8a5a1e","card":"rgba(255,255,255,.65)","dark":false,"name_font":"serif"},
+    {"id":"tropis-pantai","name":"Tropis Pantai","desc":"Senja di pantai dengan bunga kamboja.","bg":"#fdf1e8","bg2":"#f8e2d3","ink":"#4a2d2a","acc":"#d9775a","card":"rgba(255,255,255,.72)","dark":false,"name_font":"script"},
+    {"id":"islami-elegan","name":"Islami Elegan","desc":"Ornamen arabesque emas dan lentera.","bg":"#f7f4ec","bg2":"#edf3ef","ink":"#234a44","acc":"#b08d4a","card":"rgba(255,255,255,.72)","dark":false,"name_font":"serif"},
+    {"id":"putih-minimalis","name":"Putih Minimalis","desc":"Bersih dan modern dengan line art.","bg":"#fafafa","bg2":"#f1f1f1","ink":"#222222","acc":"#555555","card":"rgba(255,255,255,.85)","dark":false,"name_font":"serif"},
+    {"id":"lavender-dream","name":"Lavender Dream","desc":"Lavender dan wisteria ungu yang lembut.","bg":"#f5f0fa","bg2":"#ece3f6","ink":"#4b3a66","acc":"#8b6bb8","card":"rgba(255,255,255,.72)","dark":false,"name_font":"script"}
+  ]
+}

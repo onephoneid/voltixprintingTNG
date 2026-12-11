@@ -26,6 +26,30 @@ function normWa(v) {
 const okPhoto = u => u === '' || /^https:\/\/[a-z0-9-]+\.(public|private)\.blob\.vercel-storage\.com\/uploads\/[\w.\-]+$/i.test(u) || /^\/api\/media\?p=uploads%2F[\w.\-]+$/i.test(u);
 
 // Bersihkan isian pelanggan.
+const tgl = v => /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
+const jam = v => /^\d{2}:\d{2}$/.test(v) ? v : '';
+const okMaps = m => /^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)[^\s"'<>]*$/i.test(m) ? m : '';
+export function cleanNikah(d, themes) {
+  d = d && typeof d === 'object' ? d : {};
+  const paket = PAKET[d.paket] ? d.paket : 'premium';
+  return {
+    jenis: 'nikah', paket,
+    tema: themes.includes(d.tema) ? d.tema : themes[0],
+    pria: str(d.pria, 30) || 'Mempelai Pria', priaLengkap: str(d.priaLengkap, 60), ortuPria: text(d.ortuPria, 120),
+    wanita: str(d.wanita, 30) || 'Mempelai Wanita', wanitaLengkap: str(d.wanitaLengkap, 60), ortuWanita: text(d.ortuWanita, 120),
+    quote: text(d.quote, 400), quoteSumber: str(d.quoteSumber, 60),
+    akadTanggal: tgl(d.akadTanggal), akadMulai: jam(d.akadMulai), akadSelesai: jam(d.akadSelesai), akadTempat: str(d.akadTempat, 80), akadAlamat: text(d.akadAlamat, 200),
+    resepsiTanggal: tgl(d.resepsiTanggal), resepsiMulai: jam(d.resepsiMulai), resepsiSelesai: jam(d.resepsiSelesai), resepsiTempat: str(d.resepsiTempat, 80), resepsiAlamat: text(d.resepsiAlamat, 200),
+    maps: okMaps(str(d.maps, 400)),
+    waRsvp: normWa(d.waRsvp), pemesan: str(d.pemesan, 60), waPemesan: normWa(d.waPemesan),
+    foto: paket === 'basic' ? '' : (okPhoto(str(d.foto, 400)) ? str(d.foto, 400) : ''),
+    musik: paket !== 'basic' && d.musik !== false,
+    // dipakai admin & usulan link
+    nama: (str(d.wanita, 30) || 'Wanita') + ' & ' + (str(d.pria, 30) || 'Pria'),
+    tanggal: tgl(d.akadTanggal) || tgl(d.resepsiTanggal),
+    tempat: str(d.resepsiTempat, 80) || str(d.akadTempat, 80)
+  };
+}
 export function cleanData(d, themes) {
   d = d && typeof d === 'object' ? d : {};
   const paket = PAKET[d.paket] ? d.paket : 'premium';
@@ -98,6 +122,7 @@ export async function update(id, key, data) {
   if (!rec) throw new Error('Undangan tidak ditemukan.');
   if (!same(key, rec.keyHash)) throw new Error('Link edit tidak valid.');
   // setelah lunas, paket tidak bisa diganti sendiri (hubungi admin)
+  if (data.jenis !== rec.data.jenis) throw new Error('Jenis undangan tidak bisa diganti.');
   if (rec.status === 'lunas' && data.paket !== rec.data.paket) { data.paket = rec.data.paket; if (data.paket === 'basic') { data.foto = ''; data.musik = false; } }
   rec.data = data; rec.updatedAt = new Date().toISOString();
   await writeBlob(fileOf(id), rec);
@@ -125,7 +150,7 @@ export async function setStatus(id, status, slug) {
   const rec = await readBlob(fileOf(id));
   if (!rec) throw new Error('Undangan tidak ditemukan.');
   if (status === 'lunas') {
-    slug = slugify(slug || rec.slug || (rec.data.nama + (rec.data.usia ? '-' + rec.data.usia : '')));
+    slug = slugify(slug || rec.slug || (rec.data.jenis === 'nikah' ? rec.data.wanita + '-' + rec.data.pria : rec.data.nama + (rec.data.usia ? '-' + rec.data.usia : '')));
     if (!validSlug(slug)) throw new Error('Link nama harus 3–40 huruf kecil/angka/strip, contoh: raka-6.');
     if (validId(slug) && slug !== id && (await readBlob(fileOf(slug)))) throw new Error('Link itu sudah dipakai. Coba nama lain.');
     const ix = await readBlob(slugFile(slug));

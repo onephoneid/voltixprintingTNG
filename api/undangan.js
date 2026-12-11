@@ -1,9 +1,11 @@
 // API undangan digital self-service: pelanggan membuat & mengedit undangan, admin menandai lunas.
-import {PAKET, storageReady, cleanData, getPublic, create, update, checkKey, listAll, setStatus, validId} from '../server/undangan-store.mjs';
+import {PAKET, storageReady, cleanData, cleanNikah, getPublic, create, update, checkKey, listAll, setStatus, validId} from '../server/undangan-store.mjs';
 import {isAuthed, saveImage} from '../server/admin-store.mjs';
 
 // harus sama dengan id di public/undangan-digital/tema-ultah.json
 const THEMES = ['dinosaurus', 'luar-angkasa', 'putri-kastil', 'unicorn-pelangi', 'bawah-laut', 'safari', 'konstruksi', 'superhero', 'balap-mobil', 'kereta-api', 'pesta-gamer'];
+// harus sama dengan id di public/undangan-digital/tema-nikah.json
+const THEMES_NIKAH = ['rustic-boho', 'sage-garden', 'blush-rose', 'navy-gold', 'emerald-luxe', 'jawa-klasik', 'tropis-pantai', 'islami-elegan', 'putih-minimalis', 'lavender-dream'];
 const json = (data, status = 200) => Response.json(data, {status, headers: {'Cache-Control': 'no-store'}});
 const ipOf = r => (r.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'x';
 const hits = new Map();
@@ -59,9 +61,15 @@ export default {
 
       const d = b.data && typeof b.data === 'object' ? {...b.data} : {};
       if (b.photo) d.foto = await savePhoto(b.photo);
-      const data = cleanData(d, THEMES);
-      if (data.nama.length < 2) return json({error: 'Isi nama anak dulu.'}, 400);
-      if (!data.tanggal) return json({error: 'Isi tanggal acara dulu.'}, 400);
+      const nikah = d.jenis === 'nikah';
+      const data = nikah ? cleanNikah(d, THEMES_NIKAH) : cleanData(d, THEMES);
+      if (nikah) {
+        if (!d.pria || !d.wanita) return json({error: 'Isi nama kedua mempelai dulu.'}, 400);
+        if (!data.tanggal) return json({error: 'Isi tanggal akad atau resepsi dulu.'}, 400);
+      } else {
+        if (data.nama.length < 2) return json({error: 'Isi nama anak dulu.'}, 400);
+        if (!data.tanggal) return json({error: 'Isi tanggal acara dulu.'}, 400);
+      }
       if (!data.waPemesan) return json({error: 'Nomor WhatsApp pemesan belum benar (contoh 0812xxxxxxx).'}, 400);
 
       if (b.action === 'create') { const r = await create(data); return json({ok: true, id: r.id, key: r.key, invite: r.rec}); }

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b33">
+<title>Contoh Undangan Digital Pernikahan | Voltix Printing</title>
+<meta name="description" content="Contoh undangan digital pernikahan dari Voltix Printing. 10 tema elegan, Akad &amp; Resepsi, peta, hitung mundur, dan konfirmasi hadir. Mulai Rp20.000.">
+<link rel="canonical" href="https://voltixprintingtng.vercel.app/undangan-digital/pernikahan">
+<link rel="icon" type="image/png" href="/assets/voltix-logo.png">
+<style>
+@font-face{font-family:'Great Vibes';src:url(/assets/fonts/great-vibes.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Playfair Display';src:url(/assets/fonts/playfair-500.woff2) format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url(/assets/fonts/playfair-700.woff2) format('woff2');font-weight:600 700;font-display:swap}
+@font-face{font-family:Cormorant;src:url(/assets/fonts/cormorant-500.woff2) format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:Cormorant;src:url(/assets/fonts/cormorant-600.woff2) format('woff2');font-weight:600 700;font-display:swap}
+@font-face{font-family:Cormorant;src:url(/assets/fonts/cormorant-500i.woff2) format('woff2');font-style:italic;font-display:swap}
+:root{--bg:#f6efe4;--bg2:#efe3d0;--ink:#5a4030;--acc:#a0673f;--card:rgba(255,255,255,.72);--name:'Great Vibes',cursive;--serif:Cormorant,'Playfair Display',Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:var(--serif);color:var(--ink);background:#111;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.bgblur{position:fixed;inset:-40px;background:var(--bg2) center/cover no-repeat;filter:blur(26px) brightness(.55);z-index:0}
+.stage{position:relative;z-index:1;max-width:min(460px,calc(100dvh * 9 / 16));margin:0 auto;min-height:100dvh;background:linear-gradient(180deg,var(--bg),var(--bg2));overflow:hidden;box-shadow:0 20px 80px rgba(0,0,0,.55)}
+@media (min-width:600px){.stage{margin:12px auto;border-radius:28px;min-height:calc(100dvh - 24px)}.poster{border-radius:28px 28px 0 0}}
+
+.demo{position:sticky;top:0;z-index:20;background:#111827;color:#fff;font-family:Inter,system-ui,sans-serif;font-size:13px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.demo a.home{font-weight:800;white-space:nowrap}
+.demo select{flex:1;min-width:0;background:#1f2937;border:1px solid #374151;border-radius:8px;padding:7px 8px;color:#fff}
+.demo .order{background:#25d366;color:#fff;font-weight:700;border-radius:8px;padding:7px 10px;white-space:nowrap}
+.notice{position:sticky;top:0;z-index:26;background:#b91c1c;color:#fff;font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:1.4;padding:9px 14px;text-align:center}
+
+/* poster */
+.poster{position:relative;width:100%;aspect-ratio:9/16;container-type:inline-size;overflow:hidden;background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.poster .pbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc{position:absolute;left:8cqw;right:8cqw;top:50%;transform:translateY(-50%);text-align:center;display:flex;flex-direction:column;align-items:center}
+.pc .k{font-family:var(--serif);font-weight:600;font-size:4.2cqw;letter-spacing:.42em;text-transform:uppercase;color:var(--acc);margin-right:-.42em}
+.pphoto{width:34cqw;aspect-ratio:3/4;border-radius:99px 99px 4cqw 4cqw;border:1.2cqw solid #fff;box-shadow:0 0 0 .6cqw var(--acc),0 3cqw 6cqw rgba(0,0,0,.2);background:#ddd center/cover;margin-bottom:4cqw}
+.pn{color:var(--ink);line-height:1;margin:3cqw 0 1cqw;max-width:100%;word-break:break-word}
+.pn.script{font-family:'Great Vibes',cursive;font-size:var(--nsz,17cqw);font-weight:400}
+.pn.serif{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:var(--nsz,13cqw);letter-spacing:.02em}
+.amp{font-family:'Great Vibes',cursive;font-size:12cqw;color:var(--acc);line-height:.8}
+.pdate{display:flex;align-items:center;gap:3cqw;margin-top:4cqw;font-family:var(--serif);font-weight:600;font-size:5.2cqw;letter-spacing:.18em;color:var(--ink)}
+.pdate::before,.pdate::after{content:"";width:9cqw;height:1px;background:var(--acc)}
+.pday{font-family:var(--serif);font-style:italic;font-size:4.6cqw;color:var(--ink);opacity:.85;margin-top:1.4cqw}
+.scroll-hint{position:absolute;left:50%;bottom:2cqw;transform:translateX(-50%);color:var(--acc);font-size:4cqw;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,1.2cqw)}}
+
+/* sections */
+.sec{position:relative;padding:40px 26px;text-align:center}
+.sec h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:40px;color:var(--acc);line-height:1.1;margin-bottom:14px}
+.card{background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);border-radius:22px;padding:26px 20px;backdrop-filter:blur(6px)}
+.quote{font-style:italic;font-size:19px;line-height:1.6}
+.quote-src{margin-top:12px;font-weight:600;letter-spacing:.12em;font-size:14px;color:var(--acc);text-transform:uppercase}
+.orn{width:120px;height:14px;margin:0 auto 14px;background:radial-gradient(circle,var(--acc) 3px,transparent 3.5px) center/14px 14px no-repeat,linear-gradient(var(--acc),var(--acc)) left center/48px 1px no-repeat,linear-gradient(var(--acc),var(--acc)) right center/48px 1px no-repeat}
+.mempelai{display:flex;flex-direction:column;gap:18px}
+.mp-name{font-family:'Great Vibes',cursive;font-size:42px;color:var(--ink);line-height:1.1}
+.mp-full{font-weight:600;font-size:19px;margin-top:2px}
+.mp-ortu{font-size:16px;opacity:.85;margin-top:6px;line-height:1.5}
+.and{font-family:'Great Vibes',cursive;font-size:44px;color:var(--acc);line-height:1}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cd div{background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);border-radius:16px;padding:12px 0}
+.cd b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:28px;color:var(--acc)}
+.cd span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.ev{margin-bottom:16px}
+.ev h4{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.ev p{font-size:18px;line-height:1.55}
+.ev .t{font-weight:600;font-size:20px}
+.btns{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:99px;padding:11px 20px;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:14px;border:1.5px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+.b.o{background:transparent;color:var(--acc)}
+form{display:flex;flex-direction:column;gap:10px;text-align:left}
+label{font-size:15px;font-weight:600}
+input,select,textarea{width:100%;border:1.5px solid color-mix(in srgb,var(--acc) 35%,transparent);border-radius:12px;padding:11px 13px;background:rgba(255,255,255,.92);color:#222;font-family:Inter,system-ui,sans-serif;font-size:15px;margin-top:4px}
+textarea{min-height:80px;resize:vertical}
+.thanks{font-size:15px;opacity:.85;line-height:1.5}
+.closing .mp-name{font-size:48px}
+.foot{text-align:center;padding:20px 20px 90px;font-family:Inter,system-ui,sans-serif;font-size:12.5px;opacity:.75}
+.foot a{font-weight:700;text-decoration:underline}
+.fab{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:25;display:flex;gap:8px;width:calc(100% - 32px);max-width:428px;font-family:Inter,system-ui,sans-serif}
+.fab a{flex:1;text-align:center;border-radius:12px;padding:12px;font-weight:700;font-size:14px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.fab .x{background:#fff;color:#111}.fab .y{background:#1668e8;color:#fff}
+.music{position:fixed;top:58px;right:max(12px,calc(50% - min(230px,28.125dvh) + 12px));z-index:25;width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:18px;cursor:pointer;box-shadow:0 0 0 3px #fff,0 8px 20px -8px rgba(0,0,0,.5)}
+.music.on{animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.wm{position:fixed;inset:0;z-index:24;pointer-events:none;display:flex;justify-content:center;overflow:hidden}
+.wm div{width:100%;max-width:460px;display:grid;place-items:center}
+.wm span{transform:rotate(-30deg);font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:30px;letter-spacing:.06em;color:rgba(220,38,38,.28);text-align:center;line-height:1.2}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
+
+/* cover */
+.cover{position:fixed;inset:0;z-index:30;display:flex;justify-content:center;transition:opacity .8s,visibility .8s}
+.cover.gone{opacity:0;visibility:hidden}
+.cover-in{width:100%;max-width:min(460px,calc(100dvh * 9 / 16));background:var(--cover,linear-gradient(180deg,var(--bg),var(--bg2)));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 28px;position:relative}
+.cover-in::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(2px)}
+.cover-in>*{position:relative}
+.cover .k{font-weight:600;font-size:15px;letter-spacing:.4em;text-transform:uppercase;color:var(--acc)}
+.cover .cn{font-family:var(--name);font-size:54px;line-height:1.05;color:var(--ink);margin:12px 0 20px}
+.cover .to{background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);border-radius:16px;padding:14px 26px;margin-bottom:22px;font-size:16px}
+.cover .to b{display:block;font-size:21px;margin-top:2px}
+.open{background:var(--acc);color:#fff;border:0;border-radius:99px;padding:13px 28px;font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
+.err{min-height:100dvh;display:grid;place-items:center;text-align:center;padding:30px;font-family:Inter,system-ui,sans-serif;color:#fff}
+.err a{display:inline-block;margin-top:14px;background:#1668e8;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bgblur" id="bgblur"></div>
+<div class="stage" id="stage">
+  <div class="notice" id="notice" hidden>Undangan ini <b>belum aktif</b>. Tanda "CONTOH" hilang setelah pembayaran dikonfirmasi Voltix Printing.</div>
+  <div class="demo" id="demo"><a class="home" href="/undangan-digital#pernikahan">← Voltix</a><select id="pick" aria-label="Pilih tema"></select><a class="order" id="order" href="/undangan-digital/buat-nikah">Buat undanganku</a></div>
+
+  <section class="poster" aria-label="Poster undangan">
+    <img class="pbg" id="pbg" alt="">
+    <div class="pc">
+      <div class="pphoto" id="pphoto" hidden></div>
+      <div class="k">The Wedding of</div>
+      <div class="pn" id="pn1"></div>
+      <div class="amp">&amp;</div>
+      <div class="pn" id="pn2"></div>
+      <div class="pdate" id="pdate"></div>
+      <div class="pday" id="pday"></div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">▼</div>
+  </section>
+
+  <section class="sec reveal" id="quoteSec"><div class="card"><div class="orn"></div><p class="quote" id="quote"></p><p class="quote-src" id="quoteSrc"></p></div></section>
+
+  <section class="sec reveal"><h3>Mempelai</h3><div class="card mempelai">
+    <div><div class="mp-name" id="m1"></div><div class="mp-full" id="m1f"></div><div class="mp-ortu" id="m1o"></div></div>
+    <div class="and">&amp;</div>
+    <div><div class="mp-name" id="m2"></div><div class="mp-full" id="m2f"></div><div class="mp-ortu" id="m2o"></div></div>
+  </div></section>
+
+  <section class="sec reveal"><h3>Menuju Hari Bahagia</h3>
+    <div class="cd"><div><b data-cd="d">00</b><span>Hari</span></div><div><b data-cd="h">00</b><span>Jam</span></div><div><b data-cd="m">00</b><span>Menit</span></div><div><b data-cd="s">00</b><span>Detik</span></div></div>
+  </section>
+
+  <section class="sec reveal"><h3>Waktu &amp; Tempat</h3><div class="card">
+    <div class="ev" id="akad"><h4>Akad Nikah</h4><p class="t" id="akadTgl"></p><p id="akadJam"></p><p id="akadTempat" style="margin-top:8px;font-weight:600"></p><p id="akadAlamat" style="white-space:pre-line;opacity:.85"></p></div>
+    <div class="orn" id="evSep"></div>
+    <div class="ev" id="resepsi"><h4>Resepsi</h4><p class="t" id="resTgl"></p><p id="resJam"></p><p id="resTempat" style="margin-top:8px;font-weight:600"></p><p id="resAlamat" style="white-space:pre-line;opacity:.85"></p></div>
+    <div class="btns"><a class="b o" id="maps" target="_blank" rel="noopener noreferrer">📍 Lihat peta</a><button class="b" type="button" id="cal">📅 Simpan tanggal</button></div>
+  </div></section>
+
+  <section class="sec reveal" id="rsvpSec"><h3>Konfirmasi Kehadiran</h3><div class="card">
+    <form id="rsvp">
+      <label>Nama<input name="n" required maxlength="40" placeholder="Nama kamu"></label>
+      <label>Kehadiran<select name="h"><option>Insya Allah hadir</option><option>Maaf, tidak bisa hadir</option></select></label>
+      <label>Jumlah tamu<select name="j"><option>1 orang</option><option selected>2 orang</option><option>3 orang</option><option>4 orang atau lebih</option></select></label>
+      <label>Ucapan &amp; doa<textarea name="u" maxlength="300" placeholder="Tulis ucapan untuk kedua mempelai"></textarea></label>
+      <button class="b" type="submit">Kirim via WhatsApp</button>
+      <p class="thanks" id="rsvpNote">Jawaban dan ucapanmu dikirim lewat WhatsApp ke keluarga mempelai.</p>
+    </form>
+  </div></section>
+
+  <section class="sec reveal closing"><div class="orn"></div>
+    <p style="font-size:18px;line-height:1.6">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+    <p style="margin-top:18px;font-size:16px;letter-spacing:.1em">Kami yang berbahagia</p>
+    <div class="mp-name" id="closeNames" style="margin-top:6px"></div>
+  </section>
+
+  <div class="foot" id="foot">Undangan digital oleh <a href="/undangan-digital">Voltix Printing</a> · Mulai Rp20.000</div>
+</div>
+
+<div class="wm" id="wm" hidden aria-hidden="true"><div><span>CONTOH<br>BELUM AKTIF</span></div></div>
+<button class="music" id="music" type="button" aria-label="Putar musik">♪</button>
+<div class="fab" id="fab"><a class="x" href="/undangan-digital#pernikahan">Tema lain</a><a class="y" id="order2" href="/undangan-digital/buat-nikah">Buat undanganku</a></div>
+
+<div class="cover" id="cover"><div class="cover-in">
+  <div class="k">The Wedding of</div>
+  <div class="cn" id="cn"></div>
+  <div class="to">Kepada Yth.<b id="to">Bapak/Ibu/Saudara/i</b></div>
+  <button class="open" id="open" type="button">💌 Buka Undangan</button>
+</div></div>
+
+<script>
+'use strict';
+(function(){
+  var VOLTIX_WA='6283893793285',themes=[],D=null,status='demo';
+  var $=function(s){return document.querySelector(s)};
+  var params=new URLSearchParams(location.search);
+  var pm=location.pathname.match(/^\/w\/([a-z0-9-]{3,40})\/?$/i);
+  var inviteId=pm?pm[1]:(params.get('id')||'');
+  var SHOW=params.get('showcase')==='1';
+  var MODE=(params.get('preview')==='1'||SHOW)?'preview':inviteId?'invite':'demo';
+  var bulan=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+
+  function demoData(){var t=new Date();t.setDate(t.getDate()+30);var s=t.toISOString().slice(0,10);
+    return {jenis:'nikah',paket:'premium',tema:params.get('tema')||'rustic-boho',pria:'Dimas',priaLengkap:'Dimas Pratama, S.T.',ortuPria:'Putra dari Bapak Hendra & Ibu Sari',wanita:'Rani',wanitaLengkap:'Rani Lestari, S.Pd.',ortuWanita:'Putri dari Bapak Budi & Ibu Wati',
+      quote:'Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.',quoteSumber:'QS. Ar-Rum: 21',
+      akadTanggal:s,akadMulai:'08:00',akadSelesai:'10:00',akadTempat:'Masjid Al-Ikhlas',akadAlamat:'Jl. Melati No. 5, Ciledug, Tangerang',
+      resepsiTanggal:s,resepsiMulai:'11:00',resepsiSelesai:'14:00',resepsiTempat:'Gedung Serbaguna Ciledug',resepsiAlamat:'Jl. HOS Cokroaminoto, Ciledug, Tangerang',maps:'',waRsvp:VOLTIX_WA,foto:'',musik:true}}
+
+  function dt(s,j){if(!s)return null;var p=s.split('-'),h=(j||'00:00').split(':');return new Date(+p[0],+p[1]-1,+p[2],+h[0],+h[1])}
+  function fmt(d){return d?hari[d.getDay()]+', '+d.getDate()+' '+bulan[d.getMonth()]+' '+d.getFullYear():'Tanggal belum diisi'}
+  function jam(a,b){return (a?a.replace(':','.'):'--.--')+(b?' – '+b.replace(':','.'):'')+' WIB'}
+  function target(){return D?dt(D.akadTanggal||D.resepsiTanggal,D.akadTanggal?D.akadMulai:D.resepsiMulai):null}
+  function tick(){var t=target(),d=t?Math.max(0,t-new Date()):0,v={d:Math.floor(d/864e5),h:Math.floor(d/36e5)%24,m:Math.floor(d/6e4)%60,s:Math.floor(d/1e3)%60};
+    Object.keys(v).forEach(function(k){$('[data-cd="'+k+'"]').textContent=String(v[k]).padStart(2,'0')})}
+  setInterval(tick,1000);
+  var safeUrl=function(u){return /^https:\/\//i.test(u||'')?u:''};
+  var txt=function(sel,v){$(sel).textContent=v||''};
+
+  function render(){
+    var t=themes.filter(function(x){return x.id===D.tema})[0]||themes[0];if(!t)return;
+    var r=document.documentElement.style;
+    ['bg','bg2','ink','acc','card'].forEach(function(k){r.setProperty('--'+k,t[k])});
+    r.setProperty('--name',t.name_font==='serif'?"'Playfair Display',Georgia,serif":"'Great Vibes',cursive");
+    var bgUrl='/assets/undangan-digital/nikah/'+encodeURIComponent(t.id)+'.webp';
+    if($('#pbg').getAttribute('src')!==bgUrl){$('#pbg').src=bgUrl;$('#pbg').onerror=function(){this.removeAttribute('src')}}
+    var cssUrl='url("'+bgUrl+'")';$('#bgblur').style.backgroundImage=cssUrl;$('.cover-in').style.setProperty('--cover',cssUrl+' center/cover');
+    var premium=D.paket&&D.paket!=='basic',foto=premium&&D.foto?D.foto:'';
+    $('#pphoto').hidden=!foto;if(foto)$('#pphoto').style.backgroundImage='url("'+String(foto).replace(/["\\]/g,'')+'")';
+    var p1=(D.wanita||'Mempelai Wanita').trim(),p2=(D.pria||'Mempelai Pria').trim();
+    var longest=Math.max(p1.length,p2.length),cls=t.name_font==='serif'?'serif':'script';
+    ['#pn1','#pn2'].forEach(function(s,i){var el=$(s);el.className='pn '+cls;el.textContent=i?p2:p1;
+      var base=cls==='serif'?13:19,sz=Math.min(base,(cls==='serif'?78:115)/Math.max(longest,4));if(foto)sz*=.8;el.style.setProperty('--nsz',sz.toFixed(1)+'cqw')});
+    var d0=target();
+    $('#pdate').textContent=d0?String(d0.getDate()).padStart(2,'0')+' . '+String(d0.getMonth()+1).padStart(2,'0')+' . '+d0.getFullYear():'-- . -- . ----';
+    $('#pday').textContent=d0?hari[d0.getDay()]:'';
+    $('#cn').textContent=p1+' & '+p2;
+    txt('#quote',D.quote);txt('#quoteSrc',D.quoteSumber);$('#quoteSec').hidden=!D.quote;
+    txt('#m1',p1);txt('#m1f',D.wanitaLengkap);txt('#m1o',D.ortuWanita);
+    txt('#m2',p2);txt('#m2f',D.priaLengkap);txt('#m2o',D.ortuPria);
+    var hasAkad=!!(D.akadTanggal||D.akadTempat),hasRes=!!(D.resepsiTanggal||D.resepsiTempat);
+    $('#akad').hidden=!hasAkad;$('#resepsi').hidden=!hasRes;$('#evSep').hidden=!(hasAkad&&hasRes);
+    txt('#akadTgl',fmt(dt(D.akadTanggal)));txt('#akadJam',jam(D.akadMulai,D.akadSelesai));txt('#akadTempat',D.akadTempat);txt('#akadAlamat',D.akadAlamat);
+    txt('#resTgl',fmt(dt(D.resepsiTanggal)));txt('#resJam',jam(D.resepsiMulai,D.resepsiSelesai));txt('#resTempat',D.resepsiTempat);txt('#resAlamat',D.resepsiAlamat);
+    var place=(D.resepsiTempat||D.akadTempat||'')+' '+(D.resepsiAlamat||D.akadAlamat||'');
+    $('#maps').href=safeUrl(D.maps)||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place));
+    $('#cal').hidden=!premium;$('#music').hidden=MODE==='preview'||!(premium&&D.musik!==false);
+    $('#rsvpSec').hidden=!D.waRsvp;
+    $('#closeNames').textContent=p1+' & '+p2;$('#closeNames').style.fontFamily=t.name_font==='serif'?"'Playfair Display',Georgia,serif":'';
+    tick();
+    if(MODE==='demo'){$('#pick').value=t.id;var u=new URL(location.href);u.searchParams.set('tema',t.id);history.replaceState(null,'',u);
+      $('#order').href=$('#order2').href='/undangan-digital/buat-nikah?tema='+t.id}
+    document.title=(MODE==='demo'?'Contoh Undangan Pernikahan Tema '+t.name:'Undangan Pernikahan '+p1+' & '+p2)+' | Voltix Printing';
+  }
+
+  function setMode(){
+    var inv=MODE!=='demo';$('#demo').hidden=inv;$('#fab').hidden=inv;
+    if(MODE==='preview'){$('#cover').classList.add('gone');document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')})}
+    var unpaid=MODE==='invite'&&status!=='lunas';
+    $('#wm').hidden=!(unpaid||(MODE==='preview'&&!SHOW));$('#notice').hidden=!unpaid;
+    if(MODE==='invite'&&status==='lunas')$('#foot').innerHTML='Undangan digital oleh <a href="/undangan-digital">Voltix Printing</a>';
+    var to=(params.get('to')||'').slice(0,40);if(to&&D&&D.paket!=='basic')$('#to').textContent=to;
+  }
+  function fail(m){document.body.innerHTML='<div class="err"><div><b style="font-size:20px"></b><br><a href="/undangan-digital">Ke Undangan Digital Voltix</a></div></div>';document.querySelector('.err b').textContent=m}
+
+  fetch('/undangan-digital/tema-nikah.json').then(function(r){return r.json()}).then(function(j){
+    themes=(j.themes||[]).filter(function(t){return t&&/^[a-z0-9-]+$/.test(t.id)});
+    $('#pick').innerHTML=themes.map(function(t){return '<option value="'+t.id+'">Tema: '+t.name.replace(/[<&]/g,'')+'</option>'}).join('');
+    if(MODE==='invite'){
+      return fetch('/api/undangan?id='+encodeURIComponent(inviteId),{cache:'no-store'}).then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){
+        if(!a[0]){fail(a[1].error||'Undangan tidak ditemukan.');return}
+        if(a[1].data.jenis!=='nikah'){location.replace('/u/'+(a[1].slug||a[1].id)+location.search);return}
+        D=a[1].data;status=a[1].status;
+        if(a[1].slug&&pm&&pm[1].toLowerCase()!==a[1].slug)history.replaceState(null,'','/w/'+a[1].slug+location.search);
+        setMode();render();
+      }).catch(function(){fail('Undangan belum bisa dibuka. Coba lagi.')});
+    }
+    D=demoData();setMode();render();
+    if(MODE==='preview')parent.postMessage({type:'vx-preview-ready'},location.origin);
+  });
+  window.addEventListener('message',function(e){if(MODE!=='preview'||e.origin!==location.origin||!e.data||e.data.type!=='vx-preview')return;D=e.data.data;setMode();render()});
+  $('#pick').addEventListener('change',function(e){D.tema=e.target.value;render()});
+
+  var obs='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})},{threshold:.12}):null;
+  $('#open').addEventListener('click',function(){$('#cover').classList.add('gone');if(D&&D.paket!=='basic'&&D.musik!==false)startMusic();
+    document.querySelectorAll('.reveal').forEach(function(el){obs?obs.observe(el):el.classList.add('in')})});
+
+  // musik lembut (progresi akor klasik, Web Audio)
+  var ac=null,playing=false,timer=0;
+  var chords=[[293.7,370,440],[220,277.2,329.6],[246.9,293.7,370],[185,220,277.2],[196,246.9,293.7],[146.8,185,220],[196,246.9,293.7],[220,277.2,329.6]];
+  function loop(){if(!playing)return;var t=ac.currentTime+.05;
+    chords.forEach(function(c){[0,1,2,1].forEach(function(n,i){var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=c[n]*2;
+      var st=t+i*.32;g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(.07,st+.04);g.gain.exponentialRampToValueAtTime(.001,st+1.1);o.connect(g);g.connect(ac.destination);o.start(st);o.stop(st+1.2)});t+=1.28});
+    timer=setTimeout(loop,(t-ac.currentTime)*1000)}
+  function startMusic(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();playing=true;$('#music').classList.add('on');loop()}catch(e){}}
+  function stopMusic(){playing=false;clearTimeout(timer);$('#music').classList.remove('on')}
+  $('#music').addEventListener('click',function(){playing?stopMusic():startMusic()});
+
+  $('#cal').addEventListener('click',function(){
+    var t0=target();if(!t0)return;var f=function(d){return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')};
+    var esc=function(s){return String(s||'').replace(/[\\,;]/g,function(c){return '\\'+c}).replace(/\n/g,' ')};
+    var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Voltix//Undangan//ID','BEGIN:VEVENT','UID:'+Date.now()+'@voltix','DTSTAMP:'+f(new Date()),'DTSTART:'+f(t0),'DTEND:'+f(new Date(t0.getTime()+4*36e5)),
+      'SUMMARY:'+esc('Pernikahan '+D.wanita+' & '+D.pria),'LOCATION:'+esc((D.akadTempat||D.resepsiTempat||'')+' '+(D.akadAlamat||D.resepsiAlamat||'')),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='undangan-pernikahan.ics';a.click();
+  });
+  $('#rsvp').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(e.target);
+    var msg='Halo, saya '+d.get('n')+' ('+d.get('j')+'). '+d.get('h')+' di pernikahan '+D.wanita+' & '+D.pria+'.'+(d.get('u')?'\n\nUcapan: '+d.get('u'):'');
+    if(MODE==='demo')msg+='\n(Contoh RSVP dari undangan digital Voltix)';
+    window.open('https://wa.me/'+(D.waRsvp||VOLTIX_WA)+'?text='+encodeURIComponent(msg),'_blank','noopener')});
+})();
+</script>
+</body>
+</html>

@@ -214,6 +214,8 @@ Ayo datang dan rayakan bersamaku!</textarea></label>
     document.querySelectorAll('.th').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.id===tema))});
   }
   window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.type==='vx-preview-ready'){ready=true;push()}});
+  frame.addEventListener('load',function(){setTimeout(function(){ready=true;push()},600)});
+  try{if(frame.contentDocument&&frame.contentDocument.readyState==='complete'&&frame.contentWindow.location.pathname!=='blank'){setTimeout(function(){ready=true;push()},800)}}catch(e){}
   f.addEventListener('input',push);f.addEventListener('change',push);
 
   fetch('/undangan-digital/tema-ultah.json').then(function(r){return r.json()}).then(function(j){
@@ -296,7 +298,7 @@ Ayo datang dan rayakan bersamaku!</textarea></label>
     fetch('/api/undangan?id='+encodeURIComponent(state.id)+'&key='+encodeURIComponent(state.key),{cache:'no-store'})
       .then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){
         if(!a[0]){msg(a[1].error||'Link edit tidak valid.',true);state.id=state.key='';return}
-        var d=a[1].data;tema=d.tema;state.foto=d.foto||'';state.status=a[1].status;state.slug=a[1].slug||'';
+        var d=a[1].data;if(d.jenis==='nikah'){location.replace('/undangan-digital/buat-nikah?id='+encodeURIComponent(state.id)+'&key='+encodeURIComponent(state.key));return}tema=d.tema;state.foto=d.foto||'';state.status=a[1].status;state.slug=a[1].slug||'';
         Object.keys(d).forEach(function(k){if(f[k]&&k!=='paket')f[k].value=d[k]||''});
         f.paket.value=d.paket;
         if(state.foto){$('#pv').style.backgroundImage='url("'+state.foto.replace(/"/g,'')+'")';$('#pv').textContent=''}

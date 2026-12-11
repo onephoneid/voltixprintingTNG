@@ -12,6 +12,10 @@
     {
       "source": "/u/:id",
       "destination": "/undangan-digital/ulang-tahun/index.html"
+    },
+    {
+      "source": "/w/:id",
+      "destination": "/undangan-digital/pernikahan/index.html"
     }
   ]
 }
