@@ -3,7 +3,7 @@ import {PAKET, storageReady, cleanData, cleanNikah, cleanKhitan, cleanUcapan, li
 import {isAuthed, saveImage} from '../server/admin-store.mjs';
 
 // harus sama dengan id di public/undangan-digital/tema-ultah.json
-const THEMES = ['dinosaurus', 'luar-angkasa', 'putri-kastil', 'unicorn-pelangi', 'bawah-laut', 'safari', 'konstruksi', 'superhero', 'balap-mobil', 'kereta-api', 'pesta-gamer'];
+const THEMES = ['dinosaurus', 'luar-angkasa', 'putri-kastil', 'unicorn-pelangi', 'bawah-laut', 'safari', 'konstruksi', 'superhero', 'balap-mobil', 'kereta-api', 'pesta-gamer', 'pesta-permen', 'pemadam-kebakaran', 'bajak-laut', 'sirkus-ceria', 'robot-pintar', 'sepak-bola', 'balerina', 'taman-peri'];
 // harus sama dengan id di public/undangan-digital/tema-nikah.json
 // harus sama dengan public/undangan-digital/tema-ucapan.json
 const UCAPAN = {'natal-salju': 'natal', 'natal-merah-emas': 'natal', 'natal-ceria': 'natal', 'ramadhan-lentera': 'ramadhan', 'lebaran-ketupat': 'ramadhan', 'ramadhan-pastel': 'ramadhan', 'imlek-lampion': 'imlek', 'imlek-bunga-mei': 'imlek', 'imlek-koi': 'imlek'};

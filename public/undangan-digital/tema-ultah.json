@@ -198,6 +198,150 @@
         "🏆",
         "⭐"
       ]
+    },
+    {
+      "id": "pesta-permen",
+      "name": "Pesta Permen",
+      "desc": "Negeri permen, lolipop & es krim.",
+      "bg": "#ffe8f3",
+      "bg2": "#f9c4e1",
+      "ink": "#5a1840",
+      "acc": "#e0408a",
+      "btn": "#fff",
+      "card": "rgba(255,255,255,.8)",
+      "font": "Fredoka",
+      "emo": [
+        "🍭",
+        "🧁",
+        "🍬",
+        "🍩"
+      ]
+    },
+    {
+      "id": "pemadam-kebakaran",
+      "name": "Pemadam Kebakaran",
+      "desc": "Mobil merah & pahlawan cilik.",
+      "bg": "#fff1e6",
+      "bg2": "#ffd0b0",
+      "ink": "#4a1208",
+      "acc": "#d62828",
+      "btn": "#fff",
+      "card": "rgba(255,255,255,.8)",
+      "font": "Fredoka",
+      "emo": [
+        "🚒",
+        "🧯",
+        "💧",
+        "⭐"
+      ]
+    },
+    {
+      "id": "bajak-laut",
+      "name": "Bajak Laut",
+      "desc": "Berburu harta karun di pulau.",
+      "bg": "#e3f4ff",
+      "bg2": "#a9dcf5",
+      "ink": "#10324a",
+      "acc": "#0b6e99",
+      "btn": "#fff",
+      "card": "rgba(255,255,255,.8)",
+      "font": "Fredoka",
+      "emo": [
+        "⚓",
+        "🦜",
+        "🪙",
+        "🏝️"
+      ]
+    },
+    {
+      "id": "sirkus-ceria",
+      "name": "Sirkus Ceria",
+      "desc": "Tenda sirkus penuh kejutan.",
+      "bg": "#fff6e0",
+      "bg2": "#ffd98a",
+      "ink": "#4a2a00",
+      "acc": "#e63946",
+      "btn": "#fff",
+      "card": "rgba(255,255,255,.8)",
+      "font": "Fredoka",
+      "emo": [
+        "🎪",
+        "🐘",
+        "🦁",
+        "🎈"
+      ]
+    },
+    {
+      "id": "robot-pintar",
+      "name": "Robot Pintar",
+      "desc": "Laboratorium robot imut.",
+      "bg": "#e6f0ff",
+      "bg2": "#b8cff5",
+      "ink": "#0e1f4d",
+      "acc": "#2962ff",
+      "btn": "#fff",
+      "card": "rgba(255,255,255,.8)",
+      "font": "Fredoka",
+      "emo": [
+        "🤖",
+        "⚙️",
+        "💡",
+        "🔧"
+      ]
+    },
+    {
+      "id": "sepak-bola",
+      "name": "Sepak Bola",
+      "desc": "Juara lapangan hijau.",
+      "bg": "#e8f8e8",
+      "bg2": "#b6e6b2",
+      "ink": "#123b12",
+      "acc": "#1f9d3a",
+      "btn": "#fff",
+      "card": "rgba(255,255,255,.8)",
+      "font": "Fredoka",
+      "emo": [
+        "⚽",
+        "🏆",
+        "🥅",
+        "⭐"
+      ]
+    },
+    {
+      "id": "balerina",
+      "name": "Balerina",
+      "desc": "Panggung balet yang anggun.",
+      "bg": "#fff0f6",
+      "bg2": "#ffd1e3",
+      "ink": "#5b1638",
+      "acc": "#d6457e",
+      "btn": "#fff",
+      "card": "rgba(255,255,255,.8)",
+      "font": "Fredoka",
+      "emo": [
+        "🩰",
+        "🌸",
+        "🎀",
+        "✨"
+      ]
+    },
+    {
+      "id": "taman-peri",
+      "name": "Taman Peri",
+      "desc": "Hutan ajaib, jamur & kunang-kunang.",
+      "bg": "#effbe8",
+      "bg2": "#cdebc0",
+      "ink": "#22401a",
+      "acc": "#7b3fbf",
+      "btn": "#fff",
+      "card": "rgba(255,255,255,.8)",
+      "font": "Fredoka",
+      "emo": [
+        "🧚",
+        "🍄",
+        "🌷",
+        "✨"
+      ]
     }
   ]
 }

@@ -80,6 +80,15 @@ P['ultah:kereta-api']={song:[HB],tr:-2,bpm:100,lead:'harmonica',lead2:'whistle',
 P['ultah:pesta-gamer']={song:[HB],tr:0,bpm:120,lead:'chip',lead2:'chip2',acc:'arp',ai:'chip2',bass:'chipbass',
   dr:{n:'X.....X.....',h:'..x...x.x.x.',N:'......X.....'},fx:[['coin',6],['powerup',13]],intro:'powerup'};
 
+P['ultah:pesta-permen']={song:[HB],tr:4,bpm:100,lead:'celesta',lead2:'musicbox',acc:'waltz',ai:'marimba',bass:'bass',dr:{t:'x.x.x.x.x.x.',j:'x.....x.....'},fx:[['sparkle',7],['pop',9]],intro:'magic'};
+P['ultah:pemadam-kebakaran']={song:[HB],tr:0,bpm:116,lead:'brass',lead2:'xylo',acc:'waltz',ai:'piano',bass:'bass',dr:{k:'X.....x.....',s:'......X.....',h:'..x...x...x.'},fx:[['siren',14],['bell',9]],intro:'siren'};
+P['ultah:bajak-laut']={song:[HB],tr:-2,bpm:108,lead:'accordion',lead2:'whistle',acc:'waltz',ai:'guitar',bass:'bass',dr:{l:'X.....x.....',t:'..x...x...x.'},fx:[['parrot',11],['gull',15],['shipbell',19]],amb:'waves',intro:'shipbell'};
+P['ultah:sirkus-ceria']={song:[HB],tr:2,bpm:132,lead:'organ',lead2:'brass',acc:'oompah',ai:'organ',bass:'bass',dr:{k:'X.....X.....',c:'...x.....x..',h:'..x...x...x.'},fx:[['honk',10],['elephant',16]],intro:'drumroll'};
+P['ultah:robot-pintar']={song:[HB],tr:0,bpm:112,lead:'synth',lead2:'bleep',acc:'arp',ai:'arpsynth',bass:'synthbass',dr:{k:'X.....x.....',h:'..x...x...x.',s:'......X.....'},fx:[['robot',7],['laser',13]],delay:true,intro:'robot'};
+P['ultah:sepak-bola']={song:[HB],tr:2,bpm:120,lead:'brass',lead2:'whistle',acc:'pad',ai:'strings',bass:'bass',dr:{k:'X.....x.....',c:'......x.....',x:'X...........'},fx:[['crowd',12],['refwhistle',17]],intro:'refwhistle'};
+P['ultah:balerina']={song:[HB],tr:5,bpm:84,lead:'musicbox',lead2:'strings1',acc:'waltz',ai:'harp',bass:'bass',pad:'strings',fx:[['sparkle',8],['harpgliss',14]],intro:'harpgliss'};
+P['ultah:taman-peri']={song:[HB],tr:3,bpm:88,lead:'flute',lead2:'celesta',acc:'arp',ai:'harp',bass:'bass',pad:'pad',fx:[['magic',9],['bird',7],['chimes',13]],intro:'magic'};
+
 P['nikah:rustic-boho']={song:[BOHO,ROMA],tr:0,bpm:84,lead:'flute',lead2:'guitar',acc:'pick',ai:'guitar',bass:'bass',fx:[['bird',9]],amb:'crickets'};
 P['nikah:sage-garden']={song:[ROMA],tr:2,bpm:76,lead:'flute',lead2:'harp',acc:'arp',ai:'harp',bass:'bass',pad:'strings',fx:[['bird',6]]};
 P['nikah:blush-rose']={song:[ROMA],tr:0,bpm:72,lead:'piano',lead2:'musicbox',acc:'arp',ai:'piano',bass:'bass',pad:'strings',fx:[['sparkle',12]]};
@@ -190,6 +199,8 @@ var INS={
   chip:function(t,f,d,v){voice(t,f*2,d*.85,v*.14,'square',{a:.004,r:.03,cut:9000,vib:.01,vibR:7,rv:.05})},
   chip2:function(t,f,d,v){voice(t,f*2,Math.min(d,.14),v*.1,'square',{a:.002,r:.02,cut:9000,rv:.03})},
   chipbass:function(t,f,d,v){voice(t,f,d*.8,v*.3,'triangle',{a:.003,r:.02,cut:9000,rv:0})},
+  organ:function(t,f,d,v){voice(t,f,d*.92,v*.16,'square',{types:['square','sine','sine'],mult:[1,2,4],mix:[.5,.8,.35],a:.008,r:.05,cut:3500,vib:.01,vibR:6.5,rv:.2})},
+  accordion:function(t,f,d,v){voice(t,f,d*.95,v*.18,'sawtooth',{types:['sawtooth','sawtooth','square'],det:[-14,14,0],mix:[.7,.7,.3],a:.04,r:.1,cut:2400,q:1.2,vib:.006,vibR:7,rv:.2})},
   bass:function(t,f,d,v){voice(t,f,Math.min(d,1.6)*.9,v*.26,'triangle',{types:['triangle','sine'],mix:[.6,.8],a:.01,r:.12,cut:900,rv:.05})},
   synthbass:function(t,f,d,v){voice(t,f,d*.85,v*.2,'sawtooth',{types:['sawtooth','square'],det:[0,-1200],mix:[.8,.5],cut:700,q:3,fenv:.03,a:.005,r:.06,rv:0})},
   pad:function(t,f,d,v){voice(t,f,d,v*.12,'sawtooth',{types:['sawtooth','sawtooth','triangle'],det:[-12,12,0],cut:1300,a:.6,r:1,rv:.6,dl:.2})},
@@ -253,6 +264,15 @@ var FX={
   hohoho:function(t){[0,.32,.64].forEach(function(o){var os=O('sawtooth',115,t+o);os.frequency.linearRampToValueAtTime(95,t+o+.22);var bp=A.createBiquadFilter();bp.type='bandpass';bp.frequency.value=650;bp.Q.value=3;var g=envG(t+o,.02,.16,.25);os.connect(bp);bp.connect(g);out(g,.25);os.start(t+o);os.stop(t+o+.3)});DR.j(t+1,1)},
   bedug:function(t){[0,.4,.8,1.05].forEach(function(o){DR.b(t+o,1)})},
   gong:function(t){DR.g(t,1.3)},
+  siren:function(t){var o=O('triangle',650,t);for(var i=0;i<4;i++){o.frequency.setValueAtTime(i%2?650:880,t+i*.45)}var g=envG(t,.05,.07,1.85);o.connect(g);out(g,.25);o.start(t);o.stop(t+1.9)},
+  pop:function(t){for(var i=0;i<3;i++)tone(t+i*.12,420+i*120,1300+i*200,.06,.12,'sine',.15)},
+  parrot:function(t){[0,.18].forEach(function(o){var os=O('sawtooth',1500,t+o);os.frequency.linearRampToValueAtTime(2300,t+o+.05);os.frequency.linearRampToValueAtTime(1200,t+o+.14);var bp=A.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2000;bp.Q.value=4;var g=envG(t+o,.01,.07,.15);os.connect(bp);bp.connect(g);out(g,.2);os.start(t+o);os.stop(t+o+.17)})},
+  shipbell:function(t){[0,.35].forEach(function(o){parts(t+o,880,[[1,1,1],[2.4,.5,.6],[3.9,.3,.4],[5.6,.15,.3]],2.2,.08,.35)})},
+  honk:function(t){[0,.22].forEach(function(o){var os=O('sawtooth',330,t+o);os.frequency.linearRampToValueAtTime(300,t+o+.15);var bp=A.createBiquadFilter();bp.type='bandpass';bp.frequency.value=900;bp.Q.value=2;var g=envG(t+o,.01,.12,.17);os.connect(bp);bp.connect(g);out(g,.15);os.start(t+o);os.stop(t+o+.2)})},
+  drumroll:function(t){for(var i=0;i<18;i++)DR.s(t+i*.045,.35+i*.03);DR.x(t+.85,1);DR.k(t+.85,1)},
+  robot:function(t){for(var i=0;i<6;i++)tone(t+i*.08,[523,784,392,1046,659,880][Math.floor(Math.random()*6)],0,.07,.06,'square',.1,.003,.3)},
+  crowd:function(t){noise(t,2.2,.12,'bandpass',900,.4,.3,1400,.7);noise(t+.2,1.8,.06,'bandpass',2200,.6,.3,0,.5);DR.c(t+.4,.6);DR.c(t+.7,.6);DR.c(t+1,.6)},
+  refwhistle:function(t){var o=O('sine',3000,t),l=O('square',28,t),lg=G(140);l.connect(lg);lg.connect(o.frequency);var g=envG(t,.02,.06,.55);o.connect(g);out(g,.2);[o,l].forEach(function(x){x.start(t);x.stop(t+.6)});var o2=O('sine',3000,t+.7),l2=O('square',28,t+.7),lg2=G(140);l2.connect(lg2);lg2.connect(o2.frequency);var g2=envG(t+.7,.02,.06,1.1);o2.connect(g2);out(g2,.2);[o2,l2].forEach(function(x){x.start(t+.7);x.stop(t+1.3)})},
   firecracker:function(t){for(var i=0;i<12;i++)noise(t+i*.07+Math.random()*.05,.05,.12+Math.random()*.1,'highpass',1200+Math.random()*2000,.7,.08)}
 };
 
@@ -361,6 +381,14 @@ var M={
   'ultah:balap-mobil':[['speed',14,{c:['#fff','#ffcf33']}],['confetti',16,{c:['#111','#fff','#e53935']}],['emoji',3,{e:['🏁','🏆','🏎️'],mode:'drift'}]],
   'ultah:kereta-api':[['smoke',10,{}],['balloon',5,{}],['emoji',3,{e:['🚂','🎈','🎁'],mode:'drift'}]],
   'ultah:pesta-gamer':[['pixel',26,{c:['#00e5ff','#ff4081','#ffea00','#76ff03','#b388ff']}],['emoji',4,{e:['🎮','🪙','⭐','🏆'],mode:'float'}]],
+  'ultah:pesta-permen':[['confetti',18,{c:['#ff8fc7','#b9f3e4','#fff59d','#d1b3ff']}],['emoji',7,{e:['🍭','🍬','🧁','🍩','🍦'],mode:'fall',spin:true}],['sparkle',10,{c:['#fff','#ffd1ec']}]],
+  'ultah:pemadam-kebakaran':[['emoji',6,{e:['💧','🚒','⭐','🧯'],mode:'drift'}],['bubble',10,{soft:true}],['confetti',14,{c:['#d62828','#ffcc00','#fff']}]],
+  'ultah:bajak-laut':[['coin',10,{}],['emoji',5,{e:['⚓','🦜','💎','🗺️'],mode:'drift'}],['bubble',8,{soft:true}]],
+  'ultah:sirkus-ceria':[['confetti',20,{c:['#e63946','#ffd166','#118ab2','#fff']}],['balloon',5,{c:['#e63946','#ffd166','#118ab2']}],['emoji',4,{e:['🎪','🐘','🦁','⭐'],mode:'float'}]],
+  'ultah:robot-pintar':[['twinkle',24,{c:['#7cc4ff','#fff']}],['emoji',6,{e:['⚙️','🔩','🤖','💡'],mode:'fall',spin:true}],['sparkle',8,{c:['#7cc4ff','#ffb74d']}]],
+  'ultah:sepak-bola':[['confetti',20,{c:['#1f9d3a','#fff','#ffd400']}],['emoji',5,{e:['⚽','🏆','⭐','🥇'],mode:'drift'}]],
+  'ultah:balerina':[['petal',16,{c:['#f8bbd0','#fff','#f48fb1']}],['sparkle',12,{c:['#fff','#ffe0ef','#f7d58b']}],['butterfly',3,{}]],
+  'ultah:taman-peri':[['firefly',14,{c:'#fff3a0'}],['butterfly',4,{}],['sparkle',10,{c:['#e9d5ff','#fff']}],['emoji',3,{e:['🍄','🌷','🧚'],mode:'float'}]],
   'nikah:rustic-boho':[['petal',14,{c:['#d7a98c','#efd9c3','#b5835a']}],['firefly',10,{c:'#ffe7a3'}]],
   'nikah:sage-garden':[['leaves',8,{c:['#9caf88','#b7c9a8','#7a9068']}],['petal',8,{c:['#fff','#f3f6ee']}],['butterfly',3,{}]],
   'nikah:blush-rose':[['petal',18,{c:['#f6b8c8','#e88aa2','#fff']}],['heart',5,{c:['#f48fb1','#fff']}]],
