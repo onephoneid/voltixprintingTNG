@@ -62,6 +62,25 @@ export function cleanNikah(d, themes) {
     tempat: str(d.resepsiTempat, 80) || str(d.akadTempat, 80)
   };
 }
+export function cleanUcapan(d, themes, occasionOf) {
+  d = d && typeof d === 'object' ? d : {};
+  const paket = PAKET[d.paket] ? d.paket : 'premium';
+  const tema = themes.includes(d.tema) ? d.tema : themes[0];
+  const num = (v, max) => Math.max(0, Math.min(max, Math.round(Number(String(v).replace(/[^0-9]/g, '')) || 0)));
+  const mn = num(d.nominalMin, 100000000), mx = Math.max(mn, num(d.nominalMax, 100000000));
+  return {
+    jenis: 'ucapan', paket, tema, occasion: occasionOf(tema),
+    judul: str(d.judul, 50), sub: str(d.sub, 70), pesan: text(d.pesan, 600), dari: str(d.dari, 60),
+    foto: paket === 'basic' ? '' : (okPhoto(str(d.foto, 400)) ? str(d.foto, 400) : ''),
+    amplopAktif: paket !== 'basic' && d.amplopAktif === true, amplopMode: d.amplopMode === 'acak' ? 'acak' : 'tetap',
+    nominal: num(d.nominal, 100000000), nominalMin: mn, nominalMax: mx, amplopPesan: text(d.amplopPesan, 200),
+    waPengirim: normWa(d.waPengirim), pemesan: str(d.pemesan, 60), waPemesan: normWa(d.waPemesan),
+    musik: paket !== 'basic' && d.musik !== false,
+    musikUrl: paket === 'basic' ? '' : (okAudio(str(d.musikUrl, 400)) ? str(d.musikUrl, 400) : ''),
+    // untuk admin & usulan link
+    nama: str(d.dari, 60) || 'Kartu ucapan'
+  };
+}
 export function cleanKhitan(d, themes) {
   d = d && typeof d === 'object' ? d : {};
   const paket = PAKET[d.paket] ? d.paket : 'premium';
@@ -181,7 +200,7 @@ export async function setStatus(id, status, slug) {
   const rec = await readBlob(fileOf(id));
   if (!rec) throw new Error('Undangan tidak ditemukan.');
   if (status === 'lunas') {
-    slug = slugify(slug || rec.slug || (rec.data.jenis === 'nikah' ? rec.data.wanita + '-' + rec.data.pria : rec.data.jenis === 'khitan' ? 'khitan-' + rec.data.nama : rec.data.nama + (rec.data.usia ? '-' + rec.data.usia : '')));
+    slug = slugify(slug || rec.slug || (rec.data.jenis === 'nikah' ? rec.data.wanita + '-' + rec.data.pria : rec.data.jenis === 'khitan' ? 'khitan-' + rec.data.nama : rec.data.jenis === 'ucapan' ? rec.data.occasion + '-' + rec.data.dari : rec.data.nama + (rec.data.usia ? '-' + rec.data.usia : '')));
     if (!validSlug(slug)) throw new Error('Link nama harus 3–40 huruf kecil/angka/strip, contoh: raka-6.');
     if (validId(slug) && slug !== id && (await readBlob(fileOf(slug)))) throw new Error('Link itu sudah dipakai. Coba nama lain.');
     const ix = await readBlob(slugFile(slug));
@@ -223,7 +242,7 @@ export async function listUcapan(id) {
 export async function addUcapan(id, e) {
   if (!validId(id)) throw new Error('Undangan tidak ditemukan.');
   const rec = await readBlob(fileOf(id));
-  if (!rec || !['nikah', 'khitan'].includes(rec.data.jenis)) throw new Error('Undangan tidak ditemukan.');
+  if (!rec || !['nikah', 'khitan', 'ucapan'].includes(rec.data.jenis)) throw new Error('Undangan tidak ditemukan.');
   if (rec.data.paket === 'basic') throw new Error('Buku tamu tidak tersedia di undangan ini.');
   const item = {
     nama: str(e.nama, 40), hadir: ['hadir', 'ragu', 'tidak'].includes(e.hadir) ? e.hadir : 'hadir',

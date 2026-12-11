@@ -1,10 +1,12 @@
 // API undangan digital self-service: pelanggan membuat & mengedit undangan, admin menandai lunas.
-import {PAKET, storageReady, cleanData, cleanNikah, cleanKhitan, listUcapan, addUcapan, getPublic, create, update, checkKey, listAll, setStatus, validId} from '../server/undangan-store.mjs';
+import {PAKET, storageReady, cleanData, cleanNikah, cleanKhitan, cleanUcapan, listUcapan, addUcapan, getPublic, create, update, checkKey, listAll, setStatus, validId} from '../server/undangan-store.mjs';
 import {isAuthed, saveImage} from '../server/admin-store.mjs';
 
 // harus sama dengan id di public/undangan-digital/tema-ultah.json
 const THEMES = ['dinosaurus', 'luar-angkasa', 'putri-kastil', 'unicorn-pelangi', 'bawah-laut', 'safari', 'konstruksi', 'superhero', 'balap-mobil', 'kereta-api', 'pesta-gamer'];
 // harus sama dengan id di public/undangan-digital/tema-nikah.json
+// harus sama dengan public/undangan-digital/tema-ucapan.json
+const UCAPAN = {'natal-salju': 'natal', 'natal-merah-emas': 'natal', 'natal-ceria': 'natal', 'ramadhan-lentera': 'ramadhan', 'lebaran-ketupat': 'ramadhan', 'ramadhan-pastel': 'ramadhan', 'imlek-lampion': 'imlek', 'imlek-bunga-mei': 'imlek', 'imlek-koi': 'imlek'};
 const THEMES_KHITAN = ['hijau-islami', 'biru-langit', 'navy-gold', 'lentera-malam', 'mint-pastel', 'superhero-cilik', 'astronot-cilik', 'safari-ceria'];
 const THEMES_NIKAH = ['rustic-boho', 'sage-garden', 'blush-rose', 'navy-gold', 'emerald-luxe', 'jawa-klasik', 'tropis-pantai', 'islami-elegan', 'putih-minimalis', 'lavender-dream'];
 const json = (data, status = 200) => Response.json(data, {status, headers: {'Cache-Control': 'no-store'}});
@@ -69,9 +71,12 @@ export default {
       if (b.photo) d.foto = await savePhoto(b.photo);
       if (b.photoPria) d.fotoPria = await savePhoto(b.photoPria);
       if (b.photoWanita) d.fotoWanita = await savePhoto(b.photoWanita);
-      const nikah = d.jenis === 'nikah', khitan = d.jenis === 'khitan';
-      const data = nikah ? cleanNikah(d, THEMES_NIKAH) : khitan ? cleanKhitan(d, THEMES_KHITAN) : cleanData(d, THEMES);
-      if (khitan) {
+      const nikah = d.jenis === 'nikah', khitan = d.jenis === 'khitan', ucapan = d.jenis === 'ucapan';
+      const data = ucapan ? cleanUcapan(d, Object.keys(UCAPAN), t => UCAPAN[t]) : nikah ? cleanNikah(d, THEMES_NIKAH) : khitan ? cleanKhitan(d, THEMES_KHITAN) : cleanData(d, THEMES);
+      if (ucapan) {
+        if (!data.dari) return json({error: 'Isi nama pengirim dulu.'}, 400);
+        if (data.amplopAktif && !data.waPengirim) return json({error: 'Isi nomor WhatsApp pengirim untuk klaim amplop.'}, 400);
+      } else if (khitan) {
         if (!d.nama || String(d.nama).trim().length < 2) return json({error: 'Isi nama anak dulu.'}, 400);
         if (!data.tanggal) return json({error: 'Isi tanggal acara dulu.'}, 400);
       } else if (nikah) {

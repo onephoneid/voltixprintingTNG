@@ -44,3 +44,15 @@
 .mw-kid{position:absolute;right:3cqw;bottom:3cqw;width:30cqw;animation:mwsway 3.2s ease-in-out infinite;transform-origin:50% 95%}
 @keyframes mwsway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-1.5cqw)}}
 @media (prefers-reduced-motion:reduce){.mw-kid{animation:none}}
+
+/* poster mini kartu ucapan */
+.mw-hl{color:var(--ink);line-height:1;margin-top:3cqw;font-family:'Great Vibes',cursive;font-size:var(--hs,16cqw);text-wrap:balance}
+.mw.serif .mw-hl{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:var(--hs,11.5cqw)}
+.mw.fun .mw-hl{font-family:'Lilita One',system-ui,sans-serif;font-size:var(--hs,14cqw);color:#fff;-webkit-text-stroke:2cqw var(--acc);paint-order:stroke fill;filter:drop-shadow(0 1.2cqw 0 rgba(0,0,0,.2))}
+.mw-sub{font-family:Cormorant,Georgia,serif;font-weight:600;font-size:4.6cqw;margin-top:1.4cqw;color:var(--ink)}
+.mw-from{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:4.6cqw;margin-top:3.4cqw;color:var(--ink)}
+.mw-env{position:absolute;right:5cqw;bottom:6cqw;width:24cqw;aspect-ratio:1.47;border-radius:2cqw;background:var(--envc,#d62828);box-shadow:0 2cqw 4cqw rgba(0,0,0,.3);animation:mwwob 2.6s ease-in-out infinite;z-index:1}
+.mw-env::before{content:"";position:absolute;left:0;right:0;top:0;height:58%;background:var(--envf,#f2c14e);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:2cqw 2cqw 0 0}
+.mw-env::after{content:attr(data-e);position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:9cqw;height:9cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a6,#e0a92e 60%,#b07a12);display:grid;place-items:center;font-size:4.6cqw;line-height:9cqw;text-align:center}
+@keyframes mwwob{0%,100%{transform:rotate(0)}5%{transform:rotate(-6deg)}10%{transform:rotate(6deg)}15%{transform:rotate(-3deg)}20%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.mw-env{animation:none}}

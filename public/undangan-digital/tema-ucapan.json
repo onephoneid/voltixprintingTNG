@@ -1,0 +1,19 @@
+{
+  "_info": "Tema kartu ucapan digital. occasion: natal | ramadhan | imlek. Poster: /assets/undangan-digital/ucapan/<id>.webp (720x1280, tanpa tulisan). name_font: script | serif | fun. Tambah tema = objek di sini + id di api/undangan.js (THEMES_UCAPAN).",
+  "occasions": {
+    "natal": {"label": "Natal", "judul": "Selamat Hari Natal", "sub": "& Tahun Baru", "pesan": "Damai Natal menyertai kita semua. Semoga kasih dan sukacita Natal memenuhi rumah dan hati keluarga Anda.", "amplop": "Hadiah Natal", "emoji": ["🎄", "🎁", "⭐", "❄️"]},
+    "ramadhan": {"label": "Ramadhan & Lebaran", "judul": "Ramadhan Kareem", "sub": "Selamat menunaikan ibadah puasa", "pesan": "Semoga Ramadhan tahun ini membawa keberkahan, ampunan, dan kebahagiaan bagi kita semua.", "amplop": "THR", "emoji": ["🌙", "⭐", "🕌", "✨"]},
+    "imlek": {"label": "Imlek", "judul": "Gong Xi Fa Cai", "sub": "Selamat Tahun Baru Imlek", "pesan": "Semoga tahun baru ini membawa kesehatan, rezeki yang melimpah, dan kebahagiaan untuk keluarga Anda.", "amplop": "Angpao", "emoji": ["🧧", "🏮", "🍊", "✨"]}
+  },
+  "themes": [
+    {"id":"natal-salju","occasion":"natal","name":"Natal Salju","desc":"Desa bersalju dengan lampu hangat.","bg":"#0f1d3a","bg2":"#18294f","ink":"#fff8e6","acc":"#d4a24c","card":"rgba(255,255,255,.08)","dark":true,"name_font":"script"},
+    {"id":"natal-merah-emas","occasion":"natal","name":"Natal Merah Emas","desc":"Merah mewah dengan hiasan emas.","bg":"#5a0f14","bg2":"#3f0a0e","ink":"#fff3d6","acc":"#e0b44c","card":"rgba(255,255,255,.08)","dark":true,"name_font":"serif"},
+    {"id":"natal-ceria","occasion":"natal","name":"Natal Ceria","desc":"Kado, permen, dan boneka salju imut.","bg":"#fdf6ec","bg2":"#e9f7f1","ink":"#3a1f12","acc":"#d62f3a","card":"rgba(255,255,255,.8)","dark":false,"name_font":"fun"},
+    {"id":"ramadhan-lentera","occasion":"ramadhan","name":"Ramadhan Lentera","desc":"Lentera emas dan bulan sabit malam.","bg":"#1c1a4a","bg2":"#15133a","ink":"#fdeec2","acc":"#f2b23b","card":"rgba(255,255,255,.07)","dark":true,"name_font":"serif"},
+    {"id":"lebaran-ketupat","occasion":"ramadhan","name":"Lebaran Ketupat","desc":"Ketupat, hijau, dan emas yang cerah.","bg":"#f4f8ec","bg2":"#e4f0dc","ink":"#1d3b22","acc":"#1f7a3d","card":"rgba(255,255,255,.78)","dark":false,"name_font":"script"},
+    {"id":"ramadhan-pastel","occasion":"ramadhan","name":"Ramadhan Pastel","desc":"Bulan, bintang, dan lentera imut pastel.","bg":"#fbf1f6","bg2":"#eef6f6","ink":"#4a2e55","acc":"#b05ea9","card":"rgba(255,255,255,.8)","dark":false,"name_font":"fun"},
+    {"id":"imlek-lampion","occasion":"imlek","name":"Imlek Lampion","desc":"Lampion merah, koin, dan jeruk emas.","bg":"#7a0d12","bg2":"#5c0a0e","ink":"#fff1c9","acc":"#f2c14e","card":"rgba(255,255,255,.08)","dark":true,"name_font":"fun"},
+    {"id":"imlek-bunga-mei","occasion":"imlek","name":"Imlek Bunga Mei","desc":"Bunga mei merah muda yang elegan.","bg":"#fbefea","bg2":"#f7e3dc","ink":"#5a1a1a","acc":"#c4302b","card":"rgba(255,255,255,.8)","dark":false,"name_font":"serif"},
+    {"id":"imlek-koi","occasion":"imlek","name":"Imlek Koi","desc":"Ikan koi merah-emas pembawa rezeki.","bg":"#5d0c10","bg2":"#3e080b","ink":"#fff1c9","acc":"#f2c14e","card":"rgba(255,255,255,.08)","dark":true,"name_font":"script"}
+  ]
+}

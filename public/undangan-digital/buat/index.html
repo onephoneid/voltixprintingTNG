@@ -298,7 +298,7 @@ Ayo datang dan rayakan bersamaku!</textarea></label>
     fetch('/api/undangan?id='+encodeURIComponent(state.id)+'&key='+encodeURIComponent(state.key),{cache:'no-store'})
       .then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){
         if(!a[0]){msg(a[1].error||'Link edit tidak valid.',true);state.id=state.key='';return}
-        var d=a[1].data;if(d.jenis==='khitan'){location.replace('/undangan-digital/buat-khitan?id='+encodeURIComponent(state.id)+'&key='+encodeURIComponent(state.key));return}if(d.jenis==='nikah'){location.replace('/undangan-digital/buat-nikah?id='+encodeURIComponent(state.id)+'&key='+encodeURIComponent(state.key));return}tema=d.tema;state.foto=d.foto||'';state.status=a[1].status;state.slug=a[1].slug||'';
+        var d=a[1].data;if(d.jenis==='ucapan'){location.replace('/undangan-digital/buat-ucapan?id='+encodeURIComponent(state.id)+'&key='+encodeURIComponent(state.key));return}if(d.jenis==='khitan'){location.replace('/undangan-digital/buat-khitan?id='+encodeURIComponent(state.id)+'&key='+encodeURIComponent(state.key));return}if(d.jenis==='nikah'){location.replace('/undangan-digital/buat-nikah?id='+encodeURIComponent(state.id)+'&key='+encodeURIComponent(state.key));return}tema=d.tema;state.foto=d.foto||'';state.status=a[1].status;state.slug=a[1].slug||'';
         Object.keys(d).forEach(function(k){if(f[k]&&k!=='paket')f[k].value=d[k]||''});
         f.paket.value=d.paket;
         if(state.foto){$('#pv').style.backgroundImage='url("'+state.foto.replace(/"/g,'')+'")';$('#pv').textContent=''}

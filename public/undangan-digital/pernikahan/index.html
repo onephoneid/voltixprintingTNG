@@ -340,7 +340,7 @@ textarea{min-height:80px;resize:vertical}
     if(MODE==='invite'){
       return fetch('/api/undangan?id='+encodeURIComponent(inviteId),{cache:'no-store'}).then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){
         if(!a[0]){fail(a[1].error||'Undangan tidak ditemukan.');return}
-        if(a[1].data.jenis!=='nikah'){location.replace((a[1].data.jenis==='khitan'?'/k/':'/u/')+(a[1].slug||a[1].id)+location.search);return}
+        if(a[1].data.jenis!=='nikah'){location.replace(({khitan:'/k/',ucapan:'/c/'}[a[1].data.jenis]||'/u/')+(a[1].slug||a[1].id)+location.search);return}
         D=a[1].data;status=a[1].status;realId=a[1].id;loadWishes();
         if(a[1].slug&&pm&&pm[1].toLowerCase()!==a[1].slug)history.replaceState(null,'','/w/'+a[1].slug+location.search);
         setMode();render();

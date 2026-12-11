@@ -265,7 +265,7 @@ textarea{min-height:80px;resize:vertical}
   var SHOW=params.get('showcase')==='1';
   var MODE=(params.get('preview')==='1'||SHOW)?'preview':inviteId?'invite':'demo';
   var bulan=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
-  var PREFIX={nikah:'/w/',khitan:'/k/'};
+  var PREFIX={nikah:'/w/',khitan:'/k/',ucapan:'/c/'};
 
   function demoData(){var t=new Date();t.setDate(t.getDate()+21);
     return {jenis:'khitan',paket:'premium',tema:params.get('tema')||'hijau-islami',nama:'Rafa',namaLengkap:'Muhammad Rafa Alfarizi',usia:'7',ortu:'Putra dari Bapak Hendra Saputra & Ibu Nurul Aini',

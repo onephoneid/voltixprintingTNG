@@ -345,7 +345,7 @@ label.f small{font-weight:400;color:var(--sub)}
     fetch('/api/undangan?id='+encodeURIComponent(state.id)+'&key='+encodeURIComponent(state.key),{cache:'no-store'})
       .then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){
         if(!a[0]){msg(a[1].error||'Link edit tidak valid.',true);state.id=state.key='';return}
-        var d=a[1].data;if(d.jenis!=='khitan'){location.replace((d.jenis==='nikah'?'/undangan-digital/buat-nikah':'/undangan-digital/buat')+'?id='+encodeURIComponent(state.id)+'&key='+encodeURIComponent(state.key));return}tema=d.tema;state.foto=d.foto||'';state.status=a[1].status;state.slug=a[1].slug||'';
+        var d=a[1].data;if(d.jenis!=='khitan'){location.replace(({nikah:'/undangan-digital/buat-nikah',ucapan:'/undangan-digital/buat-ucapan'}[d.jenis]||'/undangan-digital/buat')+'?id='+encodeURIComponent(state.id)+'&key='+encodeURIComponent(state.key));return}tema=d.tema;state.foto=d.foto||'';state.status=a[1].status;state.slug=a[1].slug||'';
         Object.keys(d).forEach(function(k){if(f[k]&&f[k].type!=='checkbox'&&!f[k].length&&k!=='paket')f[k].value=d[k]||''});
         f.arab.checked=d.arab!==false;f.karakter.value=d.karakter||'koko';state.musikUrl=d.musikUrl||'';
         if(state.musikUrl){f.musikMode.value='upload';$('#songBox').hidden=false;$('#songName').textContent='✓ Lagu tersimpan';$('#songPrev').src=state.musikUrl;$('#songPrev').hidden=false}

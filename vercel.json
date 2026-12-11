@@ -20,6 +20,10 @@
     {
       "source": "/k/:id",
       "destination": "/undangan-digital/khitanan/index.html"
+    },
+    {
+      "source": "/c/:id",
+      "destination": "/undangan-digital/ucapan/index.html"
     }
   ]
 }
