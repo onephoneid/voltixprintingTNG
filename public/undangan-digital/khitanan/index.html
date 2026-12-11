@@ -150,10 +150,8 @@ textarea{min-height:80px;resize:vertical}
 .cover-in{transition:transform .9s}
 .open{animation:pulse2 2s ease-in-out infinite}
 @keyframes pulse2{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}50%{box-shadow:0 0 0 12px transparent}}
-@media (prefers-reduced-motion:reduce){.poster .pc>*{opacity:1;transform:none}#fx{display:none}}
 .err{min-height:100dvh;display:grid;place-items:center;text-align:center;padding:30px;font-family:Inter,system-ui,sans-serif;color:#fff}
 .err a{display:inline-block;margin-top:14px;background:#1668e8;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
 .pn.fun{font-family:'Lilita One',system-ui,sans-serif;font-size:var(--nsz,17cqw);color:#fff;-webkit-text-stroke:2.2cqw var(--acc);paint-order:stroke fill;filter:drop-shadow(0 1.2cqw 0 rgba(0,0,0,.2));letter-spacing:.01em}
 .pc .k.badge{background:var(--acc);color:#fff;border-radius:99px;padding:1.6cqw 5cqw;letter-spacing:.22em;margin-right:0;font-size:3.8cqw;box-shadow:0 1cqw 0 rgba(0,0,0,.15)}
@@ -166,6 +164,7 @@ textarea{min-height:80px;resize:vertical}
 .pkid{position:absolute;right:3cqw;bottom:4cqw;width:27cqw;z-index:2;transform-origin:50% 95%;animation:sway 3.2s ease-in-out infinite;filter:drop-shadow(0 2cqw 2cqw rgba(0,0,0,.25))}
 .kid-name{font-family:var(--name);font-size:44px;line-height:1.1;color:var(--ink)}
 .kid-name.fun{font-family:'Lilita One',system-ui,sans-serif;font-size:40px;color:#fff;-webkit-text-stroke:5px var(--acc);paint-order:stroke fill}
+.vxrise .vxw{font-size:.8em}
 </style>
 </head>
 <body>
@@ -254,7 +253,7 @@ textarea{min-height:80px;resize:vertical}
   <button class="open" id="open" type="button">💌 Buka Undangan</button>
 </div></div>
 
-<script src="/undangan-digital/vx-fx.js?v=3"></script>
+<script src="/undangan-digital/vx-fx.js?v=4"></script>
 <script>
 'use strict';
 (function(){
@@ -285,7 +284,7 @@ textarea{min-height:80px;resize:vertical}
   var nameFont=function(t){return t.name_font==='fun'?"'Lilita One',system-ui,sans-serif":t.name_font==='serif'?"'Playfair Display',Georgia,serif":"'Great Vibes',cursive"};
 
   function render(){
-    var t=themes.filter(function(x){return x.id===D.tema})[0]||themes[0];if(!t)return;VXK='khitan:'+t.id;if(window.VXFX){VXFX.motion($('#fx'),VXK);if(VXFX.playing()&&VXFX.key()!==VXK)VXFX.play(VXK)}
+    var t=themes.filter(function(x){return x.id===D.tema})[0]||themes[0];if(!t)return;VXK='khitan:'+t.id;if(window.VXFX){VXFX.motion($('#fx'),VXK);if(VXFX.type)VXFX.type(VXK);if(VXFX.playing()&&VXFX.key()!==VXK)VXFX.play(VXK)}
     var r=document.documentElement.style;
     ['bg','bg2','ink','acc','card'].forEach(function(k){r.setProperty('--'+k,t[k])});
     r.setProperty('--name',nameFont(t));
@@ -415,7 +414,7 @@ textarea{min-height:80px;resize:vertical}
     var h=document.createElement('span');h.className='ht';h.textContent=['⭐','🌙','✨','🎉'][Math.floor(Math.random()*4)];
     h.style.setProperty('--dx',(Math.random()*80-40)+'px');h.style.setProperty('--rt',(Math.random()*40-20)+'deg');h.style.fontSize=(12+Math.random()*12)+'px';
     c.appendChild(h);setTimeout(function(){h.remove()},3700)})},900);
-  function burst(x,y){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(var i=0;i<26;i++){var h=document.createElement('span');h.className='burst';h.textContent=['⭐','🌙','✨','🎉'][i%4];
+  function burst(x,y){for(var i=0;i<26;i++){var h=document.createElement('span');h.className='burst';h.textContent=['⭐','🌙','✨','🎉'][i%4];
     var a=Math.random()*Math.PI*2,d=90+Math.random()*170;h.style.left=x+'px';h.style.top=y+'px';h.style.setProperty('--x',Math.cos(a)*d+'px');h.style.setProperty('--y',Math.sin(a)*d-60+'px');h.style.setProperty('--r',(Math.random()*360)+'deg');
     h.style.fontSize=(14+Math.random()*14)+'px';document.body.appendChild(h);setTimeout(function(){h.remove()},1500)}}
 

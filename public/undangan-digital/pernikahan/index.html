@@ -149,10 +149,9 @@ textarea{min-height:80px;resize:vertical}
 .cover-in{transition:transform .9s}
 .open{animation:pulse2 2s ease-in-out infinite}
 @keyframes pulse2{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}50%{box-shadow:0 0 0 12px transparent}}
-@media (prefers-reduced-motion:reduce){.poster .pc>*{opacity:1;transform:none}#fx{display:none}}
 .err{min-height:100dvh;display:grid;place-items:center;text-align:center;padding:30px;font-family:Inter,system-ui,sans-serif;color:#fff}
 .err a{display:inline-block;margin-top:14px;background:#1668e8;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.vxrise .vxw{font-size:.8em}
 </style>
 </head>
 <body>
@@ -238,7 +237,7 @@ textarea{min-height:80px;resize:vertical}
   <button class="open" id="open" type="button">💌 Buka Undangan</button>
 </div></div>
 
-<script src="/undangan-digital/vx-fx.js?v=3"></script>
+<script src="/undangan-digital/vx-fx.js?v=4"></script>
 <script>
 'use strict';
 (function(){
@@ -270,7 +269,7 @@ textarea{min-height:80px;resize:vertical}
   var txt=function(sel,v){$(sel).textContent=v||''};
 
   function render(){
-    var t=themes.filter(function(x){return x.id===D.tema})[0]||themes[0];if(!t)return;VXK='nikah:'+t.id;if(window.VXFX){VXFX.motion($('#fx'),VXK);if(VXFX.playing()&&VXFX.key()!==VXK)VXFX.play(VXK)}
+    var t=themes.filter(function(x){return x.id===D.tema})[0]||themes[0];if(!t)return;VXK='nikah:'+t.id;if(window.VXFX){VXFX.motion($('#fx'),VXK);if(VXFX.type)VXFX.type(VXK);if(VXFX.playing()&&VXFX.key()!==VXK)VXFX.play(VXK)}
     var r=document.documentElement.style;
     ['bg','bg2','ink','acc','card'].forEach(function(k){r.setProperty('--'+k,t[k])});
     r.setProperty('--name',t.name_font==='serif'?"'Playfair Display',Georgia,serif":"'Great Vibes',cursive");
@@ -407,7 +406,7 @@ textarea{min-height:80px;resize:vertical}
     var h=document.createElement('span');h.className='ht';h.textContent=Math.random()<.75?'❤':'✨';
     h.style.setProperty('--dx',(Math.random()*80-40)+'px');h.style.setProperty('--rt',(Math.random()*40-20)+'deg');h.style.fontSize=(12+Math.random()*12)+'px';
     c.appendChild(h);setTimeout(function(){h.remove()},3700)})},900);
-  function burst(x,y){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(var i=0;i<26;i++){var h=document.createElement('span');h.className='burst';h.textContent=['❤','💕','✨','🌸'][i%4];
+  function burst(x,y){for(var i=0;i<26;i++){var h=document.createElement('span');h.className='burst';h.textContent=['❤','💕','✨','🌸'][i%4];
     var a=Math.random()*Math.PI*2,d=90+Math.random()*170;h.style.left=x+'px';h.style.top=y+'px';h.style.setProperty('--x',Math.cos(a)*d+'px');h.style.setProperty('--y',Math.sin(a)*d-60+'px');h.style.setProperty('--r',(Math.random()*360)+'deg');
     h.style.fontSize=(14+Math.random()*14)+'px';document.body.appendChild(h);setTimeout(function(){h.remove()},1500)}}
 

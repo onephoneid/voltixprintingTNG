@@ -43,7 +43,6 @@
 .mw-age{display:inline-block;margin-top:2cqw;font-family:'Lilita One',system-ui,sans-serif;font-size:5cqw;color:#ffd21f;-webkit-text-stroke:1.2cqw #1f3fbf;paint-order:stroke fill}
 .mw-kid{position:absolute;right:3cqw;bottom:3cqw;width:30cqw;animation:mwsway 3.2s ease-in-out infinite;transform-origin:50% 95%}
 @keyframes mwsway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-1.5cqw)}}
-@media (prefers-reduced-motion:reduce){.mw-kid{animation:none}}
 
 /* poster mini kartu ucapan */
 .mw-hl{color:var(--ink);line-height:1;margin-top:3cqw;font-family:'Great Vibes',cursive;font-size:var(--hs,16cqw);text-wrap:balance}
@@ -55,10 +54,8 @@
 .mw-env::before{content:"";position:absolute;left:0;right:0;top:0;height:58%;background:var(--envf,#f2c14e);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:2cqw 2cqw 0 0}
 .mw-env::after{content:attr(data-e);position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:9cqw;height:9cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a6,#e0a92e 60%,#b07a12);display:grid;place-items:center;font-size:4.6cqw;line-height:9cqw;text-align:center}
 @keyframes mwwob{0%,100%{transform:rotate(0)}5%{transform:rotate(-6deg)}10%{transform:rotate(6deg)}15%{transform:rotate(-3deg)}20%{transform:rotate(0)}}
-@media (prefers-reduced-motion:reduce){.mw-env{animation:none}}
 
 /* gerak pelan pada semua poster mini */
 .mp>img,.mw>img{animation:mpkb 16s ease-in-out infinite alternate;transform-origin:50% 45%}
 .mp:nth-child(2n)>img,.mw:nth-child(2n)>img{animation-delay:-6s}
 @keyframes mpkb{from{transform:scale(1)}to{transform:scale(1.09) translateY(-1.5%)}}
-@media (prefers-reduced-motion:reduce){.mp>img,.mw>img{animation:none}}

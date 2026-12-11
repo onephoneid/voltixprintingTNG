@@ -183,10 +183,8 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
   .fab{right:16px;bottom:16px;width:52px;height:52px}
 }
 @media (max-width:480px){.feats{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .hero{position:relative}.hero>.wrap{position:relative;z-index:1}#birds{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-@media (prefers-reduced-motion:reduce){#birds{display:none}}
 </style>
 <script defer src="/order-notify.js?v=1"></script>
 </head>
@@ -229,7 +227,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
 </div></section>
 
 <section class="sec" id="tema"><div class="wrap">
-  <div class="sec-h"><span class="k">PILIHAN TEMA</span><h2>11 tema poster, tinggal ganti nama &amp; foto.</h2><p>Semua tulisan di poster otomatis menyesuaikan isianmu: nama anak, usia, tanggal, jam, dan tempat acara.</p></div>
+  <div class="sec-h"><span class="k">PILIHAN TEMA</span><h2>19 tema poster, tinggal ganti nama &amp; foto.</h2><p>Semua tulisan di poster otomatis menyesuaikan isianmu: nama anak, usia, tanggal, jam, dan tempat acara.</p></div>
   <div class="gal" id="gal"></div>
   <p class="note">Butuh tema lain, atau undangan aqiqah dan wisuda? <a href="https://wa.me/6283893793285?text=Halo%20Voltix%20Printing%2C%20saya%20mau%20tanya%20undangan%20digital%20custom." target="_blank" rel="noopener noreferrer">Chat admin untuk desain custom →</a></p>
 </div></section>
@@ -472,7 +470,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
 <script>
 /* burung-burung lucu terbang di tampilan awal */
 (function(){
-  var cv=document.getElementById('birds');if(!cv||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var cv=document.getElementById('birds');if(!cv)return;
   var x=cv.getContext('2d'),W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),bs=[],far=[],on=true,last=0;
   var COL=[['#7cc4ff','#4a9ee8'],['#ffd166','#f4a300'],['#ff8fab','#e05780'],['#80ed99','#38b000'],['#c8b6ff','#8e7dff'],['#ffffff','#cfd8e6']];
   function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
@@ -508,6 +506,18 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
   size();make();addEventListener('resize',function(){size();make()});
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(cv);
   requestAnimationFrame(step);
+})();
+</script>
+<script src="/undangan-digital/vx-fx.js?v=4"></script>
+<script>
+/* huruf khas tiap tema di poster mini */
+(function(){var J={'ulang-tahun':'ultah',pernikahan:'nikah',khitanan:'khitan',ucapan:'ucapan'};
+  function apply(){if(!window.VXFX||!VXFX.fontOf)return;document.querySelectorAll('a[href*="?tema="]').forEach(function(a){var m=/\/undangan-digital\/(ulang-tahun|pernikahan|khitanan|ucapan)\/?\?tema=([a-z0-9-]+)/.exec(a.getAttribute('href'));if(!m)return;
+    var card=a.closest('.card')||a;var f=VXFX.fontOf(J[m[1]]+':'+m[2]);if(!f)return;
+    card.querySelectorAll('.mp-name,.mw-n,.mw-hl').forEach(function(el){if(el.dataset.vxf)return;el.dataset.vxf=1;var px=parseFloat(getComputedStyle(el).fontSize)||0;
+      var base=/Great Vibes/.test(getComputedStyle(el).fontFamily)?1:/Playfair/.test(getComputedStyle(el).fontFamily)?(f.style==='write'?1.3:1):1;
+      el.style.fontFamily=f.family+','+getComputedStyle(el).fontFamily;if(px)el.style.fontSize=(px*f.scale*base)+'px'})})}
+  addEventListener('load',function(){apply();setTimeout(apply,800)});
 })();
 </script>
 </body>
