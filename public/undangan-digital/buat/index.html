@@ -162,6 +162,8 @@ Ayo datang dan rayakan bersamaku!</textarea></label>
     <div class="linkrow"><input id="lnk" readonly><button class="btn ghost sm" type="button" data-copy="lnk">Salin</button><a class="btn ghost sm" id="openLnk" target="_blank" rel="noopener">Buka</a></div>
     <label class="f">Link edit (rahasia, simpan baik-baik)</label>
     <div class="linkrow"><input id="edt" readonly><button class="btn ghost sm" type="button" data-copy="edt">Salin</button></div>
+    <label class="f">👑 Halaman pemilik <small>(kirim link ke tamu per nama, lihat siapa yang hadir &amp; ucapan)</small></label>
+    <div class="linkrow"><input id="own" readonly><a class="btn pri sm" id="openOwn" target="_blank" rel="noopener">Buka halaman pemilik</a></div>
     <ol class="steps" id="paySteps">
       <li>Cek undangannya lewat tombol <b>Buka</b>. Mau ubah? Edit form di atas lalu simpan lagi.</li>
       <li>Kalau sudah sesuai, klik <b>Bayar &amp; aktifkan</b> untuk kirim pesanan ke admin Voltix via WhatsApp.</li>
@@ -180,6 +182,7 @@ Ayo datang dan rayakan bersamaku!</textarea></label>
 
 <div class="mprev"><button class="btn ghost" type="button" id="showPrev" style="background:#fff">👀 Lihat pratinjau</button></div>
 
+<script src="/undangan-digital/vx-edit.js?v=1" defer></script>
 <script>
 'use strict';
 (function(){
@@ -254,7 +257,7 @@ Ayo datang dan rayakan bersamaku!</textarea></label>
     var path='/u/'+(state.status==='lunas'&&state.slug?state.slug:state.id);
     $('#lnk').value=base+path;$('#openLnk').href=path;
     $('#lnkLabel').textContent=state.status==='lunas'&&state.slug?'Link undangan resmi (bagikan ke tamu)':'Link undangan sementara (link resmi dengan nama diberikan setelah lunas)';
-    $('#edt').value=base+'/undangan-digital/buat?id='+state.id+'&key='+encodeURIComponent(state.key);
+    $('#edt').value=base+'/undangan-digital/buat?id='+state.id+'&key='+encodeURIComponent(state.key);$('#own').value=base+'/undangan-digital/kelola?id='+state.id+'&key='+encodeURIComponent(state.key);$('#openOwn').href=$('#own').value;try{localStorage.setItem('vxown:'+state.id,state.key)}catch(e){}
     var lunas=state.status==='lunas';
     $('#doneStatus').innerHTML=lunas?'Status: <b>aktif</b>. Link siap dibagikan ke tamu. Perubahan yang kamu simpan langsung tampil.':'Statusnya <b>belum aktif</b>: ada tanda "CONTOH" sampai pembayaran dikonfirmasi.';
     $('#paySteps').hidden=$('#pay').hidden=lunas;

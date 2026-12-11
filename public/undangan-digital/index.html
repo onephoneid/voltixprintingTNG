@@ -417,5 +417,53 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
   document.getElementById('yr').textContent=new Date().getFullYear();
 })();
 </script>
+
+<div class="rp" id="rp" hidden role="dialog" aria-modal="true" aria-labelledby="rpT">
+  <div class="rp-bg" data-x></div>
+  <div class="rp-box">
+    <button class="rp-x" type="button" data-x aria-label="Tutup">×</button>
+    <img class="rp-img" id="rpImg" alt="">
+    <div class="rp-c">
+      <small id="rpK">Tema</small>
+      <h3 id="rpT">Kamu siapa?</h3>
+      <a class="rp-o own" id="rpOwn"><span>👑</span><b>Saya yang mengundang</b><em>Pakai tema ini, langsung ketik nama, tanggal &amp; teks sendiri. Bayar kalau sudah jadi.</em></a>
+      <a class="rp-o" id="rpGuest"><span>🙋</span><b>Saya tamu / cuma mau lihat</b><em>Buka contoh undangan seperti yang dilihat tamu.</em></a>
+    </div>
+  </div>
+</div>
+<style>
+.rp{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px}.rp[hidden]{display:none}
+.rp-bg{position:absolute;inset:0;background:rgba(10,16,40,.62);backdrop-filter:blur(4px)}
+.rp-box{position:relative;display:grid;grid-template-columns:170px 1fr;width:min(620px,100%);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:rpIn .28s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes rpIn{from{transform:translateY(18px) scale(.97);opacity:0}}
+.rp-img{width:100%;height:100%;object-fit:cover;min-height:280px;background:#e5e7eb}
+.rp-c{padding:22px 20px;display:flex;flex-direction:column;gap:10px}
+.rp-c small{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#1668e8}
+.rp-c h3{margin:0 0 4px;font-size:21px;color:#0f172a;letter-spacing:-.01em}
+.rp-o{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;border:1.5px solid #e5e7eb;border-radius:16px;padding:13px 14px;color:#0f172a;text-decoration:none;transition:.15s}
+.rp-o span{grid-row:span 2;font-size:26px}.rp-o b{font-size:15px}.rp-o em{font-style:normal;font-size:12.5px;color:#64748b;line-height:1.4}
+.rp-o:hover{border-color:#1668e8;box-shadow:0 0 0 4px rgba(22,104,232,.12)}.rp-o.own{background:linear-gradient(135deg,#eef4ff,#fff);border-color:#bcd3ff}
+.rp-x{position:absolute;top:8px;right:10px;border:0;background:transparent;font-size:26px;line-height:1;color:#64748b;cursor:pointer;z-index:1}
+@media (max-width:560px){.rp-box{grid-template-columns:1fr}.rp-img{height:170px;min-height:0;object-position:50% 20%}}
+</style>
+<script>
+(function(){
+  var ED={'ulang-tahun':'buat',pernikahan:'buat-nikah',khitanan:'buat-khitan',ucapan:'buat-ucapan'},
+      IMG={'ulang-tahun':'poster',pernikahan:'nikah',khitanan:'khitan',ucapan:'ucapan'},
+      NM={'ulang-tahun':'Ulang tahun',pernikahan:'Pernikahan',khitanan:'Khitanan',ucapan:'Kartu ucapan'};
+  var rp=document.getElementById('rp');
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.classList.contains('use')||a.closest('.rp'))return;
+    var m=/^\/undangan-digital\/(ulang-tahun|pernikahan|khitanan|ucapan)\/?\?tema=([a-z0-9-]+)/.exec(a.getAttribute('href'));if(!m||e.metaKey||e.ctrlKey)return;
+    e.preventDefault();var j=m[1],t=m[2],card=a.closest('.card'),h=card&&card.querySelector('h3');
+    document.getElementById('rpK').textContent=NM[j]+' · Tema '+(h?h.textContent:t.replace(/-/g,' '));
+    document.getElementById('rpT').textContent='Kamu siapa di acara ini?';
+    document.getElementById('rpImg').src='/assets/undangan-digital/'+IMG[j]+'/'+t+'.webp';
+    document.getElementById('rpOwn').href='/undangan-digital/'+ED[j]+'?tema='+t;
+    document.getElementById('rpGuest').href='/undangan-digital/'+j+'?tema='+t;
+    rp.hidden=false;document.getElementById('rpOwn').focus()});
+  rp.addEventListener('click',function(e){if(e.target.closest('[data-x]'))rp.hidden=true});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')rp.hidden=true});
+})();
+</script>
 </body>
 </html>

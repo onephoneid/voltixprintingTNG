@@ -243,8 +243,8 @@ export async function listUcapan(id) {
 export async function addUcapan(id, e) {
   if (!validId(id)) throw new Error('Undangan tidak ditemukan.');
   const rec = await readBlob(fileOf(id));
-  if (!rec || !['nikah', 'khitan', 'ucapan'].includes(rec.data.jenis)) throw new Error('Undangan tidak ditemukan.');
-  if (rec.data.paket === 'basic') throw new Error('Buku tamu tidak tersedia di undangan ini.');
+  if (!rec || !['ultah', 'nikah', 'khitan', 'ucapan'].includes(rec.data.jenis || 'ultah')) throw new Error('Undangan tidak ditemukan.');
+  if (rec.data.paket === 'basic' && (rec.data.jenis || 'ultah') !== 'ultah') throw new Error('Buku tamu tidak tersedia di undangan ini.');
   const item = {
     nama: str(e.nama, 40), hadir: ['hadir', 'ragu', 'tidak'].includes(e.hadir) ? e.hadir : 'hadir',
     jumlah: Math.max(0, Math.min(10, parseInt(e.jumlah, 10) || 0)), pesan: text(e.pesan, 300), at: new Date().toISOString()

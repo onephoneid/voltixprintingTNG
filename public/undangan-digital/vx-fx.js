@@ -516,5 +516,10 @@ function offline(key,sec){var keep=A,keepS=S;var c=new OfflineAudioContext(2,441
   (p.fx||[]).forEach(function(f,i){for(var t=3+i*2;t<sec;t+=f[1])FX[f[0]](t)});if(S.cricket)for(var t2=1;t2<sec;t2+=1.6)crickets(t2);
   return c.startRendering().then(function(buf){A=keep;S=keepS;var d=buf.getChannelData(0),pk=0,secs=[];for(var i=0;i<sec;i++){var r=0,m=0;for(var j=i*44100;j<(i+1)*44100;j++){var v=d[j];r+=v*v;if(Math.abs(v)>m)m=Math.abs(v)}secs.push(+Math.sqrt(r/44100).toFixed(3));pk=Math.max(pk,m)}
     return {peak:+pk.toFixed(3),rms:secs,len:+song.len.toFixed(1),wav:buf}})}
+// tombol "halaman pemilik" hanya muncul di perangkat yang menyimpan kunci pemilik
+window.VXOWN=function(id){var k=null;try{k=localStorage.getItem('vxown:'+id)}catch(e){}if(!k||document.getElementById('vxown'))return;
+  var a=document.createElement('a');a.id='vxown';a.href='/undangan-digital/kelola?id='+encodeURIComponent(id)+'&key='+encodeURIComponent(k);
+  a.innerHTML='👑 <span>Kamu pemilik undangan ini</span> <b>Kelola</b>';a.setAttribute('style','position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:60;display:flex;gap:6px;align-items:center;background:rgba(15,23,42,.88);color:#fff;font:600 12.5px/1 Inter,system-ui,sans-serif;padding:9px 13px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);text-decoration:none;white-space:nowrap;backdrop-filter:blur(6px)');
+  a.querySelector('b').setAttribute('style','background:#1668e8;border-radius:999px;padding:5px 9px');document.body.appendChild(a)};
 window.VXFX={_offline:offline,_keys:function(){return Object.keys(P)},motion:motion,play:play,stop:function(){stop(false)},playing:function(){return !!S},key:function(){return S&&S.key},has:function(k){return !!P[k]}};
 })();

@@ -203,11 +203,11 @@ body{background:#111}
   <button class="open" id="open" type="button">💌 Buka Undangan</button>
 </div></div>
 
-<script src="/undangan-digital/vx-fx.js?v=1"></script>
+<script src="/undangan-digital/vx-fx.js?v=2"></script>
 <script>
 'use strict';
 (function(){
-  var VXK='ultah';
+  var VXK='ultah',realId='';
   var VOLTIX_WA='6283893793285',themes=[],D=null,status='demo';
   var $=function(s){return document.querySelector(s)};
   var params=new URLSearchParams(location.search);
@@ -291,7 +291,7 @@ body{background:#111}
       return fetch('/api/undangan?id='+encodeURIComponent(inviteId),{cache:'no-store'}).then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){
         if(!a[0]){fail(a[1].error||'Undangan tidak ditemukan.');return}
         if(a[1].data&&({nikah:1,khitan:1,ucapan:1})[a[1].data.jenis]){location.replace(({nikah:'/w/',khitan:'/k/',ucapan:'/c/'})[a[1].data.jenis]+(a[1].slug||a[1].id)+location.search);return}
-        D=a[1].data;status=a[1].status;
+        D=a[1].data;status=a[1].status;realId=a[1].id||'';if(window.VXOWN)VXOWN(realId);
         if(a[1].slug&&pm&&pm[1].toLowerCase()!==a[1].slug)history.replaceState(null,'','/u/'+a[1].slug+location.search);
         setMode();render();
       }).catch(function(){fail('Undangan belum bisa dibuka. Coba lagi.')});
@@ -333,6 +333,7 @@ body{background:#111}
   $('#rsvp').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(e.target);
     var msg='Halo, saya '+d.get('n')+' ('+d.get('j')+'). '+d.get('h')+' di acara '+(D.judul||'ulang tahun')+' '+D.nama+'.';
     if(MODE==='demo')msg+=' (Contoh RSVP dari undangan digital Voltix)';
+    if(MODE==='invite'&&realId)fetch('/api/undangan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'ucapan',id:realId,nama:String(d.get('n')).slice(0,40),hadir:/tidak/i.test(d.get('h'))?'tidak':'hadir',jumlah:parseInt(d.get('j'),10)||1,pesan:''})}).catch(function(){});
     window.open('https://wa.me/'+(D.waRsvp||VOLTIX_WA)+'?text='+encodeURIComponent(msg),'_blank','noopener')});
 })();
 </script>

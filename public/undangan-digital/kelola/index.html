@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b3d">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Halaman Pemilik Undangan | Voltix Printing</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>
+:root{--blue:#1668e8;--ink:#0f172a;--text:#1f2937;--sub:#64748b;--line:#e5e7eb;--soft:#f1f5f9;--green:#16a34a;--amber:#d97706;--red:#dc2626;--wa:#25d366}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:#f4f6fb;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit}
+.hero{background:radial-gradient(120% 140% at 0% 0%,#24408f 0%,#0f1b3d 60%);color:#fff;padding:22px 18px 70px}
+.hero .in{max-width:860px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:22px}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.02em}.logo em{font-style:normal;color:#7cc4ff}
+.role{display:inline-flex;background:#ffffff1a;border:1px solid #ffffff2e;border-radius:999px;padding:4px;gap:4px}
+.role a{padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;opacity:.8}.role a.on{background:#fff;color:var(--ink);opacity:1}
+.kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#bcd3ff}
+h1{font-size:clamp(24px,5vw,34px);margin:6px 0 6px;letter-spacing:-.02em;line-height:1.15}
+.hero p{margin:0;color:#c9d6f5;font-size:14.5px}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;margin-top:12px}
+.badge.ok{background:#dcfce7;color:#166534}.badge.wait{background:#fef3c7;color:#92400e}
+main{max-width:860px;margin:-48px auto 40px;padding:0 14px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.card{background:#fff;border-radius:18px;box-shadow:0 1px 2px #0f172a0d,0 8px 28px #0f172a0f;padding:18px}
+.card h2{margin:0 0 4px;font-size:17px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.card .sub{margin:0 0 14px;color:var(--sub);font-size:13.5px;line-height:1.5}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.act{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;color:var(--sub);background:#fff;cursor:pointer;text-align:left}
+.act b{color:var(--ink);font-size:14px}.act span{font-size:22px}.act:hover{border-color:var(--blue);box-shadow:0 0 0 3px #1668e81a}
+.linkrow{display:flex;gap:8px}.linkrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--soft);font-size:13.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--blue);color:#fff}.btn.ghost{background:var(--soft);color:var(--ink)}.btn.wa{background:var(--wa);color:#fff}.btn.sm{padding:7px 10px;font-size:12.5px}
+.warn{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.warn p{margin:0;font-size:13.5px;color:#9a3412;flex:1 1 260px}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--ink);margin:12px 0 6px}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:110px;resize:vertical;font-size:14px;line-height:1.45}
+.tip{font-size:12.5px;color:var(--sub);margin:6px 0 0}
+.guests{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.g{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.g .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e0ecff;color:var(--blue);font-weight:800;font-size:13px;flex:0 0 auto}
+.g .nm{flex:1;min-width:0}.g .nm b{display:block;font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.g .nm small{display:block;color:var(--sub);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g.sent{background:#f0fdf4;border-color:#bbf7d0}.g.sent .av{background:#dcfce7;color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.st{background:var(--soft);border-radius:12px;padding:10px;text-align:center}.st b{display:block;font-size:22px;color:var(--ink)}.st small{font-size:11.5px;color:var(--sub)}
+.st.h b{color:var(--green)}.st.r b{color:var(--amber)}.st.t b{color:var(--red)}
+.w{border-top:1px solid var(--line);padding:11px 2px;display:grid;gap:3px}.w:first-child{border-top:0}
+.w .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.w .hd b{color:var(--ink)}.w .hd time{margin-left:auto;font-size:11.5px;color:var(--sub)}
+.w p{margin:0;font-size:13.5px;color:#334155;white-space:pre-wrap}
+.pill{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}.pill.hadir{background:#dcfce7;color:#166534}.pill.ragu{background:#fef3c7;color:#92400e}.pill.tidak{background:#fee2e2;color:#991b1b}
+.empty{text-align:center;color:var(--sub);font-size:13.5px;padding:18px 6px}
+.err{max-width:520px;margin:80px auto;text-align:center;padding:24px}.err h1{color:var(--ink)}.err a{color:var(--blue);font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 14px;border-radius:12px;font-size:13.5px;z-index:50}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media (max-width:620px){.acts{grid-template-columns:1fr 1fr}.acts .act:last-child{grid-column:1/-1}.stats{grid-template-columns:1fr 1fr}.linkrow{flex-wrap:wrap}.linkrow input{flex-basis:100%}}
+</style>
+</head>
+<body>
+<div id="app" hidden>
+<header class="hero"><div class="in">
+  <div class="top"><a class="logo" href="/undangan-digital">Voltix<em>.</em> Undangan</a>
+    <nav class="role" aria-label="Pilih tampilan"><a class="on" href="#" aria-current="page">👑 Pemilik</a><a id="asGuest" target="_blank" rel="noopener">🙋 Tamu</a></nav></div>
+  <div class="kicker" id="kick">👑 Halaman pemilik</div>
+  <h1 id="ttl">Undangan</h1>
+  <p id="desc">Hanya kamu yang bisa membuka halaman ini. Jangan bagikan link-nya ke tamu.</p>
+  <span class="badge" id="badge"></span>
+</div></header>
+<main>
+  <div class="warn" id="pay" hidden><p><b>Undangan belum aktif.</b> Tamu masih melihat tanda "CONTOH". Selesaikan pembayaran agar aktif dan dapat link resmi dengan nama.</p><a class="btn wa" id="payBtn" target="_blank" rel="noopener noreferrer">Bayar &amp; aktifkan</a></div>
+
+  <section class="card">
+    <div class="acts">
+      <a class="act" id="aEdit"><span>✏️</span><b>Ubah undangan</b>Ganti teks, foto, tema</a>
+      <a class="act" id="aView" target="_blank" rel="noopener"><span>👀</span><b>Lihat sebagai tamu</b>Tampilan yang tamu lihat</a>
+      <button class="act" id="aShare" type="button"><span>📣</span><b>Bagikan ke semua</b>Kirim ke grup WhatsApp</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🔗 Link untuk tamu</h2>
+    <p class="sub">Tamu hanya bisa melihat undangan, konfirmasi hadir, dan memberi ucapan. Mereka tidak bisa mengubah apa pun.</p>
+    <div class="linkrow"><input id="glink" readonly><button class="btn ghost" data-copy="glink" type="button">Salin</button><a class="btn pri" id="gopen" target="_blank" rel="noopener">Buka</a></div>
+  </section>
+
+  <section class="card">
+    <h2>💌 Kirim ke tamu per nama</h2>
+    <p class="sub">Tulis nama tamu, satu nama per baris. Tiap tamu dapat link sendiri, dan namanya tampil di undangan: <i>"Kepada Yth. Bapak Andi"</i>.</p>
+    <label class="f" for="names">Daftar tamu</label>
+    <textarea id="names" placeholder="Bapak Andi &amp; Keluarga&#10;Tante Rina&#10;Keluarga Pak RT"></textarea>
+    <label class="f" for="tpl">Pesan WhatsApp <small style="font-weight:500;color:var(--sub)">({nama} dan {link} terisi otomatis)</small></label>
+    <textarea id="tpl" style="min-height:120px"></textarea>
+    <div class="guests" id="glist"></div>
+  </section>
+
+  <section class="card">
+    <h2>🙋 Kehadiran &amp; ucapan tamu</h2>
+    <p class="sub" id="wsub">Jawaban tamu dari undangan tampil di sini.</p>
+    <div class="stats" id="stats"></div>
+    <div id="wlist"><div class="empty">Memuat…</div></div>
+    <div class="row2"><button class="btn ghost sm" id="reload" type="button">↻ Muat ulang</button><button class="btn ghost sm" id="copyList" type="button">Salin daftar hadir</button></div>
+  </section>
+</main>
+</div>
+<div class="err" id="err" hidden><h1>Link tidak valid</h1><p id="errMsg">Link halaman pemilik ini tidak dikenali. Pakai link yang kamu dapat setelah menyimpan undangan.</p><a href="/undangan-digital">← Kembali ke Undangan Digital</a></div>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var q=new URLSearchParams(location.search),id=q.get('id')||'',key=q.get('key')||'';
+  var VOLTIX_WA='6283893793285',D=null,R=null,items=[];
+  var PRE={ultah:'/u/',nikah:'/w/',khitan:'/k/',ucapan:'/c/'},ED={ultah:'buat',nikah:'buat-nikah',khitan:'buat-khitan',ucapan:'buat-ucapan'};
+  var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var tt=0;function toast(m){var t=$('.toast')||document.body.appendChild(Object.assign(document.createElement('div'),{className:'toast'}));t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},2200)}
+  function copy(v){(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast('Tersalin ✓')},function(){var i=document.createElement('textarea');i.value=v;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove();toast('Tersalin ✓')})}
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(b)copy($('#'+b.dataset.copy).value)});
+  function fail(m){$('#app').hidden=true;$('#err').hidden=false;if(m)$('#errMsg').textContent=m}
+  if(!/^[a-z0-9]{7}$/.test(id)||!key){fail();return}
+  try{localStorage.setItem('vxown:'+id,key)}catch(e){}
+
+  function jenis(){return D.jenis||'ultah'}
+  function title(){var j=jenis();
+    if(j==='nikah')return [(D.wanita||'')+' & '+(D.pria||''),'💍 Undangan pernikahan'];
+    if(j==='khitan')return ['Khitanan '+(D.nama||''),'🌙 Undangan khitanan'];
+    if(j==='ucapan')return [(D.judul||'Kartu ucapan')+(D.dari?' dari '+D.dari:''),'🎁 Kartu ucapan'];
+    return [(D.judul||'Ulang Tahun')+' '+(D.nama||'')+(D.usia?' ke-'+D.usia:''),'🎂 Undangan ulang tahun']}
+  function base(){return location.origin+(PRE[jenis()]||'/u/')+(R.slug||R.id)}
+  function guestLink(n){return base()+(n?'?to='+encodeURIComponent(n):'')}
+  function defTpl(){var j=jenis(),t=title()[0];
+    if(j==='ucapan')return 'Hai {nama}! 🎁\nAda kartu ucapan spesial untukmu. Buka di sini ya:\n{link}';
+    if(j==='nikah')return 'Kepada Yth.\n{nama}\n\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami, '+t+'.\n\nInfo lengkap acara:\n{link}\n\nMerupakan suatu kehormatan apabila berkenan hadir dan memberikan doa restu. Terima kasih 🙏';
+    if(j==='khitan')return 'Kepada Yth.\n{nama}\n\nDengan hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara '+t+'.\n\nInfo lengkap acara:\n{link}\n\nKehadiran dan doanya sangat berarti bagi kami. Terima kasih 🙏';
+    return 'Halo {nama}! 🎉\nKamu diundang ke acara '+t+'.\n\nLihat undangan & konfirmasi hadir di sini:\n{link}\n\nDitunggu kedatangannya ya!'}
+  var LS='vxkelola:'+id;function saveLS(){try{localStorage.setItem(LS,JSON.stringify({names:$('#names').value,tpl:$('#tpl').value,sent:sent}))}catch(e){}}
+  var sent={};
+
+  function renderGuests(){var names=$('#names').value.split('\n').map(function(s){return s.trim()}).filter(Boolean).slice(0,300);
+    if(!names.length){$('#glist').innerHTML='<div class="empty">Tulis nama tamu di atas untuk membuat link masing-masing.</div>';return}
+    $('#glist').innerHTML=names.map(function(n,i){var l=guestLink(n),ini=n.replace(/^(bapak|ibu|bpk|bu|pak|tante|om|kak|keluarga|kel\.)\s+/i,'').slice(0,1).toUpperCase();
+      return '<div class="g'+(sent[n]?' sent':'')+'" data-i="'+i+'"><span class="av">'+(sent[n]?'✓':esc(ini||'?'))+'</span><div class="nm"><b>'+esc(n)+'</b><small>'+esc(l)+'</small></div>'+
+        '<button class="btn ghost sm" data-act="copy" type="button">Salin</button><a class="btn wa sm" data-act="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text='+encodeURIComponent(msg(n))+'">Kirim</a></div>'}).join('');
+    $('#glist').dataset.names=JSON.stringify(names)}
+  function msg(n){return $('#tpl').value.replace(/\{nama\}/g,n).replace(/\{link\}/g,guestLink(n))}
+  $('#glist').addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var row=b.closest('.g'),n=JSON.parse($('#glist').dataset.names)[+row.dataset.i];
+    if(b.dataset.act==='copy'){copy(msg(n));return}sent[n]=1;saveLS();row.classList.add('sent');row.querySelector('.av').textContent='✓'});
+  var gt=0;['names','tpl'].forEach(function(k){$('#'+k).addEventListener('input',function(){clearTimeout(gt);gt=setTimeout(function(){saveLS();renderGuests()},250)})});
+
+  function ago(iso){var m=Math.max(1,Math.round((Date.now()-new Date(iso))/6e4));return m<60?m+' menit lalu':m<1440?Math.round(m/60)+' jam lalu':Math.round(m/1440)+' hari lalu'}
+  function renderWishes(){var j=jenis(),h=0,hj=0,r=0,t=0;items.forEach(function(w){if(w.hadir==='hadir'){h++;hj+=w.jumlah||1}else if(w.hadir==='ragu')r++;else t++});
+    $('#stats').innerHTML=j==='ucapan'?'<div class="st"><b>'+items.length+'</b><small>Balasan</small></div>':
+      '<div class="st"><b>'+items.length+'</b><small>Total jawaban</small></div><div class="st h"><b>'+h+'</b><small>Hadir ('+hj+' orang)</small></div><div class="st r"><b>'+r+'</b><small>Masih ragu</small></div><div class="st t"><b>'+t+'</b><small>Tidak hadir</small></div>';
+    var LB={hadir:'Hadir',ragu:'Masih ragu',tidak:'Tidak hadir'};
+    $('#wlist').innerHTML=items.length?items.map(function(w){return '<div class="w"><div class="hd"><b>'+esc(w.nama)+'</b>'+(j==='ucapan'?'':'<span class="pill '+esc(w.hadir)+'">'+LB[w.hadir]+(w.hadir==='hadir'&&w.jumlah?' · '+w.jumlah+' org':'')+'</span>')+'<time>'+esc(ago(w.at))+'</time></div>'+(w.pesan?'<p>'+esc(w.pesan)+'</p>':'')+'</div>'}).join(''):
+      '<div class="empty">Belum ada jawaban dari tamu. Bagikan link undangannya dulu ya.</div>'}
+  function loadWishes(){if(D.paket==='basic'&&jenis()!=='ultah'){$('#wsub').textContent='Buku tamu & ucapan tersedia di paket Premium dan Spesial.';$('#wlist').innerHTML='<div class="empty">Upgrade ke Premium untuk melihat kehadiran & ucapan tamu di sini.</div>';$('#stats').innerHTML='';return}
+    fetch('/api/undangan?ucapan='+id,{cache:'no-store'}).then(function(r){return r.json()}).then(function(x){items=x.items||[];renderWishes()}).catch(function(){$('#wlist').innerHTML='<div class="empty">Gagal memuat. Coba muat ulang.</div>'})}
+  $('#reload').addEventListener('click',loadWishes);
+  $('#copyList').addEventListener('click',function(){var LB={hadir:'Hadir',ragu:'Ragu',tidak:'Tidak hadir'};copy(items.map(function(w,i){return (i+1)+'. '+w.nama+(jenis()==='ucapan'?'':' – '+LB[w.hadir]+(w.hadir==='hadir'&&w.jumlah?' ('+w.jumlah+' org)':''))+(w.pesan?': '+w.pesan:'')}).join('\n')||'Belum ada jawaban.')});
+
+  fetch('/api/undangan?id='+encodeURIComponent(id)+'&key='+encodeURIComponent(key),{cache:'no-store'}).then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){
+    if(!a[0]){fail(a[1].error&&a[1].error!=='Link edit tidak valid.'?a[1].error:'');return}
+    R=a[1];D=R.data||{};var tl=title();
+    $('#ttl').textContent=tl[0];$('#kick').textContent=tl[1]+' · Halaman pemilik';document.title=tl[0]+' · Halaman Pemilik | Voltix';
+    var lunas=R.status==='lunas';$('#badge').className='badge '+(lunas?'ok':'wait');$('#badge').textContent=lunas?'✅ Aktif · paket '+(D.paket||''):'⏳ Belum aktif · paket '+(D.paket||'');
+    $('#pay').hidden=lunas;$('#payBtn').href='https://wa.me/'+VOLTIX_WA+'?text='+encodeURIComponent('Halo Voltix, saya mau bayar & aktifkan undangan digital ('+tl[1].replace(/^\S+\s/,'')+') "'+tl[0]+'". ID: '+id+', paket '+(D.paket||'')+'.');
+    $('#glink').value=guestLink('');$('#gopen').href=guestLink('');$('#aView').href=guestLink('');$('#asGuest').href=guestLink('');
+    $('#aEdit').href='/undangan-digital/'+(ED[jenis()]||'buat')+'?id='+id+'&key='+encodeURIComponent(key);
+    $('#aShare').addEventListener('click',function(){window.open('https://wa.me/?text='+encodeURIComponent($('#tpl').value.replace(/\{nama\}/g,jenis()==='ucapan'?'semuanya':'Bapak/Ibu/Saudara/i').replace(/\{link\}/g,guestLink(''))),'_blank','noopener')});
+    var saved={};try{saved=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+    sent=saved.sent||{};$('#names').value=saved.names||'';$('#tpl').value=saved.tpl||defTpl();
+    $('#app').hidden=false;renderGuests();loadWishes();
+  }).catch(function(){fail('Gagal memuat. Periksa koneksi lalu coba lagi.')});
+})();
+</script>
+</body>
+</html>
