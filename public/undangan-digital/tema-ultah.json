@@ -162,6 +162,46 @@
    "baru": true
   },
   {
+   "id": "bintang-pop",
+   "name": "Bintang Pop",
+   "desc": "Panggung, lampu sorot & mikrofon.",
+   "bg": "#fdeaff",
+   "bg2": "#f7b2e6",
+   "ink": "#3d0a3a",
+   "acc": "#d61f8c",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "🎤",
+    "⭐",
+    "💖",
+    "🎶"
+   ],
+   "layers": true,
+   "baru": true
+  },
+  {
+   "id": "kucing-kawaii",
+   "name": "Kucing Kawaii",
+   "desc": "Kucing imut, awan & permen.",
+   "bg": "#fff2f7",
+   "bg2": "#ffd9e8",
+   "ink": "#4a2035",
+   "acc": "#ff6fa5",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "🐱",
+    "💗",
+    "🍬",
+    "☁️"
+   ],
+   "layers": true,
+   "baru": true
+  },
+  {
    "id": "dinosaurus",
    "name": "Dinosaurus",
    "desc": "Petualangan di hutan purba.",
