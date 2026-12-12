@@ -102,6 +102,46 @@
    "baru": true
   },
   {
+   "id": "koki-cilik",
+   "name": "Koki Cilik",
+   "desc": "Dapur kue, krim & beruang koki.",
+   "bg": "#fff0f5",
+   "bg2": "#ffd6e5",
+   "ink": "#4a1a2b",
+   "acc": "#e8467c",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "🧁",
+    "👩‍🍳",
+    "🍓",
+    "🍰"
+   ],
+   "layers": true,
+   "baru": true
+  },
+  {
+   "id": "detektif-cilik",
+   "name": "Detektif Cilik",
+   "desc": "Misteri seru & kaca pembesar.",
+   "bg": "#fbf3e4",
+   "bg2": "#e7c99a",
+   "ink": "#2e1c0c",
+   "acc": "#8d5a2b",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "🔍",
+    "🐾",
+    "🕵️",
+    "❓"
+   ],
+   "layers": true,
+   "baru": true
+  },
+  {
    "id": "dinosaurus",
    "name": "Dinosaurus",
    "desc": "Petualangan di hutan purba.",
