@@ -48,6 +48,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 .scroll-hint{position:absolute;left:50%;bottom:2cqw;transform:translateX(-50%);color:var(--acc);font-size:4cqw;animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translate(-50%,1.2cqw)}}
 
+/* ===== tema adat: pengantin adat di poster ===== */
+.poster.adat .pc{top:31%}
+.padat{position:absolute;left:50%;bottom:5cqw;width:70cqw;aspect-ratio:1;transform:translateX(-50%);z-index:1;pointer-events:none;opacity:0}
+.poster.play .padat{opacity:1;animation:adIn 1.2s cubic-bezier(.2,1.3,.4,1) both .5s}
+.padat img{width:100%;height:100%;object-fit:contain;object-position:bottom;transform-origin:50% 100%;animation:adSway 4s ease-in-out infinite 1.7s;filter:drop-shadow(0 2cqw 2cqw rgba(0,0,0,.25))}
+.padat::after{content:"";position:absolute;left:22%;right:22%;bottom:-1cqw;height:5cqw;border-radius:50%;background:radial-gradient(rgba(0,0,0,.22),transparent 70%);z-index:-1}
+.padat.tap img{animation:adHop .8s cubic-bezier(.3,1.4,.5,1)}
+@keyframes adIn{from{transform:translate(-50%,35%) scale(.75);opacity:0}}
+@keyframes adSway{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.6deg) translateY(-.6cqw)}75%{transform:rotate(1.6deg)}}
+@keyframes adHop{40%{transform:translateY(-8cqw) scale(1.04)}}
 /* sections */
 .sec{position:relative;padding:40px 26px;text-align:center}
 .sec h3{font-family:'Great Vibes',cursive;font-weight:400;font-size:40px;color:var(--acc);line-height:1.1;margin-bottom:14px}
@@ -163,6 +173,7 @@ textarea{min-height:80px;resize:vertical}
 
   <section class="poster" id="top" aria-label="Poster undangan">
     <img class="pbg" id="pbg" alt="">
+    <div class="padat" id="padat" hidden aria-hidden="true"><img alt="" decoding="async"></div>
     <div class="pc">
       <div class="pphoto" id="pphoto" hidden></div>
       <div class="k">The Wedding of</div>
@@ -316,7 +327,10 @@ textarea{min-height:80px;resize:vertical}
     $('#wishes').hidden=!GB&&!D.waRsvp;
     if(D.musikUrl&&$('#song').getAttribute('src')!==D.musikUrl)$('#song').src=D.musikUrl;
     var kar=D.karakter==='hijab'||D.karakter==='modern'?D.karakter:(D.karakter===undefined?'modern':'');
-    document.querySelectorAll('[data-couple]').forEach(function(c){c.hidden=!kar;if(kar){var im=c.querySelector('img'),u='/assets/undangan-digital/motion/couple-'+kar+'.webp';if(im.getAttribute('src')!==u)im.src=u}});
+    var cpUrl=kar?(t.adat?'/assets/undangan-digital/adat/'+encodeURIComponent(t.id)+'/couple-'+(kar==='hijab'&&t.hijab?'hijab':'modern')+'.webp':'/assets/undangan-digital/motion/couple-'+kar+'.webp'):'';
+    document.querySelectorAll('[data-couple]').forEach(function(c){c.hidden=!kar;if(kar){var im=c.querySelector('img');if(im.getAttribute('src')!==cpUrl)im.src=cpUrl}});
+    var adatOn=!!(t.adat&&kar&&!foto);$('#top').classList.toggle('adat',adatOn);$('#padat').hidden=!adatOn;
+    if(adatOn){var pim=$('#padat img');if(pim.getAttribute('src')!==cpUrl)pim.src=cpUrl}
     FXC=[t.acc,t.dark?'#f4e7c5':'#ffffff','#f6b8c8'];
     $('#closeNames').textContent=p1+' & '+p2;$('#closeNames').style.fontFamily=t.name_font==='serif'?"'Playfair Display',Georgia,serif":'';
     tick();
@@ -402,6 +416,7 @@ textarea{min-height:80px;resize:vertical}
     (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).catch(function(){var t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()});
     var o=b.textContent;b.textContent='Tersalin ✓';setTimeout(function(){b.textContent=o},1500)});
   // ===== motion: hati melayang, ledakan hati, kelopak jatuh =====
+  $('#top').addEventListener('click',function(e){var pa=$('#padat');if(pa.hidden||e.target.closest('a,button'))return;pa.classList.remove('tap');void pa.offsetWidth;pa.classList.add('tap');setTimeout(function(){pa.classList.remove('tap')},850)});
   setInterval(function(){if(document.hidden)return;document.querySelectorAll('[data-couple]:not([hidden])').forEach(function(c){
     var h=document.createElement('span');h.className='ht';h.textContent=Math.random()<.75?'❤':'✨';
     h.style.setProperty('--dx',(Math.random()*80-40)+'px');h.style.setProperty('--rt',(Math.random()*40-20)+'deg');h.style.fontSize=(12+Math.random()*12)+'px';

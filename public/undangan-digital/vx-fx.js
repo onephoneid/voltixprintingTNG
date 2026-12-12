@@ -109,6 +109,8 @@ P['nikah:tropis-pantai']={song:[BOHO],tr:2,bpm:92,lead:'steelpan',lead2:'whistle
 P['nikah:islami-elegan']={song:[HIJAZ],tr:0,bpm:80,lead:'oud',lead2:'ney',acc:'drone',ai:'strings',bass:'bass',pad:'strings',dr:{r:'X.....x.X.......'},fx:[]};
 P['nikah:putih-minimalis']={song:[DREAM],tr:-5,bpm:66,lead:'piano',lead2:'piano',acc:'arp',ai:'piano',bass:'bass',fx:[]};
 P['nikah:lavender-dream']={song:[DREAM],tr:0,bpm:70,lead:'musicbox',lead2:'celesta',acc:'arp',ai:'harp',bass:'bass',pad:'strings',fx:[['chimes',9]]};
+P['nikah:adat-palembang']={song:[HIJAZ],tr:0,bpm:80,lead:'oud',lead2:'flute',acc:'drone',ai:'harp',bass:'bass',pad:'strings',dr:{r:'X.......x.x.....'},fx:[['chimes',13]],amb:'water'};
+P['nikah:adat-jawa-solo']={gamelan:'jawa',bpm:60,fx:[['chimes',14]]};
 
 P['khitan:hijau-islami']={song:[HIJAZ],tr:0,bpm:96,lead:'oud',lead2:'ney',acc:'drone',ai:'strings',bass:'bass',dr:{r:'X..x..x.X...x...',t:'..x...x...x...x.'},fx:[]};
 P['khitan:biru-langit']={song:[CERIA],tr:-1,bpm:112,lead:'whistle',lead2:'xylo',acc:'strum',ai:'uke',bass:'bass',dr:{k:'X.......x.......',c:'....x.......x...',t:'x.x.x.x.x.x.x.x.'},fx:[['bird',7]]};
@@ -393,7 +395,7 @@ var TF={
   'ultah:konstruksi':'bungee','ultah:superhero':'bangers','ultah:balap-mobil':'racing','ultah:kereta-api':'titan','ultah:pesta-gamer':'pixel','ultah:pesta-permen':'grand',
   'ultah:pemadam-kebakaran':'luckiest','ultah:bajak-laut':'pirata','ultah:sirkus-ceria':'rye','ultah:robot-pintar':'audiowide','ultah:sepak-bola':'bungee','ultah:balerina':'dancing','ultah:taman-peri':'pacifico','ultah:kucing-kawaii':'sniglet','ultah:bintang-pop':'bubblegum','ultah:kemah-petualang':'luckiest','ultah:detektif-cilik':'bangers','ultah:koki-cilik':'chewy','ultah:ksatria-naga':'cinzel','ultah:peternakan-ceria':'titan','ultah:penyihir-ungu':'pacifico','ultah:arcade-piksel':'pixel','ultah:petualang-blok':'bungee',
   'nikah:rustic-boho':'alex','nikah:sage-garden':'parisienne','nikah:blush-rose':'vibes','nikah:navy-gold':'pinyon','nikah:emerald-luxe':'allura','nikah:jawa-klasik':'cinzel',
-  'nikah:tropis-pantai':'dancing','nikah:islami-elegan':'cinzel','nikah:putih-minimalis':'parisienne','nikah:lavender-dream':'allura',
+  'nikah:tropis-pantai':'dancing','nikah:islami-elegan':'cinzel','nikah:putih-minimalis':'parisienne','nikah:lavender-dream':'allura','nikah:adat-palembang':'cinzel','nikah:adat-jawa-solo':'cinzel',
   'khitan:hijau-islami':'cinzel','khitan:biru-langit':'grand','khitan:navy-gold':'pinyon','khitan:lentera-malam':'cinzel','khitan:mint-pastel':'pacifico','khitan:superhero-cilik':'bangers','khitan:astronot-cilik':'audiowide','khitan:safari-ceria':'luckiest',
   'ucapan:natal-salju':'parisienne','ucapan:natal-merah-emas':'cinzel','ucapan:natal-ceria':'chewy','ucapan:ramadhan-lentera':'cinzel','ucapan:lebaran-ketupat':'dancing','ucapan:ramadhan-pastel':'pacifico',
   'ucapan:imlek-lampion':'titan','ucapan:imlek-bunga-mei':'allura','ucapan:imlek-koi':'dancing'
@@ -468,6 +470,8 @@ var M={
   'nikah:islami-elegan':[['sparkle',16,{c:['#e8c46a','#fff']}],['crescent',4,{c:'#f1d27a'}],['petal',8,{c:['#fff','#f1e3c0']}]],
   'nikah:putih-minimalis':[['petal',14,{c:['#ffffff','#f5f5f5','#ececec']}]],
   'nikah:lavender-dream':[['petal',14,{c:['#c5a3e6','#e3d0f5','#fff']}],['butterfly',3,{}],['sparkle',8,{c:['#fff','#e8dcff']}]],
+  'nikah:adat-palembang':[['sparkle',18,{c:['#f2c14e','#fff3c4']}],['melati',8,{}]],
+  'nikah:adat-jawa-solo':[['melati',16,{}],['sparkle',10,{c:['#e8c46a','#fff3c4']}]],
   'khitan:hijau-islami':[['star',14,{c:['#ffd54f','#fff']}],['crescent',4,{c:'#ffd54f'}],['sparkle',8,{c:['#fff']}]],
   'khitan:biru-langit':[['cloud',4,{}],['balloon',6,{c:['#42a5f5','#ffca28','#ef5350','#66bb6a']}],['emoji',3,{e:['🕌','⭐','🌙'],mode:'float'}]],
   'khitan:navy-gold':[['star',14,{c:['#f4d48a','#fff']}],['crescent',4,{c:'#f4d48a'}],['sparkle',10,{c:['#f4d48a']}]],

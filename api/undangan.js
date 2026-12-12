@@ -8,7 +8,7 @@ const THEMES = ['dinosaurus', 'luar-angkasa', 'putri-kastil', 'unicorn-pelangi',
 // harus sama dengan public/undangan-digital/tema-ucapan.json
 const UCAPAN = {'natal-salju': 'natal', 'natal-merah-emas': 'natal', 'natal-ceria': 'natal', 'ramadhan-lentera': 'ramadhan', 'lebaran-ketupat': 'ramadhan', 'ramadhan-pastel': 'ramadhan', 'imlek-lampion': 'imlek', 'imlek-bunga-mei': 'imlek', 'imlek-koi': 'imlek'};
 const THEMES_KHITAN = ['hijau-islami', 'biru-langit', 'navy-gold', 'lentera-malam', 'mint-pastel', 'superhero-cilik', 'astronot-cilik', 'safari-ceria'];
-const THEMES_NIKAH = ['rustic-boho', 'sage-garden', 'blush-rose', 'navy-gold', 'emerald-luxe', 'jawa-klasik', 'tropis-pantai', 'islami-elegan', 'putih-minimalis', 'lavender-dream'];
+const THEMES_NIKAH = ['rustic-boho', 'sage-garden', 'blush-rose', 'navy-gold', 'emerald-luxe', 'jawa-klasik', 'tropis-pantai', 'islami-elegan', 'putih-minimalis', 'lavender-dream', 'adat-palembang', 'adat-jawa-solo'];
 const json = (data, status = 200) => Response.json(data, {status, headers: {'Cache-Control': 'no-store'}});
 const ipOf = r => (r.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'x';
 const hits = new Map();

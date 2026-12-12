@@ -186,7 +186,9 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
 
 .hero{position:relative}.hero>.wrap{position:relative;z-index:1}#birds{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 
-.card .mp .baru{position:absolute;z-index:3;left:8px;top:8px;background:#ff2d6f;color:#fff;font:800 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;padding:5px 7px;border-radius:6px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.card .mw>img.mw-cp{inset:auto auto 3% 15%;width:70%;height:auto;aspect-ratio:1;object-fit:contain;z-index:1}
+.card .mw .mw-c.up{top:31%}
+.card .mw .baru,.card .mp .baru{position:absolute;z-index:3;left:8px;top:8px;background:#ff2d6f;color:#fff;font:800 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;padding:5px 7px;border-radius:6px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 /* ===== Tampilan HP ===== */
 body{overflow-x:clip}
 .swipe{display:none}
@@ -481,7 +483,7 @@ body{overflow-x:clip}
     var th=(j.themes||[]).filter(function(t){return t&&/^[a-z0-9-]+$/.test(t.id)});
     $('#galNikah').innerHTML=th.map(function(t,i){var n=NK[i%NK.length];
       return '<article class="card"><a href="/undangan-digital/pernikahan?tema='+t.id+'" class="mw'+(t.name_font==='serif'?' serif':'')+'" style="--ink:'+e(t.ink)+';--acc:'+e(t.acc)+'" aria-label="Contoh tema '+e(t.name)+'">'+
-        '<img src="/assets/undangan-digital/nikah/'+t.id+'.webp" alt="" loading="lazy"><div class="mw-c"><div class="mw-k">The Wedding of</div><div class="mw-n">'+e(n[0])+'</div><div class="mw-a">&amp;</div><div class="mw-n">'+e(n[1])+'</div><div class="mw-d">'+ds+'</div></div></a>'+
+        '<img src="/assets/undangan-digital/nikah/'+t.id+'.webp" alt="" loading="lazy">'+(t.adat?'<img class="mw-cp" src="/assets/undangan-digital/adat/'+t.id+'/couple-modern.webp" alt="" loading="lazy"><span class="baru">BARU · ADAT</span>':'')+'<div class="mw-c'+(t.adat?' up':'')+'"><div class="mw-k">The Wedding of</div><div class="mw-n">'+e(n[0])+'</div><div class="mw-a">&amp;</div><div class="mw-n">'+e(n[1])+'</div><div class="mw-d">'+ds+'</div></div></a>'+
         '<h3>'+e(t.name)+'</h3><div class="acts"><a href="/undangan-digital/pernikahan?tema='+t.id+'">Lihat contoh</a><a class="use" href="/undangan-digital/buat-nikah?tema='+t.id+'">Pakai tema</a></div></article>';
     }).join('');
   }).catch(function(){});
