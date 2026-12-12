@@ -185,6 +185,98 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
 @media (max-width:480px){.feats{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
 
 .hero{position:relative}.hero>.wrap{position:relative;z-index:1}#birds{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* ===== Tampilan HP ===== */
+body{overflow-x:clip}
+.swipe{display:none}
+@media (max-width:980px){#galKhitan{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:820px){
+  .nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+}
+@media (max-width:600px){
+  /* hero */
+  .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:32px;padding-bottom:36px;gap:28px}
+  .hero .wrap>div,.stage{min-width:0;width:100%}
+  .chip{font-size:10.5px;letter-spacing:.04em;line-height:1.45;padding:6px 12px;text-align:center}
+  h1{font-size:31px;margin:14px 0 12px}
+  .lead{font-size:15px;line-height:1.6;margin-bottom:22px}
+  .hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hero .cta .btn{padding:11px 8px;font-size:13.5px;border-radius:11px}
+  .hero .cta .btn.gold{grid-column:1/-1;padding:15px;font-size:16px}
+  .stats{margin-top:24px;padding-top:18px}
+  .stage{gap:14px}
+  .stage .mphone{--w:240px}
+  .tchips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:none;width:calc(100% + 32px);margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none;scroll-behavior:smooth}
+  .tchips::-webkit-scrollbar{display:none}
+  .tchips button{flex:0 0 auto;white-space:nowrap}
+
+  /* judul seksi */
+  section.sec{padding:44px 0}
+  .sec-h{margin-bottom:18px}
+  .sec-h h2{font-size:25px}.sec-h p{font-size:14.5px}
+  .sec-h .k{font-size:11px}
+
+  /* galeri jadi geser ke samping */
+  .gal,.gal.gal5,#galKhitan,#galUcapan{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:44%;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:0 -16px;padding:6px 16px 18px;max-width:none;scrollbar-width:none}
+  .gal::-webkit-scrollbar{display:none}
+  .card{scroll-snap-align:start;gap:9px}
+  .card .mp,.card .mw{border-radius:14px}
+  .card:hover .mp,.card:hover .mw{transform:none}
+  .card h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .acts{flex-direction:column;gap:5px}
+  .card .acts a{font-size:12.5px;padding:8px 6px}
+  .swipe{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 4px;font-size:12.5px;font-weight:600;color:var(--sub)}
+  .swipe b{color:var(--blue);font-weight:700}
+  .note{margin-top:18px;font-size:13.5px;padding:12px 14px}
+
+  /* blok khitanan & kartu ucapan */
+  .khero{padding:24px 16px;border-radius:22px;gap:24px}
+  .khero .k2{font-size:10.5px;letter-spacing:.05em}
+  .khero h2{font-size:25px}
+  .khero>div>p{font-size:14.5px;line-height:1.6}
+  .kpts{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+  .kpts li{padding:10px 11px;font-size:12px;border-radius:12px}
+  .kpts b{font-size:13px;margin-bottom:3px}
+  .khero .cta{display:grid;grid-template-columns:1fr;gap:8px}
+  .kprice{font-size:13px!important}
+  .kshow .mphone{--w:230px!important}
+
+  /* fitur 2 kolom ringkas */
+  .feats{grid-template-columns:1fr 1fr;gap:10px}
+  .feat{padding:14px;border-radius:14px}
+  .feat .ic{width:36px;height:36px;border-radius:10px;margin-bottom:10px}
+  .feat .ic svg{width:19px;height:19px}
+  .feat h3{font-size:14px;margin-bottom:4px}
+  .feat p{font-size:12.5px;line-height:1.5}
+
+  /* langkah: nomor di kiri */
+  .steps{grid-template-columns:1fr;row-gap:18px}
+  .step{display:grid;grid-template-columns:42px 1fr;column-gap:14px;text-align:left;padding:0}
+  .step::before{grid-row:span 2;width:42px;height:42px;font-size:16px;margin:0}
+  .step h3{font-size:15.5px;margin:2px 0 4px}
+  .step p{font-size:13.5px}
+
+  /* paket */
+  .packs{gap:16px}
+  .pack{padding:22px 18px;border-radius:18px}
+  .pack.best{margin-top:8px}
+  .pack .tag{left:18px}
+  .pack .pr b{font-size:30px}
+  .pack ul{font-size:14px;gap:7px}
+  .pack .btn{width:100%}
+
+  /* faq, penutup, footer */
+  .faq details{padding:2px 16px}
+  .faq summary{font-size:15px;padding:13px 0}
+  .faq p{font-size:14px}
+  .close{padding:26px 18px;text-align:center;border-radius:20px}
+  .close h2{font-size:22px}
+  .close .cta{width:100%;display:grid;grid-template-columns:1fr}
+  footer{margin-top:40px;padding:22px 0 84px}
+  footer .wrap{flex-direction:column;align-items:center;text-align:center}
+  footer nav{justify-content:center;gap:10px 16px}
+  .fab{width:50px;height:50px;right:14px;bottom:14px}.fab svg{width:27px;height:27px}
+}
 </style>
 <script defer src="/order-notify.js?v=1"></script>
 </head>
@@ -228,6 +320,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
 
 <section class="sec" id="tema"><div class="wrap">
   <div class="sec-h"><span class="k">PILIHAN TEMA</span><h2>19 tema poster, tinggal ganti nama &amp; foto.</h2><p>Semua tulisan di poster otomatis menyesuaikan isianmu: nama anak, usia, tanggal, jam, dan tempat acara.</p></div>
+  <p class="swipe">19 tema ulang tahun <b>Geser →</b></p>
   <div class="gal" id="gal"></div>
   <p class="note">Butuh tema lain, atau undangan aqiqah dan wisuda? <a href="https://wa.me/6283893793285?text=Halo%20Voltix%20Printing%2C%20saya%20mau%20tanya%20undangan%20digital%20custom." target="_blank" rel="noopener noreferrer">Chat admin untuk desain custom →</a></p>
 </div></section>
@@ -250,6 +343,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
     <div class="kshow"><div class="mphone" style="--w:290px"><iframe title="Contoh kartu ucapan" src="/undangan-digital/ucapan/?showcase=1&amp;tema=imlek-lampion" loading="lazy"></iframe></div></div>
   </div>
   <div class="sec-h" style="margin-top:56px"><span class="k">9 TEMA KARTU UCAPAN</span><h2>Natal, Ramadhan &amp; Lebaran, Imlek.</h2></div>
+  <p class="swipe">9 tema kartu ucapan <b>Geser →</b></p>
   <div class="gal" id="galUcapan"></div>
 </div></section>
 
@@ -271,12 +365,14 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
     <div class="kshow"><div class="mphone" style="--w:290px"><iframe title="Contoh undangan khitanan" src="/undangan-digital/khitanan/?showcase=1&amp;tema=biru-langit" loading="lazy"></iframe></div></div>
   </div>
   <div class="sec-h" style="margin-top:56px"><span class="k">8 TEMA KHITANAN</span><h2>Islami elegan atau ceria ala anak-anak.</h2></div>
+  <p class="swipe">8 tema khitanan <b>Geser →</b></p>
   <div class="gal" id="galKhitan"></div>
 </div></section>
 
 <section class="sec alt" id="pernikahan"><div class="wrap">
   <div class="sec-h"><span class="k">UNDANGAN PERNIKAHAN</span><h2>10 tema pernikahan yang elegan.</h2><p>Nama mempelai, orang tua, Akad &amp; Resepsi, peta, hitung mundur, dan konfirmasi hadir. Isi sendiri, lihat hasilnya langsung.</p>
     <p style="margin-top:18px"><a class="btn pri" href="/undangan-digital/buat-nikah">Buat undangan pernikahan →</a></p></div>
+  <p class="swipe">10 tema pernikahan <b>Geser →</b></p>
   <div class="gal gal5" id="galNikah"></div>
 </div></section>
 
@@ -356,7 +452,8 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
     tanggal:d.toISOString().slice(0,10),jamMulai:'11:00',jamSelesai:'14:00',tempat:'Rumah '+s[0],alamat:'Ciledug, Tangerang',maps:'',waRsvp:WA,foto:'',musik:true}}
   function show(id){var t=themes.filter(function(x){return x.id===id})[0];if(!t)return;cur=id;
     if(ready)live.contentWindow.postMessage({type:'vx-preview',data:demo(t)},location.origin);
-    document.querySelectorAll('#tchips button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.id===id))});}
+    var tc=$('#tchips');document.querySelectorAll('#tchips button').forEach(function(b){var on=b.dataset.id===id;b.setAttribute('aria-pressed',String(on));
+      if(on&&tc.scrollWidth>tc.clientWidth+2)tc.scrollTo({left:Math.max(0,b.offsetLeft-tc.offsetLeft-(tc.clientWidth-b.offsetWidth)/2),behavior:'smooth'})});}
   window.addEventListener('message',function(ev){if(ev.origin===location.origin&&ev.data&&ev.data.type==='vx-preview-ready'){ready=true;show(cur)}});
   live.addEventListener('load',function(){setTimeout(function(){ready=true;show(cur)},600)});
 
@@ -416,6 +513,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
   document.addEventListener('click',function(ev){var a=ev.target.closest('[data-wa]');if(!a)return;
     a.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Halo Voltix Printing, saya mau tanya '+a.dataset.wa+'.')});
   document.getElementById('yr').textContent=new Date().getFullYear();
+  var nv=$('.nav'),na=nv&&nv.querySelector('[aria-current]');if(na&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=na.offsetLeft-nv.offsetLeft;
 })();
 </script>
 
