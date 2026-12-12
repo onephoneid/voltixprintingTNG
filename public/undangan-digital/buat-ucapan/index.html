@@ -193,7 +193,7 @@ label.f small{font-weight:400;color:var(--sub)}
     <div class="linkrow"><input id="own" readonly><a class="btn pri sm" id="openOwn" target="_blank" rel="noopener">Buka halaman pemilik</a></div>
     <ol class="steps" id="paySteps">
       <li>Cek undangannya lewat tombol <b>Buka</b>. Mau ubah? Edit form di atas lalu simpan lagi.</li>
-      <li>Kalau sudah sesuai, klik <b>Bayar &amp; aktifkan</b> untuk kirim pesanan ke admin Voltix via WhatsApp.</li>
+      <li>Kalau sudah sesuai, bayar lewat QRIS atau transfer BCA di bawah, lalu klik <b>Bayar &amp; aktifkan</b> untuk kirim bukti bayar ke admin Voltix via WhatsApp.</li>
       <li>Setelah pembayaran dikonfirmasi, tanda "CONTOH" hilang dan kamu mendapat <b>link resmi dengan nama</b>, misalnya <i>/c/imlek-keluarga-budi</i>. Link resmi juga muncul di halaman edit ini.</li>
     </ol>
     <a class="btn wa" id="pay" target="_blank" rel="noopener noreferrer">Bayar &amp; aktifkan via WhatsApp</a>
@@ -322,7 +322,7 @@ label.f small{font-weight:400;color:var(--sub)}
     $('#paySteps').hidden=$('#pay').hidden=lunas;
     var o=data();
     var txt='Halo Voltix Printing, saya mau bayar & aktifkan Kartu Ucapan Digital.\n\nKode: '+state.id+'\nPaket: '+NAMES[o.paket]+' ('+rp(PRICE[o.paket])+')\nTema: '+((themes.filter(function(t){return t.id===o.tema})[0]||{}).name||o.tema)+
-      '\nKartu: '+((OCC[themeOcc(o.tema)]||{}).label||'Ucapan')+' dari '+o.dari+(o.amplopAktif?'\nAmplop digital: ya':'')+'\nPemesan: '+(o.pemesan||'-')+'\nLink: '+base+'/c/'+state.id+'\n\nMohon info cara pembayarannya. Terima kasih!';
+      '\nKartu: '+((OCC[themeOcc(o.tema)]||{}).label||'Ucapan')+' dari '+o.dari+(o.amplopAktif?'\nAmplop digital: ya':'')+'\nPemesan: '+(o.pemesan||'-')+'\nLink: '+base+'/c/'+state.id+'\n\nSaya sudah bayar lewat QRIS / transfer BCA 7655090851 a.n. Rifki Kurniawan. Bukti bayar saya lampirkan. Terima kasih!';
     $('#pay').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
     $('#done').hidden=false;
   }
@@ -377,5 +377,6 @@ label.f small{font-weight:400;color:var(--sub)}
   $('#closePrev').addEventListener('click',function(){document.body.classList.remove('show-prev');$('#closePrev').hidden=true});
 })();
 </script>
+<script src="/undangan-digital/vx-bayar.js?v=1" defer></script>
 </body>
 </html>

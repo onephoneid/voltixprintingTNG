@@ -71,7 +71,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px
   <span class="badge" id="badge"></span>
 </div></header>
 <main>
-  <div class="warn" id="pay" hidden><p><b>Undangan belum aktif.</b> Tamu masih melihat tanda "CONTOH". Selesaikan pembayaran agar aktif dan dapat link resmi dengan nama.</p><a class="btn wa" id="payBtn" target="_blank" rel="noopener noreferrer">Bayar &amp; aktifkan</a></div>
+  <div class="warn" id="pay" hidden><p><b>Undangan belum aktif.</b> Tamu masih melihat tanda "CONTOH". Selesaikan pembayaran agar aktif dan dapat link resmi dengan nama.</p><a class="btn wa" id="payBtn" target="_blank" rel="noopener noreferrer">Kirim bukti bayar &amp; aktifkan</a></div>
 
   <section class="card">
     <div class="acts">
@@ -165,7 +165,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px
     R=a[1];D=R.data||{};var tl=title();
     $('#ttl').textContent=tl[0];$('#kick').textContent=tl[1]+' · Halaman pemilik';document.title=tl[0]+' · Halaman Pemilik | Voltix';
     var lunas=R.status==='lunas';$('#badge').className='badge '+(lunas?'ok':'wait');$('#badge').textContent=lunas?'✅ Aktif · paket '+(D.paket||''):'⏳ Belum aktif · paket '+(D.paket||'');
-    $('#pay').hidden=lunas;$('#payBtn').href='https://wa.me/'+VOLTIX_WA+'?text='+encodeURIComponent('Halo Voltix, saya mau bayar & aktifkan undangan digital ('+tl[1].replace(/^\S+\s/,'')+') "'+tl[0]+'". ID: '+id+', paket '+(D.paket||'')+'.');
+    $('#pay').hidden=lunas;$('#payBtn').href='https://wa.me/'+VOLTIX_WA+'?text='+encodeURIComponent('Halo Voltix, saya mau bayar & aktifkan undangan digital ('+tl[1].replace(/^\S+\s/,'')+') "'+tl[0]+'". ID: '+id+', paket '+(D.paket||'')+'. Sudah bayar lewat QRIS / transfer BCA, bukti saya lampirkan.');
     $('#glink').value=guestLink('');$('#gopen').href=guestLink('');$('#aView').href=guestLink('');$('#asGuest').href=guestLink('');
     $('#aEdit').href='/undangan-digital/'+(ED[jenis()]||'buat')+'?id='+id+'&key='+encodeURIComponent(key);
     $('#aShare').addEventListener('click',function(){window.open('https://wa.me/?text='+encodeURIComponent($('#tpl').value.replace(/\{nama\}/g,jenis()==='ucapan'?'semuanya':'Bapak/Ibu/Saudara/i').replace(/\{link\}/g,guestLink(''))),'_blank','noopener')});
@@ -175,5 +175,6 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px
   }).catch(function(){fail('Gagal memuat. Periksa koneksi lalu coba lagi.')});
 })();
 </script>
+<script src="/undangan-digital/vx-bayar.js?v=1" defer></script>
 </body>
 </html>
