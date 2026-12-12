@@ -88,6 +88,7 @@ P['ultah:robot-pintar']={song:[HB],tr:0,bpm:112,lead:'synth',lead2:'bleep',acc:'
 P['ultah:sepak-bola']={song:[HB],tr:2,bpm:120,lead:'brass',lead2:'whistle',acc:'pad',ai:'strings',bass:'bass',dr:{k:'X.....x.....',c:'......x.....',x:'X...........'},fx:[['crowd',12],['refwhistle',17]],intro:'refwhistle'};
 P['ultah:balerina']={song:[HB],tr:5,bpm:84,lead:'musicbox',lead2:'strings1',acc:'waltz',ai:'harp',bass:'bass',pad:'strings',fx:[['sparkle',8],['harpgliss',14]],intro:'harpgliss'};
 P['ultah:taman-peri']={song:[HB],tr:3,bpm:88,lead:'flute',lead2:'celesta',acc:'arp',ai:'harp',bass:'bass',pad:'pad',fx:[['magic',9],['bird',7],['chimes',13]],intro:'magic'};
+P['ultah:kemah-petualang']={song:[HB],tr:-2,bpm:96,lead:'guitar',lead2:'harmonica',acc:'strum',ai:'guitar',bass:'bass',fx:[['bird',9]],amb:'crickets'};
 P['ultah:detektif-cilik']={song:[HB],tr:-3,bpm:100,lead:'piano',lead2:'xylo',acc:'pick',ai:'guitar',bass:'bass',dr:{k:'X.....x.....',h:'..x.....x...'},fx:[['whoosh',12]],intro:'drumroll'};
 P['ultah:koki-cilik']={song:[HB],tr:4,bpm:104,lead:'marimba',lead2:'xylo',acc:'waltz',ai:'piano',bass:'bass',dr:{t:'x.x.x.x.x.x.'},fx:[['pop',8],['sparkle',11]],intro:'magic'};
 P['ultah:ksatria-naga']={song:[HB],tr:-2,bpm:112,lead:'brass',lead2:'flute',acc:'waltz',ai:'strings',bass:'bass',pad:'strings',dr:{k:'X.....x.....',s:'......X.....'},fx:[['whoosh',10]],intro:'drumroll'};
@@ -388,7 +389,7 @@ var FONTS={
 var TF={
   'ultah:dinosaurus':'chewy','ultah:luar-angkasa':'audiowide','ultah:putri-kastil':'pacifico','ultah:unicorn-pelangi':'sniglet','ultah:bawah-laut':'bubblegum','ultah:safari':'luckiest',
   'ultah:konstruksi':'bungee','ultah:superhero':'bangers','ultah:balap-mobil':'racing','ultah:kereta-api':'titan','ultah:pesta-gamer':'pixel','ultah:pesta-permen':'grand',
-  'ultah:pemadam-kebakaran':'luckiest','ultah:bajak-laut':'pirata','ultah:sirkus-ceria':'rye','ultah:robot-pintar':'audiowide','ultah:sepak-bola':'bungee','ultah:balerina':'dancing','ultah:taman-peri':'pacifico','ultah:detektif-cilik':'bangers','ultah:koki-cilik':'chewy','ultah:ksatria-naga':'cinzel','ultah:peternakan-ceria':'titan','ultah:penyihir-ungu':'pacifico','ultah:arcade-piksel':'pixel','ultah:petualang-blok':'bungee',
+  'ultah:pemadam-kebakaran':'luckiest','ultah:bajak-laut':'pirata','ultah:sirkus-ceria':'rye','ultah:robot-pintar':'audiowide','ultah:sepak-bola':'bungee','ultah:balerina':'dancing','ultah:taman-peri':'pacifico','ultah:kemah-petualang':'luckiest','ultah:detektif-cilik':'bangers','ultah:koki-cilik':'chewy','ultah:ksatria-naga':'cinzel','ultah:peternakan-ceria':'titan','ultah:penyihir-ungu':'pacifico','ultah:arcade-piksel':'pixel','ultah:petualang-blok':'bungee',
   'nikah:rustic-boho':'alex','nikah:sage-garden':'parisienne','nikah:blush-rose':'vibes','nikah:navy-gold':'pinyon','nikah:emerald-luxe':'allura','nikah:jawa-klasik':'cinzel',
   'nikah:tropis-pantai':'dancing','nikah:islami-elegan':'cinzel','nikah:putih-minimalis':'parisienne','nikah:lavender-dream':'allura',
   'khitan:hijau-islami':'cinzel','khitan:biru-langit':'grand','khitan:navy-gold':'pinyon','khitan:lentera-malam':'cinzel','khitan:mint-pastel':'pacifico','khitan:superhero-cilik':'bangers','khitan:astronot-cilik':'audiowide','khitan:safari-ceria':'luckiest',
@@ -445,6 +446,7 @@ var M={
   'ultah:sepak-bola':[['confetti',20,{c:['#1f9d3a','#fff','#ffd400']}],['emoji',5,{e:['⚽','🏆','⭐','🥇'],mode:'drift'}]],
   'ultah:balerina':[['petal',16,{c:['#f8bbd0','#fff','#f48fb1']}],['sparkle',12,{c:['#fff','#ffe0ef','#f7d58b']}],['butterfly',3,{}]],
   'ultah:taman-peri':[['firefly',14,{c:'#fff3a0'}],['butterfly',4,{}],['sparkle',10,{c:['#e9d5ff','#fff']}],['emoji',3,{e:['🍄','🌷','🧚'],mode:'float'}]],
+  'ultah:kemah-petualang':[['firefly',14,{c:'#ffe082'}],['leaves',6,{c:['#ff9800','#8d6e63','#689f38']}],['emoji',3,{e:['⛺','🌲','⭐'],mode:'float'}]],
   'ultah:detektif-cilik':[['leaves',8,{c:['#d7a86e','#a1887f','#ffcc80']}],['emoji',5,{e:['🔍','🐾','❓','⭐'],mode:'drift'}]],
   'ultah:koki-cilik':[['confetti',18,{c:['#ff8fc7','#fff59d','#b3e5fc','#fff']}],['emoji',6,{e:['🧁','🍓','🍩','🍪'],mode:'fall',spin:true}]],
   'ultah:ksatria-naga':[['sparkle',12,{c:['#ffd54f','#fff']}],['confetti',14,{c:['#c62828','#ffc107','#1a237e']}],['emoji',3,{e:['🛡️','🏰','🐉'],mode:'float'}]],

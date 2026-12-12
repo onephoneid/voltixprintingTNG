@@ -142,6 +142,26 @@
    "baru": true
   },
   {
+   "id": "kemah-petualang",
+   "name": "Kemah Petualang",
+   "desc": "Tenda, api unggun & rubah kecil.",
+   "bg": "#fff3e0",
+   "bg2": "#ffb74d",
+   "ink": "#2b1d0e",
+   "acc": "#e65100",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "⛺",
+    "🔥",
+    "🦊",
+    "🌲"
+   ],
+   "layers": true,
+   "baru": true
+  },
+  {
    "id": "dinosaurus",
    "name": "Dinosaurus",
    "desc": "Petualangan di hutan purba.",
