@@ -173,6 +173,32 @@ body{background:#111}
 .open{font-family:'Lilita One',var(--f);font-weight:400;font-size:20px;letter-spacing:.02em;border:3px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.22)}
 .cf{position:fixed;z-index:40;pointer-events:none;left:50%;top:48%;width:10px;height:14px;border-radius:2px;animation:cf 1.9s cubic-bezier(.12,.7,.3,1) forwards;font-style:normal;line-height:1}
 @keyframes cf{40%{transform:translate(var(--x),var(--y)) rotate(calc(var(--r)*.5));opacity:1}100%{transform:translate(calc(var(--x)*1.25),calc(var(--y) + 340px)) rotate(var(--r));opacity:0}}
+/* ===== tema berlapis: latar + karakter bergerak ===== */
+.scene{position:absolute;inset:0;z-index:0;pointer-events:none}
+.scene .ly{position:absolute;bottom:calc(177.78cqw - var(--b));left:var(--x);height:var(--h);max-width:var(--mw);transform:translateX(-50%);display:flex;justify-content:center;align-items:flex-end}
+.scene .ly img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom;transform-origin:50% 100%;filter:drop-shadow(0 1.4cqw 1.2cqw rgba(0,0,0,.22))}
+.scene .ly-balon2{--x:87cqw;--b:103cqw;--h:38cqw;--mw:36cqw;animation:lyRise 1.4s cubic-bezier(.2,.9,.3,1) both .5s}
+.scene .ly-balon{--x:13cqw;--b:105cqw;--h:50cqw;--mw:40cqw;animation:lyRise 1.4s cubic-bezier(.2,.9,.3,1) both .35s}
+.scene .ly-teman{--x:78cqw;--b:128cqw;--h:31cqw;--mw:42cqw;animation:lyPop .8s cubic-bezier(.2,1.6,.4,1) both .9s}
+.scene .ly-karakter{--x:49cqw;--b:130cqw;--h:64cqw;--mw:58cqw;animation:lyUp 1s cubic-bezier(.2,1.4,.4,1) both .2s}
+.scene .ly-kue{--x:21cqw;--b:131cqw;--h:26cqw;--mw:34cqw;animation:lyDrop .9s cubic-bezier(.3,1.5,.5,1) both 1.1s}
+.scene .ly-balon img{animation:lyFloat 5.5s ease-in-out infinite}
+.scene .ly-balon2 img{transform:scaleX(-1);animation:lyFloat2 6.5s ease-in-out infinite -2s}
+.scene .ly-karakter img{animation:lyJump 3s cubic-bezier(.4,0,.3,1) infinite 1.6s}
+.scene .ly-teman img{animation:lyHop 2.4s ease-in-out infinite 2s}
+.scene .ly-kue img{animation:lyGlow 2.2s ease-in-out infinite 2s}
+.scene.tap .ly-karakter img{animation:lyBig .9s cubic-bezier(.3,1.4,.5,1)}
+@keyframes lyRise{from{transform:translate(-50%,60cqw);opacity:0}}
+@keyframes lyUp{from{transform:translate(-50%,45%) scale(.7);opacity:0}}
+@keyframes lyPop{from{transform:translateX(-50%) scale(0) rotate(-20deg);opacity:0}}
+@keyframes lyDrop{0%{transform:translate(-50%,-90cqw);opacity:0}60%{opacity:1}}
+@keyframes lyFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3.5cqw) rotate(3deg)}}
+@keyframes lyFloat2{0%,100%{transform:scaleX(-1) translateY(0) rotate(2deg)}50%{transform:scaleX(-1) translateY(-3cqw) rotate(-3deg)}}
+@keyframes lyJump{0%,52%,100%{transform:none}8%{transform:scale(1.05,.93)}22%{transform:translateY(-6cqw) scale(.97,1.04)}36%{transform:none}42%{transform:scale(1.04,.95)}48%{transform:none}}
+@keyframes lyHop{0%,100%{transform:rotate(0)}20%{transform:translateY(-3cqw) rotate(-6deg)}40%{transform:rotate(0)}60%{transform:translateY(-1.5cqw) rotate(5deg)}80%{transform:rotate(0)}}
+@keyframes lyGlow{0%,100%{filter:drop-shadow(0 1.4cqw 1.2cqw rgba(0,0,0,.22)) brightness(1)}50%{filter:drop-shadow(0 0 3cqw rgba(255,214,90,.85)) brightness(1.08)}}
+@keyframes lyBig{40%{transform:translateY(-14cqw) rotate(-8deg) scale(1.06)}}
+.poster.layered .pbg{animation-duration:24s}
 .pname,.cover-in h1{font-family:var(--fd,'Lilita One'),'Lilita One',system-ui,sans-serif}
 .pname{font-size:calc(var(--nsz,15cqw) * var(--fsc,1))}
 .cover-in h1{font-size:calc(56px * var(--fsc,1))}
@@ -188,6 +214,7 @@ body{background:#111}
 
   <section class="poster" id="poster" aria-label="Poster undangan">
     <img class="pbg" id="pbg" alt="">
+    <div class="scene" id="scene" hidden aria-hidden="true"></div>
     <div class="shade"></div>
     <div class="pt">
       <div class="ribbon" id="pribbon">Undangan Ulang Tahun</div>
@@ -288,7 +315,12 @@ body{background:#111}
     var premium=D.paket&&D.paket!=='basic';
     var foto=premium&&D.foto?D.foto:'';
     var bgUrl='/assets/undangan-digital/poster/'+encodeURIComponent(t.id)+'.webp';
-    if($('#pbg').getAttribute('src')!==bgUrl){$('#pbg').src=bgUrl;$('#pbg').onerror=function(){this.removeAttribute('src')}}
+    var LY=t.layers?'/assets/undangan-digital/layer/'+encodeURIComponent(t.id)+'/':'',sc=$('#scene');
+    $('#poster').classList.toggle('layered',!!LY);
+    if(LY){if(sc.dataset.id!==t.id){sc.innerHTML=['balon2','balon','teman','karakter','kue'].map(function(n){return '<div class="ly ly-'+n+'"><img src="'+LY+(n==='balon2'?'balon':n)+'.webp" alt="" decoding="async"></div>'}).join('');sc.dataset.id=t.id}sc.hidden=false}
+    else{sc.hidden=true;sc.innerHTML='';sc.dataset.id=''}
+    var pbgUrl=LY?LY+'latar.webp':bgUrl;
+    if($('#pbg').getAttribute('src')!==pbgUrl){$('#pbg').src=pbgUrl;$('#pbg').onerror=function(){this.removeAttribute('src')}}
     var cssUrl='url("'+bgUrl+'")';$('#bgblur').style.backgroundImage=cssUrl;
     document.querySelector('.cover-in').style.setProperty('--cover',cssUrl+' center/cover');
     $('#pphoto').hidden=!foto;if(foto)$('#pphoto').style.backgroundImage='url("'+String(foto).replace(/["\\]/g,'')+'")';
@@ -355,7 +387,7 @@ body{background:#111}
   $('#pick').addEventListener('change',function(e){D.tema=e.target.value;render()});
 
   var obs='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})},{threshold:.15}):null;
-  $('#open').addEventListener('click',function(){$('#cover').classList.add('gone');confetti();if(D&&D.paket!=='basic'&&D.musik!==false)startMusic();
+  $('#open').addEventListener('click',function(){$('#cover').classList.add('gone');var sc=$('#scene');if(sc&&!sc.hidden){var h=sc.innerHTML;sc.innerHTML='';void sc.offsetWidth;sc.innerHTML=h}confetti();if(D&&D.paket!=='basic'&&D.musik!==false)startMusic();
     document.querySelectorAll('.reveal').forEach(function(el){obs?obs.observe(el):el.classList.add('in')})});
 
   function confetti(){var cs=['#ff4d6d','#ffd60a','#4cc9f0','#80ed99','#c77dff','#ff9f1c',getComputedStyle(document.documentElement).getPropertyValue('--acc')],em=window.__emo||['🎉'];
@@ -373,6 +405,7 @@ body{background:#111}
   function startMusic(){if(window.VXFX&&VXFX.play(VXK)){playing=true;$('#music').classList.add('on')}}
   function stopMusic(){playing=false;clearTimeout(timer);if(window.VXFX)VXFX.stop();$('#music').classList.remove('on')}
   $('#music').addEventListener('click',function(){playing?stopMusic():startMusic()});
+  $('#poster').addEventListener('click',function(e){var sc=$('#scene');if(!sc||sc.hidden||e.target.closest('a,button'))return;sc.classList.remove('tap');void sc.offsetWidth;sc.classList.add('tap');clearTimeout(sc._t);sc._t=setTimeout(function(){sc.classList.remove('tap')},950)});
 
   $('#cal').addEventListener('click',function(){
     var t0=target();if(!t0)return;

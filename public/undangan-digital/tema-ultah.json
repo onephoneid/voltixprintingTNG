@@ -1,347 +1,387 @@
 {
-  "_info": "Tema undangan digital ulang tahun anak. Gambar dari ChatGPT: simpan sebagai /assets/undangan-digital/ultah/<id>.webp (potret 3:4). Kalau file belum ada, halaman memakai hiasan emoji. Untuk tema baru: tambah satu objek di 'themes' (id huruf kecil tanpa spasi).",
-  "themes": [
-    {
-      "id": "dinosaurus",
-      "name": "Dinosaurus",
-      "desc": "Petualangan di hutan purba.",
-      "bg": "#e9f6dc",
-      "bg2": "#bfe3a1",
-      "ink": "#1f3a12",
-      "acc": "#3f8f1f",
-      "btn": "#fff",
-      "card": "rgba(255,255,255,.75)",
-      "font": "Fredoka",
-      "emo": [
-        "🦖",
-        "🦕",
-        "🌿",
-        "🌋"
-      ]
-    },
-    {
-      "id": "luar-angkasa",
-      "name": "Luar Angkasa",
-      "desc": "Roket, planet, dan bintang.",
-      "bg": "#0d1b3d",
-      "bg2": "#2a1a5e",
-      "ink": "#eaf0ff",
-      "acc": "#ffcf3f",
-      "btn": "#111",
-      "card": "rgba(255,255,255,.1)",
-      "font": "Fredoka",
-      "emo": [
-        "🚀",
-        "🪐",
-        "⭐",
-        "🌙"
-      ]
-    },
-    {
-      "id": "putri-kastil",
-      "name": "Putri & Kastil",
-      "desc": "Pesta kerajaan yang anggun.",
-      "bg": "#fde7f1",
-      "bg2": "#f3c6de",
-      "ink": "#4a1f36",
-      "acc": "#d63f8c",
-      "btn": "#fff",
-      "card": "rgba(255,255,255,.75)",
-      "font": "Fredoka",
-      "emo": [
-        "👑",
-        "🏰",
-        "✨",
-        "💖"
-      ]
-    },
-    {
-      "id": "unicorn-pelangi",
-      "name": "Unicorn Pelangi",
-      "desc": "Warna pastel dan pelangi.",
-      "bg": "#f3ecff",
-      "bg2": "#ffe3f3",
-      "ink": "#3d2a5c",
-      "acc": "#9b5de5",
-      "btn": "#fff",
-      "card": "rgba(255,255,255,.75)",
-      "font": "Fredoka",
-      "emo": [
-        "🦄",
-        "🌈",
-        "☁️",
-        "💜"
-      ]
-    },
-    {
-      "id": "bawah-laut",
-      "name": "Bawah Laut",
-      "desc": "Ikan warna-warni dan putri duyung.",
-      "bg": "#d9f4fb",
-      "bg2": "#8fd6ea",
-      "ink": "#0b3a4a",
-      "acc": "#0a8fb5",
-      "btn": "#fff",
-      "card": "rgba(255,255,255,.75)",
-      "font": "Fredoka",
-      "emo": [
-        "🐠",
-        "🐙",
-        "🧜‍♀️",
-        "🫧"
-      ]
-    },
-    {
-      "id": "safari",
-      "name": "Safari",
-      "desc": "Singa, jerapah, dan teman hutan.",
-      "bg": "#fbf0d9",
-      "bg2": "#efd6a0",
-      "ink": "#4a3412",
-      "acc": "#c46a12",
-      "btn": "#fff",
-      "card": "rgba(255,255,255,.75)",
-      "font": "Fredoka",
-      "emo": [
-        "🦁",
-        "🦒",
-        "🐘",
-        "🌴"
-      ]
-    },
-    {
-      "id": "konstruksi",
-      "name": "Kendaraan Konstruksi",
-      "desc": "Ekskavator, truk, dan helm proyek.",
-      "bg": "#fff4c2",
-      "bg2": "#ffd84d",
-      "ink": "#2b2b2b",
-      "acc": "#e07b00",
-      "btn": "#fff",
-      "card": "rgba(255,255,255,.8)",
-      "font": "Fredoka",
-      "emo": [
-        "🚜",
-        "🚧",
-        "🏗️",
-        "🦺"
-      ]
-    },
-    {
-      "id": "superhero",
-      "name": "Superhero Cilik",
-      "desc": "Pahlawan hebat versi si kecil.",
-      "bg": "#e3ecff",
-      "bg2": "#ffd9d9",
-      "ink": "#13204a",
-      "acc": "#e0262f",
-      "btn": "#fff",
-      "card": "rgba(255,255,255,.75)",
-      "font": "Fredoka",
-      "emo": [
-        "🦸",
-        "⚡",
-        "💥",
-        "⭐"
-      ]
-    },
-    {
-      "id": "balap-mobil",
-      "name": "Balap Mobil",
-      "desc": "Lintasan balap dan bendera finis.",
-      "bg": "#f1f1f1",
-      "bg2": "#d6d6d6",
-      "ink": "#141414",
-      "acc": "#e1251b",
-      "btn": "#fff",
-      "card": "rgba(255,255,255,.85)",
-      "font": "Fredoka",
-      "emo": [
-        "🏎️",
-        "🏁",
-        "🏆",
-        "🔥"
-      ]
-    },
-    {
-      "id": "kereta-api",
-      "name": "Kereta Api",
-      "desc": "Tut tut, keretanya datang!",
-      "bg": "#e6f3ff",
-      "bg2": "#bfe0ff",
-      "ink": "#10304f",
-      "acc": "#1d6fd1",
-      "btn": "#fff",
-      "card": "rgba(255,255,255,.75)",
-      "font": "Fredoka",
-      "emo": [
-        "🚂",
-        "🚃",
-        "🛤️",
-        "☁️"
-      ]
-    },
-    {
-      "id": "pesta-gamer",
-      "name": "Pesta Gamer",
-      "desc": "Arena game neon untuk si kecil yang hobi main game.",
-      "bg": "#1a1f4d",
-      "bg2": "#3b1d5e",
-      "ink": "#f3f4ff",
-      "acc": "#e11d2e",
-      "btn": "#fff",
-      "card": "rgba(255,255,255,.12)",
-      "font": "Fredoka",
-      "emo": [
-        "🎮",
-        "🕹️",
-        "🏆",
-        "⭐"
-      ]
-    },
-    {
-      "id": "pesta-permen",
-      "name": "Pesta Permen",
-      "desc": "Negeri permen, lolipop & es krim.",
-      "bg": "#ffe8f3",
-      "bg2": "#f9c4e1",
-      "ink": "#5a1840",
-      "acc": "#e0408a",
-      "btn": "#fff",
-      "card": "rgba(255,255,255,.8)",
-      "font": "Fredoka",
-      "emo": [
-        "🍭",
-        "🧁",
-        "🍬",
-        "🍩"
-      ]
-    },
-    {
-      "id": "pemadam-kebakaran",
-      "name": "Pemadam Kebakaran",
-      "desc": "Mobil merah & pahlawan cilik.",
-      "bg": "#fff1e6",
-      "bg2": "#ffd0b0",
-      "ink": "#4a1208",
-      "acc": "#d62828",
-      "btn": "#fff",
-      "card": "rgba(255,255,255,.8)",
-      "font": "Fredoka",
-      "emo": [
-        "🚒",
-        "🧯",
-        "💧",
-        "⭐"
-      ]
-    },
-    {
-      "id": "bajak-laut",
-      "name": "Bajak Laut",
-      "desc": "Berburu harta karun di pulau.",
-      "bg": "#e3f4ff",
-      "bg2": "#a9dcf5",
-      "ink": "#10324a",
-      "acc": "#0b6e99",
-      "btn": "#fff",
-      "card": "rgba(255,255,255,.8)",
-      "font": "Fredoka",
-      "emo": [
-        "⚓",
-        "🦜",
-        "🪙",
-        "🏝️"
-      ]
-    },
-    {
-      "id": "sirkus-ceria",
-      "name": "Sirkus Ceria",
-      "desc": "Tenda sirkus penuh kejutan.",
-      "bg": "#fff6e0",
-      "bg2": "#ffd98a",
-      "ink": "#4a2a00",
-      "acc": "#e63946",
-      "btn": "#fff",
-      "card": "rgba(255,255,255,.8)",
-      "font": "Fredoka",
-      "emo": [
-        "🎪",
-        "🐘",
-        "🦁",
-        "🎈"
-      ]
-    },
-    {
-      "id": "robot-pintar",
-      "name": "Robot Pintar",
-      "desc": "Laboratorium robot imut.",
-      "bg": "#e6f0ff",
-      "bg2": "#b8cff5",
-      "ink": "#0e1f4d",
-      "acc": "#2962ff",
-      "btn": "#fff",
-      "card": "rgba(255,255,255,.8)",
-      "font": "Fredoka",
-      "emo": [
-        "🤖",
-        "⚙️",
-        "💡",
-        "🔧"
-      ]
-    },
-    {
-      "id": "sepak-bola",
-      "name": "Sepak Bola",
-      "desc": "Juara lapangan hijau.",
-      "bg": "#e8f8e8",
-      "bg2": "#b6e6b2",
-      "ink": "#123b12",
-      "acc": "#1f9d3a",
-      "btn": "#fff",
-      "card": "rgba(255,255,255,.8)",
-      "font": "Fredoka",
-      "emo": [
-        "⚽",
-        "🏆",
-        "🥅",
-        "⭐"
-      ]
-    },
-    {
-      "id": "balerina",
-      "name": "Balerina",
-      "desc": "Panggung balet yang anggun.",
-      "bg": "#fff0f6",
-      "bg2": "#ffd1e3",
-      "ink": "#5b1638",
-      "acc": "#d6457e",
-      "btn": "#fff",
-      "card": "rgba(255,255,255,.8)",
-      "font": "Fredoka",
-      "emo": [
-        "🩰",
-        "🌸",
-        "🎀",
-        "✨"
-      ]
-    },
-    {
-      "id": "taman-peri",
-      "name": "Taman Peri",
-      "desc": "Hutan ajaib, jamur & kunang-kunang.",
-      "bg": "#effbe8",
-      "bg2": "#cdebc0",
-      "ink": "#22401a",
-      "acc": "#7b3fbf",
-      "btn": "#fff",
-      "card": "rgba(255,255,255,.8)",
-      "font": "Fredoka",
-      "emo": [
-        "🧚",
-        "🍄",
-        "🌷",
-        "✨"
-      ]
-    }
-  ]
+ "_info": "Tema undangan digital ulang tahun anak. Gambar dari ChatGPT: simpan sebagai /assets/undangan-digital/ultah/<id>.webp (potret 3:4). Kalau file belum ada, halaman memakai hiasan emoji. Untuk tema baru: tambah satu objek di 'themes' (id huruf kecil tanpa spasi).",
+ "themes": [
+  {
+   "id": "petualang-blok",
+   "name": "Petualang Blok",
+   "desc": "Dunia kotak-kotak & naga kecil.",
+   "bg": "#e6f7ff",
+   "bg2": "#bfe8a6",
+   "ink": "#1b3a12",
+   "acc": "#2f8f3a",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "🧱",
+    "🐲",
+    "🎈",
+    "💎"
+   ],
+   "layers": true,
+   "baru": true
+  },
+  {
+   "id": "arcade-piksel",
+   "name": "Arcade Piksel",
+   "desc": "Neon, koin & level up!",
+   "bg": "#efe6ff",
+   "bg2": "#c9b5ff",
+   "ink": "#1e0f45",
+   "acc": "#7b2cff",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "🕹️",
+    "🪙",
+    "⭐",
+    "👾"
+   ],
+   "layers": true,
+   "baru": true
+  },
+  {
+   "id": "dinosaurus",
+   "name": "Dinosaurus",
+   "desc": "Petualangan di hutan purba.",
+   "bg": "#e9f6dc",
+   "bg2": "#bfe3a1",
+   "ink": "#1f3a12",
+   "acc": "#3f8f1f",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.75)",
+   "font": "Fredoka",
+   "emo": [
+    "🦖",
+    "🦕",
+    "🌿",
+    "🌋"
+   ]
+  },
+  {
+   "id": "luar-angkasa",
+   "name": "Luar Angkasa",
+   "desc": "Roket, planet, dan bintang.",
+   "bg": "#0d1b3d",
+   "bg2": "#2a1a5e",
+   "ink": "#eaf0ff",
+   "acc": "#ffcf3f",
+   "btn": "#111",
+   "card": "rgba(255,255,255,.1)",
+   "font": "Fredoka",
+   "emo": [
+    "🚀",
+    "🪐",
+    "⭐",
+    "🌙"
+   ]
+  },
+  {
+   "id": "putri-kastil",
+   "name": "Putri & Kastil",
+   "desc": "Pesta kerajaan yang anggun.",
+   "bg": "#fde7f1",
+   "bg2": "#f3c6de",
+   "ink": "#4a1f36",
+   "acc": "#d63f8c",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.75)",
+   "font": "Fredoka",
+   "emo": [
+    "👑",
+    "🏰",
+    "✨",
+    "💖"
+   ]
+  },
+  {
+   "id": "unicorn-pelangi",
+   "name": "Unicorn Pelangi",
+   "desc": "Warna pastel dan pelangi.",
+   "bg": "#f3ecff",
+   "bg2": "#ffe3f3",
+   "ink": "#3d2a5c",
+   "acc": "#9b5de5",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.75)",
+   "font": "Fredoka",
+   "emo": [
+    "🦄",
+    "🌈",
+    "☁️",
+    "💜"
+   ]
+  },
+  {
+   "id": "bawah-laut",
+   "name": "Bawah Laut",
+   "desc": "Ikan warna-warni dan putri duyung.",
+   "bg": "#d9f4fb",
+   "bg2": "#8fd6ea",
+   "ink": "#0b3a4a",
+   "acc": "#0a8fb5",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.75)",
+   "font": "Fredoka",
+   "emo": [
+    "🐠",
+    "🐙",
+    "🧜‍♀️",
+    "🫧"
+   ]
+  },
+  {
+   "id": "safari",
+   "name": "Safari",
+   "desc": "Singa, jerapah, dan teman hutan.",
+   "bg": "#fbf0d9",
+   "bg2": "#efd6a0",
+   "ink": "#4a3412",
+   "acc": "#c46a12",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.75)",
+   "font": "Fredoka",
+   "emo": [
+    "🦁",
+    "🦒",
+    "🐘",
+    "🌴"
+   ]
+  },
+  {
+   "id": "konstruksi",
+   "name": "Kendaraan Konstruksi",
+   "desc": "Ekskavator, truk, dan helm proyek.",
+   "bg": "#fff4c2",
+   "bg2": "#ffd84d",
+   "ink": "#2b2b2b",
+   "acc": "#e07b00",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "🚜",
+    "🚧",
+    "🏗️",
+    "🦺"
+   ]
+  },
+  {
+   "id": "superhero",
+   "name": "Superhero Cilik",
+   "desc": "Pahlawan hebat versi si kecil.",
+   "bg": "#e3ecff",
+   "bg2": "#ffd9d9",
+   "ink": "#13204a",
+   "acc": "#e0262f",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.75)",
+   "font": "Fredoka",
+   "emo": [
+    "🦸",
+    "⚡",
+    "💥",
+    "⭐"
+   ]
+  },
+  {
+   "id": "balap-mobil",
+   "name": "Balap Mobil",
+   "desc": "Lintasan balap dan bendera finis.",
+   "bg": "#f1f1f1",
+   "bg2": "#d6d6d6",
+   "ink": "#141414",
+   "acc": "#e1251b",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.85)",
+   "font": "Fredoka",
+   "emo": [
+    "🏎️",
+    "🏁",
+    "🏆",
+    "🔥"
+   ]
+  },
+  {
+   "id": "kereta-api",
+   "name": "Kereta Api",
+   "desc": "Tut tut, keretanya datang!",
+   "bg": "#e6f3ff",
+   "bg2": "#bfe0ff",
+   "ink": "#10304f",
+   "acc": "#1d6fd1",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.75)",
+   "font": "Fredoka",
+   "emo": [
+    "🚂",
+    "🚃",
+    "🛤️",
+    "☁️"
+   ]
+  },
+  {
+   "id": "pesta-gamer",
+   "name": "Pesta Gamer",
+   "desc": "Arena game neon untuk si kecil yang hobi main game.",
+   "bg": "#1a1f4d",
+   "bg2": "#3b1d5e",
+   "ink": "#f3f4ff",
+   "acc": "#e11d2e",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.12)",
+   "font": "Fredoka",
+   "emo": [
+    "🎮",
+    "🕹️",
+    "🏆",
+    "⭐"
+   ]
+  },
+  {
+   "id": "pesta-permen",
+   "name": "Pesta Permen",
+   "desc": "Negeri permen, lolipop & es krim.",
+   "bg": "#ffe8f3",
+   "bg2": "#f9c4e1",
+   "ink": "#5a1840",
+   "acc": "#e0408a",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "🍭",
+    "🧁",
+    "🍬",
+    "🍩"
+   ]
+  },
+  {
+   "id": "pemadam-kebakaran",
+   "name": "Pemadam Kebakaran",
+   "desc": "Mobil merah & pahlawan cilik.",
+   "bg": "#fff1e6",
+   "bg2": "#ffd0b0",
+   "ink": "#4a1208",
+   "acc": "#d62828",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "🚒",
+    "🧯",
+    "💧",
+    "⭐"
+   ]
+  },
+  {
+   "id": "bajak-laut",
+   "name": "Bajak Laut",
+   "desc": "Berburu harta karun di pulau.",
+   "bg": "#e3f4ff",
+   "bg2": "#a9dcf5",
+   "ink": "#10324a",
+   "acc": "#0b6e99",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "⚓",
+    "🦜",
+    "🪙",
+    "🏝️"
+   ]
+  },
+  {
+   "id": "sirkus-ceria",
+   "name": "Sirkus Ceria",
+   "desc": "Tenda sirkus penuh kejutan.",
+   "bg": "#fff6e0",
+   "bg2": "#ffd98a",
+   "ink": "#4a2a00",
+   "acc": "#e63946",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "🎪",
+    "🐘",
+    "🦁",
+    "🎈"
+   ]
+  },
+  {
+   "id": "robot-pintar",
+   "name": "Robot Pintar",
+   "desc": "Laboratorium robot imut.",
+   "bg": "#e6f0ff",
+   "bg2": "#b8cff5",
+   "ink": "#0e1f4d",
+   "acc": "#2962ff",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "🤖",
+    "⚙️",
+    "💡",
+    "🔧"
+   ]
+  },
+  {
+   "id": "sepak-bola",
+   "name": "Sepak Bola",
+   "desc": "Juara lapangan hijau.",
+   "bg": "#e8f8e8",
+   "bg2": "#b6e6b2",
+   "ink": "#123b12",
+   "acc": "#1f9d3a",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "⚽",
+    "🏆",
+    "🥅",
+    "⭐"
+   ]
+  },
+  {
+   "id": "balerina",
+   "name": "Balerina",
+   "desc": "Panggung balet yang anggun.",
+   "bg": "#fff0f6",
+   "bg2": "#ffd1e3",
+   "ink": "#5b1638",
+   "acc": "#d6457e",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "🩰",
+    "🌸",
+    "🎀",
+    "✨"
+   ]
+  },
+  {
+   "id": "taman-peri",
+   "name": "Taman Peri",
+   "desc": "Hutan ajaib, jamur & kunang-kunang.",
+   "bg": "#effbe8",
+   "bg2": "#cdebc0",
+   "ink": "#22401a",
+   "acc": "#7b3fbf",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "🧚",
+    "🍄",
+    "🌷",
+    "✨"
+   ]
+  }
+ ]
 }
