@@ -290,8 +290,9 @@ body{background:#111}
   var MODE=(params.get('preview')==='1'||SHOW)?'preview':inviteId?'invite':'demo';
 
   function demoData(){var t=new Date();t.setDate(t.getDate()+12);
-    return {paket:'premium',tema:params.get('tema')||'dinosaurus',nama:'Aiman',usia:'5',judul:'Ulang Tahun',pesan:'Hore! Aku berulang tahun.\nAyo datang dan rayakan bersamaku!',dari:'',
-      tanggal:t.toISOString().slice(0,10),jamMulai:'11:00',jamSelesai:'14:00',tempat:'Rumah Aiman',alamat:'Jl. Contoh No. 12, Ciledug, Tangerang',maps:'',waRsvp:VOLTIX_WA,foto:'',musik:true}}
+    var SN={'penyihir-ungu':'Alana','koki-cilik':'Zahra','bintang-pop':'Clarissa','kucing-kawaii':'Kayla','putri-kastil':'Alesha','unicorn-pelangi':'Kirana','balerina':'Aurora','taman-peri':'Shanum','pesta-permen':'Nayla'},snm=SN[params.get('tema')]||'Aiman';
+    return {paket:'premium',tema:params.get('tema')||'dinosaurus',nama:snm,usia:'5',judul:'Ulang Tahun',pesan:'Hore! Aku berulang tahun.\nAyo datang dan rayakan bersamaku!',dari:'',
+      tanggal:t.toISOString().slice(0,10),jamMulai:'11:00',jamSelesai:'14:00',tempat:'Rumah '+snm,alamat:'Jl. Contoh No. 12, Ciledug, Tangerang',maps:'',waRsvp:VOLTIX_WA,foto:'',musik:true}}
 
   var bulan=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
   function target(){if(!D||!D.tanggal)return null;var p=D.tanggal.split('-'),j=(D.jamMulai||'00:00').split(':');return new Date(+p[0],+p[1]-1,+p[2],+j[0],+j[1])}

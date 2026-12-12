@@ -42,6 +42,66 @@
    "baru": true
   },
   {
+   "id": "penyihir-ungu",
+   "name": "Penyihir Kecil",
+   "desc": "Sihir ungu, bulan & kucing hitam.",
+   "bg": "#f3e9ff",
+   "bg2": "#d6b8f5",
+   "ink": "#2a1145",
+   "acc": "#8e3fd6",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "🪄",
+    "🌙",
+    "🐈‍⬛",
+    "✨"
+   ],
+   "layers": true,
+   "baru": true
+  },
+  {
+   "id": "peternakan-ceria",
+   "name": "Peternakan Ceria",
+   "desc": "Lumbung merah, sapi & anak ayam.",
+   "bg": "#fff8e1",
+   "bg2": "#c5e1a5",
+   "ink": "#3e2a10",
+   "acc": "#d84315",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "🐄",
+    "🐥",
+    "🌻",
+    "🚜"
+   ],
+   "layers": true,
+   "baru": true
+  },
+  {
+   "id": "ksatria-naga",
+   "name": "Ksatria & Naga",
+   "desc": "Kastil, pedang kayu & naga sahabat.",
+   "bg": "#fff3e0",
+   "bg2": "#ffcc80",
+   "ink": "#3a1a08",
+   "acc": "#c62828",
+   "btn": "#fff",
+   "card": "rgba(255,255,255,.8)",
+   "font": "Fredoka",
+   "emo": [
+    "🛡️",
+    "🐉",
+    "🏰",
+    "⚔️"
+   ],
+   "layers": true,
+   "baru": true
+  },
+  {
    "id": "dinosaurus",
    "name": "Dinosaurus",
    "desc": "Petualangan di hutan purba.",
