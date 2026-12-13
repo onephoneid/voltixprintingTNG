@@ -109,6 +109,12 @@ P['nikah:tropis-pantai']={song:[BOHO],tr:2,bpm:92,lead:'steelpan',lead2:'whistle
 P['nikah:islami-elegan']={song:[HIJAZ],tr:0,bpm:80,lead:'oud',lead2:'ney',acc:'drone',ai:'strings',bass:'bass',pad:'strings',dr:{r:'X.....x.X.......'},fx:[]};
 P['nikah:putih-minimalis']={song:[DREAM],tr:-5,bpm:66,lead:'piano',lead2:'piano',acc:'arp',ai:'piano',bass:'bass',fx:[]};
 P['nikah:lavender-dream']={song:[DREAM],tr:0,bpm:70,lead:'musicbox',lead2:'celesta',acc:'arp',ai:'harp',bass:'bass',pad:'strings',fx:[['chimes',9]]};
+P['nikah:adat-papua']={song:[PENTA],tr:-3,bpm:100,lead:'marimba',lead2:'flute',acc:'strum',ai:'uke',bass:'bass',dr:{d:'X.....x...x.....',D:'...x.....x...x.x'},fx:[['bird',7]]};
+P['nikah:adat-sasak']={gamelan:'jawa',bpm:80,fx:[['chimes',14]]};
+P['nikah:adat-lampung']={song:[PENTA],tr:2,bpm:88,lead:'guzheng',lead2:'flute',acc:'arp',ai:'harp',bass:'bass',pad:'strings',fx:[['chimes',13]]};
+P['nikah:adat-dayak']={song:[PENTA],tr:-2,bpm:96,lead:'marimba',lead2:'flute',acc:'arp',ai:'marimba',bass:'bass',dr:{d:'X.....x...x.....',t:'x.x.x.x.x.x.x.x.'},fx:[['bird',9]]};
+P['nikah:adat-banjar']={song:[PENTA],tr:0,bpm:84,lead:'flute',lead2:'harp',acc:'arp',ai:'harp',bass:'bass',pad:'pad',fx:[['bird',8]],amb:'water'};
+P['nikah:adat-aceh']={song:[HIJAZ],tr:-3,bpm:90,lead:'ney',lead2:'oud',acc:'drone',ai:'strings',bass:'bass',dr:{r:'X.x.X.x.X.x.X.x.'},fx:[['chimes',14]]};
 P['nikah:adat-melayu']={song:[HIJAZ],tr:3,bpm:96,lead:'accordion',lead2:'flute',acc:'strum',ai:'oud',bass:'bass',dr:{r:'X..x..x.X...x...',t:'..x...x...x...x.'},fx:[['chimes',14]]};
 P['nikah:adat-palembang']={song:[HIJAZ],tr:0,bpm:80,lead:'oud',lead2:'flute',acc:'drone',ai:'harp',bass:'bass',pad:'strings',dr:{r:'X.......x.x.....'},fx:[['chimes',13]],amb:'water'};
 P['nikah:adat-bugis-makassar']={song:[HIJAZ],tr:-2,bpm:88,lead:'ney',lead2:'oud',acc:'drone',ai:'strings',bass:'bass',pad:'strings',dr:{d:'X.....x...x.....'},fx:[['gull',15]],amb:'waves'};
@@ -403,7 +409,7 @@ var TF={
   'ultah:konstruksi':'bungee','ultah:superhero':'bangers','ultah:balap-mobil':'racing','ultah:kereta-api':'titan','ultah:pesta-gamer':'pixel','ultah:pesta-permen':'grand',
   'ultah:pemadam-kebakaran':'luckiest','ultah:bajak-laut':'pirata','ultah:sirkus-ceria':'rye','ultah:robot-pintar':'audiowide','ultah:sepak-bola':'bungee','ultah:balerina':'dancing','ultah:taman-peri':'pacifico','ultah:kucing-kawaii':'sniglet','ultah:bintang-pop':'bubblegum','ultah:kemah-petualang':'luckiest','ultah:detektif-cilik':'bangers','ultah:koki-cilik':'chewy','ultah:ksatria-naga':'cinzel','ultah:peternakan-ceria':'titan','ultah:penyihir-ungu':'pacifico','ultah:arcade-piksel':'pixel','ultah:petualang-blok':'bungee',
   'nikah:rustic-boho':'alex','nikah:sage-garden':'parisienne','nikah:blush-rose':'vibes','nikah:navy-gold':'pinyon','nikah:emerald-luxe':'allura','nikah:jawa-klasik':'cinzel',
-  'nikah:tropis-pantai':'dancing','nikah:islami-elegan':'cinzel','nikah:putih-minimalis':'parisienne','nikah:lavender-dream':'allura','nikah:adat-melayu':'cinzel','nikah:adat-palembang':'cinzel','nikah:adat-bugis-makassar':'cinzel','nikah:adat-bali':'cinzel','nikah:adat-batak':'cinzel','nikah:adat-minang':'cinzel','nikah:adat-betawi':'cinzel','nikah:adat-sunda':'pinyon','nikah:adat-jawa-jogja':'cinzel','nikah:adat-jawa-solo':'cinzel',
+  'nikah:tropis-pantai':'dancing','nikah:islami-elegan':'cinzel','nikah:putih-minimalis':'parisienne','nikah:lavender-dream':'allura','nikah:adat-papua':'cinzel','nikah:adat-sasak':'cinzel','nikah:adat-lampung':'cinzel','nikah:adat-dayak':'cinzel','nikah:adat-banjar':'cinzel','nikah:adat-aceh':'cinzel','nikah:adat-melayu':'cinzel','nikah:adat-palembang':'cinzel','nikah:adat-bugis-makassar':'cinzel','nikah:adat-bali':'cinzel','nikah:adat-batak':'cinzel','nikah:adat-minang':'cinzel','nikah:adat-betawi':'cinzel','nikah:adat-sunda':'pinyon','nikah:adat-jawa-jogja':'cinzel','nikah:adat-jawa-solo':'cinzel',
   'khitan:hijau-islami':'cinzel','khitan:biru-langit':'grand','khitan:navy-gold':'pinyon','khitan:lentera-malam':'cinzel','khitan:mint-pastel':'pacifico','khitan:superhero-cilik':'bangers','khitan:astronot-cilik':'audiowide','khitan:safari-ceria':'luckiest',
   'ucapan:natal-salju':'parisienne','ucapan:natal-merah-emas':'cinzel','ucapan:natal-ceria':'chewy','ucapan:ramadhan-lentera':'cinzel','ucapan:lebaran-ketupat':'dancing','ucapan:ramadhan-pastel':'pacifico',
   'ucapan:imlek-lampion':'titan','ucapan:imlek-bunga-mei':'allura','ucapan:imlek-koi':'dancing'
@@ -478,6 +484,12 @@ var M={
   'nikah:islami-elegan':[['sparkle',16,{c:['#e8c46a','#fff']}],['crescent',4,{c:'#f1d27a'}],['petal',8,{c:['#fff','#f1e3c0']}]],
   'nikah:putih-minimalis':[['petal',14,{c:['#ffffff','#f5f5f5','#ececec']}]],
   'nikah:lavender-dream':[['petal',14,{c:['#c5a3e6','#e3d0f5','#fff']}],['butterfly',3,{}],['sparkle',8,{c:['#fff','#e8dcff']}]],
+  'nikah:adat-papua':[['leaves',10,{c:['#2e7d32','#f2c14e','#b45309']}],['butterfly',3,{}]],
+  'nikah:adat-sasak':[['petal',12,{c:['#fff','#fff3b0','#f8c8dc']}],['sparkle',8,{c:['#e8c46a','#fff']}]],
+  'nikah:adat-lampung':[['sparkle',18,{c:['#f2c14e','#fff3c4']}],['petal',6,{c:['#fff','#f2c14e']}]],
+  'nikah:adat-dayak':[['leaves',8,{c:['#2e7d32','#c2410c','#f2c14e']}],['sparkle',10,{c:['#f2c14e','#fff']}]],
+  'nikah:adat-banjar':[['melati',12,{}],['sparkle',10,{c:['#e8c46a','#fff']}]],
+  'nikah:adat-aceh':[['sparkle',14,{c:['#e8c46a','#fff']}],['crescent',3,{c:'#e8c46a'}]],
   'nikah:adat-melayu':[['sparkle',14,{c:['#f2c14e','#fff']}],['petal',8,{c:['#fff3b0','#ffe08a']}]],
   'nikah:adat-palembang':[['sparkle',18,{c:['#f2c14e','#fff3c4']}],['melati',8,{}]],
   'nikah:adat-bugis-makassar':[['sparkle',14,{c:['#f2c14e','#fff']}],['petal',8,{c:['#c62f3b','#fff']}]],
