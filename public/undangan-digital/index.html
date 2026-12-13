@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
 <title>Undangan &amp; Kartu Ucapan Digital: Ulang Tahun, Khitanan, Pernikahan, Natal, Ramadhan, Imlek | Voltix Printing</title>
-<meta name="description" content="Buat undangan digital ulang tahun anak dan pernikahan sendiri, mulai Rp20.000. 10 tema poster 3D, foto anak, hitung mundur, peta lokasi, dan konfirmasi hadir via WhatsApp. Bayar setelah jadi.">
+<meta name="description" content="Buat undangan digital ulang tahun anak dan pernikahan sendiri, mulai Rp20.000. puluhan tema poster 3D & adat, foto anak, hitung mundur, peta lokasi, dan konfirmasi hadir via WhatsApp. Bayar setelah jadi.">
 <link rel="canonical" href="https://voltixprintingtng.vercel.app/undangan-digital">
 <meta property="og:title" content="Undangan Digital Ulang Tahun Anak — Voltix Printing">
 <meta property="og:description" content="Pilih tema, isi nama &amp; foto anak, langsung jadi. Satu link untuk semua tamu. Mulai Rp20.000.">
@@ -373,9 +373,9 @@ body{overflow-x:clip}
 </div></section>
 
 <section class="sec alt" id="pernikahan"><div class="wrap">
-  <div class="sec-h"><span class="k">UNDANGAN PERNIKAHAN</span><h2>10 tema pernikahan yang elegan.</h2><p>Nama mempelai, orang tua, Akad &amp; Resepsi, peta, hitung mundur, dan konfirmasi hadir. Isi sendiri, lihat hasilnya langsung.</p>
+  <div class="sec-h"><span class="k">UNDANGAN PERNIKAHAN</span><h2><span class="nNikah">26</span> tema pernikahan, termasuk adat Nusantara.</h2><p>Nama mempelai, orang tua, Akad &amp; Resepsi, peta, hitung mundur, dan konfirmasi hadir. Isi sendiri, lihat hasilnya langsung.</p>
     <p style="margin-top:18px"><a class="btn pri" href="/undangan-digital/buat-nikah">Buat undangan pernikahan →</a></p></div>
-  <p class="swipe">10 tema pernikahan <b>Geser →</b></p>
+  <p class="swipe"><span><span class="nNikah">26</span> tema pernikahan</span> <b>Geser →</b></p>
   <div class="gal gal5" id="galNikah"></div>
 </div></section>
 
@@ -407,7 +407,7 @@ body{overflow-x:clip}
   <div class="sec-h"><span class="k">PAKET</span><h2>Harga jelas, sekali bayar per acara.</h2><p>Bayar setelah undangan jadi dan sesuai keinginanmu.</p></div>
   <div class="packs">
     <div class="pack"><h3>Basic</h3><p class="for">Simpel dan cepat jadi.</p><div class="pr"><b>Rp20.000</b></div>
-      <ul><li>1 halaman undangan</li><li>10 tema poster siap pakai</li><li>Hitung mundur acara</li><li>Tombol peta lokasi (Google Maps)</li><li>Konfirmasi hadir ke WhatsApp</li><li>1x revisi</li><li>Jadi 1 hari</li><li class="no">Musik latar</li><li class="no">Foto &amp; galeri</li><li class="no">Nama tamu per link</li></ul>
+      <ul><li>1 halaman undangan</li><li>Semua tema poster siap pakai</li><li>Hitung mundur acara</li><li>Tombol peta lokasi (Google Maps)</li><li>Konfirmasi hadir ke WhatsApp</li><li>1x revisi</li><li>Jadi 1 hari</li><li class="no">Musik latar</li><li class="no">Foto &amp; galeri</li><li class="no">Nama tamu per link</li></ul>
       <a class="btn ghost" href="/undangan-digital/buat?paket=basic">Buat dengan Basic</a></div>
     <div class="pack best"><span class="tag">PALING DIPILIH</span><h3>Premium</h3><p class="for">Lengkap untuk ulang tahun &amp; syukuran.</p><div class="pr"><b>Rp39.000</b></div>
       <ul><li>Semua fitur Basic</li><li>Foto anak di poster</li><li>Musik latar</li><li>Animasi pembuka (amplop/sampul)</li><li>Tombol simpan ke kalender</li><li>Nama tamu per link (Kepada Yth.)</li><li>Pernikahan: amplop digital, buku tamu &amp; unggah lagu sendiri</li><li>3x revisi</li><li class="no">Desain dari nol</li></ul>
@@ -481,6 +481,7 @@ body{overflow-x:clip}
   var dd=new Date();dd.setDate(dd.getDate()+60);var ds=String(dd.getDate()).padStart(2,'0')+' . '+String(dd.getMonth()+1).padStart(2,'0')+' . '+dd.getFullYear();
   fetch('/undangan-digital/tema-nikah.json').then(function(r){return r.json()}).then(function(j){
     var th=(j.themes||[]).filter(function(t){return t&&/^[a-z0-9-]+$/.test(t.id)});
+    document.querySelectorAll('.nNikah').forEach(function(n){n.textContent=th.length});
     $('#galNikah').innerHTML=th.map(function(t,i){var n=NK[i%NK.length];
       return '<article class="card"><a href="/undangan-digital/pernikahan?tema='+t.id+'" class="mw'+(t.name_font==='serif'?' serif':'')+'" style="--ink:'+e(t.ink)+';--acc:'+e(t.acc)+'" aria-label="Contoh tema '+e(t.name)+'">'+
         '<img src="/assets/undangan-digital/nikah/'+t.id+'.webp" alt="" loading="lazy">'+(t.adat?'<img class="mw-cp" src="/assets/undangan-digital/adat/'+t.id+'/couple-modern.webp" alt="" loading="lazy"><span class="baru">BARU · ADAT</span>':'')+'<div class="mw-c'+(t.adat?' up':'')+'"><div class="mw-k">The Wedding of</div><div class="mw-n">'+e(n[0])+'</div><div class="mw-a">&amp;</div><div class="mw-n">'+e(n[1])+'</div><div class="mw-d">'+ds+'</div></div></a>'+
