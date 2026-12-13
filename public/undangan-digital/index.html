@@ -59,11 +59,13 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#60a5fa,#facc15);-webki
 .float{position:absolute;z-index:3;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:600;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);display:flex;align-items:center;gap:10px;animation:fl 5s ease-in-out infinite}
 .float span{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:16px}
 .float small{display:block;font-weight:500;color:var(--sub);font-size:11.5px}
-.f1{left:-4%;top:16%}.f1 span{background:#dcfce7}
-.f2{right:-2%;top:44%;animation-delay:1.2s}.f2 span{background:#dbeafe}
-.f3{left:2%;bottom:20%;animation-delay:2.4s}.f3 span{background:#fef3c7}
+.pbox{position:relative}
+.f1{right:calc(100% - 56px);top:14%;white-space:nowrap}.f1 span{background:#dcfce7}
+.f2{left:calc(100% - 56px);top:46%;animation-delay:1.2s;white-space:nowrap}.f2 span{background:#dbeafe}
+.f3{right:calc(100% - 56px);bottom:12%;animation-delay:2.4s;white-space:nowrap}.f3 span{background:#fef3c7}
 @keyframes fl{50%{transform:translateY(-8px)}}
-.tchips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:420px}
+.tchips{display:flex;gap:8px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:440px;width:100%;padding:2px 2px 6px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent;scroll-behavior:smooth;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tchips button{flex:0 0 auto;white-space:nowrap}
 .tchips button{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e2e8f0;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
 .tchips button[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
 
@@ -156,7 +158,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:13.5px;color:va
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)}
 
-@media (max-width:1100px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}.f1,.f3{left:-2%}.f2{right:-4%}}
+@media (max-width:1100px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:980px){
   .hero .wrap{grid-template-columns:1fr;text-align:center;padding-top:44px;padding-bottom:48px}
   .lead{margin-left:auto;margin-right:auto}.cta,.stats{justify-content:center}
@@ -188,7 +190,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
 
 .card .mw>img.mw-cp{inset:auto auto 3% 15%;width:70%;height:auto;aspect-ratio:1;object-fit:contain;z-index:1}
 .card .mw .mw-c.up{top:34%}
-.card .mw .baru,.card .mp .baru{position:absolute;z-index:3;left:8px;top:8px;background:#ff2d6f;color:#fff;font:800 9.5px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;padding:5px 7px;border-radius:6px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.card .mw .baru,.card .mp .baru{position:absolute;z-index:3;left:-30px;top:9px;width:96px;text-align:center;transform:rotate(-45deg);background:#ff2d6f;color:#fff;font:800 8.5px/1 Inter,system-ui,sans-serif;letter-spacing:.1em;padding:4px 0;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 /* ===== Tampilan HP ===== */
 body{overflow-x:clip}
 .swipe{display:none}
@@ -313,10 +315,12 @@ body{overflow-x:clip}
     </div>
   </div>
   <div class="stage">
+    <div class="pbox">
     <div class="float f1"><span>✅</span><div>Konfirmasi hadir<small>langsung ke WhatsApp</small></div></div>
     <div class="float f2"><span>📍</span><div>Peta lokasi<small>sekali ketuk</small></div></div>
     <div class="float f3"><span>⏳</span><div>Hitung mundur<small>otomatis</small></div></div>
     <div class="mphone"><iframe id="live" title="Contoh undangan digital" src="/undangan-digital/ulang-tahun/?showcase=1&amp;tema=dinosaurus" loading="eager"></iframe></div>
+    </div>
     <div class="tchips" id="tchips" aria-label="Ganti tema contoh"></div>
   </div>
 </div></section>
@@ -465,7 +469,7 @@ body{overflow-x:clip}
     $('#tchips').innerHTML=themes.map(function(t){return '<button type="button" data-id="'+t.id+'" aria-pressed="false">'+e(t.name)+'</button>'}).join('');
     $('#gal').innerHTML=themes.map(function(t){var s=SAMPLE[t.id]||['Aiman','5'];
       return '<article class="card"><a href="/undangan-digital/ulang-tahun?tema='+t.id+'" class="mp" style="--acc:'+e(t.acc)+';--btn:'+e(t.btn)+'" aria-label="Contoh tema '+e(t.name)+'">'+
-        '<img src="/assets/undangan-digital/poster/'+t.id+'.webp" alt="" loading="lazy">'+(t.baru?'<span class="baru">BARU · BERGERAK</span>':'')+
+        '<img src="/assets/undangan-digital/poster/'+t.id+'.webp" alt="" loading="lazy">'+(t.baru?'<span class="baru" title="Tema baru, poster bergerak">BARU</span>':'')+
         '<div class="mp-t"><div class="mp-rib">Undangan Ulang Tahun</div><div class="mp-name">'+e(s[0])+'</div><div class="mp-age"><small>yang ke-</small><b>'+e(s[1])+'</b></div></div>'+
         '<div class="mp-pills"><div class="mp-pill"><i>📅</i><span>'+e(tgl)+'</span></div><div class="mp-pill"><i>⏰</i><span>11.00 – 14.00 WIB</span></div><div class="mp-pill"><i>📍</i><span>Rumah '+e(s[0])+'</span></div></div></a>'+
         '<h3>'+e(t.name)+'</h3><div class="acts"><a href="/undangan-digital/ulang-tahun?tema='+t.id+'">Lihat contoh</a><a class="use" href="/undangan-digital/buat?tema='+t.id+'">Pakai tema</a></div></article>';
@@ -484,7 +488,7 @@ body{overflow-x:clip}
     document.querySelectorAll('.nNikah').forEach(function(n){n.textContent=th.length});
     $('#galNikah').innerHTML=th.map(function(t,i){var n=NK[i%NK.length];
       return '<article class="card"><a href="/undangan-digital/pernikahan?tema='+t.id+'" class="mw'+(t.name_font==='serif'?' serif':'')+'" style="--ink:'+e(t.ink)+';--acc:'+e(t.acc)+'" aria-label="Contoh tema '+e(t.name)+'">'+
-        '<img src="/assets/undangan-digital/nikah/'+t.id+'.webp" alt="" loading="lazy">'+(t.adat?'<img class="mw-cp" src="/assets/undangan-digital/adat/'+t.id+'/couple-modern.webp" alt="" loading="lazy"><span class="baru">BARU · ADAT</span>':'')+'<div class="mw-c'+(t.adat?' up':'')+'"><div class="mw-k">The Wedding of</div><div class="mw-n">'+e(n[0])+'</div><div class="mw-a">&amp;</div><div class="mw-n">'+e(n[1])+'</div><div class="mw-d">'+ds+'</div></div></a>'+
+        '<img src="/assets/undangan-digital/nikah/'+t.id+'.webp" alt="" loading="lazy">'+(t.adat?'<img class="mw-cp" src="/assets/undangan-digital/adat/'+t.id+'/couple-modern.webp" alt="" loading="lazy"><span class="baru" title="Tema adat baru">BARU</span>':'')+'<div class="mw-c'+(t.adat?' up':'')+'"><div class="mw-k">The Wedding of</div><div class="mw-n">'+e(n[0])+'</div><div class="mw-a">&amp;</div><div class="mw-n">'+e(n[1])+'</div><div class="mw-d">'+ds+'</div></div></a>'+
         '<h3>'+e(t.name)+'</h3><div class="acts"><a href="/undangan-digital/pernikahan?tema='+t.id+'">Lihat contoh</a><a class="use" href="/undangan-digital/buat-nikah?tema='+t.id+'">Pakai tema</a></div></article>';
     }).join('');
   }).catch(function(){});
@@ -576,14 +580,16 @@ body{overflow-x:clip}
   var cv=document.getElementById('birds');if(!cv)return;
   var x=cv.getContext('2d'),W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),bs=[],far=[],on=true,last=0;
   var COL=[['#7cc4ff','#4a9ee8'],['#ffd166','#f4a300'],['#ff8fab','#e05780'],['#80ed99','#38b000'],['#c8b6ff','#8e7dff'],['#ffffff','#cfd8e6']];
-  function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  var keep=[];function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    keep=[].map.call(document.querySelectorAll('.hero .chip,.hero h1,.hero .lead,.hero .cta,.hero .stats,.hero .pbox,.hero .tchips'),function(el){var q=el.getBoundingClientRect();return [q.left-r.left-30,q.top-r.top-24,q.right-r.left+30,q.bottom-r.top+24]})}
+  function hidden(b){for(var i=0;i<keep.length;i++){var k=keep[i];if(b.x>k[0]&&b.x<k[2]&&b.y>k[1]&&b.y<k[3])return true}return false}
   function rnd(a,b){return a+Math.random()*(b-a)}
   function bird(init,lead){var dir=Math.random()<.65?1:-1,s=rnd(.7,1.35),c=COL[Math.floor(Math.random()*COL.length)];
     return {dir:dir,x:init?rnd(0,W):(dir>0?-40:W+40),y:rnd(H*.06,H*.7),s:s,v:rnd(.9,1.7)*s,ph:rnd(0,6.28),fr:rnd(.16,.24),bob:rnd(.6,1.4),c:c,t:0}}
   function flock(){var dir=Math.random()<.65?1:-1,y=rnd(H*.1,H*.55),c=COL[Math.floor(Math.random()*COL.length)],n=3+Math.floor(Math.random()*3);
     for(var i=0;i<n;i++){var b=bird(false);b.dir=dir;b.x=(dir>0?-40:W+40)-dir*Math.abs(i-(n-1)/2)*38-dir*i*6;b.y=y+Math.abs(i-(n-1)/2)*22;b.s=.85;b.v=1.25;b.c=c;b.ph=i*.9;bs.push(b)}}
-  function make(){bs=[];far=[];for(var i=0;i<5;i++)bs.push(bird(true));for(var j=0;j<9;j++)far.push({x:rnd(0,W),y:rnd(H*.05,H*.45),v:rnd(.25,.5),ph:rnd(0,6.28),s:rnd(4,7)})}
-  function drawBird(b){var flap=Math.sin(b.ph),s=(W<700?13:18)*b.s;x.save();x.translate(b.x,b.y);x.scale(b.dir,1);x.rotate(Math.sin(b.t*.05)*.06);
+  function make(){bs=[];far=[];for(var i=0;i<5;i++)bs.push(bird(true));for(var j=0;j<0;j++)far.push({x:rnd(0,W),y:rnd(H*.05,H*.45),v:rnd(.25,.5),ph:rnd(0,6.28),s:rnd(4,7)})}
+  function drawBird(b){var hd=hidden(b);b.a=b.a==null?(hd?0:1):b.a+((hd?0:1)-b.a)*.2;if(b.a<.02)return;var flap=Math.sin(b.ph),s=(W<700?13:18)*b.s;x.save();x.globalAlpha=b.a;x.translate(b.x,b.y);x.scale(b.dir,1);x.rotate(Math.sin(b.t*.05)*.06);
     // sayap belakang
     x.fillStyle=b.c[1];x.save();x.translate(-s*.1,-s*.15);x.rotate(-.5-flap*.7);x.beginPath();x.ellipse(-s*.2,-s*.55,s*.35,s*.75,-.3,0,6.28);x.fill();x.restore();
     // ekor
@@ -606,7 +612,7 @@ body{overflow-x:clip}
     for(var i=bs.length-1;i>=0;i--){var b=bs[i];b.t+=dt;b.ph+=b.fr*dt*(1+.6*Math.max(0,Math.sin(b.t*.02)));b.x+=b.v*b.dir*dt;b.y+=Math.sin(b.t*.04)*b.bob*.5*dt;
       if(b.x<-80||b.x>W+80)bs.splice(i,1);else drawBird(b)}
     if(bs.length<6&&Math.random()<.012*dt){Math.random()<.3?flock():bs.push(bird(false))}}
-  size();make();addEventListener('resize',function(){size();make()});
+  size();make();addEventListener('resize',function(){size();make()});addEventListener('load',size);setTimeout(size,1500);
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){on=e[0].isIntersecting}).observe(cv);
   requestAnimationFrame(step);
 })();
