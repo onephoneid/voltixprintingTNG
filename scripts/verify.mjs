@@ -65,5 +65,9 @@ try{
  }finally{globalThis.fetch=saved;}
  for(const file of ['api/recent-orders.js','server/recent-orders.mjs','public/recent-orders.js'])assert.equal(spawnSync(process.execPath,['--check',file]).status,0,`Syntax: ${file}`);
 }
+// QR Google Review: file ada, sintaks valid, dan /r/:id diarahkan ke API.
+for(const file of ['api/qr-review.js','server/qr-review-store.mjs','public/admin/qr-review/qrcode.js'])assert.equal(spawnSync(process.execPath,['--check',file]).status,0,`Syntax: ${file}`);
+assert((await stat('public/admin/qr-review/index.html')).isFile());
+assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-review?go=:id'));
 const listed=await readdir('.');assert(!listed.includes('.openai'));assert(!listed.includes('.env'));assert(!listed.includes('node_modules'));
 console.log('PASS — static assets, hero image, unique IDs, JS syntax, tariffs, safe pin redirects, routes, Vercel endpoint, HTTP errors.');
