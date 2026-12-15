@@ -10,8 +10,8 @@
  * Selama PROPERTY ID masih kosong, file ini tidak melakukan apa-apa.
  */
 (function () {
-  var TAWK_PROPERTY_ID = '';
-  var TAWK_WIDGET_ID = 'default';
+  var TAWK_PROPERTY_ID = '6b20f58f2e96fc4410a83d2a';
+  var TAWK_WIDGET_ID = '1k9sbuet4';
 
   if (!TAWK_PROPERTY_ID || window.Tawk_API) return;
 
