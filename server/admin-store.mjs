@@ -107,21 +107,31 @@ async function putAny(pathname, body, contentType, overwrite, preferPrivate) {
   }
   throw lastErr;
 }
+let lastGood = null; // konten terakhir yang berhasil dibaca/disimpan (per instance)
 export async function readContent() {
   if (!env().blob) return DEFAULT_CONTENT;
-  for (const access of mode === 'private' ? ['private', 'public'] : ['public', 'private']) {
-    try {
-      const r = await get('content.json', {access, useCache: false});
-      if (!r) return DEFAULT_CONTENT;
-      mode = access;
-      return clean(JSON.parse(await new Response(r.stream).text()));
-    } catch (e) { if (e && e.name === 'BlobNotFoundError') return DEFAULT_CONTENT; }
+  let lastErr;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    for (const access of mode === 'private' ? ['private', 'public'] : ['public', 'private']) {
+      try {
+        const r = await get('content.json', {access, useCache: false});
+        if (!r) { lastErr = new Error('content.json tidak terbaca'); continue; }
+        mode = access;
+        return (lastGood = clean(JSON.parse(await new Response(r.stream).text())));
+      } catch (e) {
+        if (e && e.name === 'BlobNotFoundError') return DEFAULT_CONTENT;
+        lastErr = e;
+      }
+    }
   }
-  return DEFAULT_CONTENT;
+  // Jangan pernah jatuh ke konten bawaan saat gagal baca: banner yang sudah dihapus akan muncul lagi.
+  if (lastGood) return lastGood;
+  throw lastErr || new Error('Gagal membaca konten.');
 }
 export async function writeContent(data) {
   const c = clean(data);
   await putAny('content.json', JSON.stringify(c, null, 2), 'application/json', true);
+  lastGood = c;
   return c;
 }
 export async function saveImage(name, type, base64) {

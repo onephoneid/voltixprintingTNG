@@ -7,7 +7,14 @@
 
   /* Konten dari dashboard admin (content.json) */
   let content=null;
-  for(const src of ['/api/content','content.json?t='+Date.now()]){try{const r=await fetch(src,{cache:'no-store'});if(r.ok&&/json/.test(r.headers.get('content-type')||'')){content=await r.json();break;}}catch(e){}}
+  const KEY='vx-content-v1';
+  const getJson=async(src,ms)=>{const ac=new AbortController();const t=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(src,{cache:'no-store',signal:ac.signal});if(r.ok&&/json/.test(r.headers.get('content-type')||'')){const j=await r.json();if(j&&!j.error&&Array.isArray(j.banners))return j;}}catch(e){}finally{clearTimeout(t);}return null;};
+  /* coba API 2x; kalau gagal pakai konten terakhir yang tersimpan di browser,
+     supaya banner yang sudah dihapus tidak muncul lagi saat server lambat/error */
+  content=await getJson('/api/content',6000)||await getJson('/api/content?r='+Date.now(),6000);
+  if(content){try{localStorage.setItem(KEY,JSON.stringify(content));}catch(e){}}
+  else{try{content=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}}
+  if(!content)content=await getJson('content.json?t='+Date.now(),4000);
   if(content){
     const track=document.querySelector('#vx-carousel .vx-slides');
     const banners=(content.banners||[]).filter(b=>b&&b.active!==false&&safeImg(b.image));
@@ -52,6 +59,7 @@
 
   /* Carousel hero */
   const car=document.getElementById('vx-carousel');
+  if(car)car.classList.remove('vx-loading');
   if(car){
     const track=car.querySelector('.vx-slides');const slides=[...car.querySelectorAll('.vx-slide')];const dots=car.querySelector('.vx-dots');
     let i=0,timer;

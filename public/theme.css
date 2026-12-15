@@ -52,6 +52,10 @@ nav.vx-nav a:hover{color:var(--vx-navy);text-decoration:underline;text-underline
 .vx-hero>.vx-wrap{padding:0 24px}
 .vx-carousel{position:relative;overflow:hidden;border-radius:0 0 4px 4px;background:#f4f6fb}
 .vx-slides{display:flex;transition:transform .6s cubic-bezier(.65,0,.35,1)}
+/* sembunyikan slide sampai daftar banner dari dashboard selesai dimuat, supaya banner yang dihapus tidak sempat tampil */
+.vx-carousel.vx-loading .vx-slides,.vx-carousel.vx-loading .vx-dots,.vx-carousel.vx-loading .vx-arrow{visibility:hidden}
+.vx-carousel.vx-loading{min-height:200px;background:linear-gradient(90deg,#eef1f6 0%,#f7f9fc 50%,#eef1f6 100%);background-size:200% 100%;animation:vxShimmer 1.2s linear infinite}
+@keyframes vxShimmer{to{background-position:-200% 0}}
 .vx-slide{flex:0 0 100%;min-width:0;aspect-ratio:1500/650;position:relative;overflow:hidden}
 .vx-slide-img{background:#ffe9a6;display:grid;place-items:center}
 .vx-slide-img a{display:block;height:100%}
