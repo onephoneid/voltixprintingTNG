@@ -119,7 +119,7 @@ document.getElementById('download').addEventListener('click',()=>{const url=URL.
 const displayButtons=[...document.querySelectorAll('[data-display-index]')];
 const displayDialog=document.getElementById('display-dialog');
 let activeDisplay=0;
-function renderDisplay(index){activeDisplay=(index+displayButtons.length)%displayButtons.length;const button=displayButtons[activeDisplay];const img=document.getElementById('display-large');img.src=button.querySelector('img').getAttribute('src');img.alt=button.querySelector('img').alt;document.getElementById('display-dialog-title').textContent=button.dataset.displayTitle;document.getElementById('display-dialog-counter').textContent=`${activeDisplay+1} / ${displayButtons.length} · REFERENSI #${button.dataset.displayCode}`;}
+function renderDisplay(index){activeDisplay=(index+displayButtons.length)%displayButtons.length;const button=displayButtons[activeDisplay];const img=document.getElementById('display-large');{const t=button.querySelector('img');img.src=t.getAttribute('data-full')||t.getAttribute('src');}img.alt=button.querySelector('img').alt;document.getElementById('display-dialog-title').textContent=button.dataset.displayTitle;document.getElementById('display-dialog-counter').textContent=`${activeDisplay+1} / ${displayButtons.length} · REFERENSI #${button.dataset.displayCode}`;}
 displayButtons.forEach((button,index)=>button.addEventListener('click',()=>{renderDisplay(index);displayDialog.showModal();document.body.classList.add('display-modal-open');}));
 document.getElementById('display-close').addEventListener('click',()=>displayDialog.close());
 displayDialog.addEventListener('close',()=>document.body.classList.remove('display-modal-open'));
