@@ -386,3 +386,33 @@ details.vx-cat{border:0;padding:0}
 .vx-dyn-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .vx-shopee-mini{font-size:13px;font-weight:700;color:#ee4d2d}
 @media(max-width:1200px){.vx-fav-scroll{grid-auto-columns:minmax(170px,1fr)}}
+
+/* HP: banner header mengikuti tinggi isinya, tidak lagi dipaksa rasio tetap */
+@media(max-width:640px){
+ .vx-slides{align-items:stretch}
+ .vx-slide{aspect-ratio:auto;min-height:clamp(440px,125vw,560px)}
+ .vx-slide-inner{height:auto;min-height:100%;align-content:start;gap:14px;padding:20px 16px 104px}
+ .vx-slide-copy{min-width:0}
+ .vx-slide-main .vx-badge{font-size:12px}
+ .vx-slide-main h1{font-size:clamp(46px,15vw,72px);margin:.25em 0 .2em;padding-right:24vw}
+ .vx-slide-main h1 em{display:block}
+ .vx-hero-volti{top:52px;right:12px;width:24vw;max-width:110px}
+ .vx-made{font-size:clamp(12px,3.4vw,16px)}
+ .vx-checks{margin-top:16px;padding:14px;gap:8px 12px}
+ .vx-checks li{font-size:clamp(11px,3.2vw,14px);white-space:normal;line-height:1.2;align-items:flex-start}
+ .vx-slide-side{flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 16px}
+ .vx-hero-wa{font-size:clamp(22px,6.4vw,30px)}
+ .vx-hero-cta{font-size:15px;margin-top:0}
+ .vx-big{font-size:clamp(44px,14vw,68px)}
+ .vx-slide-photo .vx-sub,.vx-slide-grad .vx-sub{font-size:16px}
+ .vx-slide-img{align-content:center}
+ .vx-slide-img a{height:auto;width:100%}
+ .vx-slide-img img{width:100%;height:auto;max-width:none}
+ .vx-tags{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;scrollbar-width:none;padding:8px 10px!important;gap:6px}
+ .vx-tags::-webkit-scrollbar{display:none}
+ .vx-tags span{flex:none}
+ .vx-tags span{font-size:11px;padding:.35em .7em}
+ .vx-arrow{top:auto;bottom:52px;transform:none}
+ .vx-arrow:hover{transform:none}
+ .vx-dots{bottom:65px}
+}
