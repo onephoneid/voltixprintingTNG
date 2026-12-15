@@ -43,6 +43,12 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .nama{max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:620px){.hide-sm{display:none}}
 .hidden{display:none!important}
+.cari{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:4px 12px 12px;margin-bottom:6px}
+.cari-row{display:flex;gap:8px}.cari-row input{flex:1}
+.cari-hasil .p{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.cari-hasil .p:last-child{border-bottom:0}.cari-hasil .t{flex:1;min-width:0}
+.cari-hasil b{display:block;font-size:14px}.cari-hasil small{display:block;color:var(--mut);font-size:12px}
+.cari-hasil code{font-size:11px}
 #print-area{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
 #print-area .q{border:1px dashed #cbd5e1;border-radius:8px;padding:8px;text-align:center;break-inside:avoid}
 #print-area img{width:100%;display:block}
@@ -78,6 +84,10 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
   <p class="sub">QR ini dibuka dari hasil scan. Tempel link ulasan Google pelanggan, lalu simpan.</p>
   <form id="f-isi">
     <input type="hidden" name="id">
+    <div class="cari"><label>🔎 Cari usaha pelanggan di Google</label>
+    <div class="cari-row"><input class="cari-q" placeholder="Contoh: Warung Bu Siti Ciledug"><button class="btn ghost cari-btn" type="button">Cari</button></div>
+    <div class="hint">Pilih hasilnya → Place ID &amp; link ulasan terisi otomatis.</div>
+    <div class="cari-hasil"></div></div>
     <label>Link ulasan Google pelanggan</label>
     <input name="link" required placeholder="https://g.page/r/XXXX/review">
     <div class="hint">Link dari Google Business Profile ("Minta ulasan"), link Maps, atau Place ID (ChIJ...).</div>
@@ -95,6 +105,10 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
   <h2>➕ Buat QR untuk pesanan</h2>
   <p class="sub">Isi link ulasan pelanggan → QR langsung jadi dan siap diunduh untuk desain kartu.</p>
   <form id="f-buat">
+    <div class="cari"><label>🔎 Cari usaha pelanggan di Google</label>
+    <div class="cari-row"><input class="cari-q" placeholder="Contoh: Warung Bu Siti Ciledug"><button class="btn ghost cari-btn" type="button">Cari</button></div>
+    <div class="hint">Pilih hasilnya → Place ID &amp; link ulasan terisi otomatis.</div>
+    <div class="cari-hasil"></div></div>
     <label>Link ulasan Google pelanggan</label>
     <input name="link" placeholder="https://g.page/r/XXXX/review">
     <div class="hint">Boleh dikosongkan dulu, nanti diisi lewat scan.</div>
@@ -276,6 +290,32 @@ function render(){
   });
 }
 $('cari').addEventListener('input',render);
+
+// ---------- cari Place ID di Google ----------
+document.querySelectorAll('.cari').forEach(box=>{
+  const form=box.closest('form'),q=box.querySelector('.cari-q'),btn=box.querySelector('.cari-btn'),out=box.querySelector('.cari-hasil');
+  async function cari(){
+    const v=q.value.trim();out.textContent='';if(v.length<3){out.textContent='Ketik nama usaha + area.';return;}
+    btn.disabled=true;btn.textContent='Mencari…';
+    try{const d=await api('GET','?cari='+encodeURIComponent(v));
+      if(!d.items.length)out.textContent='Tidak ditemukan. Coba tambah nama jalan/kecamatan.';
+      d.items.forEach(p=>{
+        const row=document.createElement('div');row.className='p';
+        const t=document.createElement('div');t.className='t';
+        const b=document.createElement('b');b.textContent=p.nama;const a=document.createElement('small');a.textContent=p.alamat;
+        const c=document.createElement('small');const code=document.createElement('code');code.textContent=p.placeId;c.append('Place ID: ',code);
+        t.append(b,a,c);
+        if(p.maps){const m=document.createElement('a');m.href=p.maps;m.target='_blank';m.rel='noopener';m.textContent='Lihat di Maps ↗';m.style.fontSize='12px';t.appendChild(m);}
+        const use=document.createElement('button');use.type='button';use.className='btn sm';use.textContent='Pakai';
+        use.onclick=()=>{form.link.value=p.link;if(!form.nama.value)form.nama.value=p.nama;out.textContent='';
+          const ok=document.createElement('div');ok.className='msg ok';ok.textContent='✓ '+p.nama+' dipilih. Link ulasan sudah terisi.';out.appendChild(ok);};
+        row.append(t,use);out.appendChild(row);
+      });
+    }catch(err){out.textContent=err.message;}
+    btn.disabled=false;btn.textContent='Cari';
+  }
+  btn.onclick=cari;q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();cari();}});
+});
 
 start();
 })();

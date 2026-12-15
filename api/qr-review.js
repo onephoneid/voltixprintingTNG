@@ -1,8 +1,9 @@
 // QR Google Review Voltix.
 //  GET  /r/<ID>               -> (rewrite ke ?go=<ID>) langsung dialihkan ke link ulasan; QR kosong -> halaman admin isi link
 //  GET  ?list=1               -> daftar QR (admin)
+//  GET  ?cari=<nama usaha>    -> cari Place ID di Google (admin, butuh GOOGLE_MAPS_API_KEY)
 //  POST {action:'create'|'save'|'delete'} (admin)
-import {storageReady, getOne, listAll, create, save, remove, normId, validId} from '../server/qr-review-store.mjs';
+import {storageReady, getOne, listAll, create, save, remove, normId, validId, cariTempat} from '../server/qr-review-store.mjs';
 import {isAuthed} from '../server/admin-store.mjs';
 
 const json = (data, status = 200) => Response.json(data, {status, headers: {'Cache-Control': 'no-store'}});
@@ -31,6 +32,10 @@ export default {
     if (request.method === 'GET') {
       if (url.searchParams.has('go')) return go(url.searchParams.get('go'));
       if (!(await isAuthed(request))) return json({error: 'Silakan masuk sebagai admin.'}, 401);
+      if (url.searchParams.has('cari')) {
+        try { return json({items: await cariTempat(url.searchParams.get('cari'))}); }
+        catch (e) { return json({error: e instanceof Error ? e.message : 'Pencarian gagal.'}, 400); }
+      }
       if (!storageReady()) return json({error: 'Penyimpanan Vercel Blob belum terhubung.'}, 503);
       if (url.searchParams.get('id')) {
         const item = await getOne(url.searchParams.get('id'));

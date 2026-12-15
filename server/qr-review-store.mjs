@@ -107,3 +107,27 @@ export async function remove(id) {
   await writeAll(d);
   return true;
 }
+
+// ---------- Cari Place ID lewat Google Places API (Text Search New) ----------
+// Butuh env GOOGLE_MAPS_API_KEY (Places API (New) aktif) di project Vercel.
+export const placesKey = () => String(process.env.GOOGLE_MAPS_API_KEY || process.env.GOOGLE_PLACES_API_KEY || '').trim();
+export async function cariTempat(query, fetchImpl = fetch) {
+  const q = str(query, 160);
+  if (q.length < 3) throw new Error('Ketik minimal 3 huruf (nama usaha + area).');
+  const key = placesKey();
+  if (!key) throw new Error('GOOGLE_MAPS_API_KEY belum diisi di Vercel. Tempel link ulasan secara manual dulu.');
+  const r = await fetchImpl('https://places.googleapis.com/v1/places:searchText', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json', 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'places.id,places.displayName,places.formattedAddress,places.googleMapsUri'},
+    body: JSON.stringify({textQuery: q, languageCode: 'id', regionCode: 'ID', pageSize: 8})
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error('Google menolak pencarian: ' + str(d && d.error && d.error.message || r.status, 160));
+  return (d.places || []).filter(p => /^[\w-]{10,}$/.test(String(p.id || ''))).map(p => ({
+    placeId: p.id,
+    nama: str(p.displayName && p.displayName.text, 100),
+    alamat: str(p.formattedAddress, 200),
+    maps: /^https:\/\//.test(String(p.googleMapsUri || '')) ? String(p.googleMapsUri) : '',
+    link: 'https://search.google.com/local/writereview?placeid=' + p.id
+  }));
+}
