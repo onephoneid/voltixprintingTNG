@@ -86,7 +86,8 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
     <input type="hidden" name="id">
     <div class="cari"><label>🔎 Cari usaha pelanggan di Google</label>
     <div class="cari-row"><input class="cari-q" placeholder="Contoh: Warung Bu Siti Ciledug"><button class="btn ghost cari-btn" type="button">Cari</button></div>
-    <div class="hint">Pilih hasilnya → Place ID &amp; link ulasan terisi otomatis.</div>
+    <div class="hint">Pilih hasilnya → Place ID &amp; link ulasan terisi otomatis. Bisa juga tempel Place ID (ChIJ...) lalu klik Cari.</div>
+    <div class="hint">Tanpa API key? <a href="https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder" target="_blank" rel="noopener">Buka Place ID Finder Google ↗</a>, ketik nama usaha, salin Place ID-nya, lalu tempel di kotak ini.</div>
     <div class="cari-hasil"></div></div>
     <label>Link ulasan Google pelanggan</label>
     <input name="link" required placeholder="https://g.page/r/XXXX/review">
@@ -107,7 +108,8 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
   <form id="f-buat">
     <div class="cari"><label>🔎 Cari usaha pelanggan di Google</label>
     <div class="cari-row"><input class="cari-q" placeholder="Contoh: Warung Bu Siti Ciledug"><button class="btn ghost cari-btn" type="button">Cari</button></div>
-    <div class="hint">Pilih hasilnya → Place ID &amp; link ulasan terisi otomatis.</div>
+    <div class="hint">Pilih hasilnya → Place ID &amp; link ulasan terisi otomatis. Bisa juga tempel Place ID (ChIJ...) lalu klik Cari.</div>
+    <div class="hint">Tanpa API key? <a href="https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder" target="_blank" rel="noopener">Buka Place ID Finder Google ↗</a>, ketik nama usaha, salin Place ID-nya, lalu tempel di kotak ini.</div>
     <div class="cari-hasil"></div></div>
     <label>Link ulasan Google pelanggan</label>
     <input name="link" placeholder="https://g.page/r/XXXX/review">
@@ -296,6 +298,8 @@ document.querySelectorAll('.cari').forEach(box=>{
   const form=box.closest('form'),q=box.querySelector('.cari-q'),btn=box.querySelector('.cari-btn'),out=box.querySelector('.cari-hasil');
   async function cari(){
     const v=q.value.trim();out.textContent='';if(v.length<3){out.textContent='Ketik nama usaha + area.';return;}
+    const pid=(v.match(/ChIJ[\w-]{10,}/)||[])[0];
+    if(pid){form.link.value='https://search.google.com/local/writereview?placeid='+pid;const ok=document.createElement('div');ok.className='msg ok';ok.textContent='✓ Place ID dipakai. Link ulasan sudah terisi — isi nama usaha lalu simpan.';out.appendChild(ok);return;}
     btn.disabled=true;btn.textContent='Mencari…';
     try{const d=await api('GET','?cari='+encodeURIComponent(v));
       if(!d.items.length)out.textContent='Tidak ditemukan. Coba tambah nama jalan/kecamatan.';
@@ -311,7 +315,9 @@ document.querySelectorAll('.cari').forEach(box=>{
           const ok=document.createElement('div');ok.className='msg ok';ok.textContent='✓ '+p.nama+' dipilih. Link ulasan sudah terisi.';out.appendChild(ok);};
         row.append(t,use);out.appendChild(row);
       });
-    }catch(err){out.textContent=err.message;}
+    }catch(err){out.textContent=err.message;
+      if(/API_KEY/.test(err.message)){const a=document.createElement('a');a.className='btn sm ghost';a.style.marginTop='8px';a.target='_blank';a.rel='noopener';
+        a.href='https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder';a.textContent='Cari lewat Place ID Finder Google ↗';out.appendChild(document.createElement('br'));out.appendChild(a);}}
     btn.disabled=false;btn.textContent='Cari';
   }
   btn.onclick=cari;q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();cari();}});
