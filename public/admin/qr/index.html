@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>QR Google Review — Admin Voltix</title>
+<link rel="icon" type="image/png" href="/assets/voltix-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<script src="qrcode.js"></script>
+<style>
+:root{--navy:#1b2a4e;--ink:#1d2433;--mut:#5d6778;--line:#dfe4ee;--y:#ffd23f;--g:#1a9b55;--r:#c8372d;--bg:#eef2f8}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit}
+.top{background:var(--navy);color:#fff;padding:14px 20px;display:flex;gap:12px;align-items:center}
+.top h1{font-size:18px;margin:0;flex:1}.top a{color:#c9d3ef;font-size:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 4px 16px rgba(27,42,78,.08);margin-bottom:16px}
+.card h2{font-size:16px;margin:0 0 10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select{padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.btn{padding:10px 16px;border:0;border-radius:10px;background:var(--y);color:var(--navy);font-weight:700;cursor:pointer}
+.btn.s{padding:6px 10px;font-size:13px;background:#f1f3f8}.btn.d{color:var(--r)}
+.msg{font-size:14px;font-weight:600}.err{color:var(--r)}.ok{color:var(--g)}
+.stats{font-size:14px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.qr{background:#fff;border-radius:14px;padding:14px;box-shadow:0 4px 16px rgba(27,42,78,.08);display:flex;flex-direction:column;gap:6px}
+.qr .img{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.qr svg{width:100%;height:auto;display:block}
+.qr .id{font-weight:800;letter-spacing:.12em;font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 9px}
+.tag.k{background:#fff4cc;color:#8a6a00}.tag.a{background:#dcf3e5;color:var(--g)}
+.qr .u{font-size:12px;color:var(--mut);word-break:break-all;max-height:3.2em;overflow:hidden}
+.qr label{font-size:13px;display:flex;gap:6px;align-items:center}
+[hidden]{display:none!important}
+@media print{
+ body{background:#fff}.top,.no-print,.qr .act,.qr .meta,.qr .u,.qr label{display:none!important}
+ .wrap{padding:0;max-width:none}.grid{grid-template-columns:repeat(4,1fr);gap:6mm}
+ .qr{box-shadow:none;border:1px dashed #bbb;break-inside:avoid;padding:4mm}.qr.skip{display:none}
+ .qr .img{border:0;padding:0}
+}
+</style></head><body>
+<header class="top"><h1>QR Google Review (dinamis)</h1><a href="/admin/">← Dashboard admin</a></header>
+<div class="wrap">
+  <section class="card no-print" id="login" hidden>
+    <h2>Masuk admin</h2>
+    <form id="login-form" class="row"><input id="u" placeholder="Username" autocomplete="username" required><input id="p" type="password" placeholder="Password" autocomplete="current-password" required><button class="btn">Masuk</button><span class="msg" id="lm"></span></form>
+  </section>
+
+  <div id="app" hidden>
+    <section class="card no-print">
+      <h2>Buat QR kosong</h2>
+      <p class="stats" style="margin-top:0">QR dicetak kosong. Saat pertama di-scan, pemilik usaha mengisi link ulasan Google-nya sendiri dan membuat PIN. Scan berikutnya langsung ke halaman ulasan.</p>
+      <form id="buat" class="row"><input id="jml" type="number" min="1" max="100" value="10" style="width:90px" aria-label="Jumlah"><input id="lbl" placeholder="Catatan (mis. nama pemesan / batch)" style="flex:1;min-width:200px"><button class="btn">Buat QR</button><span class="msg" id="bm"></span></form>
+    </section>
+    <section class="card no-print">
+      <div class="row">
+        <select id="filter"><option value="">Semua</option><option value="k">Kosong</option><option value="a">Aktif</option></select>
+        <input id="cari" placeholder="Cari kode / catatan" style="flex:1;min-width:160px">
+        <button class="btn s" id="pilih-semua" type="button">Centang semua yang tampil</button>
+        <button class="btn" id="cetak" type="button">🖨 Cetak yang dicentang</button>
+      </div>
+      <p class="stats" id="stat"></p>
+    </section>
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+<script>
+(()=>{
+const $=s=>document.getElementById(s),ORI=location.origin;let items=[];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const link=id=>ORI+'/r/'+id;
+function qrSvg(text){const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:6,margin:2,scalable:true})}
+async function api(method,body,qs=''){
+  const r=await fetch('/api/qr'+qs,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,credentials:'same-origin'});
+  const j=await r.json().catch(()=>({}));if(r.status===401){showLogin();throw new Error('Silakan masuk.')}if(!r.ok)throw new Error(j.error||'Gagal.');return j;
+}
+function showLogin(){$('login').hidden=false;$('app').hidden=true}
+async function load(){const j=await api('GET',null,'?list=1');items=j.items;$('login').hidden=true;$('app').hidden=false;render()}
+function render(){
+  const f=$('filter').value,c=$('cari').value.trim().toLowerCase();
+  const list=items.filter(x=>(!f||(f==='a')===x.aktif)&&(!c||x.id.includes(c)||x.label.toLowerCase().includes(c)));
+  const aktif=items.filter(x=>x.aktif).length;
+  $('stat').textContent=`${items.length} QR · ${aktif} aktif · ${items.length-aktif} kosong · ${items.reduce((s,x)=>s+x.scans,0)} total scan`;
+  $('grid').innerHTML=list.map(x=>`<article class="qr${x._cek?'':' skip'}" data-id="${x.id}">
+    <div class="img">${qrSvg(link(x.id))}<div class="id">${x.id.toUpperCase()}</div></div>
+    <div class="meta"><span class="tag ${x.aktif?'a':'k'}">${x.aktif?'Aktif':'Kosong'}</span> <span class="stats">${x.scans} scan</span>${x.label?` · <span class="stats">${esc(x.label)}</span>`:''}</div>
+    <div class="u">${x.aktif?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.url)}</a>`:'Belum diisi pemilik'}</div>
+    <label><input type="checkbox" data-cek ${x._cek?'checked':''}> Cetak</label>
+    <div class="row act"><button class="btn s" data-png>Unduh PNG</button><button class="btn s" data-isi>Isi link</button>${x.aktif?'<button class="btn s d" data-reset>Kosongkan</button>':''}</div>
+  </article>`).join('')||'<p class="stats">Belum ada QR.</p>';
+}
+function png(id){
+  const q=qrcode(0,'M');q.addData(link(id));q.make();const n=q.getModuleCount(),cell=24,m=4*cell,W=n*cell+m*2,H=W+110;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))g.fillRect(m+c*cell,m+r*cell,cell,cell);
+  g.font='800 64px Inter, sans-serif';g.textAlign='center';g.fillText(id.toUpperCase(),W/2,W+50);
+  const a=document.createElement('a');a.download='QR Review '+id.toUpperCase()+'.png';a.href=cv.toDataURL('image/png');a.click();
+}
+$('grid').addEventListener('click',async e=>{
+  const card=e.target.closest('.qr');if(!card)return;const id=card.dataset.id,it=items.find(x=>x.id===id);
+  if(e.target.matches('[data-cek]')){it._cek=e.target.checked;card.classList.toggle('skip',!it._cek);return}
+  try{
+    if(e.target.matches('[data-png]'))png(id);
+    if(e.target.matches('[data-isi]')){const u=prompt('Link ulasan Google untuk QR '+id.toUpperCase()+':',it.url||'');if(u===null)return;Object.assign(it,(await api('POST',{action:'atur',id,url:u.trim()})).item);render()}
+    if(e.target.matches('[data-reset]')){if(!confirm('Kosongkan QR '+id.toUpperCase()+'? Link & PIN pemilik dihapus, QR bisa diaktifkan ulang.'))return;Object.assign(it,(await api('POST',{action:'atur',id,reset:true})).item);render()}
+  }catch(err){alert(err.message)}
+});
+$('buat').addEventListener('submit',async e=>{
+  e.preventDefault();const m=$('bm');m.className='msg';m.textContent='Membuat…';
+  try{const j=await api('POST',{action:'buat',jumlah:+$('jml').value,label:$('lbl').value});items.forEach(x=>x._cek=false);j.items.forEach(x=>x._cek=true);items=j.items.concat(items);render();m.className='msg ok';m.textContent=j.items.length+' QR dibuat dan sudah dicentang untuk dicetak.'}
+  catch(err){m.className='msg err';m.textContent=err.message}
+});
+$('filter').onchange=render;$('cari').oninput=render;
+$('pilih-semua').onclick=()=>{document.querySelectorAll('#grid .qr').forEach(c=>{items.find(x=>x.id===c.dataset.id)._cek=true});render()};
+$('cetak').onclick=()=>{if(!items.some(x=>x._cek))return alert('Centang dulu QR yang mau dicetak.');window.print()};
+$('login-form').addEventListener('submit',async e=>{
+  e.preventDefault();const m=$('lm');m.className='msg';m.textContent='Masuk…';
+  const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'login',username:$('u').value,password:$('p').value})});
+  const j=await r.json().catch(()=>({}));if(!r.ok){m.className='msg err';m.textContent=j.error||'Gagal masuk.';return}
+  load().catch(err=>{m.className='msg err';m.textContent=err.message});
+});
+load().catch(err=>{showLogin();if(!/masuk/i.test(err.message))$('lm').textContent=err.message});
+})();
+</script>
+</body></html>

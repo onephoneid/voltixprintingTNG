@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#1b2a4e">
+<title>Aktifkan QR Google Review — Voltix</title>
+<link rel="icon" type="image/png" href="/assets/voltix-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--navy:#1b2a4e;--ink:#1d2433;--mut:#5d6778;--line:#dfe4ee;--y:#ffd23f;--g:#1a9b55;--r:#c8372d;--bg:#eef2f8}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.top{background:var(--navy);color:#fff;padding:18px 20px 64px;text-align:center}
+.top img{width:46px;height:46px;border-radius:12px;background:#fff;padding:4px}
+.top h1{font-size:21px;margin:10px 0 4px}.top p{margin:0;color:#c9d3ef;font-size:14px}
+.card{background:#fff;max-width:460px;margin:-44px auto 24px;border-radius:18px;padding:22px 20px;box-shadow:0 10px 30px rgba(27,42,78,.12)}
+.code{display:inline-block;font-weight:700;letter-spacing:.12em;background:#f2f4f9;border-radius:8px;padding:3px 9px;font-size:13px;color:var(--mut)}
+h2{font-size:18px;margin:14px 0 6px}p{line-height:1.55}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+input{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px}
+input:focus{outline:none;border-color:var(--navy)}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.btn{display:block;width:100%;margin-top:20px;padding:14px;border:0;border-radius:12px;background:var(--y);color:var(--navy);font:inherit;font-weight:800;font-size:16px;cursor:pointer;text-align:center;text-decoration:none}
+.btn:disabled{opacity:.6}.btn.alt{background:#fff;border:1.5px solid var(--line);margin-top:10px}
+.msg{margin-top:12px;font-size:14px;font-weight:600}.msg.err{color:var(--r)}.msg.ok{color:var(--g)}
+details{margin-top:14px;background:#f6f8fc;border-radius:12px;padding:12px 14px;font-size:14px}
+summary{font-weight:700;cursor:pointer}ol{padding-left:20px;margin:10px 0 0}li{margin:6px 0;line-height:1.5}
+.done{text-align:center}.done .big{font-size:52px;line-height:1}
+.foot{text-align:center;font-size:12px;color:var(--mut);padding:0 20px 30px}.foot a{color:var(--mut)}
+[hidden]{display:none!important}
+</style></head><body>
+<header class="top"><img src="/assets/voltix-logo.png" alt="Voltix"><h1 id="judul">Aktifkan QR Ulasan</h1><p id="sub">Google Review Card dari Voltix Printing</p></header>
+<main class="card">
+  <div id="muat">Memuat…</div>
+
+  <section id="salah" hidden><h2>QR tidak dikenal</h2><p>Kode QR ini tidak terdaftar. Hubungi Voltix lewat WhatsApp untuk bantuan.</p><a class="btn" href="https://wa.me/6283893793285">Chat Voltix</a></section>
+
+  <form id="f-aktif" hidden>
+    <span class="code" id="kode1"></span>
+    <h2>QR ini masih kosong</h2>
+    <p>Tempel link ulasan Google bisnis kamu. Setelah aktif, setiap pelanggan yang scan QR ini langsung masuk ke halaman ulasan.</p>
+    <label for="url1">Link ulasan Google</label>
+    <input id="url1" type="url" inputmode="url" placeholder="https://g.page/r/..." required autocomplete="off">
+    <details><summary>Cara mendapatkan link ulasan</summary><ol>
+      <li>Buka <b>Google Maps</b> atau <b>Google Bisnisku</b> (Google Business Profile) dengan akun pemilik usaha.</li>
+      <li>Cari profil usahamu, lalu pilih <b>Minta ulasan</b> / <b>Bagikan formulir ulasan</b>.</li>
+      <li>Salin linknya (biasanya diawali <b>https://g.page/r/</b>) lalu tempel di atas.</li>
+      <li>Belum pemilik profil? Buka usahamu di Google Maps → <b>Bagikan</b> → <b>Salin link</b>.</li>
+    </ol></details>
+    <label for="pin1">Buat PIN (4–6 angka)</label>
+    <input id="pin1" type="password" inputmode="numeric" pattern="\d{4,6}" maxlength="6" required autocomplete="new-password">
+    <p class="hint">PIN dipakai kalau nanti mau mengganti link. Simpan baik-baik.</p>
+    <label for="pin1b">Ulangi PIN</label>
+    <input id="pin1b" type="password" inputmode="numeric" pattern="\d{4,6}" maxlength="6" required autocomplete="new-password">
+    <button class="btn" type="submit">Aktifkan QR</button>
+    <div class="msg" id="m1" role="status"></div>
+  </form>
+
+  <form id="f-ubah" hidden>
+    <span class="code" id="kode2"></span>
+    <h2>Ganti link ulasan</h2>
+    <p>QR ini sudah aktif. Masukkan link baru dan PIN yang dibuat saat aktivasi.</p>
+    <label for="url2">Link ulasan Google yang baru</label>
+    <input id="url2" type="url" inputmode="url" placeholder="https://g.page/r/..." required autocomplete="off">
+    <label for="pin2">PIN</label>
+    <input id="pin2" type="password" inputmode="numeric" pattern="\d{4,6}" maxlength="6" required autocomplete="current-password">
+    <button class="btn" type="submit">Simpan link baru</button>
+    <a class="btn alt" id="lupa" href="https://wa.me/6283893793285">Lupa PIN? Chat Voltix</a>
+    <div class="msg" id="m2" role="status"></div>
+  </form>
+
+  <section id="selesai" class="done" hidden>
+    <div class="big">✅</div><h2>QR sudah aktif!</h2>
+    <p>Mulai sekarang, scan QR ini langsung membuka halaman ulasan Google bisnismu.</p>
+    <a class="btn" id="coba" href="#">Coba buka halaman ulasan</a>
+    <details open><summary>Simpan link ini untuk ganti link nanti</summary><p style="word-break:break-all;margin:8px 0 0"><b id="link-ubah"></b></p><p class="hint">Buka link di atas, lalu masukkan PIN kamu.</p></details>
+  </section>
+</main>
+<p class="foot">Kartu QR oleh <a href="/">Voltix Printing</a></p>
+<script>
+(()=>{
+const q=new URLSearchParams(location.search),id=(q.get('id')||'').toLowerCase(),$=s=>document.getElementById(s);
+const show=s=>{['muat','salah','f-aktif','f-ubah','selesai'].forEach(x=>$(x).hidden=x!==s)};
+const done=()=>{show('selesai');$('judul').textContent='QR aktif';$('coba').href='/r/'+id;$('link-ubah').textContent=location.origin+'/r/'+id+'?ubah=1'};
+async function post(body){
+  const r=await fetch('/api/qr',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({error:'Gagal terhubung.'}));if(!r.ok)throw new Error(j.error||'Gagal.');return j;
+}
+if(q.get('salah')||!/^[a-z0-9]{6}$/.test(id)){show('salah');return}
+fetch('/api/qr?info=1&id='+id).then(r=>r.ok?r.json():null).then(j=>{
+  if(!j){show('salah');return}
+  $('kode1').textContent=$('kode2').textContent='KODE '+id.toUpperCase();
+  if(!j.aktif){show('f-aktif');return}
+  if(q.get('ubah')==='1'){show('f-ubah');$('judul').textContent='Ganti Link QR';$('lupa').href='https://wa.me/6283893793285?text='+encodeURIComponent('Halo Voltix, saya lupa PIN QR Google Review kode '+id.toUpperCase());return}
+  location.replace('/r/'+id);
+}).catch(()=>{show('salah')});
+$('f-aktif').addEventListener('submit',async e=>{
+  e.preventDefault();const m=$('m1'),b=e.target.querySelector('button');m.className='msg';
+  if($('pin1').value!==$('pin1b').value){m.className='msg err';m.textContent='PIN tidak sama.';return}
+  b.disabled=true;m.textContent='Menyimpan…';
+  try{await post({action:'aktifkan',id,url:$('url1').value.trim(),pin:$('pin1').value});done()}
+  catch(err){m.className='msg err';m.textContent=err.message}finally{b.disabled=false}
+});
+$('f-ubah').addEventListener('submit',async e=>{
+  e.preventDefault();const m=$('m2'),b=e.target.querySelector('button');m.className='msg';b.disabled=true;m.textContent='Menyimpan…';
+  try{await post({action:'ubah',id,url:$('url2').value.trim(),pin:$('pin2').value});done();$('selesai').querySelector('h2').textContent='Link sudah diganti!'}
+  catch(err){m.className='msg err';m.textContent=err.message}finally{b.disabled=false}
+});
+})();
+</script>
+</body></html>
