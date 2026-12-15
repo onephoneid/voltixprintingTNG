@@ -389,8 +389,15 @@ details.vx-cat{border:0;padding:0}
 
 /* HP: banner header mengikuti tinggi isinya, tidak lagi dipaksa rasio tetap */
 @media(max-width:640px){
- .vx-slides{align-items:stretch}
- .vx-slide{aspect-ratio:auto;min-height:clamp(440px,125vw,560px)}
+ .vx-slides{align-items:flex-start;transition:transform .6s cubic-bezier(.65,0,.35,1),height .4s ease}
+ .vx-slide{aspect-ratio:auto}
+ .vx-slide-main,.vx-slide-photo,.vx-slide-grad{min-height:clamp(440px,125vw,560px)}
+ .vx-slide-promo{background:transparent}
+ .vx-slide-promo>a{height:auto}
+ .vx-slide-promo .vx-promo-bg{display:none}
+ .vx-slide-promo .vx-promo-img{height:auto;object-fit:initial}
+ .vx-carousel.is-short .vx-arrow{display:none}
+ .vx-carousel.is-short .vx-dots{bottom:6px}
  .vx-slide-inner{height:auto;min-height:100%;align-content:start;gap:14px;padding:20px 16px 104px}
  .vx-slide-copy{min-width:0}
  .vx-slide-main .vx-badge{font-size:12px}

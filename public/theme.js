@@ -56,13 +56,15 @@
     const track=car.querySelector('.vx-slides');const slides=[...car.querySelectorAll('.vx-slide')];const dots=car.querySelector('.vx-dots');
     let i=0,timer;
     slides.forEach((s,n)=>{s.setAttribute('aria-label',(n+1)+' dari '+slides.length);const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label','Slide '+(n+1));b.addEventListener('click',()=>{go(n);restart();});dots.appendChild(b);});
-    function go(n){i=(n+slides.length)%slides.length;track.style.transform='translateX(-'+(i*100)+'%)';[...dots.children].forEach((d,k)=>d.setAttribute('aria-selected',String(k===i)));slides.forEach((s,k)=>s.setAttribute('aria-hidden',String(k!==i)));}
+    const mq=matchMedia('(max-width:640px)');function fit(){if(mq.matches){const h=slides[i].offsetHeight;track.style.height=h+'px';car.classList.toggle('is-short',h<380);}else{track.style.height='';car.classList.remove('is-short');}}
+    function go(n){i=(n+slides.length)%slides.length;track.style.transform='translateX(-'+(i*100)+'%)';fit();[...dots.children].forEach((d,k)=>d.setAttribute('aria-selected',String(k===i)));slides.forEach((s,k)=>s.setAttribute('aria-hidden',String(k!==i)));}
     function restart(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(i+1),6000);}
     car.querySelector('.vx-prev').addEventListener('click',()=>{go(i-1);restart();});
     car.querySelector('.vx-next').addEventListener('click',()=>{go(i+1);restart();});
     let x0=null;car.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
     car.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));restart();}x0=null;});
     car.addEventListener('mouseenter',()=>clearInterval(timer));car.addEventListener('mouseleave',restart);
+    if(window.ResizeObserver){const ro=new ResizeObserver(fit);slides.forEach(s=>ro.observe(s));}addEventListener('resize',fit);slides.forEach(s=>s.querySelectorAll('img').forEach(m=>m.addEventListener('load',fit)));
     go(0);restart();
   }
 
