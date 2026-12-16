@@ -224,6 +224,9 @@ footer.vx-footer{display:block;max-width:none;margin:0;padding:0;background:#fff
 .vx-foot-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:28px;padding-bottom:22px;flex-wrap:wrap}
 .vx-foot-top nav{display:flex;gap:24px;font-size:14px;flex-wrap:wrap}
 .vx-foot-top nav a:hover{color:var(--vx-navy);text-decoration:underline}
+.vx-foot-contact{display:flex;gap:10px 22px;flex-wrap:wrap;font-size:14px;padding-bottom:18px}
+.vx-foot-contact a{display:inline-flex;align-items:center;min-height:44px;color:var(--vx-navy);font-weight:600}
+.vx-foot-contact a:hover{text-decoration:underline}
 .vx-foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:#555;padding-top:16px;padding-bottom:90px;border-top:1px solid var(--vx-line)}
 .vx-foot-bottom span:last-child{font-weight:700;color:var(--vx-navy);letter-spacing:.5px}
 

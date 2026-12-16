@@ -72,7 +72,7 @@
     let i=0,timer;
     slides.forEach((s,n)=>{s.setAttribute('aria-label',(n+1)+' dari '+slides.length);const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label','Slide '+(n+1));b.addEventListener('click',()=>{go(n);restart();});dots.appendChild(b);});
     const mq=matchMedia('(max-width:640px)');function fit(){if(mq.matches){const h=slides[i].offsetHeight;track.style.height=h+'px';car.classList.toggle('is-short',h<380);}else{track.style.height='';car.classList.remove('is-short');}}
-    function go(n){i=(n+slides.length)%slides.length;track.style.transform='translateX(-'+(i*100)+'%)';fit();[...dots.children].forEach((d,k)=>d.setAttribute('aria-selected',String(k===i)));slides.forEach((s,k)=>s.setAttribute('aria-hidden',String(k!==i)));}
+    function go(n){i=(n+slides.length)%slides.length;track.style.transform='translateX(-'+(i*100)+'%)';fit();[...dots.children].forEach((d,k)=>d.setAttribute('aria-selected',String(k===i)));slides.forEach((s,k)=>{const off=k!==i;s.setAttribute('aria-hidden',String(off));s.inert=off;s.querySelectorAll('a,button,input,select,textarea').forEach(f=>{if(off)f.setAttribute('tabindex','-1');else f.removeAttribute('tabindex');});});}
     function restart(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(i+1),6000);}
     car.querySelector('.vx-prev').addEventListener('click',()=>{go(i-1);restart();});
     car.querySelector('.vx-next').addEventListener('click',()=>{go(i+1);restart();});
@@ -100,6 +100,7 @@
       const hits=index.filter(it=>{const s=norm(it.title+' '+it.where);return words.every(w=>s.includes(w));}).slice(0,8);
       if(!hits.length){const a=document.createElement('a');a.href=WA+'?text='+encodeURIComponent('Halo Voltix, apakah bisa cetak: '+q+'?');a.target='_blank';a.rel='noopener noreferrer';a.innerHTML='<b>Tidak ketemu “'+q.replace(/[<>&]/g,'')+'”</b><span>Tanya admin via WhatsApp ↗</span>';box.appendChild(a);}
       hits.forEach(it=>{const b=document.createElement('button');b.type='button';b.innerHTML='<b></b><span></span>';b.querySelector('b').textContent=it.title;b.querySelector('span').textContent=it.where;b.addEventListener('click',()=>jump(it.el));box.appendChild(b);});
+      {const a=document.createElement('a');a.href='/template?q='+encodeURIComponent(q);a.innerHTML='<b></b><span>Lihat semua template banner ↗</span>';a.querySelector('b').textContent='Cari “'+q+'” di semua template';box.appendChild(a);}
       box.hidden=false;
     }
     function jump(el){box.hidden=true;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('vx-flash');void el.offsetWidth;el.classList.add('vx-flash');}
