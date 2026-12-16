@@ -30,7 +30,14 @@
       banners.forEach((b,n)=>{
         const link=safeUrl(b.link);const img=safeImg(b.image);
         const d=document.createElement('div');d.className='vx-slide vx-slide-promo';d.setAttribute('aria-roledescription','slide');d.setAttribute('aria-label',b.alt||'Promo');
-        const inner='<img class="vx-promo-bg" src="'+esc(img)+'" alt="" aria-hidden="true"><img class="vx-promo-img" src="'+esc(img)+'" alt="'+esc(b.alt||'Promo Voltix Printing')+'"'+(n?' loading="lazy"':'')+'>';
+        /* Banner di Vercel Blob diperkecil lewat optimasi gambar Vercel (ukuran sesuai layar); kalau gagal, kembali ke file asli. */
+        const blob=/^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\//i.test(img);
+        const opt=w=>'/_vercel/image?url='+encodeURIComponent(img)+'&w='+w+'&q=75';
+        const srcAttr=blob?' src="'+esc(opt(828))+'" srcset="'+esc(opt(640))+' 640w, '+esc(opt(828))+' 828w, '+esc(opt(1200))+' 1200w, '+esc(opt(1920))+' 1920w" sizes="(max-width:1240px) 100vw, 1200px" onerror="this.onerror=null;this.removeAttribute(\'srcset\');this.src=\''+esc(img)+'\'"':' src="'+esc(img)+'"';
+        const bgSrc=blob?opt(640):img;
+        /* teks alt dari nama file (mis. "download" atau kode acak) diganti teks yang jelas */
+        const alt=(b.alt&&!/^(download|image|img|banner|untitled)$|^[0-9a-f]{6,}([ -][0-9a-f]{4,})+$/i.test(String(b.alt).trim()))?b.alt:'Promo Voltix Printing';
+        const inner='<img class="vx-promo-bg" src="'+esc(bgSrc)+'" alt="" aria-hidden="true"'+(n?' loading="lazy"':'')+'><img class="vx-promo-img"'+srcAttr+' alt="'+esc(alt)+'" width="1600" height="693"'+(n?' loading="lazy"':' fetchpriority="high"')+'>';
         d.innerHTML=link?(link==='?pesan=1'?'<a href="?pesan=1" data-order-open aria-haspopup="dialog" aria-controls="order-dialog">'+inner+'</a>':'<a href="'+esc(link)+'"'+(/^https?:/.test(link)?' target="_blank" rel="noopener noreferrer"':'')+'>'+inner+'</a>'):inner;
         frag.appendChild(d);
       });

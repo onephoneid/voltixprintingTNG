@@ -400,6 +400,10 @@ details.vx-cat{border:0;padding:0}
  .vx-slide-promo>a{height:auto}
  .vx-slide-promo .vx-promo-bg{display:none}
  .vx-slide-promo .vx-promo-img{height:auto;object-fit:initial}
+ /* Sisakan tempat banner promo (rasio 1600x693) sebelum gambarnya selesai dimuat, supaya isi halaman di bawahnya tidak meloncat */
+ .vx-slide-promo .vx-promo-img{aspect-ratio:auto 1600/693}
+ .vx-carousel.vx-loading{min-height:0;aspect-ratio:1600/693}
+ .vx-carousel.vx-loading .vx-slides{display:none}
  .vx-carousel.is-short .vx-arrow{display:none}
  .vx-carousel.is-short .vx-dots{bottom:6px}
  .vx-slide-inner{height:auto;min-height:100%;align-content:start;gap:14px;padding:20px 16px 104px}
