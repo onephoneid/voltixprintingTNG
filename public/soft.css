@@ -444,3 +444,23 @@ footer.vx-footer,.vx-footer{background:var(--s-ink)!important;border-top:0!impor
 }
 /* bagian panjang di bawah layar tidak dirender sampai hampir terlihat */
 .display-section,.customer-review-section,.shipping-section,.payment,.faq,.process,.vx-lokasi{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
+/* ===== Latar tekstur arcade (ringan: CSS + SVG kecil, tanpa gambar) ===== */
+body{
+  background-color:var(--s-bg)!important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192' shape-rendering='crispEdges'%3E%3Cg fill='%231668e8' fill-opacity='.16'%3E%3Cpath d='M28 20h4v4h4v4h-4v4h-4v-4h-4v-4h4z'/%3E%3Cpath d='M140 132h4v4h4v4h-4v4h-4v-4h-4v-4h4z'/%3E%3C/g%3E%3Cg fill='%23f5b700' fill-opacity='.30'%3E%3Cpath d='M120 36h8v4h4v8h-4v4h-8v-4h-4v-8h4z'/%3E%3Cpath d='M36 128h8v4h4v8h-4v4h-8v-4h-4v-8h4z'/%3E%3C/g%3E%3Cg fill='%23e8467c' fill-opacity='.18'%3E%3Crect x='84' y='88' width='4' height='4'/%3E%3Crect x='168' y='60' width='4' height='4'/%3E%3Crect x='12' y='176' width='4' height='4'/%3E%3C/g%3E%3Cg fill='%230d1a30' fill-opacity='.10'%3E%3Crect x='72' y='152' width='4' height='4'/%3E%3Crect x='176' y='16' width='4' height='4'/%3E%3C/g%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg,rgba(13,26,48,.022) 0 1px,transparent 1px 3px),
+    linear-gradient(rgba(22,104,232,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(22,104,232,.055) 1px,transparent 1px),
+    radial-gradient(1200px 600px at 50% -10%,rgba(92,168,255,.18),transparent 70%)!important;
+  background-size:192px 192px,100% 3px,24px 24px,24px 24px,100% 100%!important;
+  background-repeat:repeat,repeat,repeat,repeat,no-repeat!important;
+  background-attachment:scroll!important;
+}
+@media (max-width:640px){
+  body{background-size:144px 144px,100% 3px,18px 18px,18px 18px,100% 100%!important}
+}
+@media (prefers-reduced-transparency:reduce),(forced-colors:active){
+  body{background-image:none!important}
+}
