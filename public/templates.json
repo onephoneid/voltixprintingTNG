@@ -2,6 +2,38 @@
  "_info": "Template bawaan halaman /template. Template baru lebih mudah ditambah lewat /admin → Template banner.",
  "templates": [
   {
+   "image": "/assets/wisuda/VX-W1.webp",
+   "title": "Congratulations Navy Emas 3 Orang",
+   "code": "VX-W1",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/VX-W2.webp",
+   "title": "Resmi Lulus Juga Lapangan Hijau 4 Orang",
+   "code": "VX-W2",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/VX-W3.webp",
+   "title": "Akhirnya Wisuda Buku Tulis Doodle 5 Orang",
+   "code": "VX-W3",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/VX-W4.webp",
+   "title": "Congratulations Tipografi Merah Krem",
+   "code": "VX-W4",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
    "image": "/assets/wisuda/W3.webp",
    "title": "Tolak Nganggur Obat Herbal",
    "code": "W3",
