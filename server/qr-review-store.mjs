@@ -83,7 +83,7 @@ export async function listAll() {
   return Object.values(d.items).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 }
 
-// Buat 1 QR (boleh langsung berisi link) atau beberapa QR kosong sekaligus.
+// Buat 1–200 QR sekaligus; semuanya memakai link/nama/WA yang sama (boleh kosong).
 export async function create({jumlah = 1, link = '', nama = '', wa = '', langsung = false} = {}) {
   const n = Math.max(1, Math.min(200, Math.floor(Number(jumlah) || 1)));
   const l = cleanLink(link);
@@ -93,8 +93,8 @@ export async function create({jumlah = 1, link = '', nama = '', wa = '', langsun
   const now = new Date().toISOString(), out = [];
   for (let i = 0; i < n; i++) {
     const id = newId(d.items);
-    const item = {id, link: n === 1 ? l : '', nama: n === 1 ? str(nama, 80) : '', wa: n === 1 ? normWa(wa) : '', createdAt: now, updatedAt: now};
-    if (n === 1 && l && langsung) item.langsung = true; // QR berisi link Google langsung, tanpa lewat /r/
+    const item = {id, link: l, nama: str(nama, 80), wa: normWa(wa), createdAt: now, updatedAt: now};
+    if (l && langsung) item.langsung = true; // QR berisi link Google langsung, tanpa lewat /r/
     d.items[id] = item; out.push(item);
   }
   await writeAll(d);
@@ -112,6 +112,18 @@ export async function save({id, link, nama, wa}) {
   d.items[id] = {...cur, link: l, nama: str(nama, 80), wa: normWa(wa), updatedAt: new Date().toISOString()};
   await writeAll(d);
   return d.items[id];
+}
+
+// Hapus banyak QR sekaligus. Mengembalikan jumlah yang terhapus.
+export async function removeMany(ids) {
+  if (!Array.isArray(ids)) throw new Error('Daftar QR tidak valid.');
+  const list = [...new Set(ids.slice(0, 2000).map(normId).filter(validId))];
+  if (!list.length) return 0;
+  const d = await readAll();
+  let n = 0;
+  for (const id of list) if (d.items[id]) { delete d.items[id]; n++; }
+  if (n) await writeAll(d);
+  return n;
 }
 
 export async function remove(id) {

@@ -55,6 +55,10 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .mode button{text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;font-family:inherit;color:var(--ink)}
 .mode button b{display:block;font-size:15px;margin-bottom:4px}.mode button span{font-size:12.5px;color:var(--mut)}
 .mode button.on{border-color:var(--blue);background:#eff6ff}
+td.ck,th.ck{width:34px}td.ck input,th.ck input{width:18px;height:18px;padding:0;cursor:pointer}
+.bulk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.bulk .n{font-size:13px;color:var(--mut);margin-right:auto}
+tr.sel td{background:#eff6ff}
 #print-area{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
 #print-area .q{border:1px dashed #cbd5e1;border-radius:8px;padding:8px;text-align:center;break-inside:avoid}
 #print-area img{width:100%;display:block}
@@ -130,6 +134,9 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
       <div><label>Nama usaha pelanggan</label><input name="nama" placeholder="Warung Bu Siti"></div>
       <div><label>No WA pelanggan (opsional)</label><input name="wa" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
     </div>
+    <div class="row">
+      <div><label>Jumlah QR</label><input name="jumlah" type="number" min="1" max="200" value="1" inputmode="numeric"><div class="hint" id="jml-hint">Ketik jumlahnya, misalnya 40. Lebih dari 1 → langsung jadi lembar cetak.</div></div>
+    </div>
     <input type="hidden" name="langsung" value="">
     <div class="actions"><button class="btn" type="submit" id="buat-btn">Buat QR Dinamis</button></div>
     <div class="msg" id="m-buat"></div>
@@ -150,15 +157,15 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 
 <!-- Cetak QR kosong -->
 <section class="card" id="card-print">
-  <h2>🖨 Cetak QR kosong</h2>
-  <p class="sub">Buat banyak QR sekaligus untuk stok kartu. Saat ada pesanan, scan QR-nya dan isi link ulasan pelanggan.</p>
+  <h2 id="print-title">🖨 Cetak QR kosong</h2>
+  <div id="kosong-ctrl">
+  <p class="sub">Buat banyak QR kosong sekaligus untuk stok kartu. Saat ada pesanan, scan QR-nya dan isi link ulasan pelanggan.</p>
   <div class="row">
-    <div><label>Jumlah QR</label><input id="jml" type="number" min="1" max="200" value="20"></div>
+    <div><label>Jumlah QR kosong</label><input id="jml" type="number" min="1" max="200" value="20" inputmode="numeric"></div>
   </div>
-  <div class="actions">
-    <button class="btn" id="btn-kosong" type="button">Buat QR kosong</button>
-    <button class="btn ghost hidden" id="btn-print" type="button">Cetak / Simpan PDF</button>
+  <div class="actions"><button class="btn" id="btn-kosong" type="button">Buat QR kosong</button></div>
   </div>
+  <div class="actions"><button class="btn ghost hidden" id="btn-print" type="button">🖨 Cetak / Simpan PDF</button></div>
   <div class="msg" id="m-kosong"></div>
   <div id="print-area"></div>
 </section>
@@ -168,8 +175,14 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
   <h2>📋 Daftar QR</h2>
   <p class="sub" id="list-sum">Memuat…</p>
   <input id="cari" placeholder="Cari kode atau nama usaha…">
+  <div class="bulk">
+    <span class="n" id="sel-n">Centang QR untuk hapus / cetak sekaligus.</span>
+    <button class="btn ghost sm" id="sel-kosong" type="button">Pilih semua yang kosong</button>
+    <button class="btn ghost sm" id="sel-print" type="button" disabled>🖨 Cetak terpilih</button>
+    <button class="btn red sm" id="sel-del" type="button" disabled>🗑 Hapus terpilih</button>
+  </div>
   <div style="overflow-x:auto;margin-top:10px">
-    <table><thead><tr><th>Kode</th><th>Nama usaha</th><th>Status</th><th class="hide-sm">Diubah</th><th></th></tr></thead><tbody id="tbody"></tbody></table>
+    <table><thead><tr><th class="ck"><input type="checkbox" id="sel-all" title="Pilih semua yang tampil"></th><th>Kode</th><th>Nama usaha</th><th>Status</th><th class="hide-sm">Diubah</th><th></th></tr></thead><tbody id="tbody"></tbody></table>
   </div>
   <div class="actions"><button class="btn ghost sm hidden" id="btn-logout" type="button">Keluar</button></div>
 </section>
@@ -258,12 +271,16 @@ let lastItem=null;
 $('f-buat').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;
   if(f.langsung.value&&!f.link.value.trim()){msg($('m-buat'),'Isi Place ID atau link ulasan dulu untuk QR langsung ke Google.');b.disabled=false;return;}
-  try{const d=await api('POST',{action:'create',jumlah:1,link:f.link.value,nama:f.nama.value,wa:f.wa.value,langsung:!!f.langsung.value});
+  const n=Math.max(1,Math.min(200,parseInt(f.jumlah.value,10)||1));
+  try{const d=await api('POST',{action:'create',jumlah:n,link:f.link.value,nama:f.nama.value,wa:f.wa.value,langsung:!!f.langsung.value});
+    if(n>1){const md=f.langsung.value;renderPrint(d.items,(d.items[0].nama||'')+(md?' · langsung ke Google':''));$('buat-result').classList.add('hidden');
+      msg($('m-buat'),n+' QR berhasil dibuat. Lembar cetaknya ada di bawah.',true);f.reset();f.langsung.value=md;f.jumlah.value=1;load();
+      $('card-print').scrollIntoView({behavior:'smooth'});b.disabled=false;return;}
     const it=lastItem=d.items[0],tgt=qrTarget(it);
     drawQR($('buat-canvas'),tgt,it.nama||'Scan untuk ulasan Google',it.id);
     $('buat-id').textContent=it.id;$('buat-url').textContent=tgt;$('buat-open').href=tgt;
     $('buat-tag').textContent=it.langsung?'Langsung ke Google':it.link?'Terisi':'Kosong';$('buat-tag').className='tag '+(it.link?'on':'off');
-    $('buat-result').classList.remove('hidden');msg($('m-buat'),'QR '+it.id+' berhasil dibuat.',true);const md=f.langsung.value;f.reset();f.langsung.value=md;load();
+    $('buat-result').classList.remove('hidden');msg($('m-buat'),'QR '+it.id+' berhasil dibuat.',true);const md=f.langsung.value;f.reset();f.langsung.value=md;f.jumlah.value=1;load();
   }catch(err){msg($('m-buat'),err.message);}b.disabled=false;
 });
 // ---------- pilih jenis QR ----------
@@ -275,7 +292,7 @@ function setMode(m){
   $('buat-hint').textContent=L?'Wajib diisi. Cukup Place ID (ChIJ…), atau link ulasan/Maps. Isi QR = link Google langsung, tidak bisa diubah setelah dicetak.':'Boleh link ulasan, link Maps, atau cukup Place ID. Boleh dikosongkan dulu, nanti diisi lewat scan.';
   f.link.required=L;f.link.placeholder=L?'ChIJS1j3pOSPcC4R7X37l5ejWiQ':'https://g.page/r/XXXX/review atau ChIJ...';
   $('buat-btn').textContent=L?'Jadikan QR':'Buat QR Dinamis';
-  $('card-print').classList.toggle('hidden',L);$('buat-result').classList.add('hidden');$('m-buat').textContent='';
+  $('kosong-ctrl').classList.toggle('hidden',L);$('buat-result').classList.add('hidden');$('m-buat').textContent='';
 }
 document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 $('buat-dl').onclick=()=>lastItem&&pngFor(lastItem);
@@ -284,12 +301,13 @@ $('buat-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('buat
 // ---------- QR kosong untuk dicetak ----------
 $('btn-kosong').onclick=async()=>{
   const n=Math.max(1,Math.min(200,parseInt($('jml').value,10)||1)),b=$('btn-kosong');b.disabled=true;msg($('m-kosong'),'Membuat '+n+' QR…',true);
-  try{const d=await api('POST',{action:'create',jumlah:n});renderPrint(d.items);msg($('m-kosong'),n+' QR kosong siap. Klik "Cetak / Simpan PDF".',true);load();}
+  try{const d=await api('POST',{action:'create',jumlah:n});renderPrint(d.items,'kosong');msg($('m-kosong'),n+' QR kosong siap. Klik "Cetak / Simpan PDF".',true);load();}
   catch(err){msg($('m-kosong'),err.message);}b.disabled=false;
 };
-function renderPrint(list){
+function renderPrint(list,label){
   const area=$('print-area');area.textContent='';
-  list.forEach(it=>{const cv=document.createElement('canvas');drawQR(cv,qrUrl(it.id),'',it.id);
+  $('print-title').textContent='🖨 Lembar cetak · '+list.length+' QR'+(label?' · '+label:'');
+  list.forEach(it=>{const cv=document.createElement('canvas');drawQR(cv,qrTarget(it),'',it.id);
     const box=document.createElement('div');box.className='q';const img=new Image();img.src=cv.toDataURL('image/png');img.alt=it.id;box.appendChild(img);area.appendChild(box);});
   $('btn-print').classList.remove('hidden');
 }
@@ -304,9 +322,13 @@ function render(){
   const filled=items.filter(i=>i.link).length;
   $('list-sum').textContent=items.length+' QR · '+filled+' terisi · '+(items.length-filled)+' kosong';
   const tb=$('tbody');tb.textContent='';
-  items.filter(i=>!q||i.id.toLowerCase().includes(q)||(i.nama||'').toLowerCase().includes(q)).slice(0,300).forEach(it=>{
-    const tr=document.createElement('tr');
+  const ids=new Set(items.map(i=>i.id));for(const id of [...sel])if(!ids.has(id))sel.delete(id);
+  shown=items.filter(i=>!q||i.id.toLowerCase().includes(q)||(i.nama||'').toLowerCase().includes(q)).slice(0,500);
+  shown.forEach(it=>{
+    const tr=document.createElement('tr');if(sel.has(it.id))tr.className='sel';
     const td=(t,cls)=>{const x=document.createElement('td');if(cls)x.className=cls;x.textContent=t;tr.appendChild(x);return x;};
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=sel.has(it.id);cb.setAttribute('aria-label','Pilih '+it.id);
+    cb.onchange=()=>{cb.checked?sel.add(it.id):sel.delete(it.id);tr.className=cb.checked?'sel':'';selUi();};td('','ck').appendChild(cb);
     td(it.id,'id');td(it.nama||'—','nama');
     const st=td('');const tag=document.createElement('span');tag.className='tag '+(it.link?'on':'off');tag.textContent=it.langsung?'Langsung':it.link?'Terisi':'Kosong';st.appendChild(tag);
     td(new Date(it.updatedAt).toLocaleDateString('id-ID',{day:'numeric',month:'short'}),'hide-sm');
@@ -314,10 +336,31 @@ function render(){
     const mk=(t,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn sm '+cls;b.textContent=t;b.onclick=fn;w.appendChild(b);};
     mk('PNG','ghost',()=>pngFor(it));
     if(!it.langsung)mk(it.link?'Ubah':'Isi','',()=>openIsi(it.id));
-    mk('Hapus','red',async()=>{if(!confirm('Hapus QR '+it.id+'? QR yang sudah dicetak tidak akan berfungsi lagi.'))return;try{await api('POST',{action:'delete',id:it.id});load();}catch(err){alert(err.message);}});
+    mk('Hapus','red',async()=>{if(!confirm('Hapus QR '+it.id+'?'+(it.langsung?'':' QR yang sudah dicetak tidak akan berfungsi lagi.')))return;try{await api('POST',{action:'delete',id:it.id});sel.delete(it.id);load();}catch(err){alert(err.message);}});
     act.appendChild(w);tr.appendChild(act);tb.appendChild(tr);
   });
+  selUi();
 }
+// ---------- pilih banyak: hapus / cetak sekaligus ----------
+const sel=new Set();let shown=[];
+function selUi(){
+  const n=sel.size;
+  $('sel-n').textContent=n?n+' QR dipilih':'Centang QR untuk hapus / cetak sekaligus.';
+  $('sel-del').disabled=$('sel-print').disabled=!n;
+  $('sel-del').textContent='🗑 Hapus terpilih'+(n?' ('+n+')':'');$('sel-print').textContent='🖨 Cetak terpilih'+(n?' ('+n+')':'');
+  const all=$('sel-all');all.checked=shown.length>0&&shown.every(i=>sel.has(i.id));all.indeterminate=!all.checked&&shown.some(i=>sel.has(i.id));
+}
+$('sel-all').onchange=e=>{shown.forEach(i=>e.target.checked?sel.add(i.id):sel.delete(i.id));render();};
+$('sel-kosong').onclick=()=>{items.filter(i=>!i.link).forEach(i=>sel.add(i.id));render();};
+$('sel-print').onclick=()=>{const list=items.filter(i=>sel.has(i.id));if(!list.length)return;renderPrint(list,'pilihan');$('card-print').scrollIntoView({behavior:'smooth'});};
+$('sel-del').onclick=async()=>{
+  const ids=[...sel];if(!ids.length)return;
+  const dinamis=items.filter(i=>sel.has(i.id)&&!i.langsung).length;
+  if(!confirm('Hapus '+ids.length+' QR?'+(dinamis?'\n'+dinamis+' di antaranya QR dinamis: kalau sudah dicetak, kartunya tidak akan berfungsi lagi.':'')))return;
+  const b=$('sel-del');b.disabled=true;
+  try{const d=await api('POST',{action:'deleteMany',ids});sel.clear();$('list-sum').textContent=d.deleted+' QR dihapus.';await load();}
+  catch(err){alert(err.message);selUi();}
+};
 $('cari').addEventListener('input',render);
 
 // ---------- cari Place ID di Google ----------

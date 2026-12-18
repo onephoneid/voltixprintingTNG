@@ -3,8 +3,8 @@
 //  GET  ?list=1               -> daftar QR (admin)
 //  GET  ?place=<Place ID>     -> nama & alamat usaha dari Place ID (admin)
 //  GET  ?cari=<nama usaha>    -> cari Place ID di Google (admin, butuh GOOGLE_MAPS_API_KEY)
-//  POST {action:'create'|'save'|'delete'} (admin)
-import {storageReady, getOne, listAll, create, save, remove, normId, validId, cariTempat, detailTempat} from '../server/qr-review-store.mjs';
+//  POST {action:'create'|'save'|'delete'|'deleteMany'} (admin)
+import {storageReady, getOne, listAll, create, save, remove, removeMany, normId, validId, cariTempat, detailTempat} from '../server/qr-review-store.mjs';
 import {isAuthed} from '../server/admin-store.mjs';
 
 const json = (data, status = 200) => Response.json(data, {status, headers: {'Cache-Control': 'no-store'}});
@@ -54,12 +54,13 @@ export default {
     if (!(await isAuthed(request))) return json({error: 'Sesi berakhir. Silakan masuk lagi.'}, 401);
     if (!storageReady()) return json({error: 'Penyimpanan Vercel Blob belum terhubung.'}, 503);
     const raw = await request.text();
-    if (raw.length > 20000) return json({error: 'Data terlalu besar.'}, 413);
+    if (raw.length > 40000) return json({error: 'Data terlalu besar.'}, 413);
     let b; try { b = JSON.parse(raw || '{}'); } catch { return json({error: 'Data tidak valid.'}, 400); }
     try {
       if (b.action === 'create') return json({ok: true, items: await create(b)});
       if (b.action === 'save') return json({ok: true, item: await save(b)});
       if (b.action === 'delete') return json({ok: await remove(b.id)});
+      if (b.action === 'deleteMany') return json({ok: true, deleted: await removeMany(b.ids)});
     } catch (e) {
       return json({error: e instanceof Error ? e.message : 'Gagal menyimpan.'}, 400);
     }
