@@ -18,11 +18,25 @@ function normWa(v) {
   return /^62\d{8,13}$/.test(d) ? d : '';
 }
 
-// Terima link ulasan Google, link Maps, atau Place ID (ChIJ...). Hanya https.
+// Place ID Google Maps (ChIJ..., GhIJ..., Ei..., dll). Boleh diawali "place_id:" / "placeid=",
+// atau di dalam link yang memuat placeid= / query_place_id=.
+export function placeIdFrom(v) {
+  let s = String(v || '').trim();
+  const m = s.match(/[?&](?:placeid|place_id|query_place_id)=([\w-]{20,300})/i);
+  if (m) return m[1];
+  s = s.replace(/^place[\s_-]?id\s*[:=]?\s*/i, '');
+  return /^(?=.*[A-Za-z])[A-Za-z0-9_-]{20,300}$/.test(s) ? s : '';
+}
+export const reviewLink = pid => 'https://search.google.com/local/writereview?placeid=' + pid;
+
+// Terima link ulasan Google, link Maps, atau Place ID saja. Hanya https.
 export function cleanLink(v) {
   let s = String(v || '').trim();
   if (!s) return '';
-  if (/^ChIJ[\w-]{10,}$/.test(s)) return 'https://search.google.com/local/writereview?placeid=' + s;
+  if (!/^https?:\/\//i.test(s) || /^https?:\/\/search\.google\.com\/local\/writereview/i.test(s)) {
+    const pid = placeIdFrom(s);
+    if (pid) return reviewLink(pid);
+  }
   if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
   s = s.replace(/^http:\/\//i, 'https://');
   let u; try { u = new URL(s); } catch { return null; }
@@ -128,6 +142,26 @@ export async function cariTempat(query, fetchImpl = fetch) {
     nama: str(p.displayName && p.displayName.text, 100),
     alamat: str(p.formattedAddress, 200),
     maps: /^https:\/\//.test(String(p.googleMapsUri || '')) ? String(p.googleMapsUri) : '',
-    link: 'https://search.google.com/local/writereview?placeid=' + p.id
+    link: reviewLink(p.id)
   }));
+}
+
+// Ambil nama & alamat dari Place ID (Place Details New). Butuh GOOGLE_MAPS_API_KEY.
+export async function detailTempat(input, fetchImpl = fetch) {
+  const pid = placeIdFrom(input);
+  if (!pid) throw new Error('Place ID tidak valid.');
+  const key = placesKey();
+  if (!key) return {placeId: pid, nama: '', alamat: '', maps: '', link: reviewLink(pid)};
+  const r = await fetchImpl('https://places.googleapis.com/v1/places/' + encodeURIComponent(pid) + '?languageCode=id&regionCode=ID', {
+    headers: {'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'id,displayName,formattedAddress,googleMapsUri'}
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error('Place ID tidak ditemukan di Google: ' + str(d && d.error && d.error.message || r.status, 160));
+  return {
+    placeId: pid,
+    nama: str(d.displayName && d.displayName.text, 100),
+    alamat: str(d.formattedAddress, 200),
+    maps: /^https:\/\//.test(String(d.googleMapsUri || '')) ? String(d.googleMapsUri) : '',
+    link: reviewLink(pid)
+  };
 }

@@ -86,12 +86,12 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
     <input type="hidden" name="id">
     <div class="cari"><label>🔎 Cari usaha pelanggan di Google</label>
     <div class="cari-row"><input class="cari-q" placeholder="Contoh: Warung Bu Siti Ciledug"><button class="btn ghost cari-btn" type="button">Cari</button></div>
-    <div class="hint">Pilih hasilnya → Place ID &amp; link ulasan terisi otomatis. Bisa juga tempel Place ID (ChIJ...) lalu klik Cari.</div>
-    <div class="hint">Tanpa API key? <a href="https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder" target="_blank" rel="noopener">Buka Place ID Finder Google ↗</a>, ketik nama usaha, salin Place ID-nya, lalu tempel di kotak ini.</div>
+    <div class="hint">Pilih hasilnya → Place ID &amp; link ulasan terisi otomatis. Punya Place ID? Tempel saja di sini atau di kolom link di bawah.</div>
+    <div class="hint">Tanpa API key? <a href="https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder" target="_blank" rel="noopener">Buka Place ID Finder Google ↗</a>, ketik nama usaha, salin Place ID-nya, lalu tempel.</div>
     <div class="cari-hasil"></div></div>
-    <label>Link ulasan Google pelanggan</label>
-    <input name="link" required placeholder="https://g.page/r/XXXX/review">
-    <div class="hint">Link dari Google Business Profile ("Minta ulasan"), link Maps, atau Place ID (ChIJ...).</div>
+    <label>Link ulasan Google atau Place ID</label>
+    <input name="link" required autocomplete="off" placeholder="https://g.page/r/XXXX/review atau ChIJ...">
+    <div class="hint pid-info">Link dari Google Business Profile ("Minta ulasan"), link Maps, atau cukup Place ID-nya saja.</div>
     <div class="row">
       <div><label>Nama usaha pelanggan</label><input name="nama" placeholder="Warung Bu Siti"></div>
       <div><label>No WA pelanggan (opsional)</label><input name="wa" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
@@ -108,12 +108,12 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
   <form id="f-buat">
     <div class="cari"><label>🔎 Cari usaha pelanggan di Google</label>
     <div class="cari-row"><input class="cari-q" placeholder="Contoh: Warung Bu Siti Ciledug"><button class="btn ghost cari-btn" type="button">Cari</button></div>
-    <div class="hint">Pilih hasilnya → Place ID &amp; link ulasan terisi otomatis. Bisa juga tempel Place ID (ChIJ...) lalu klik Cari.</div>
-    <div class="hint">Tanpa API key? <a href="https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder" target="_blank" rel="noopener">Buka Place ID Finder Google ↗</a>, ketik nama usaha, salin Place ID-nya, lalu tempel di kotak ini.</div>
+    <div class="hint">Pilih hasilnya → Place ID &amp; link ulasan terisi otomatis. Punya Place ID? Tempel saja di sini atau di kolom link di bawah.</div>
+    <div class="hint">Tanpa API key? <a href="https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder" target="_blank" rel="noopener">Buka Place ID Finder Google ↗</a>, ketik nama usaha, salin Place ID-nya, lalu tempel.</div>
     <div class="cari-hasil"></div></div>
-    <label>Link ulasan Google pelanggan</label>
-    <input name="link" placeholder="https://g.page/r/XXXX/review">
-    <div class="hint">Boleh dikosongkan dulu, nanti diisi lewat scan.</div>
+    <label>Link ulasan Google atau Place ID</label>
+    <input name="link" placeholder="https://g.page/r/XXXX/review atau ChIJ...">
+    <div class="hint pid-info">Boleh link ulasan, link Maps, atau cukup Place ID. Boleh dikosongkan dulu, nanti diisi lewat scan.</div>
     <div class="row">
       <div><label>Nama usaha pelanggan</label><input name="nama" placeholder="Warung Bu Siti"></div>
       <div><label>No WA pelanggan (opsional)</label><input name="wa" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
@@ -294,12 +294,34 @@ function render(){
 $('cari').addEventListener('input',render);
 
 // ---------- cari Place ID di Google ----------
+// Place ID saja (ChIJ..., GhIJ..., Ei..., boleh diawali "place_id:") atau link yang memuat placeid=
+function pidOf(v){
+  let s=String(v||'').trim();
+  const m=s.match(/[?&](?:placeid|place_id|query_place_id)=([\w-]{20,300})/i);if(m)return m[1];
+  if(/^https?:\/\//i.test(s))return '';
+  s=s.replace(/^place[\s_-]?id\s*[:=]?\s*/i,'');
+  return /^(?=.*[A-Za-z])[A-Za-z0-9_-]{20,300}$/.test(s)?s:'';
+}
+const reviewLink=pid=>'https://search.google.com/local/writereview?placeid='+pid;
+// Tampilkan konfirmasi + isi nama usaha otomatis dari Place ID (kalau API key ada)
+async function pakaiPid(form,pid,out){
+  out.textContent='';const ok=document.createElement('div');ok.className='msg ok';
+  ok.textContent='✓ Place ID dipakai. Link ulasan sudah terisi otomatis.';out.appendChild(ok);
+  try{const d=await api('GET','?place='+encodeURIComponent(pid));const p=d.item||{};
+    if(p.nama){if(!form.nama.value)form.nama.value=p.nama;ok.textContent='✓ '+p.nama+(p.alamat?' — '+p.alamat:'')+'. Link ulasan sudah terisi.';}
+    else ok.textContent+=' Isi nama usaha lalu simpan.';
+  }catch(err){ok.className='msg err';ok.textContent='⚠ '+err.message+' Cek lagi Place ID-nya.';}
+}
+document.querySelectorAll('form input[name="link"]').forEach(inp=>{
+  const form=inp.form,out=form.querySelector('.cari-hasil');
+  inp.addEventListener('change',()=>{const pid=pidOf(inp.value);if(pid){inp.value=reviewLink(pid);pakaiPid(form,pid,out);}});
+});
 document.querySelectorAll('.cari').forEach(box=>{
   const form=box.closest('form'),q=box.querySelector('.cari-q'),btn=box.querySelector('.cari-btn'),out=box.querySelector('.cari-hasil');
   async function cari(){
     const v=q.value.trim();out.textContent='';if(v.length<3){out.textContent='Ketik nama usaha + area.';return;}
-    const pid=(v.match(/ChIJ[\w-]{10,}/)||[])[0];
-    if(pid){form.link.value='https://search.google.com/local/writereview?placeid='+pid;const ok=document.createElement('div');ok.className='msg ok';ok.textContent='✓ Place ID dipakai. Link ulasan sudah terisi — isi nama usaha lalu simpan.';out.appendChild(ok);return;}
+    const pid=pidOf(v);
+    if(pid){form.link.value=reviewLink(pid);q.value='';pakaiPid(form,pid,out);return;}
     btn.disabled=true;btn.textContent='Mencari…';
     try{const d=await api('GET','?cari='+encodeURIComponent(v));
       if(!d.items.length)out.textContent='Tidak ditemukan. Coba tambah nama jalan/kecamatan.';
