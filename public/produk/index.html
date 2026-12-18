@@ -170,7 +170,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
       <button class="catbtn" id="catbtn" type="button" aria-expanded="false" aria-controls="catmenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Kategori<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="catmenu" id="catmenu" style="top:100%;left:0"></div>
     </div>
-    <nav class="nav" aria-label="Navigasi"><a href="/produk" aria-current="page">Produk</a><a href="/template">Template</a><a href="/undangan-digital">Undangan Digital</a><a href="/#lokasi">Lokasi Kami</a><a href="https://wa.me/6283893793285" target="_blank" rel="noopener noreferrer">Hubungi Kami</a></nav>
+    <nav class="nav" aria-label="Navigasi"><a href="/produk" aria-current="page">Produk</a><a href="/sheet-book">Sheet Book</a><a href="/template">Template</a><a href="/undangan-digital">Undangan Digital</a><a href="/#lokasi">Lokasi Kami</a><a href="https://wa.me/6283893793285" target="_blank" rel="noopener noreferrer">Hubungi Kami</a></nav>
   </div>
 </div></header>
 
@@ -222,14 +222,14 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
     if(/^\/assets\/[\w.\-\/]+$/i.test(u))return u;
     return ''};
   var ORDERABLE=['Banner Ulang Tahun','Banner Usaha','Banner Wisuda','Banner Acara','Stiker','Gantungan Kunci','Baju Custom','Kartu Undangan','Poster Custom','Neon Box','Google Review Card'];
-  var CATS={banner:'Banner',merch:'Cetak & merchandise',sign:'Signage',baru:'Produk baru'};
+  var CATS={banner:'Banner',merch:'Cetak & merchandise',sign:'Signage',edukasi:'Buku & lembar kerja anak',baru:'Produk baru'};
   var all=[],picked=[],q='',sort='new',ready=false,cur=0,view=[];
   document.getElementById('yr').textContent=new Date().getFullYear();
 
   // angka harga: ambil Rp pertama; tanpa harga tertera = Infinity (paling akhir saat urut termurah)
   var num=function(p){var m=String(p||'').match(/Rp\s?([\d.]+)/i);return m?parseInt(m[1].replace(/\./g,''),10):Infinity};
   var priceHtml=function(p){var s=esc(p||'Tanya harga');return s.replace(/(Rp\s?[\d.]+)/i,'<b>$1</b>')};
-  var orderHref=function(p){return ORDERABLE.indexOf(p.product)>-1?'/?pesan=1&produk='+encodeURIComponent(p.product):'/?pesan=1'};
+  var orderHref=function(p){if(p.link)return p.link;return ORDERABLE.indexOf(p.product)>-1?'/?pesan=1&produk='+encodeURIComponent(p.product):'/?pesan=1'};
   var waHref=function(p){return 'https://wa.me/'+WA+'?text='+encodeURIComponent('Halo Voltix Printing, saya mau tanya/pesan '+p.name+'.')};
 
   function render(){
@@ -267,7 +267,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
     $('#qv-name').textContent=p.name;
     $('#qv-price').innerHTML=priceHtml(p.price);
     $('#qv-desc').textContent=p.desc||'';
-    $('#qv-order').href=orderHref(p);$('#qv-wa').href=waHref(p);
+    $('#qv-order').href=orderHref(p);$('#qv-order').textContent=p.link?'Lihat detail & pesan':'Pesan sekarang';$('#qv-wa').href=waHref(p);
     $('#qv').showModal();
   }
   $('#grid').addEventListener('click',function(e){var c=e.target.closest('.card');if(c)open(+c.dataset.i)});
@@ -288,7 +288,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
     var up=((r[0]&&r[0].products)||[]).filter(function(p){return p&&p.active!==false&&p.name&&okImg(p.image)}).map(function(p){
       return {name:String(p.name).slice(0,80),category:'baru',image:okImg(p.image),price:String(p.price||'').slice(0,40)||'Tanya harga',desc:String(p.category||'').slice(0,160),product:String(p.product||''),badge:String(p.badge||'').slice(0,12),w:0,h:0}});
     var base=((r[1]&&r[1].products)||[]).filter(function(p){return p&&p.name&&okImg(p.image)}).map(function(p){
-      return {name:p.name,category:p.category,image:okImg(p.image),price:p.price,desc:p.desc,product:p.product,badge:'',w:+p.w||0,h:+p.h||0}});
+      return {name:p.name,category:p.category,image:okImg(p.image),price:p.price,desc:p.desc,product:p.product,link:/^\/[\w\-\/]*$/.test(p.link||'')?p.link:'',badge:p.link?'BARU':'',w:+p.w||0,h:+p.h||0}});
     all=up.concat(base);
     var params=new URLSearchParams(location.search);
     if(params.get('q')){q=params.get('q').slice(0,60);$('#q').value=q}
