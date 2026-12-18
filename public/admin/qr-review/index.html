@@ -118,6 +118,7 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
       <div><label>Nama usaha pelanggan</label><input name="nama" placeholder="Warung Bu Siti"></div>
       <div><label>No WA pelanggan (opsional)</label><input name="wa" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
     </div>
+    <label style="display:flex;gap:8px;align-items:flex-start;font-weight:600;margin-top:12px;cursor:pointer"><input type="checkbox" name="langsung" checked style="width:auto;margin-top:3px"> <span>QR langsung ke rating Google Maps<small style="display:block;font-weight:400;color:var(--mut)">Scan langsung membuka halaman beri bintang Google, tanpa lewat link Voltix. Link di QR ini tidak bisa diubah setelah dicetak.</small></span></label>
     <div class="actions"><button class="btn" type="submit">Buat QR</button></div>
     <div class="msg" id="m-buat"></div>
   </form>
@@ -170,6 +171,7 @@ td .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 const $=id=>document.getElementById(id);
 const ORIGIN=location.origin;
 const qrUrl=id=>ORIGIN+'/r/'+id;
+const qrTarget=it=>it.langsung&&it.link?it.link:qrUrl(it.id);
 let items=[];
 
 async function api(method,body){
@@ -200,7 +202,7 @@ function drawQR(canvas,text,title,sub){
 }
 function fit(c,t,w){if(c.measureText(t).width<=w)return t;while(t.length>1&&c.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…';}
 function download(canvas,name){const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download=name;a.click();}
-function pngFor(it){const cv=document.createElement('canvas');drawQR(cv,qrUrl(it.id),it.nama||'Scan untuk ulasan Google',it.id);download(cv,'QR-Review-'+it.id+(it.nama?'-'+it.nama.replace(/[^\w]+/g,'-'):'')+'.png');}
+function pngFor(it){const cv=document.createElement('canvas');drawQR(cv,qrTarget(it),it.nama||'Scan untuk ulasan Google',it.id);download(cv,'QR-Review-'+it.id+(it.nama?'-'+it.nama.replace(/[^\w]+/g,'-'):'')+'.png');}
 
 // ---------- login ----------
 function showLogin(){$('card-login').classList.remove('hidden');$('app').classList.add('hidden');}
@@ -243,11 +245,12 @@ $('f-isi').addEventListener('submit',async e=>{
 let lastItem=null;
 $('f-buat').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;
-  try{const d=await api('POST',{action:'create',jumlah:1,link:f.link.value,nama:f.nama.value,wa:f.wa.value});
-    const it=lastItem=d.items[0];
-    drawQR($('buat-canvas'),qrUrl(it.id),it.nama||'Scan untuk ulasan Google',it.id);
-    $('buat-id').textContent=it.id;$('buat-url').textContent=qrUrl(it.id);$('buat-open').href=qrUrl(it.id);
-    $('buat-tag').textContent=it.link?'Terisi':'Kosong';$('buat-tag').className='tag '+(it.link?'on':'off');
+  if(f.langsung.checked&&!f.link.value.trim()){msg($('m-buat'),'Isi Place ID atau link ulasan dulu untuk QR langsung ke Google.');b.disabled=false;return;}
+  try{const d=await api('POST',{action:'create',jumlah:1,link:f.link.value,nama:f.nama.value,wa:f.wa.value,langsung:f.langsung.checked});
+    const it=lastItem=d.items[0],tgt=qrTarget(it);
+    drawQR($('buat-canvas'),tgt,it.nama||'Scan untuk ulasan Google',it.id);
+    $('buat-id').textContent=it.id;$('buat-url').textContent=tgt;$('buat-open').href=tgt;
+    $('buat-tag').textContent=it.langsung?'Langsung ke Google':it.link?'Terisi':'Kosong';$('buat-tag').className='tag '+(it.link?'on':'off');
     $('buat-result').classList.remove('hidden');msg($('m-buat'),'QR '+it.id+' berhasil dibuat.',true);f.reset();load();
   }catch(err){msg($('m-buat'),err.message);}b.disabled=false;
 });
@@ -281,12 +284,12 @@ function render(){
     const tr=document.createElement('tr');
     const td=(t,cls)=>{const x=document.createElement('td');if(cls)x.className=cls;x.textContent=t;tr.appendChild(x);return x;};
     td(it.id,'id');td(it.nama||'—','nama');
-    const st=td('');const tag=document.createElement('span');tag.className='tag '+(it.link?'on':'off');tag.textContent=it.link?'Terisi':'Kosong';st.appendChild(tag);
+    const st=td('');const tag=document.createElement('span');tag.className='tag '+(it.link?'on':'off');tag.textContent=it.langsung?'Langsung':it.link?'Terisi':'Kosong';st.appendChild(tag);
     td(new Date(it.updatedAt).toLocaleDateString('id-ID',{day:'numeric',month:'short'}),'hide-sm');
     const act=document.createElement('td');const w=document.createElement('div');w.className='acts';
     const mk=(t,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn sm '+cls;b.textContent=t;b.onclick=fn;w.appendChild(b);};
     mk('PNG','ghost',()=>pngFor(it));
-    mk(it.link?'Ubah':'Isi','',()=>openIsi(it.id));
+    if(!it.langsung)mk(it.link?'Ubah':'Isi','',()=>openIsi(it.id));
     mk('Hapus','red',async()=>{if(!confirm('Hapus QR '+it.id+'? QR yang sudah dicetak tidak akan berfungsi lagi.'))return;try{await api('POST',{action:'delete',id:it.id});load();}catch(err){alert(err.message);}});
     act.appendChild(w);tr.appendChild(act);tb.appendChild(tr);
   });

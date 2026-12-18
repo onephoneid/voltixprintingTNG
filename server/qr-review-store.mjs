@@ -84,7 +84,7 @@ export async function listAll() {
 }
 
 // Buat 1 QR (boleh langsung berisi link) atau beberapa QR kosong sekaligus.
-export async function create({jumlah = 1, link = '', nama = '', wa = ''} = {}) {
+export async function create({jumlah = 1, link = '', nama = '', wa = '', langsung = false} = {}) {
   const n = Math.max(1, Math.min(200, Math.floor(Number(jumlah) || 1)));
   const l = cleanLink(link);
   if (l === null) throw new Error('Link tidak valid.');
@@ -94,6 +94,7 @@ export async function create({jumlah = 1, link = '', nama = '', wa = ''} = {}) {
   for (let i = 0; i < n; i++) {
     const id = newId(d.items);
     const item = {id, link: n === 1 ? l : '', nama: n === 1 ? str(nama, 80) : '', wa: n === 1 ? normWa(wa) : '', createdAt: now, updatedAt: now};
+    if (n === 1 && l && langsung) item.langsung = true; // QR berisi link Google langsung, tanpa lewat /r/
     d.items[id] = item; out.push(item);
   }
   await writeAll(d);
