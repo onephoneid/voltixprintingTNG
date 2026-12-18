@@ -3,8 +3,8 @@
 //  GET  ?list=1               -> daftar QR (admin)
 //  GET  ?place=<Place ID>     -> nama & alamat usaha dari Place ID (admin)
 //  GET  ?cari=<nama usaha>    -> cari Place ID di Google (admin, butuh GOOGLE_MAPS_API_KEY)
-//  POST {action:'create'|'save'|'delete'|'deleteMany'} (admin)
-import {storageReady, getOne, listAll, create, save, remove, removeMany, normId, validId, cariTempat, detailTempat} from '../server/qr-review-store.mjs';
+//  POST {action:'create'|'save'|'delete'|'deleteMany'|'clearMany'} (admin)
+import {storageReady, getOne, listAll, create, save, remove, removeMany, clearMany, normId, validId, cariTempat, detailTempat} from '../server/qr-review-store.mjs';
 import {isAuthed} from '../server/admin-store.mjs';
 
 const json = (data, status = 200) => Response.json(data, {status, headers: {'Cache-Control': 'no-store'}});
@@ -60,6 +60,7 @@ export default {
       if (b.action === 'create') return json({ok: true, items: await create(b)});
       if (b.action === 'save') return json({ok: true, item: await save(b)});
       if (b.action === 'delete') return json({ok: await remove(b.id)});
+      if (b.action === 'clearMany') return json({ok: true, ...(await clearMany(b.ids))});
       if (b.action === 'deleteMany') return json({ok: true, deleted: await removeMany(b.ids)});
     } catch (e) {
       return json({error: e instanceof Error ? e.message : 'Gagal menyimpan.'}, 400);

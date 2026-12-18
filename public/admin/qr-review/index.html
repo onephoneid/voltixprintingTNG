@@ -177,8 +177,10 @@ tr.sel td{background:#eff6ff}
   <input id="cari" placeholder="Cari kode atau nama usaha…">
   <div class="bulk">
     <span class="n" id="sel-n">Centang QR untuk hapus / cetak sekaligus.</span>
+    <button class="btn ghost sm" id="sel-semua" type="button">Pilih semua QR</button>
     <button class="btn ghost sm" id="sel-kosong" type="button">Pilih semua yang kosong</button>
     <button class="btn ghost sm" id="sel-print" type="button" disabled>🖨 Cetak terpilih</button>
+    <button class="btn ghost sm" id="sel-clear" type="button" disabled>🧹 Kosongkan link terpilih</button>
     <button class="btn red sm" id="sel-del" type="button" disabled>🗑 Hapus terpilih</button>
   </div>
   <div style="overflow-x:auto;margin-top:10px">
@@ -346,11 +348,22 @@ const sel=new Set();let shown=[];
 function selUi(){
   const n=sel.size;
   $('sel-n').textContent=n?n+' QR dipilih':'Centang QR untuk hapus / cetak sekaligus.';
-  $('sel-del').disabled=$('sel-print').disabled=!n;
+  $('sel-del').disabled=$('sel-print').disabled=$('sel-clear').disabled=!n;
+  $('sel-clear').textContent='🧹 Kosongkan link terpilih'+(n?' ('+n+')':'');
   $('sel-del').textContent='🗑 Hapus terpilih'+(n?' ('+n+')':'');$('sel-print').textContent='🖨 Cetak terpilih'+(n?' ('+n+')':'');
   const all=$('sel-all');all.checked=shown.length>0&&shown.every(i=>sel.has(i.id));all.indeterminate=!all.checked&&shown.some(i=>sel.has(i.id));
 }
 $('sel-all').onchange=e=>{shown.forEach(i=>e.target.checked?sel.add(i.id):sel.delete(i.id));render();};
+$('sel-semua').onclick=()=>{items.forEach(i=>sel.add(i.id));render();};
+$('sel-clear').onclick=async()=>{
+  const pick=items.filter(i=>sel.has(i.id));if(!pick.length)return;
+  const dyn=pick.filter(i=>!i.langsung&&(i.link||i.nama||i.wa)).length,lgs=pick.filter(i=>i.langsung).length;
+  if(!dyn){alert(lgs?'QR yang dipilih semuanya QR Langsung: link-nya tertanam di gambar QR, jadi tidak bisa dikosongkan. Hapus saja kalau tidak dipakai.':'QR yang dipilih sudah kosong semua.');return;}
+  if(!confirm('Kosongkan link, nama usaha & WA dari '+dyn+' QR dinamis?\n\nLink lama hilang dan tidak bisa dikembalikan. Kartu yang sudah dicetak akan membuka form isi link saat di-scan.'+(lgs?'\n\n'+lgs+' QR Langsung dilewati (link-nya tertanam di gambar QR).':'')))return;
+  const b=$('sel-clear');b.disabled=true;
+  try{const d=await api('POST',{action:'clearMany',ids:pick.map(i=>i.id)});sel.clear();await load();$('list-sum').textContent=d.cleared+' QR dikosongkan'+(d.skipped?' · '+d.skipped+' QR Langsung dilewati':'')+'. '+$('list-sum').textContent;}
+  catch(err){alert(err.message);selUi();}
+};
 $('sel-kosong').onclick=()=>{items.filter(i=>!i.link).forEach(i=>sel.add(i.id));render();};
 $('sel-print').onclick=()=>{const list=items.filter(i=>sel.has(i.id));if(!list.length)return;renderPrint(list,'pilihan');$('card-print').scrollIntoView({behavior:'smooth'});};
 $('sel-del').onclick=async()=>{

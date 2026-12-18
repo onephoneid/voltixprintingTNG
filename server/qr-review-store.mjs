@@ -126,6 +126,23 @@ export async function removeMany(ids) {
   return n;
 }
 
+// Kosongkan link banyak QR dinamis sekaligus (QR "langsung" dilewati: isinya tertanam di gambar QR).
+export async function clearMany(ids) {
+  if (!Array.isArray(ids)) throw new Error('Daftar QR tidak valid.');
+  const list = [...new Set(ids.slice(0, 2000).map(normId).filter(validId))];
+  const d = await readAll();
+  const now = new Date().toISOString();
+  let cleared = 0, skipped = 0;
+  for (const id of list) {
+    const it = d.items[id];
+    if (!it) continue;
+    if (it.langsung) { skipped++; continue; }
+    if (it.link || it.nama || it.wa) { d.items[id] = {...it, link: '', nama: '', wa: '', updatedAt: now}; cleared++; }
+  }
+  if (cleared) await writeAll(d);
+  return {cleared, skipped};
+}
+
 export async function remove(id) {
   id = normId(id);
   const d = await readAll();
