@@ -7,7 +7,7 @@
 <title>Dashboard Voltix Printing</title>
 <link rel="icon" type="image/png" href="../assets/voltix-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,700..800&display=swap">
 <style>
 :root{--navy:#172b60;--yellow:#ffc400;--ink:#111;--muted:#5b6170;--line:#e5e7eb;--bg:#f5f6f8;--ok:#1faa59;--bad:#d93025}
 *{box-sizing:border-box}
@@ -113,6 +113,90 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
  .fields{grid-template-columns:1fr}
  .acts{flex-direction:row;flex-wrap:wrap}
 }
+
+/* ===== Tampilan baru dashboard (Des 2026) ===== */
+:root{--blue:#1a5fe0;--bg:#f3f5fa;--soft:#eef3ff;--r:18px;--sh:0 1px 2px #0f1b3d0d,0 8px 28px #0f1b3d0f}
+body{background:var(--bg)}
+h1,h2,.side .brand b,.stat b,.pv-head b{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif}
+.top{background:linear-gradient(90deg,#172b60,#1a5fe0)}
+.top .in{max-width:1360px}
+.top img{width:38px;height:38px;border-radius:10px}
+.top h1{font-size:19px;letter-spacing:-.01em}
+.top a{background:#ffc400;color:#111;padding:8px 14px;border-radius:999px;font-weight:700}
+main{max-width:1360px;padding:24px 20px 120px}
+.shell{display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:start}
+.side.tabs{position:sticky;top:86px;display:flex;flex-direction:column;gap:4px;margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--sh)}
+.side .lbl{font-size:11px;font-weight:800;letter-spacing:.08em;color:#9aa1ad;margin:10px 10px 6px}
+.side.tabs button,.side.tabs a.nav{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;border-radius:12px;padding:11px 12px;font-weight:600;font-size:14px;color:#2b303b;text-decoration:none}
+.side.tabs button:hover,.side.tabs a.nav:hover{background:var(--soft);color:var(--navy)}
+.side.tabs button.on{background:var(--navy);color:#fff;border:0}
+.side .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--soft);font-size:15px;flex:0 0 auto}
+.side button.on .ic{background:#ffffff26}
+.side .cnt{margin-left:auto;font-size:11px;font-weight:800;background:#eef0f3;color:#5b6170;border-radius:999px;padding:2px 8px}
+.side button.on .cnt{background:#ffc400;color:#111}
+.side hr{border:0;border-top:1px solid var(--line);margin:10px 4px}
+.content{min-width:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh);display:flex;align-items:center;gap:12px}
+.stat .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--soft)}
+.stat b{display:block;font-size:24px;line-height:1;color:var(--navy)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.card{border-radius:var(--r);box-shadow:var(--sh);padding:26px}
+.card h2{font-size:22px;letter-spacing:-.01em;color:var(--navy)}
+.quick{border:0;background:linear-gradient(135deg,#fff 0%,#fff 60%,#fff8dc 100%)}
+.qdrop{border:2px dashed #b9c7ea;background:#f7f9ff;border-radius:16px;padding:36px 20px}
+.qdrop::before{content:"🖼️";display:block;font-size:38px;margin-bottom:8px}
+.qdrop:hover,.qdrop.over{background:#eaf0ff;border-color:var(--blue)}
+.qdrop .big{box-shadow:0 6px 16px #ffc40055}
+.btn{background:var(--navy)}.btn:hover{background:var(--blue)}
+.btn.y{box-shadow:0 6px 16px #ffc40040}
+/* pratinjau slider */
+.pv{background:#0f1b3d;border-radius:16px;padding:14px;margin:0 0 18px;color:#fff}
+.pv-head{display:flex;align-items:center;gap:10px;margin:2px 4px 12px}
+.pv-head b{font-size:16px}.pv-head span{font-size:12px;color:#c9d3ef}.pv-head .pv-n{margin-left:auto;background:#ffffff1f;border-radius:999px;padding:3px 10px;font-weight:700;color:#fff}
+.pv-stage{position:relative;aspect-ratio:1500/650;border-radius:12px;overflow:hidden;background:#1e2a4f}
+.pv-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.pv-stage img.on{opacity:1}
+.pv-stage .pv-tag{position:absolute;left:12px;top:12px;background:#ffc400;color:#111;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;z-index:2}
+.pv-stage button{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:#fffffff0;color:#111;font-size:18px;font-weight:800;box-shadow:0 4px 12px #0004}
+.pv-stage .pv-prev{left:12px}.pv-stage .pv-next{right:12px}
+.pv-dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.pv-dots i{width:8px;height:8px;border-radius:99px;background:#ffffff4d;cursor:pointer;transition:.2s}.pv-dots i.on{width:24px;background:#ffc400}
+.pv-empty{display:grid;place-items:center;height:100%;color:#c9d3ef;font-size:14px}
+/* kartu banner */
+.list{gap:14px}
+.item{border-radius:16px;padding:14px;gap:18px;transition:box-shadow .2s,border-color .2s}
+.item:hover{border-color:#c9d3ef;box-shadow:var(--sh)}
+.thumb{border-radius:12px;width:240px}
+.thumb .pos{position:absolute;left:8px;bottom:8px;background:#0f1b3dd9;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px}
+.item .ord button{width:34px;height:30px;border-radius:9px}
+.item .ord button:hover{background:var(--soft);border-color:var(--navy)}
+.grp{color:var(--navy)}
+.guide{background:#fffbeb;border-color:#f6e3a1;border-radius:14px}
+.drop{border-radius:14px}
+.savebar{backdrop-filter:blur(8px);background:#ffffffeb}
+.savebar .in{max-width:1360px}
+@media(max-width:980px){
+ .shell{grid-template-columns:1fr}
+ .side.tabs{position:static;flex-direction:row;overflow-x:auto;padding:8px;gap:6px}
+ .side .lbl,.side hr{display:none}
+ .side.tabs button,.side.tabs a.nav{width:auto;white-space:nowrap;padding:8px 12px}
+ .side .cnt{margin-left:4px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:820px){.thumb{width:100%}}
+@media(max-width:600px){
+ .top h1 small{display:none}.top h1{font-size:16px}
+ main{padding:14px 12px 120px}
+ .stats{grid-template-columns:repeat(4,1fr);gap:8px}
+ .stat{flex-direction:column;align-items:flex-start;gap:4px;padding:10px}.stat .ic{display:none}.stat b{font-size:20px}.stat span{font-size:10.5px;line-height:1.3}
+ .card{padding:18px}
+ .qdrop{padding:24px 14px}
+ .savebar .in{padding:10px 12px;gap:8px}#status{font-size:12px;line-height:1.35}
+ .savebar .btn{padding:10px 14px;font-size:13px}
+ #btn-reload{display:none}
+ .pv-head span:not(.pv-n){display:none}.pv{padding:10px}
+}
 </style>
 </head>
 <body>
@@ -154,7 +238,26 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
  </form>
 </section>
 
-<div id="app" class="hidden">
+<div id="app" class="hidden"><div class="shell">
+ <nav class="tabs side" aria-label="Menu dashboard">
+  <div class="lbl">KELOLA WEBSITE</div>
+  <button class="on" data-tab="banners"><span class="ic">🖼️</span>Banner slider<span class="cnt" id="c-banners">0</span></button>
+  <button data-tab="products"><span class="ic">🛍️</span>Foto produk<span class="cnt" id="c-products">0</span></button>
+  <button data-tab="templates"><span class="ic">🎨</span>Template banner<span class="cnt" id="c-templates">0</span></button>
+  <button data-tab="affiliates"><span class="ic">🔗</span>Affiliate<span class="cnt" id="c-affiliates">0</span></button>
+  <hr><div class="lbl">LAINNYA</div>
+  <a class="nav" href="/undangan-digital/admin"><span class="ic">💌</span>Pesanan undangan</a>
+  <a class="nav" href="/admin/qr-review/"><span class="ic">⭐</span>QR Google Review</a>
+  <a class="nav" href="/" target="_blank" rel="noopener"><span class="ic">🌐</span>Lihat website ↗</a>
+  <button class="btn ghost sm hidden" id="btn-logout">Keluar</button>
+ </nav>
+ <div class="content">
+ <div class="stats">
+  <div class="stat"><div class="ic">🖼️</div><div><b id="s-slides">0</b><span>slide tampil di beranda</span></div></div>
+  <div class="stat"><div class="ic">🛍️</div><div><b id="s-products">0</b><span>foto produk aktif</span></div></div>
+  <div class="stat"><div class="ic">🎨</div><div><b id="s-templates">0</b><span>template aktif</span></div></div>
+  <div class="stat"><div class="ic">🔗</div><div><b id="s-affiliates">0</b><span>iklan affiliate aktif</span></div></div>
+ </div>
  <section class="card quick" id="quick">
   <h2>Upload banner</h2>
   <p class="sub">Pilih gambar apa saja, <b>ukuran bebas</b> (JPG / PNG / WEBP). Setelah itu pilih mau ditampilkan di mana, lalu klik <b>Upload &amp; terbitkan</b>.</p>
@@ -162,12 +265,12 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
   <div id="qlist"></div>
   <div class="qbar hidden" id="qbar"><button class="btn y" id="q-go" type="button">Upload &amp; terbitkan</button><button class="btn ghost" id="q-clear" type="button">Batal</button><span id="qmsg"></span></div>
  </section>
- <p class="sub" style="margin:0 0 10px;color:var(--muted);font-size:13px">Atur yang sudah ada (ubah teks, urutan, sembunyikan, hapus):</p>
- <div class="tabs"><button class="on" data-tab="banners">Banner slider</button><button data-tab="products">Foto produk</button><button data-tab="templates">Template banner</button><button data-tab="affiliates">Affiliate</button><a class="btn ghost sm" href="/undangan-digital/admin" style="margin-left:auto;text-decoration:none">💌 Pesanan undangan digital</a><a class="btn ghost sm" href="/admin/qr-review/" style="text-decoration:none">⭐ QR Google Review</a><button class="btn ghost sm hidden" id="btn-logout">Keluar</button></div>
 
  <section class="card" data-panel="banners">
   <h2>Banner slider halaman utama</h2>
   <p class="sub">Semua banner yang tampil di slider beranda, urut dari paling depan: <b>banner upload kamu</b> dulu, lalu <b>banner bawaan website</b>. Hapus yang sudah tidak dipakai, lalu klik <b>Simpan &amp; terbitkan</b>.</p>
+  <div class="pv" id="pv"><div class="pv-head"><b>👀 Pratinjau slider beranda</b><span>Urutan sesuai yang tampil di website</span><span class="pv-n" id="pv-n">0 slide</span></div>
+   <div class="pv-stage" id="pv-stage"></div><div class="pv-dots" id="pv-dots"></div></div>
   <div class="guide"><div class="guide-shape wide" aria-hidden="true"><span>1500 × 650</span></div><ul>
    <li><b>Ukuran ideal: 1500 × 650 px</b> (melebar, rasio ±2,3 : 1). Minimal 1200 × 520 px supaya tidak buram.</li>
    <li>Format JPG / PNG / WEBP, maks. 3 MB — gambar otomatis dikecilkan agar ringan.</li>
@@ -224,6 +327,7 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
   <div class="drop" data-drop="affiliate"><b>Klik atau seret banner affiliate ke sini</b><br>JPG / PNG / WEBP — bisa beberapa sekaligus</div>
   <div class="list" id="affiliate-list"></div>
  </section>
+ </div></div>
 </div>
 <datalist id="af-labels"><option>Shopee</option><option>TikTok Shop</option><option>Tokopedia</option><option>Lazada</option></datalist>
 <input type="file" id="qfile" accept="image/jpeg,image/png,image/webp,image/*" multiple class="hidden">
@@ -260,7 +364,33 @@ async function load(){
 }
 
 function imgSrc(p){return pending[p]?pending[p].url:previews[p]||(/^uploads\//.test(p)?'/'+p:p);}
-function render(){
+function render(){renderMain();renderExtras();}
+/* ---- angka ringkasan, jumlah di menu & pratinjau slider ---- */
+let pvI=0,pvTimer=null;
+function slideList(){
+ const up=data.banners.filter(b=>b.active!==false&&b.image).map(b=>({src:imgSrc(b.image),tag:pending[b.image]?'Baru (belum disimpan)':'Upload kamu'}));
+ let defs=DEFAULT_SLIDES.filter(d=>!data.hiddenDefaults.includes(d.k));
+ if(!up.length&&!defs.length)defs=DEFAULT_SLIDES;
+ return up.concat(defs.map(d=>({src:'slides/'+d.k+'.webp',tag:'Bawaan: '+d.t})));
+}
+function renderExtras(){
+ const act=a=>a.filter(x=>x.active!==false).length,sl=slideList();
+ const set=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
+ set('#s-slides',sl.length);set('#s-products',act(data.products));set('#s-templates',act(data.templates));set('#s-affiliates',act(data.affiliates));
+ set('#c-banners',sl.length);set('#c-products',data.products.length);set('#c-templates',data.templates.length);set('#c-affiliates',data.affiliates.length);
+ set('#pv-n',sl.length+' slide');
+ const st=$('#pv-stage'),dots=$('#pv-dots');if(!st)return;
+ st.innerHTML='';dots.innerHTML='';
+ if(!sl.length){st.innerHTML='<div class="pv-empty">Belum ada slide.</div>';return;}
+ pvI=Math.min(pvI,sl.length-1);
+ const tag=document.createElement('span');tag.className='pv-tag';st.appendChild(tag);
+ const imgs=sl.map((x,i)=>{const im=document.createElement('img');im.onerror=()=>{im.style.visibility='hidden'};im.src=x.src;im.alt='';st.appendChild(im);const d=document.createElement('i');d.title='Slide '+(i+1);d.onclick=()=>show(i,true);dots.appendChild(d);return im;});
+ function show(i,user){pvI=(i+sl.length)%sl.length;imgs.forEach((im,k)=>im.classList.toggle('on',k===pvI));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===pvI));tag.textContent='#'+(pvI+1)+' · '+sl[pvI].tag;if(user)restart();}
+ function restart(){clearInterval(pvTimer);if(sl.length>1)pvTimer=setInterval(()=>show(pvI+1),4000);}
+ if(sl.length>1){for(const [c,t,d] of [['pv-prev','‹',-1],['pv-next','›',1]]){const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;b.setAttribute('aria-label',d<0?'Slide sebelumnya':'Slide berikutnya');b.onclick=()=>show(pvI+d,true);st.appendChild(b);}}
+ show(pvI);restart();
+}
+function renderMain(){
  const bl=$('#banner-list');
  $('#n-up').textContent=data.banners.length+' banner';
  bl.innerHTML=data.banners.length?'':'<p class="empty">Belum ada banner upload. Pakai kotak <b>Upload banner</b> di atas.</p>';
@@ -281,7 +411,7 @@ function render(){
   const known=LINKS.some(([v])=>v===(b.link||''));
   const el=document.createElement('div');el.className='item'+(b.active===false?' off':'');
   el.innerHTML=`<div class="ord"><button title="Naik" data-act="up">▲</button><button title="Turun" data-act="down">▼</button></div>
-  <div class="thumb">${pending[b.image]?'<span class="pending">BARU</span>':''}<img src="${esc(imgSrc(b.image))}" alt=""></div>
+  <div class="thumb">${pending[b.image]?'<span class="pending">BARU</span>':''}<img src="${esc(imgSrc(b.image))}" alt=""><span class="pos">Urutan #${i+1}</span></div>
   <div class="fields"><label>Teks alternatif (untuk Google &amp; pembaca layar)<input type="text" data-k="alt" value="${esc(b.alt||'')}" maxlength="140" placeholder="Contoh: Promo banner wisuda diskon 10%"></label>
   <label>Saat banner diklik<select data-k="linksel">${LINKS.map(([v,t])=>`<option value="${esc(v)}" ${(known?(b.link||'')===v:v==='custom')?'selected':''}>${t}</option>`).join('')}</select>
   <input type="url" data-k="link" value="${esc(known?'':b.link||'')}" placeholder="https://..." class="${known?'hidden':''}"></label></div>
@@ -336,7 +466,7 @@ function wire(el,arr,i,kind){
  el.querySelectorAll('[data-k]').forEach(inp=>{
   const k=inp.dataset.k;
   inp.addEventListener(inp.type==='checkbox'||inp.tagName==='SELECT'?'change':'input',()=>{
-   if(k==='active'){it.active=inp.checked;el.classList.toggle('off',!inp.checked);}
+   if(k==='active'){it.active=inp.checked;el.classList.toggle('off',!inp.checked);renderExtras();}
    else if(k==='linksel'){const u=el.querySelector('[data-k=link]');if(inp.value==='custom'){u.classList.remove('hidden');it.link=u.value;u.focus();}else{u.classList.add('hidden');it.link=inp.value;}}
    else it[k]=inp.value.trim();
    markDirty();
