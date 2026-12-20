@@ -43,6 +43,8 @@ td input{width:110px;padding:6px 8px;font-size:13px}
 .ops{display:flex;gap:4px;flex-wrap:wrap}
 .empty{color:var(--mut);text-align:center;padding:18px}
 .mut{color:var(--mut);font-size:12px}
+.tgbox{margin-top:14px;padding:12px 14px;border:1px solid #bde3f7;background:#f0f9ff;border-radius:12px}
+#tg-list .btn{margin:6px 6px 0 0}
 </style>
 </head>
 <body>
@@ -92,6 +94,16 @@ td input{width:110px;padding:6px 8px;font-size:13px}
       <label>Masa berlaku link (hari)<input name="hari" type="number" min="1" max="365" required></label>
       <div><button class="btn" type="submit">Simpan</button></div>
     </div>
+    <div class="tgbox">
+      <b>Bot Telegram grup</b> <span id="tg-status" class="mut"></span>
+      <p class="mut" style="margin:4px 0 0">Bot mengirim pesan ke grup saat ada affiliate baru, komisi disetujui, dan komisi dibayar. Masukkan bot ke grup, kirim <code>/start</code> di grup, lalu tekan <b>Cari ID grup</b>.</p>
+      <div class="row" style="grid-template-columns:2fr 1fr 1fr">
+        <label>ID grup Telegram<input name="tgChat" placeholder="-1001234567890"></label>
+        <div><button class="btn ghost" type="button" id="tg-cari">Cari ID grup</button></div>
+        <div><button class="btn ghost" type="button" id="tg-tes">Kirim pesan tes</button></div>
+      </div>
+      <div id="tg-list"></div>
+    </div>
     <label>Link grup Telegram affiliate <span class="mut">(opsional — hanya terlihat oleh affiliate yang sudah masuk dashboard)</span><input name="telegram" placeholder="https://t.me/+AbCdEf123"></label>
     </form>
     <p class="mut">Perubahan komisi berlaku untuk pesanan yang disetujui setelahnya; komisi yang sudah disetujui tidak berubah.</p>
@@ -117,7 +129,7 @@ td input{width:110px;padding:6px 8px;font-size:13px}
     }).catch(function(){msg($('m-orders'),'Gagal memuat data.');});
   }
   function render(){
-    var s=D.settings,f=$('f-set');f.komisi.value=s.komisi;f.minCair.value=s.minCair;f.hari.value=s.hari;f.telegram.value=s.telegram||'';
+    var s=D.settings,f=$('f-set');f.komisi.value=s.komisi;f.minCair.value=s.minCair;f.hari.value=s.hari;f.telegram.value=s.telegram||'';f.tgChat.value=s.tgChat||'';$('tg-status').textContent=D.tgToken?'· token bot terpasang ✓':'· token bot BELUM diisi di Vercel (TELEGRAM_AFFILIATE_BOT_TOKEN)';
     $('st-aff').textContent=D.affiliates.filter(function(a){return a.status==='aktif';}).length;
     $('st-wait').textContent=D.orders.filter(function(o){return o.status==='menunggu';}).length;
     $('st-owe').textContent=rp(D.affiliates.reduce(function(t,a){return t+a.saldo;},0));
@@ -166,9 +178,17 @@ td input{width:110px;padding:6px 8px;font-size:13px}
   }
   $('tabs').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;filter=b.dataset.f;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b);});render();});
   $('f-set').addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target;
-    post({action:'settings',komisi:f.komisi.value,minCair:num(f.minCair.value),hari:f.hari.value,telegram:f.telegram.value}).then(function(){msg($('m-set'),'Pengaturan disimpan.',true);return load();}).catch(function(e){msg($('m-set'),e.message);});});
+    post({action:'settings',komisi:f.komisi.value,minCair:num(f.minCair.value),hari:f.hari.value,telegram:f.telegram.value,tgChat:f.tgChat.value}).then(function(){msg($('m-set'),'Pengaturan disimpan.',true);return load();}).catch(function(e){msg($('m-set'),e.message);});});
   $('f-add').addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target;
     post({action:'addOrder',kode:f.kode.value,noOrder:f.noOrder.value,produk:f.produk.value,total:num(f.total.value)}).then(function(){msg($('m-add'),'Pesanan ditambahkan.',true);f.reset();return load();}).catch(function(e){msg($('m-add'),e.message);});});
+  $('tg-cari').addEventListener('click',function(){var l=$('tg-list');l.textContent='Mencari…';
+    fetch(API+'?tggrup=1',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+      l.textContent='';if(d.error){msg($('m-set'),d.error);return;}
+      if(!d.grup.length){l.appendChild(el('p',{class:'mut',text:'Belum ada grup terdeteksi. Pastikan bot '+(d.bot||'')+' sudah di grup, kirim /start di grup, lalu coba lagi.'}));return;}
+      l.appendChild(el('p',{class:'mut',text:'Bot '+d.bot+' ada di grup berikut — klik untuk memilih, lalu Simpan:'}));
+      d.grup.forEach(function(g){l.appendChild(el('button',{class:'btn sm',type:'button',text:g.judul+' ('+g.id+')',onclick:function(){$('f-set').tgChat.value=g.id;}}));});
+    }).catch(function(){l.textContent='';msg($('m-set'),'Gagal menghubungi Telegram.');});});
+  $('tg-tes').addEventListener('click',function(){post({action:'tgtes',tgChat:$('f-set').tgChat.value}).then(function(){msg($('m-set'),'Pesan tes terkirim ke grup.',true);}).catch(function(e){msg($('m-set'),e.message);});});
   load();
 })();
 </script>

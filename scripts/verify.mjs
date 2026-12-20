@@ -99,6 +99,8 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  await A.adminSettings({komisi:10,minCair:50000,hari:30,telegram:'t.me/+AbCdEf123'});
  assert(!('telegram' in await A.settings()));assert.equal((await A.masuk({kode:'RINA',pin:'123456'})).settings.telegram,'https://t.me/+AbCdEf123');
  await assert.rejects(()=>A.adminSettings({komisi:10,minCair:0,hari:30,telegram:'https://evil.test/x'}));
+ {const T=await import('../server/affiliate-telegram.mjs');assert(T.pesanBaru({nama:'Rina <b>Sari',kode:'RINA'}).includes('Rina'));assert(!T.pesanBaru({nama:'<x>',kode:'K'}).includes('<x>'));assert.equal(await T.kirim('-1001',''),false);}
+ for(const f of ['server/affiliate-telegram.mjs'])assert.equal(spawnSync(process.execPath,['--check',f]).status,0);
  if(tok==='tes')delete process.env.BLOB_READ_WRITE_TOKEN;delete process.env.VOLTIX_AFFILIATE_MEMORY;
 }
 const listed=await readdir('.');assert(!listed.includes('.openai'));assert(!listed.includes('.env'));assert(!listed.includes('node_modules'));

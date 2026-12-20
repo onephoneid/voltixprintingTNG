@@ -6,6 +6,7 @@
 //  POST {action:'daftar'|'masuk'|'klik'|'lead'}                                  (publik)
 //  POST {action:'settings'|'order'|'addOrder'|'bayar'|'affiliate'|'hapus'}       (admin)
 import * as S from '../server/affiliate-store.mjs';
+import * as T from '../server/affiliate-telegram.mjs';
 // Login admin dimuat saat aksi admin saja.
 const isAuthed = async request => (await import('../server/admin-store.mjs')).isAuthed(request);
 
@@ -23,6 +24,8 @@ function catatGagal(kode) {
   if (!g || Date.now() - g.t > 15 * 60e3) gagal.set(kode, {n: 1, t: Date.now()}); else g.n++;
 }
 
+const chat = async () => { try { return (await S.adminList()).settings.tgChat || ''; } catch { return ''; } };
+
 export default {
   async fetch(request) {
     const url = new URL(request.url);
@@ -36,9 +39,13 @@ export default {
       if (!S.storageReady()) return json({error: 'Penyimpanan Vercel Blob belum terhubung.'}, 503);
       if (q.has('settings')) return json({settings: await S.settings()});
       if (q.has('cek')) return json({aktif: await S.aktif(q.get('cek'))});
+      if (q.has('tggrup')) {
+        if (!(await isAuthed(request))) return json({error: 'Silakan masuk sebagai admin.'}, 401);
+        try { return json(await T.cariGrup()); } catch (e) { return json({error: err(e)}, 400); }
+      }
       if (q.has('admin')) {
         if (!(await isAuthed(request))) return json({error: 'Silakan masuk sebagai admin.'}, 401);
-        return json(await S.adminList());
+        return json({...(await S.adminList()), tgToken: T.tokenReady()});
       }
       return json({error: 'Permintaan tidak dikenal.'}, 400);
     }
@@ -52,7 +59,11 @@ export default {
     if (!b || typeof b !== 'object') return json({error: 'Data tidak valid.'}, 400);
     try {
       switch (b.action) {
-        case 'daftar': return json({ok: true, affiliate: await S.daftar(b)});
+        case 'daftar': {
+          const a = await S.daftar(b);
+          await T.kirim((await chat()), T.pesanBaru(a));
+          return json({ok: true, affiliate: a});
+        }
         case 'masuk': {
           const k = S.normKode(b.kode);
           if (terkunci(k)) return json({error: 'Terlalu banyak percobaan. Coba lagi 15 menit lagi.'}, 429);
@@ -65,9 +76,22 @@ export default {
       if (!(await isAuthed(request))) return json({error: 'Sesi berakhir. Silakan masuk lagi.'}, 401);
       switch (b.action) {
         case 'settings': return json({ok: true, settings: await S.adminSettings(b)});
-        case 'order': return json({ok: true, order: await S.adminOrder(b)});
-        case 'addOrder': return json({ok: true, order: await S.adminAddOrder(b)});
-        case 'bayar': return json({ok: true, ...(await S.adminBayar(b.kode))});
+        case 'order': {
+          const o = await S.adminOrder(b);
+          if (o.status === 'disetujui' && o.sebelum !== 'disetujui') await T.kirim(await chat(), T.pesanDisetujui(o));
+          return json({ok: true, order: o});
+        }
+        case 'addOrder': {
+          const o = await S.adminAddOrder(b);
+          await T.kirim(await chat(), T.pesanDisetujui(o));
+          return json({ok: true, order: o});
+        }
+        case 'bayar': {
+          const r = await S.adminBayar(b.kode);
+          await T.kirim(await chat(), T.pesanDibayar(S.normKode(b.kode), r.total));
+          return json({ok: true, ...r});
+        }
+        case 'tgtes': return json({ok: await T.tes(b.tgChat || await chat())});
         case 'affiliate': return json({ok: true, affiliate: await S.adminAffiliate(b)});
         case 'hapus': return json({ok: await S.adminHapus(b.kode)});
       }

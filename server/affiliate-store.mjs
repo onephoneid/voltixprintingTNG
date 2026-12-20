@@ -12,7 +12,7 @@ const blob = () => import('@vercel/blob'); // dimuat saat dipakai saja (tes loka
 
 export const storageReady = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 const FILE = 'affiliate/index.json';
-export const DEFAULTS = {komisi: 10, minCair: 50000, hari: 30, telegram: ''};
+export const DEFAULTS = {komisi: 10, minCair: 50000, hari: 30, telegram: '', tgChat: ''};
 const RESERVED = new Set(['ADMIN', 'VOLTIX', 'TEST', 'NULL', 'UNDEFINED', 'API', 'AFFILIATE']);
 const STATUS = ['menunggu', 'disetujui', 'dibayar', 'batal'];
 
@@ -81,7 +81,7 @@ const publicAff = a => ({kode: a.kode, nama: a.nama, status: a.status, createdAt
 
 // ---------- Publik ----------
 // Pengaturan publik: link grup Telegram hanya untuk affiliate yang sudah masuk.
-export async function settings() { const {telegram, ...pub} = (await readAll()).settings; return pub; }
+export async function settings() { const {telegram, tgChat, ...pub} = (await readAll()).settings; return pub; }
 
 // Link undangan grup Telegram: https://t.me/+xxxx, https://t.me/joinchat/xxxx, atau https://t.me/namagrup
 export function cleanTelegram(v) {
@@ -186,14 +186,16 @@ export async function adminList() {
   return {settings: d.settings, affiliates, orders};
 }
 
-export async function adminSettings({komisi, minCair, hari, telegram}) {
+export async function adminSettings({komisi, minCair, hari, telegram, tgChat}) {
   const d = await readAll();
   const tg = telegram === undefined ? d.settings.telegram : cleanTelegram(telegram);
   if (tg === null) throw new Error('Link Telegram tidak valid. Contoh: https://t.me/+AbCdEf123');
+  const chat = tgChat === undefined ? (d.settings.tgChat || '') : String(tgChat || '').trim();
+  if (chat && !/^-?\d{5,20}$/.test(chat)) throw new Error('ID grup Telegram tidak valid (contoh: -1001234567890).');
   const k = Number(komisi), m = money(minCair), h = Math.floor(Number(hari));
   if (!(k >= 0 && k <= 50)) throw new Error('Komisi harus 0–50%.');
   if (!(h >= 1 && h <= 365)) throw new Error('Masa berlaku link 1–365 hari.');
-  d.settings = {komisi: Math.round(k * 10) / 10, minCair: m, hari: h, telegram: tg || ''};
+  d.settings = {komisi: Math.round(k * 10) / 10, minCair: m, hari: h, telegram: tg || '', tgChat: chat};
   await writeAll(d);
   return d.settings;
 }
@@ -204,6 +206,7 @@ export async function adminOrder({id, status, total, komisi}) {
   const o = d.orders.find(x => x.id === id);
   if (!o) throw new Error('Order tidak ditemukan.');
   if (status != null && !STATUS.includes(status)) throw new Error('Status tidak dikenal.');
+  const sebelum = o.status;
   const totalBaru = total != null && total !== '';
   if (totalBaru) o.total = money(total);
   if (status) {
@@ -215,7 +218,7 @@ export async function adminOrder({id, status, total, komisi}) {
   else if ((o.status === 'disetujui' || o.status === 'dibayar') && (totalBaru || !o.komisi)) o.komisi = Math.round(o.total * d.settings.komisi / 100);
   o.updatedAt = new Date().toISOString();
   await writeAll(d);
-  return o;
+  return {...o, sebelum};
 }
 
 // Order dari luar website (Shopee, offline) yang memakai kode affiliate.
