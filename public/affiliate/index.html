@@ -86,6 +86,7 @@ th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em
 .t-menunggu{background:#fef3c7;color:#92400e}.t-disetujui{background:#dbeafe;color:#1e40af}.t-dibayar{background:#dcfce7;color:#166534}.t-batal{background:#f1f5f9;color:#64748b}
 .empty{color:var(--mut);text-align:center;padding:22px}
 .tblwrap{overflow-x:auto}
+.card.tg{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:16px;background:linear-gradient(135deg,#e8f6fd,#fff);border-color:#bde3f7}.card.tg[hidden]{display:none}.btn.tgb{background:#229ed9}.btn.tgb:hover{background:#1c86b8}
 .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
 .faq summary{font-weight:700;cursor:pointer}.faq p,.faq ul{color:var(--mut);margin:8px 0 0}
 footer{padding:28px 0 40px;color:var(--mut);font-size:14px;text-align:center}
@@ -158,6 +159,10 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px;text-align:center}
       <div class="linkbox"><span id="d-link"></span><button class="btn sm" type="button" id="d-copy">Salin</button></div>
       <div class="actions"><a class="btn wa sm" id="d-share" target="_blank" rel="noopener">Bagikan ke WhatsApp</a><button class="btn ghost sm" type="button" id="d-copy-promo">Salin teks promosi</button></div>
       <div class="msg" id="m-copy" role="status"></div>
+    </div>
+    <div class="card tg" id="d-tg" hidden>
+      <div><h3>Gabung grup Telegram affiliate</h3><p class="sub" style="margin:0">Info promo terbaru, materi promosi, dan pengumuman komisi dari admin Voltix.</p></div>
+      <a class="btn tgb" id="d-tg-link" target="_blank" rel="noopener">✈ Gabung grup Telegram</a>
     </div>
     <div class="stats">
       <div class="stat"><span>Klik link</span><b id="s-klik">0</b></div>
@@ -232,6 +237,7 @@ footer{padding:28px 0 40px;color:var(--mut);font-size:14px;text-align:center}
     var c=$('d-cair');
     if(bisa){c.href='https://wa.me/'+WA+'?text='+encodeURIComponent('PENCAIRAN KOMISI AFFILIATE VOLTIX\n\nNama: '+a.nama+'\nKode affiliate: '+a.kode+'\nSaldo komisi: '+rp(st.saldo)+'\n\nTujuan transfer akan saya kirim di chat ini.');c.removeAttribute('aria-disabled');c.style.opacity='';c.style.pointerEvents='';}
     else{c.removeAttribute('href');c.setAttribute('aria-disabled','true');c.style.opacity='.5';c.style.pointerEvents='none';}
+    var tg=$('d-tg');if(S.telegram){$('d-tg-link').href=S.telegram;tg.hidden=false;}else tg.hidden=true;
     var tb=$('d-orders');tb.textContent='';
     if(!data.orders.length){tb.innerHTML='<tr><td colspan="5" class="empty">Belum ada pesanan. Yuk bagikan link kamu!</td></tr>';}
     data.orders.forEach(function(o){

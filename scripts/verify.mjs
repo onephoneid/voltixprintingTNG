@@ -96,6 +96,9 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  r=await call({action:'masuk',kode:'RINA',pin:'123456'});assert.equal((await r.json()).stats.dibayar,19000);
  r=await call({action:'klik',kode:'RINA'},'https://other.test');assert.equal(r.status,403);
  r=await affApi.fetch(new Request('https://voltix.test/api/affiliate?go=rina'));assert.equal(r.headers.get('location'),'/?ref=RINA');
+ await A.adminSettings({komisi:10,minCair:50000,hari:30,telegram:'t.me/+AbCdEf123'});
+ assert(!('telegram' in await A.settings()));assert.equal((await A.masuk({kode:'RINA',pin:'123456'})).settings.telegram,'https://t.me/+AbCdEf123');
+ await assert.rejects(()=>A.adminSettings({komisi:10,minCair:0,hari:30,telegram:'https://evil.test/x'}));
  if(tok==='tes')delete process.env.BLOB_READ_WRITE_TOKEN;delete process.env.VOLTIX_AFFILIATE_MEMORY;
 }
 const listed=await readdir('.');assert(!listed.includes('.openai'));assert(!listed.includes('.env'));assert(!listed.includes('node_modules'));

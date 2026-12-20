@@ -12,7 +12,7 @@ const blob = () => import('@vercel/blob'); // dimuat saat dipakai saja (tes loka
 
 export const storageReady = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 const FILE = 'affiliate/index.json';
-export const DEFAULTS = {komisi: 10, minCair: 50000, hari: 30};
+export const DEFAULTS = {komisi: 10, minCair: 50000, hari: 30, telegram: ''};
 const RESERVED = new Set(['ADMIN', 'VOLTIX', 'TEST', 'NULL', 'UNDEFINED', 'API', 'AFFILIATE']);
 const STATUS = ['menunggu', 'disetujui', 'dibayar', 'batal'];
 
@@ -80,7 +80,17 @@ function stats(kode, d) {
 const publicAff = a => ({kode: a.kode, nama: a.nama, status: a.status, createdAt: a.createdAt});
 
 // ---------- Publik ----------
-export async function settings() { return (await readAll()).settings; }
+// Pengaturan publik: link grup Telegram hanya untuk affiliate yang sudah masuk.
+export async function settings() { const {telegram, ...pub} = (await readAll()).settings; return pub; }
+
+// Link undangan grup Telegram: https://t.me/+xxxx, https://t.me/joinchat/xxxx, atau https://t.me/namagrup
+export function cleanTelegram(v) {
+  let s = String(v || '').trim();
+  if (!s) return '';
+  if (/^@?[A-Za-z0-9_]{5,32}$/.test(s)) s = 'https://t.me/' + s.replace(/^@/, '');
+  s = s.replace(/^(https?:\/\/)?(www\.)?(t\.me|telegram\.me)\//i, 'https://t.me/');
+  return /^https:\/\/t\.me\/(\+|joinchat\/)?[A-Za-z0-9_-]{4,64}$/.test(s) ? s : null;
+}
 
 export async function daftar({nama, wa, pin, kode}) {
   nama = str(nama, 60); wa = normWa(wa); pin = String(pin || '');
@@ -176,12 +186,14 @@ export async function adminList() {
   return {settings: d.settings, affiliates, orders};
 }
 
-export async function adminSettings({komisi, minCair, hari}) {
+export async function adminSettings({komisi, minCair, hari, telegram}) {
   const d = await readAll();
+  const tg = telegram === undefined ? d.settings.telegram : cleanTelegram(telegram);
+  if (tg === null) throw new Error('Link Telegram tidak valid. Contoh: https://t.me/+AbCdEf123');
   const k = Number(komisi), m = money(minCair), h = Math.floor(Number(hari));
   if (!(k >= 0 && k <= 50)) throw new Error('Komisi harus 0–50%.');
   if (!(h >= 1 && h <= 365)) throw new Error('Masa berlaku link 1–365 hari.');
-  d.settings = {komisi: Math.round(k * 10) / 10, minCair: m, hari: h};
+  d.settings = {komisi: Math.round(k * 10) / 10, minCair: m, hari: h, telegram: tg || ''};
   await writeAll(d);
   return d.settings;
 }
