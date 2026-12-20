@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cocokkan Gambar & Resi Shopee</title>
+<meta name="claude:search" content="Alat packing untuk toko Shopee: unggah file export pesanan dan gambar desain, lalu gambar dicocokkan otomatis dengan No. Resi, No. Pesanan atau username pembeli. Saat packing, scan atau ketik resi untuk melihat gambar yang harus masuk paket dan tandai sudah dikemas. Tampilan putih bersih dengan aksen biru ultramarine, mirip stasiun scan gudang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#eceaf4);--mut:light-dark(#5d6170,#a3a6b8);--line:light-dark(#e3e4ea,#262838);--card:light-dark(#f5f6f9,#151726);--acc:#1d2bd8;--acc2:light-dark(#1d2bd8,#8d97ff);--bad:light-dark(#c4142e,#ff6b7d);--ok:light-dark(#1d2bd8,#8d97ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+input,select{font:16px Inter,sans-serif;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
+.small{font-size:13px;color:var(--mut)}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--acc);color:#fff}
+header .wrap{padding-top:28px;padding-bottom:22px;display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:8px 0 0;color:#d9dcff;max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:22px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font:600 30px/1 Inter,sans-serif}
+.stats span{font-size:13px;color:#d9dcff}
+</style>
+<header><div class="wrap">
+  <div>
+    <h1>Cocokkan gambar dengan resi</h1>
+    <p>Unggah export pesanan Shopee dan gambar desain. Saat packing, scan resi lalu lihat gambar mana yang masuk paket itu.</p>
+  </div>
+  <div class="stats">
+    <div><b id="sOrd">0</b><span>pesanan</span></div>
+    <div><b id="sImg">0</b><span>sudah ada gambar</span></div>
+    <div><b id="sNo">0</b><span>belum ada gambar</span></div>
+    <div><b id="sPack">0</b><span>sudah dikemas</span></div>
+  </div>
+</div></header>
+
+<style>
+.scan{padding:26px 0 30px;border-bottom:1px solid var(--line)}
+.scanbar{display:flex;flex-wrap:wrap;gap:10px}
+.scanbar input{flex:1 1 260px;font-size:20px;min-height:56px;font-weight:600;letter-spacing:.02em}
+.scanbar button{min-height:56px}
+#result{margin-top:18px;border-radius:16px;min-height:340px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;overflow:hidden;border:2px solid var(--line);background:var(--card)}
+#result.ok{border-color:var(--ok)}#result.bad{border-color:var(--bad)}
+.rimg{background:light-dark(#e9ebf2,#0a0b14);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:14px;min-height:300px}
+.rimg img{max-width:100%;max-height:440px;object-fit:contain;border-radius:8px;background:#fff;flex:1 1 220px}
+.rinfo{padding:20px;display:flex;flex-direction:column;gap:10px}
+.rinfo .big{font:600 24px/1.2 Inter,sans-serif;word-break:break-all}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font:600 13px Inter,sans-serif;background:var(--acc);color:#fff;width:max-content}
+.tag.bad{background:var(--bad)}.tag.mut{background:var(--mut)}
+.kv{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 10px;font-size:15px}
+.kv dt{color:var(--mut)}.kv dd{margin:0}
+.empty{color:var(--mut);text-align:center;padding:20px}
+@media(max-width:720px){#result{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="scan"><div class="wrap">
+  <form class="scanbar" id="scanForm">
+    <input id="q" autocomplete="off" placeholder="Scan / ketik No. Resi atau No. Pesanan lalu Enter" aria-label="No. Resi atau No. Pesanan">
+    <button class="pri" type="submit">Cari</button>
+    <button type="button" id="camBtn" hidden>Foto barcode</button>
+    <input type="file" id="camFile" accept="image/*" capture="environment" hidden>
+  </form>
+  <p class="small" style="margin:8px 0 0">Scanner barcode USB/Bluetooth langsung bisa dipakai: arahkan ke label resi, hasilnya muncul di bawah.</p>
+  <div id="result"><div class="rimg"><div class="empty">Gambar pesanan akan tampil di sini</div></div><div class="rinfo"><span class="tag mut">Menunggu scan</span><div class="small">Belum ada resi? Ketik No. Pesanan, mis. <b>261220DTT2TYHX</b>.</div></div></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;padding:28px 0}
+.step{border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.step h2{font-size:28px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--mut);cursor:pointer}
+.drop.on{border-color:var(--acc2);color:var(--acc2)}
+.drop input{display:none}
+</style>
+<section class="wrap steps">
+  <div class="step">
+    <h2>1. Export pesanan</h2>
+    <div class="small">Di Seller Centre: Pesanan Saya → Perlu Dikirim → Ekspor. File .xlsx atau .csv. Kolom yang dibaca: No. Pesanan, No. Resi, Username, Nama Penerima, Produk, Variasi, Catatan.</div>
+    <label class="drop" id="dropX">Tarik file export ke sini atau ketuk untuk memilih<input type="file" id="fileX" accept=".xlsx,.xls,.csv"></label>
+    <div class="small" id="msgX"></div>
+  </div>
+  <div class="step">
+    <h2>2. Gambar desain</h2>
+    <div class="small">Beri nama file dengan No. Resi, No. Pesanan, atau username pembeli (mis. <b>261220CSRKH90M.jpg</b> atau <b>261220CSRKH90M-1.png</b>). Yang tidak cocok bisa dipilih manual di bawah.</div>
+    <label class="drop" id="dropI">Tarik gambar ke sini atau ketuk untuk memilih (bisa banyak)<input type="file" id="fileI" accept="image/*" multiple></label>
+    <div class="small" id="msgI"></div>
+  </div>
+</section>
+
+<style>
+#unm{padding-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px;margin-top:12px}
+.ucard{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.ucard img{width:100%;height:150px;object-fit:contain;background:light-dark(#e9ebf2,#0a0b14)}
+.ucard div{padding:10px;display:flex;flex-direction:column;gap:8px}
+.ucard select{width:100%}
+.fname{font-size:13px;word-break:break-all}
+</style>
+<section class="wrap" id="unm" hidden>
+  <h2 style="font-size:28px">Gambar belum cocok <span class="small" id="unmN"></span></h2>
+  <div class="grid" id="unmGrid"></div>
+</section>
+
+<style>
+.listhead{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;padding:26px 0 12px}
+.listhead h2{font-size:32px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+table{width:100%;border-collapse:collapse}
+th{font:600 13px Inter,sans-serif;color:var(--mut);text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+td img{width:84px;height:64px;object-fit:contain;border-radius:6px;background:light-dark(#e9ebf2,#0a0b14);cursor:pointer;display:block}
+.noimg{width:84px;height:64px;border:2px dashed var(--bad);border-radius:6px;display:grid;place-items:center;font-size:12px;color:var(--bad);text-align:center}
+.mono{font-variant-numeric:tabular-nums;word-break:break-all;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.acts button{min-height:38px;padding:0 10px;font-size:13px}
+tr.packed td{opacity:.55}
+footer{padding:30px 0 50px;color:var(--mut);font-size:13px}
+.dlg{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:18px;z-index:9}
+.dlg[hidden]{display:none}
+.dlg>div{background:var(--bg);border-radius:16px;padding:22px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:14px}
+.dlg textarea{width:100%;height:180px;font:13px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink)}
+</style>
+<section class="wrap">
+  <div class="listhead">
+    <div><h2>Daftar pesanan</h2><div class="small" id="sampleNote"></div></div>
+    <div class="tools">
+      <input id="find" type="search" placeholder="Cari resi, pembeli, produk" aria-label="Cari pesanan">
+      <select id="filt" aria-label="Filter"><option value="all">Semua</option><option value="noimg">Belum ada gambar</option><option value="todo">Belum dikemas</option><option value="done">Sudah dikemas</option></select>
+      <button id="copyBtn">Salin rekap</button>
+      <button id="resetBtn">Kosongkan</button>
+    </div>
+  </div>
+  <div><table class="stack" id="tbl"><thead><tr><th>Gambar</th><th>No. Resi</th><th>No. Pesanan</th><th>Pembeli</th><th>Produk</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <input type="file" id="pick" accept="image/*" hidden>
+</section>
+<footer class="wrap">Data dan gambar disimpan di browser ini saja (tidak terkirim ke mana pun). Di perangkat lain, unggah lagi file-nya.</footer>
+
+<div class="dlg" id="dlg" hidden><div>
+  <h2 style="font-size:26px" id="dlgT"></h2>
+  <div id="dlgB"></div>
+  <div class="tools" style="justify-content:flex-end"><button id="dlgNo">Batal</button><button class="pri" id="dlgYes">OK</button></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+let orders=[],images=[],isSample=false,current=null;
+
+/* ---------- penyimpanan (IndexedDB, opsional) ---------- */
+let dbp=null;
+function db(){if(!dbp)dbp=new Promise((ok,no)=>{try{const r=indexedDB.open('cocok-resi',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}});return dbp}
+async function put(k,v){try{const d=await db();await new Promise((ok,no)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=ok;t.onerror=()=>no(t.error)})}catch(e){}}
+async function get(k){try{const d=await db();return await new Promise((ok,no)=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}catch(e){return undefined}}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>put('state',{orders,isSample,images:images.map(i=>({id:i.id,name:i.name,blob:i.blob||null,src:i.blob?null:i.src,order:i.order,how:i.how}))}),300)}
+
+/* ---------- contoh ---------- */
+function svg(t1,t2,bg,fg){return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360"><rect width="600" height="360" fill="${bg}"/><circle cx="80" cy="70" r="40" fill="${fg}" opacity=".35"/><circle cx="540" cy="300" r="60" fill="${fg}" opacity=".3"/><text x="300" y="170" text-anchor="middle" font-family="Arial" font-weight="700" font-size="44" fill="${fg}">${t1}</text><text x="300" y="230" text-anchor="middle" font-family="Arial" font-size="28" fill="${fg}">${t2}</text></svg>`)}
+const TODAY=[{"key": "261220CSRKH90M", "no": "261220CSRKH90M", "resi": "", "user": "", "nama": "", "produk": ["Banner 150x100 — CUSTOM,150 x 100"], "catatan": "custom sudah di chat", "kurir": "", "packed": false, "tgl": "20 Des 2026"}, {"key": "261220CTE542S7", "no": "261220CTE542S7", "resi": "", "user": "", "nama": "", "produk": ["Banner 60x160 — CUSTOM INCLUDE STAND"], "catatan": "", "kurir": "", "packed": false, "tgl": "20 Des 2026"}, {"key": "261220D40F02RA", "no": "261220D40F02RA", "resi": "", "user": "", "nama": "", "produk": ["Banner 100x100 — TEMA F,100 x 100"], "catatan": "ukurannya lebar 80 tinggi 110 kak", "kurir": "", "packed": false, "tgl": "20 Des 2026"}, {"key": "261220D5G8KE1S", "no": "261220D5G8KE1S", "resi": "", "user": "", "nama": "", "produk": ["Banner 60x160 — CUSTOM INCLUDE STAND"], "catatan": "", "kurir": "", "packed": false, "tgl": "20 Des 2026"}, {"key": "261220DA2J7YBQ", "no": "261220DA2J7YBQ", "resi": "", "user": "", "nama": "", "produk": ["Banner 150x100 — MOTIF M,150 x 100"], "catatan": "", "kurir": "", "packed": false, "tgl": "20 Des 2026"}, {"key": "261220DE0P4NH1", "no": "261220DE0P4NH1", "resi": "", "user": "", "nama": "", "produk": ["Banner 60x160 — CUSTOM INCLUDE STAND"], "catatan": "", "kurir": "", "packed": false, "tgl": "20 Des 2026"}, {"key": "261220DE557BBY", "no": "261220DE557BBY", "resi": "", "user": "", "nama": "", "produk": ["Banner 200x100 — MOTIF M,200 x 100"], "catatan": "", "kurir": "", "packed": false, "tgl": "20 Des 2026"}, {"key": "261220DN9XJHEM", "no": "261220DN9XJHEM", "resi": "", "user": "", "nama": "", "produk": ["Banner 150x100 — MOTIF J,150 x 100"], "catatan": "", "kurir": "", "packed": false, "tgl": "20 Des 2026"}, {"key": "261220DPGDTHPU", "no": "261220DPGDTHPU", "resi": "", "user": "", "nama": "", "produk": ["Banner 200x150 — 200 x 150"], "catatan": "", "kurir": "", "packed": false, "tgl": "20 Des 2026"}, {"key": "261220DSUFCP0R", "no": "261220DSUFCP0R", "resi": "", "user": "", "nama": "", "produk": ["Banner 60x160 — CUSTOM INCLUDE STAND ×2"], "catatan": "", "kurir": "", "packed": false, "tgl": "20 Des 2026"}, {"key": "261220DTT2TYHX", "no": "261220DTT2TYHX", "resi": "", "user": "", "nama": "", "produk": ["Banner 300x200 — 300 x 200"], "catatan": "", "kurir": "", "packed": false, "tgl": "20 Des 2026"}, {"key": "261220DV4JQ8TT", "no": "261220DV4JQ8TT", "resi": "", "user": "", "nama": "", "produk": ["Kartu NFC — NFC ×2"], "catatan": "", "kurir": "", "packed": false, "tgl": "20 Des 2026"}];
+function loadToday(){isSample=false;orders=TODAY.map(o=>({...o,produk:[...o.produk]}));images=[]}
+function mergeToday(){let n=0;for(const t of TODAY)if(!orders.some(o=>o.key===t.key||norm(o.no)===norm(t.no))){orders.push({...t,produk:[...t.produk]});n++}return n}
+/* ---------- pencocokan ---------- */
+function matchName(name){
+  const n=norm(name.replace(/\.[^.]+$/,''));
+  if(!n)return null;
+  for(const o of orders)if(o.resi&&norm(o.resi).length>=8&&n.includes(norm(o.resi)))return{o,how:'resi'};
+  for(const o of orders)if(o.no&&n.includes(norm(o.no)))return{o,how:'no. pesanan'};
+  for(const [field,label,min] of [['user','username',4],['nama','nama penerima',5]]){
+    const hits=orders.filter(o=>{const v=norm(o[field]);return v.length>=min&&n.includes(v)});
+    if(hits.length===1)return{o:hits[0],how:label};
+    if(hits.length>1){const free=hits.filter(o=>!images.some(i=>i.order===o.key));if(free.length===1)return{o:free[0],how:label};return{multi:hits.length,how:label}}
+  }
+  return null;
+}
+function autoMatch(){
+  let c=0;
+  for(const im of images){if(im.order&&orders.some(o=>o.key===im.order))continue;im.order=null;const m=matchName(im.name);im.note='';if(m?.o){im.order=m.o.key;im.how=m.how;c++}else if(m?.multi)im.note=`${m.how} cocok ke ${m.multi} pesanan — pilih manual`}
+  return c;
+}
+const imgsOf=o=>images.filter(i=>i.order===o.key);
+const urlOf=i=>i.url||(i.url=i.blob?URL.createObjectURL(i.blob):i.src);
+const label=o=>(o.resi||o.no)+' · '+(o.user||o.nama||'');
+
+/* ---------- import export Shopee ---------- */
+function findCol(h,res){for(const r of res){const i=h.findIndex(x=>r.test(String(x).trim()));if(i>=0)return i}return -1}
+function parseRows(rows){
+  const hi=rows.findIndex(r=>r.some(c=>/no\.?\s*pesanan|order\s*id/i.test(String(c))));
+  if(hi<0)throw new Error('Kolom "No. Pesanan" tidak ditemukan. Pastikan ini file export pesanan Shopee.');
+  const h=rows[hi];
+  const C={no:findCol(h,[/^no\.?\s*pesanan$/i,/no\.?\s*pesanan/i,/order\s*id/i]),resi:findCol(h,[/no\.?\s*resi/i,/resi|tracking|awb/i]),user:findCol(h,[/username/i,/^nama pembeli/i]),nama:findCol(h,[/nama penerima/i,/penerima/i]),produk:findCol(h,[/nama produk/i,/produk/i]),variasi:findCol(h,[/nama variasi/i,/variasi/i]),jml:findCol(h,[/^jumlah$/i,/jumlah/i]),catatan:findCol(h,[/catatan dari pembeli/i,/catatan/i]),kurir:findCol(h,[/opsi pengiriman/i,/jasa kirim|kurir|ekspedisi/i])};
+  const g=k=>r=>C[k]>=0?String(r[C[k]]??'').trim():'';
+  const map=new Map();
+  for(const r of rows.slice(hi+1)){
+    const no=g('no')(r),resi=g('resi')(r);if(!no&&!resi)continue;
+    const key=no||resi;
+    let o=map.get(key);
+    if(!o){o={key,no,resi,user:g('user')(r),nama:g('nama')(r),produk:[],catatan:g('catatan')(r),kurir:g('kurir')(r),packed:false};map.set(key,o)}
+    if(!o.resi&&resi)o.resi=resi;
+    const p=g('produk')(r);if(p){const v=g('variasi')(r),j=g('jml')(r);o.produk.push(p+(v?' — '+v:'')+(j?' ×'+j:''))}
+  }
+  return[...map.values()];
+}
+async function importFile(f){
+  const msg=$('msgX');msg.textContent='Membaca '+f.name+'…';
+  try{
+    if(typeof XLSX==='undefined')throw new Error('Pembaca Excel belum termuat. Periksa koneksi lalu coba lagi.');
+    const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:false});
+    const fresh=parseRows(rows);
+    if(!fresh.length)throw new Error('Tidak ada baris pesanan di file ini.');
+    if(isSample){orders=[];images=[];isSample=false}
+    let add=0,upd=0;
+    for(const n of fresh){const o=orders.find(x=>x.key===n.key||(n.resi&&x.resi===n.resi));if(o){o.resi=n.resi||o.resi;o.user=n.user||o.user;o.nama=n.nama||o.nama;o.produk=n.produk.length?n.produk:o.produk;o.catatan=n.catatan||o.catatan;o.kurir=n.kurir||o.kurir;upd++}else{orders.push(n);add++}}
+    const m=autoMatch();
+    const noResi=fresh.filter(o=>!o.resi).length;
+    msg.textContent=`${add} pesanan baru, ${upd} diperbarui${m?`, ${m} gambar langsung cocok`:''}.`+(noResi?` ${noResi} pesanan belum punya resi (atur pengiriman dulu di Shopee, lalu ekspor ulang) — tetap bisa dicari pakai No. Pesanan.`:'');
+    render();save();
+  }catch(e){msg.textContent='Gagal: '+e.message}
+}
+async function addImages(files){
+  if(isSample){orders=[];images=[];isSample=false}
+  let n=0,m=0;
+  for(const f of files){if(!f.type.startsWith('image/'))continue;const im={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:f.name,blob:f,order:null,how:null};images.push(im);n++;const r=matchName(f.name);if(r?.o){im.order=r.o.key;im.how=r.how;m++}else if(r?.multi)im.note=`${r.how} cocok ke ${r.multi} pesanan — pilih manual`}
+  $('msgI').textContent=n?`${n} gambar ditambahkan, ${m} langsung cocok${n-m?`, ${n-m} perlu dipilih manual`:''}.`:'Tidak ada file gambar.';
+  render();save();
+}
+
+/* ---------- tampilan ---------- */
+function render(){
+  const withImg=orders.filter(o=>imgsOf(o).length).length;
+  $('sOrd').textContent=orders.length;$('sImg').textContent=withImg;$('sNo').textContent=orders.length-withImg;$('sPack').textContent=orders.filter(o=>o.packed).length;
+  $('sampleNote').textContent=orders.some(o=>!o.resi)?'Pesanan 20 Des 2026 diambil dari sheet Order Banner. Resi & username terisi setelah export Shopee diunggah; sebelum itu, scan/ketik No. Pesanan dari label.':'';
+  const un=images.filter(i=>!i.order);
+  $('unm').hidden=!un.length;$('unmN').textContent=un.length+' file';
+  const opts=orders.map(o=>`<option value="${esc(o.key)}">${esc(label(o))}</option>`).join('');
+  $('unmGrid').innerHTML=un.map(i=>`<div class="ucard"><img alt="" src="${esc(urlOf(i))}"><div><span class="fname">${esc(i.name)}</span>${i.note?`<span class="small">${esc(i.note)}</span>`:''}<select data-assign="${esc(i.id)}" aria-label="Pasangkan ke pesanan"><option value="">Pasangkan ke pesanan…</option>${opts}</select><button data-delimg="${esc(i.id)}">Hapus gambar</button></div></div>`).join('');
+  const q=norm($('find').value),f=$('filt').value;
+  const rows=orders.filter(o=>{const im=imgsOf(o).length;if(f==='noimg'&&im)return false;if(f==='todo'&&o.packed)return false;if(f==='done'&&!o.packed)return false;if(q&&!norm([o.resi,o.no,o.user,o.nama,o.produk.join(' ')].join(' ')).includes(q))return false;return true});
+  $('tb').innerHTML=rows.map(o=>{const ims=imgsOf(o);return`<tr class="${o.packed?'packed':''}"><td>${ims.length?`<img alt="" src="${esc(urlOf(ims[0]))}" data-show="${esc(o.key)}">${ims.length>1?`<span class="small">+${ims.length-1} gambar</span>`:''}`:'<div class="noimg">belum ada gambar</div>'}</td><td class="mono">${esc(o.resi||'—')}</td><td class="mono">${esc(o.no)}</td><td>${esc(o.user)}<div class="small">${esc(o.nama)}</div></td><td>${o.produk.map(esc).join('<br>')}${o.catatan?`<div class="small">Catatan: ${esc(o.catatan)}</div>`:''}</td><td>${o.packed?'<span class="tag">Dikemas</span>':ims.length?'<span class="tag mut">Siap</span>':'<span class="tag bad">Kurang gambar</span>'}</td><td><div class="acts"><button data-show="${esc(o.key)}">Lihat</button><button data-pick="${esc(o.key)}">+ Gambar</button>${ims.length?`<button data-unlink="${esc(o.key)}">Lepas gambar</button>`:''}<button data-pack="${esc(o.key)}">${o.packed?'Batal kemas':'Dikemas'}</button></div></td></tr>`}).join('')||`<tr><td colspan="7" class="empty">${orders.length?'Tidak ada pesanan yang cocok dengan filter.':'Belum ada pesanan. Unggah export pesanan Shopee di langkah 1.'}</td></tr>`;
+  if(current)show(current,true);
+}
+function show(key,quiet){
+  const o=orders.find(x=>x.key===key);const R=$('result');current=key;
+  if(!o){current=null;return}
+  const ims=imgsOf(o);
+  R.className=ims.length?'ok':'bad';
+  R.innerHTML=`<div class="rimg">${ims.length?ims.map(i=>`<img alt="${esc(i.name)}" src="${esc(urlOf(i))}">`).join(''):'<div class="empty" style="color:var(--bad)">Pesanan ini belum punya gambar.<br><br><button data-pick="'+esc(o.key)+'">+ Pilih gambar</button></div>'}</div>
+  <div class="rinfo">${o.packed?'<span class="tag">Sudah dikemas</span>':ims.length?`<span class="tag">Cocok${ims.length>1?' · '+ims.length+' gambar':''}</span>`:'<span class="tag bad">Gambar belum ada</span>'}
+  <div class="big">${esc(o.resi||o.no)}</div>
+  <dl class="kv"><dt>No. Pesanan</dt><dd class="mono">${esc(o.no)}</dd><dt>Pembeli</dt><dd>${esc(o.user)}</dd><dt>Penerima</dt><dd>${esc(o.nama)}</dd><dt>Produk</dt><dd>${o.produk.map(esc).join('<br>')||'—'}</dd>${o.catatan?`<dt>Catatan</dt><dd>${esc(o.catatan)}</dd>`:''}${o.kurir?`<dt>Kurir</dt><dd>${esc(o.kurir)}</dd>`:''}${ims.length?`<dt>File</dt><dd class="small">${ims.map(i=>esc(i.name)+' ('+esc(i.how||'manual')+')').join('<br>')}</dd>`:''}</dl>
+  <div class="acts"><button class="pri" data-pack="${esc(o.key)}">${o.packed?'Batal kemas':'Tandai dikemas'}</button><button data-pick="${esc(o.key)}">+ Gambar</button></div></div>`;
+  if(!quiet)beep(ims.length?880:220);
+}
+function notFound(v){
+  current=null;const R=$('result');R.className='bad';
+  R.innerHTML=`<div class="rimg"><div class="empty" style="color:var(--bad)">Tidak ditemukan</div></div><div class="rinfo"><span class="tag bad">Resi tidak ada di daftar</span><div class="big">${esc(v)}</div><div class="small">Pastikan export Shopee terbaru sudah diunggah. Pesanan yang baru diatur pengirimannya perlu diekspor ulang agar resinya terbaca.</div></div>`;
+  beep(160,.35);
+}
+function search(v){
+  const q=norm(v);if(!q)return;
+  let o=orders.find(x=>norm(x.resi)===q||norm(x.no)===q);
+  if(!o&&q.length>=6){const h=orders.filter(x=>norm(x.resi).includes(q)||norm(x.no).includes(q)||(norm(x.resi).length>=8&&q.includes(norm(x.resi))));if(h.length===1)o=h[0]}
+  o?show(o.key):notFound(v);
+  $('q').value='';$('q').focus();
+}
+let ac;function beep(f,d=.15){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+
+function ask(t,body,yes){$('dlgT').textContent=t;$('dlgB').innerHTML=body;$('dlg').hidden=false;$('dlgYes').hidden=!yes;$('dlgNo').textContent=yes?'Batal':'Tutup';$('dlgYes').onclick=()=>{$('dlg').hidden=true;yes&&yes()}}
+$('dlgNo').onclick=()=>$('dlg').hidden=true;
+
+/* ---------- event ---------- */
+$('scanForm').addEventListener('submit',e=>{e.preventDefault();search($('q').value)});
+$('fileX').addEventListener('change',e=>{const f=e.target.files[0];if(f)importFile(f);e.target.value=''});
+$('fileI').addEventListener('change',e=>{addImages([...e.target.files]);e.target.value=''});
+for(const [id,fn] of [['dropX',fs=>fs[0]&&importFile(fs[0])],['dropI',fs=>addImages(fs)]]){const d=$(id);d.addEventListener('dragover',e=>{e.preventDefault();d.classList.add('on')});d.addEventListener('dragleave',()=>d.classList.remove('on'));d.addEventListener('drop',e=>{e.preventDefault();d.classList.remove('on');fn([...e.dataTransfer.files])})}
+$('find').addEventListener('input',render);$('filt').addEventListener('change',render);
+let pickFor=null;
+$('pick').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f||!pickFor)return;if(isSample)isSample=false;images.push({id:Date.now().toString(36),name:f.name,blob:f,order:pickFor,how:'manual'});render();save();show(pickFor,true)});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-show],[data-pick],[data-pack],[data-unlink],[data-delimg]');if(!b)return;const d=b.dataset;
+  if(d.show){show(d.show,true);$('result').scrollIntoView({behavior:'smooth',block:'center'})}
+  else if(d.pick){pickFor=d.pick;$('pick').click()}
+  else if(d.pack){const o=orders.find(x=>x.key===d.pack);if(o){o.packed=!o.packed;o.packedAt=o.packed?new Date().toLocaleString('id-ID'):'';if(o.packed)beep(1200,.08);render();save()}}
+  else if(d.unlink){for(const i of images)if(i.order===d.unlink){i.order=null;i.how=null;i.note=''}render();save()}
+  else if(d.delimg){images=images.filter(i=>i.id!==d.delimg);render();save()}
+});
+document.addEventListener('change',e=>{const s=e.target.closest('[data-assign]');if(!s||!s.value)return;const im=images.find(i=>i.id===s.dataset.assign);if(im){im.order=s.value;im.how='manual';im.note=''}render();save()});
+$('copyBtn').addEventListener('click',async()=>{
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv=[['No. Resi','No. Pesanan','Username','Penerima','Produk','File Gambar','Status','Waktu Dikemas'].map(q).join(',')].concat(orders.map(o=>[o.resi,o.no,o.user,o.nama,o.produk.join(' | '),imgsOf(o).map(i=>i.name).join(' | '),o.packed?'Dikemas':imgsOf(o).length?'Siap':'Kurang gambar',o.packedAt||''].map(q).join(','))).join('\n');
+  try{await navigator.clipboard.writeText(csv);ask('Rekap tersalin','<p>Tempel ke Google Sheet (Ctrl+V), lalu pilih Data → Pisahkan teks menjadi kolom jika perlu.</p>')}catch(err){ask('Salin rekap',`<p class="small">Salin teks di bawah ini:</p><textarea readonly>${esc(csv)}</textarea>`)}
+});
+$('resetBtn').addEventListener('click',()=>ask('Kosongkan semua data?','<p>Semua pesanan, gambar, dan status dikemas di browser ini akan dihapus.</p>',()=>{orders=[];images=[];isSample=false;current=null;$('result').className='';$('result').innerHTML='<div class="rimg"><div class="empty">Gambar pesanan akan tampil di sini</div></div><div class="rinfo"><span class="tag mut">Menunggu scan</span></div>';render();save()}));
+if('BarcodeDetector'in window){$('camBtn').hidden=false;$('camBtn').onclick=()=>$('camFile').click();$('camFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const det=new BarcodeDetector();const codes=await det.detect(await createImageBitmap(f));if(codes.length){const hit=codes.find(c=>orders.some(o=>norm(o.resi)===norm(c.rawValue)||norm(o.no)===norm(c.rawValue)))||codes[0];search(hit.rawValue)}else ask('Barcode tidak terbaca','<p>Foto ulang lebih dekat dan terang, atau ketik resinya.</p>')}catch(err){ask('Barcode tidak terbaca','<p>Perangkat ini belum bisa membaca barcode dari foto. Ketik resinya saja.</p>')}})}
+addEventListener('claude:export',e=>e.detail.setRows('#tbl',orders.map(o=>({'No. Resi':o.resi,'No. Pesanan':o.no,'Username':o.user,'Penerima':o.nama,'Produk':o.produk.join(' | '),'Gambar':imgsOf(o).map(i=>i.name).join(' | '),'Status':o.packed?'Dikemas':imgsOf(o).length?'Siap':'Kurang gambar'}))));
+
+/* ---------- mulai ---------- */
+(async()=>{
+  const s=await get('state');
+  if(s&&!s.isSample&&(s.orders?.length||s.images?.length)){orders=s.orders||[];images=(s.images||[]).map(i=>({...i}));if(mergeToday())save()}else{loadToday();save()}
+  render();
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
