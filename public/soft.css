@@ -104,8 +104,9 @@ header.vx-header .vx-header-main{border-bottom:1px solid rgba(150,165,192,.22)!i
 .vx-search-results button:hover,.vx-search-results a:hover,.vx-cat-menu a:hover{background:rgba(22,104,232,.08)!important;color:var(--s-blue)!important}
 @keyframes sFade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .vx-cat summary{color:var(--s-ink);font-weight:600;font-size:14px!important}
-nav.vx-nav{gap:4px!important;border-left-color:rgba(150,165,192,.3)!important}
-nav.vx-nav a{color:var(--s-sub);font-weight:500;font-size:14px!important;padding:7px 14px;border-radius:12px;transition:background .25s,color .25s,box-shadow .25s}
+nav.vx-nav{gap:2px!important;border-left-color:rgba(150,165,192,.3)!important;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none}
+nav.vx-nav::-webkit-scrollbar{display:none}
+nav.vx-nav a{color:var(--s-sub);font-weight:500;font-size:14px!important;padding:7px 12px;white-space:nowrap;flex:none;border-radius:12px;transition:background .25s,color .25s,box-shadow .25s}
 nav.vx-nav a:hover{text-decoration:none!important;color:var(--s-blue)!important;background:var(--s-bg)!important;box-shadow:var(--s-in)}
 
 /* ---------- hero ---------- */
@@ -444,3 +445,6 @@ footer.vx-footer,.vx-footer{background:var(--s-ink)!important;border-top:0!impor
 }
 /* bagian panjang di bawah layar tidak dirender sampai hampir terlihat */
 .display-section,.customer-review-section,.shipping-section,.payment,.faq,.process,.vx-lokasi{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
+/* menu atas tetap 1 baris di layar laptop */
+@media (min-width:821px) and (max-width:1280px){header.vx-header nav.vx-nav a{padding:7px 8px;font-size:13.5px!important}}
