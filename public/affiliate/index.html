@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Program Affiliate Voltix Printing — Ajak Teman, Dapat Komisi</title>
+<meta name="description" content="Gabung Program Affiliate Voltix Printing. Bagikan link kamu, dapat komisi dari setiap pesanan banner, stiker, poster, undangan, dan produk cetak lainnya.">
+<link rel="canonical" href="https://voltixprintingtng.vercel.app/affiliate">
+<meta property="og:title" content="Program Affiliate Voltix Printing — Ajak Teman, Dapat Komisi">
+<meta property="og:description" content="Bagikan link kamu, dapat komisi dari setiap pesanan cetak di Voltix.">
+<meta property="og:image" content="https://voltixprintingtng.vercel.app/assets/voltix-hero-promo.png">
+<meta property="og:url" content="https://voltixprintingtng.vercel.app/affiliate">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,700..800&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{--blue:#1668e8;--blue2:#0b4fc4;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f4f7fc;--ok:#047857;--err:#b91c1c;--yel:#ffd43b}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55}
+a{color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px}
+.brand img{width:38px;height:38px;border-radius:10px}
+.brand span b{color:var(--blue)}
+header.top nav{margin-left:auto;display:flex;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 18px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;font-family:inherit;transition:transform .12s,background .12s}
+.btn:hover{background:var(--blue2)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:#e8f0fe;color:var(--blue)}.btn.ghost:hover{background:#d7e5fd}
+.btn.wa{background:#16a34a}.btn.wa:hover{background:#15803d}
+.btn.sm{padding:8px 12px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.55;cursor:default}
+.hero{background:radial-gradient(1200px 400px at 80% -10%,#5b9bff 0,transparent 60%),linear-gradient(135deg,#0b3ea8,#1668e8 60%,#3b82f6);color:#fff;padding:56px 0 64px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.02em}
+.hero h1{font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:14px 0 12px}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.hero p{font-size:18px;color:#dbe7ff;margin:0 0 22px;max-width:540px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero .btn{background:#fff;color:var(--blue)}.hero .btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.coin{position:relative;aspect-ratio:1;max-width:300px;margin:auto;width:100%}
+.coin .c{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c7,#ffd43b 40%,#f59f00 75%,#d9480f);box-shadow:0 30px 60px rgba(0,0,0,.25),inset 0 -10px 0 rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7a3d00;font-weight:800;animation:fl 4s ease-in-out infinite}
+.coin .c b{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(54px,9vw,84px);line-height:1}
+.coin .c small{font-size:15px;letter-spacing:.08em}
+.coin .s{position:absolute;width:24%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c7,#ffd43b 45%,#f59f00);box-shadow:0 10px 20px rgba(0,0,0,.2);animation:fl 3s ease-in-out infinite}
+.coin .s1{top:0;right:2%;animation-delay:-.8s}.coin .s2{bottom:4%;left:0;width:18%;animation-delay:-1.6s}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.coin .c,.coin .s{animation:none}}
+section.blk{padding:48px 0}
+h2{font-family:'Bricolage Grotesque',Inter,sans-serif;font-size:clamp(24px,3.4vw,34px);margin:0 0 8px;line-height:1.15}
+.lead{color:var(--mut);margin:0 0 24px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.step i{display:inline-flex;width:44px;height:44px;border-radius:12px;background:#e8f0fe;color:var(--blue);font-style:normal;font-weight:800;font-size:20px;align-items:center;justify-content:center;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:17px}.step p{margin:0;color:var(--mut);font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.fact{background:#0f172a;color:#fff;border-radius:16px;padding:16px 18px}
+.fact b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:28px;color:var(--yel)}.fact span{color:#cbd5e1;font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{margin:0 0 4px;font-size:20px}.card .sub{margin:0 0 14px;color:var(--mut);font-size:14px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+label small{font-weight:400;color:var(--mut)}
+input[type=text],input[type=tel],input[type=password]{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:11px;font-size:16px;font-family:inherit;background:#fff}
+input:focus{outline:2px solid #93b8fb;border-color:var(--blue)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mut)}
+.chk input{margin-top:3px}
+.msg{margin-top:10px;font-size:14px;min-height:20px}.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.linkbox{display:flex;gap:8px;align-items:center;background:#f1f5f9;border:1px dashed #94a3b8;border-radius:12px;padding:10px 12px;font-family:ui-monospace,Menlo,monospace;font-size:14px;word-break:break-all}
+.linkbox span{flex:1}
+#dash{display:none}
+.dash-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.dash-head h2{margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat span{font-size:13px;color:var(--mut)}.stat b{display:block;font-size:22px;margin-top:2px}
+.stat.hi{background:linear-gradient(135deg,#0b3ea8,#1668e8);color:#fff;border:0}.stat.hi span{color:#dbe7ff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.t-menunggu{background:#fef3c7;color:#92400e}.t-disetujui{background:#dbeafe;color:#1e40af}.t-dibayar{background:#dcfce7;color:#166534}.t-batal{background:#f1f5f9;color:#64748b}
+.empty{color:var(--mut);text-align:center;padding:22px}
+.tblwrap{overflow-x:auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer}.faq p,.faq ul{color:var(--mut);margin:8px 0 0}
+footer{padding:28px 0 40px;color:var(--mut);font-size:14px;text-align:center}
+@media (max-width:820px){.hero .wrap,.grid2{grid-template-columns:1fr}.coin{max-width:200px}.steps,.facts{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}header.top nav .hide-m{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/voltix-logo-128.webp" alt="Logo Voltix" width="38" height="38"><span><b>Voltix</b> Affiliate</span></a>
+  <nav><a class="btn ghost sm hide-m" href="/">Beranda</a><a class="btn sm" href="#gabung" id="nav-cta">Masuk / Daftar</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="pill">⚡ PROGRAM AFFILIATE VOLTIX</span>
+    <h1>Ajak teman cetak di Voltix, dapat komisi <em class="js-komisi">10%</em></h1>
+    <p>Bagikan link kamu ke grup WA, IG, atau TikTok. Setiap ada yang pesan banner, stiker, poster, undangan, atau produk Voltix lainnya lewat link kamu, komisinya masuk ke saldo kamu.</p>
+    <div class="cta"><a class="btn" href="#gabung">Daftar gratis</a><a class="btn ghost" href="#cara">Cara kerjanya</a></div>
+  </div>
+  <div class="coin" aria-hidden="true"><div class="s s1"></div><div class="c"><b class="js-komisi">10%</b><small>KOMISI</small></div><div class="s s2"></div></div>
+</div></section>
+
+<section class="blk" id="cara"><div class="wrap">
+  <h2>Cara kerjanya</h2>
+  <p class="lead">Tanpa modal, tanpa stok, tanpa ribet.</p>
+  <div class="steps">
+    <div class="step"><i>1</i><h3>Daftar & dapat link</h3><p>Isi nama, nomor WhatsApp, dan PIN. Kamu langsung dapat kode affiliate dan link khusus.</p></div>
+    <div class="step"><i>2</i><h3>Bagikan link kamu</h3><p>Pelanggan yang membuka link kamu lalu pesan lewat WhatsApp Voltix otomatis tercatat atas nama kamu.</p></div>
+    <div class="step"><i>3</i><h3>Komisi cair</h3><p>Setelah pesanan dibayar pelanggan, komisi disetujui admin. Cairkan saldo lewat WhatsApp kapan saja.</p></div>
+  </div>
+  <div class="facts">
+    <div class="fact"><b class="js-komisi">10%</b><span>komisi dari total belanja (sebelum ongkir)</span></div>
+    <div class="fact"><b class="js-hari">30 hari</b><span>link kamu tetap berlaku sejak pelanggan klik</span></div>
+    <div class="fact"><b class="js-min">Rp50.000</b><span>minimum saldo untuk pencairan</span></div>
+  </div>
+</div></section>
+
+<section class="blk" id="gabung" style="padding-top:8px"><div class="wrap">
+  <div id="auth" class="grid2">
+    <form class="card" id="f-daftar" autocomplete="on">
+      <h3>Daftar affiliate</h3>
+      <p class="sub">Gratis. Data kamu hanya dipakai admin Voltix untuk menghubungi & mencairkan komisi.</p>
+      <label>Nama lengkap<input type="text" name="nama" autocomplete="name" maxlength="60" required></label>
+      <label>Nomor WhatsApp<input type="tel" name="wa" inputmode="tel" autocomplete="tel" placeholder="081234567890" maxlength="20" required></label>
+      <label>Kode affiliate pilihan <small>(opsional, 3–12 huruf/angka)</small><input type="text" name="kode" maxlength="12" placeholder="Contoh: RINA" autocapitalize="characters" style="text-transform:uppercase"></label>
+      <label>Buat PIN 6 angka <small>(untuk masuk dashboard)</small><input type="password" name="pin" inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="new-password" required></label>
+      <label class="chk"><input type="checkbox" name="setuju" required> Saya setuju dengan <a href="#syarat">syarat & ketentuan</a> program affiliate Voltix.</label>
+      <div class="actions"><button class="btn" type="submit">Daftar sekarang</button></div>
+      <div class="msg" id="m-daftar" role="status"></div>
+    </form>
+    <form class="card" id="f-masuk">
+      <h3>Sudah jadi affiliate?</h3>
+      <p class="sub">Masuk untuk melihat link, klik, pesanan, dan saldo komisi kamu.</p>
+      <label>Kode affiliate<input type="text" name="kode" maxlength="12" autocomplete="username" autocapitalize="characters" style="text-transform:uppercase" required></label>
+      <label>PIN<input type="password" name="pin" inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="current-password" required></label>
+      <div class="actions"><button class="btn" type="submit">Masuk dashboard</button></div>
+      <div class="msg" id="m-masuk" role="status"></div>
+      <p class="sub" style="margin-top:14px">Lupa PIN? <a href="https://wa.me/6283893793285?text=Halo%20Voltix%2C%20saya%20affiliate%20dan%20lupa%20PIN." target="_blank" rel="noopener">Hubungi admin</a> untuk reset.</p>
+    </form>
+  </div>
+
+  <div id="dash">
+    <div class="dash-head">
+      <h2>Halo, <span id="d-nama"></span> 👋</h2>
+      <div class="actions" style="margin:0"><button class="btn ghost sm" type="button" id="d-refresh">↻ Muat ulang</button><button class="btn ghost sm" type="button" id="d-keluar">Keluar</button></div>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <h3>Link affiliate kamu</h3>
+      <p class="sub">Kode: <b id="d-kode"></b>. Bagikan link ini — pelanggan juga bisa menyebut kode kamu saat chat admin.</p>
+      <div class="linkbox"><span id="d-link"></span><button class="btn sm" type="button" id="d-copy">Salin</button></div>
+      <div class="actions"><a class="btn wa sm" id="d-share" target="_blank" rel="noopener">Bagikan ke WhatsApp</a><button class="btn ghost sm" type="button" id="d-copy-promo">Salin teks promosi</button></div>
+      <div class="msg" id="m-copy" role="status"></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>Klik link</span><b id="s-klik">0</b></div>
+      <div class="stat"><span>Pesanan</span><b id="s-order">0</b></div>
+      <div class="stat hi"><span>Saldo komisi</span><b id="s-saldo">Rp0</b></div>
+      <div class="stat"><span>Sudah dicairkan</span><b id="s-dibayar">Rp0</b></div>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <h3>Cairkan komisi</h3>
+      <p class="sub" id="d-cair-info"></p>
+      <a class="btn wa" id="d-cair" target="_blank" rel="noopener">Ajukan pencairan via WhatsApp</a>
+    </div>
+    <div class="card">
+      <h3>Riwayat pesanan</h3>
+      <p class="sub">"Menunggu" = pelanggan sudah chat, menunggu pesanan dibayar & dicek admin.</p>
+      <div class="tblwrap"><table><thead><tr><th>Tanggal</th><th>Pesanan</th><th>Total</th><th>Komisi</th><th>Status</th></tr></thead><tbody id="d-orders"></tbody></table></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="blk faq" id="syarat" style="padding-top:8px"><div class="wrap">
+  <h2>Syarat & ketentuan</h2>
+  <details open><summary>Kapan pesanan dihitung?</summary><ul>
+    <li>Pelanggan membuka link affiliate kamu, lalu mengirim pesanan lewat tombol WhatsApp di website Voltix dalam masa berlaku link (<span class="js-hari">30 hari</span>).</li>
+    <li>Atau pelanggan menyebut kode affiliate kamu saat order ke admin (WhatsApp/Shopee) — admin mencatatnya manual.</li>
+    <li>Jika pelanggan membuka link dari beberapa affiliate, yang dihitung adalah link terakhir yang dibuka.</li>
+  </ul></details>
+  <details><summary>Berapa komisinya?</summary><p><span class="js-komisi">10%</span> dari total harga produk yang dibayar pelanggan, tidak termasuk ongkir. Komisi disetujui setelah pesanan lunas, dan batal jika pesanan dibatalkan atau dikembalikan.</p></details>
+  <details><summary>Bagaimana cara mencairkan?</summary><p>Saat saldo minimal <span class="js-min">Rp50.000</span>, tekan "Ajukan pencairan via WhatsApp" di dashboard. Admin akan menanyakan tujuan transfer (rekening/e-wallet) lewat chat dan mentransfer komisi kamu.</p></details>
+  <details><summary>Yang tidak boleh</summary><ul>
+    <li>Memesan untuk diri sendiri lewat link sendiri demi komisi.</li>
+    <li>Spam, iklan menyesatkan, atau mengaku sebagai admin/karyawan Voltix.</li>
+    <li>Pelanggaran dapat membuat akun affiliate dinonaktifkan dan komisi dibatalkan. Voltix dapat mengubah besaran komisi sewaktu-waktu; komisi yang sudah disetujui tidak berubah.</li>
+  </ul></details>
+</div></section>
+
+<footer>© <span id="year">2026</span> Voltix Printing · <a href="/">voltixprintingtng.vercel.app</a></footer>
+
+<script>
+(function(){
+  'use strict';
+  var API='/api/affiliate',WA='6283893793285',ORIGIN=location.origin;
+  var S={komisi:10,minCair:50000,hari:30},sesi=null,data=null;
+  var $=function(id){return document.getElementById(id);};
+  var rp=function(n){return 'Rp'+Math.round(n||0).toLocaleString('id-ID');};
+  var tgl=function(s){try{return new Date(s).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});}catch(e){return '';}};
+  $('year').textContent=new Date().getFullYear();
+  function msg(el,t,ok){el.textContent=t||'';el.className='msg'+(t?(ok?' ok':' err'):'');}
+  function api(body){
+    return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(d){if(!r.ok||d.error)throw new Error(d.error||'Gagal, coba lagi.');return d;});});
+  }
+  function applySettings(){
+    document.querySelectorAll('.js-komisi').forEach(function(e){e.textContent=String(S.komisi).replace('.',',')+'%';});
+    document.querySelectorAll('.js-hari').forEach(function(e){e.textContent=S.hari+' hari';});
+    document.querySelectorAll('.js-min').forEach(function(e){e.textContent=rp(S.minCair);});
+  }
+  fetch(API+'?settings=1').then(function(r){return r.json();}).then(function(d){if(d&&d.settings){S=d.settings;applySettings();}}).catch(function(){});
+  applySettings();
+
+  function link(k){return ORIGIN+'/a/'+k;}
+  function promo(k){return 'Mau cetak banner ulang tahun, wisuda, stiker, poster, atau undangan custom? Pesan di Voltix Printing aja, hasilnya rapi & bisa request desain 🎉\n\n'+link(k);}
+  function render(){
+    var a=data.affiliate,st=data.stats;S=data.settings||S;applySettings();
+    $('auth').style.display='none';$('dash').style.display='block';$('nav-cta').textContent='Dashboard';
+    $('d-nama').textContent=a.nama.split(' ')[0];$('d-kode').textContent=a.kode;$('d-link').textContent=link(a.kode);
+    $('d-share').href='https://wa.me/?text='+encodeURIComponent(promo(a.kode));
+    $('s-klik').textContent=st.klik.toLocaleString('id-ID');$('s-order').textContent=st.order.toLocaleString('id-ID');
+    $('s-saldo').textContent=rp(st.saldo);$('s-dibayar').textContent=rp(st.dibayar);
+    var bisa=st.saldo>=S.minCair&&st.saldo>0;
+    $('d-cair-info').textContent=bisa?'Saldo kamu '+rp(st.saldo)+' sudah bisa dicairkan.':'Minimal pencairan '+rp(S.minCair)+'. Saldo kamu sekarang '+rp(st.saldo)+'.';
+    var c=$('d-cair');
+    if(bisa){c.href='https://wa.me/'+WA+'?text='+encodeURIComponent('PENCAIRAN KOMISI AFFILIATE VOLTIX\n\nNama: '+a.nama+'\nKode affiliate: '+a.kode+'\nSaldo komisi: '+rp(st.saldo)+'\n\nTujuan transfer akan saya kirim di chat ini.');c.removeAttribute('aria-disabled');c.style.opacity='';c.style.pointerEvents='';}
+    else{c.removeAttribute('href');c.setAttribute('aria-disabled','true');c.style.opacity='.5';c.style.pointerEvents='none';}
+    var tb=$('d-orders');tb.textContent='';
+    if(!data.orders.length){tb.innerHTML='<tr><td colspan="5" class="empty">Belum ada pesanan. Yuk bagikan link kamu!</td></tr>';}
+    data.orders.forEach(function(o){
+      var tr=document.createElement('tr');
+      [tgl(o.createdAt),(o.noOrder?o.noOrder+' · ':'')+o.produk,o.total?rp(o.total):'—',o.komisi?rp(o.komisi):'—'].forEach(function(v){var td=document.createElement('td');td.textContent=v;tr.appendChild(td);});
+      var td=document.createElement('td'),sp=document.createElement('span');sp.className='tag t-'+o.status;sp.textContent=o.status;td.appendChild(sp);tr.appendChild(td);
+      tb.appendChild(tr);
+    });
+  }
+  function masuk(kode,pin,el){
+    return api({action:'masuk',kode:kode,pin:pin}).then(function(d){sesi={kode:d.affiliate.kode,pin:pin};data=d;render();
+      try{sessionStorage.setItem('vx_aff',JSON.stringify(sesi));}catch(e){}
+      $('dash').scrollIntoView({behavior:'smooth',block:'start'});
+    }).catch(function(e){if(el)msg(el,e.message);else keluar();});
+  }
+  function keluar(){sesi=null;data=null;try{sessionStorage.removeItem('vx_aff');}catch(e){}$('dash').style.display='none';$('auth').style.display='';$('nav-cta').textContent='Masuk / Daftar';}
+
+  $('f-daftar').addEventListener('submit',function(ev){
+    ev.preventDefault();var f=ev.target,b=f.querySelector('button'),m=$('m-daftar');
+    if(!/^\d{6}$/.test(f.pin.value)){msg(m,'PIN harus 6 angka.');return;}
+    b.disabled=true;msg(m,'Mendaftarkan…',true);
+    api({action:'daftar',nama:f.nama.value,wa:f.wa.value,kode:f.kode.value,pin:f.pin.value})
+      .then(function(d){msg(m,'Berhasil! Kode kamu: '+d.affiliate.kode,true);return masuk(d.affiliate.kode,f.pin.value,m);})
+      .catch(function(e){msg(m,e.message);}).then(function(){b.disabled=false;});
+  });
+  $('f-masuk').addEventListener('submit',function(ev){
+    ev.preventDefault();var f=ev.target,b=f.querySelector('button'),m=$('m-masuk');
+    b.disabled=true;msg(m,'Memeriksa…',true);
+    masuk(f.kode.value,f.pin.value,m).then(function(){b.disabled=false;if(data)msg(m,'');});
+  });
+  $('d-refresh').addEventListener('click',function(){if(sesi)masuk(sesi.kode,sesi.pin);});
+  $('d-keluar').addEventListener('click',keluar);
+  function salin(t,ok){var m=$('m-copy');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){msg(m,ok,true);}).catch(function(){msg(m,'Salin otomatis tidak tersedia — tekan lama teks lalu salin.');});}
+  $('d-copy').addEventListener('click',function(){salin(link(sesi.kode),'Link disalin.');});
+  $('d-copy-promo').addEventListener('click',function(){salin(promo(sesi.kode),'Teks promosi disalin.');});
+  try{var s=JSON.parse(sessionStorage.getItem('vx_aff')||'null');if(s&&s.kode&&s.pin)masuk(s.kode,s.pin);}catch(e){}
+})();
+</script>
+</body>
+</html>

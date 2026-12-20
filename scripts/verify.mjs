@@ -69,5 +69,34 @@ try{
 for(const file of ['api/qr-review.js','server/qr-review-store.mjs','public/admin/qr-review/qrcode.js'])assert.equal(spawnSync(process.execPath,['--check',file]).status,0,`Syntax: ${file}`);
 assert((await stat('public/admin/qr-review/index.html')).isFile());
 assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-review?go=:id'));
+// Affiliate: daftar, klik, lead dari teks WA (tanpa data pelanggan), setujui, bayar.
+{
+ for(const file of ['api/affiliate.js','server/affiliate-store.mjs','public/affiliate-ref.js'])assert.equal(spawnSync(process.execPath,['--check',file]).status,0,`Syntax: ${file}`);
+ assert((await stat('public/affiliate/index.html')).isFile());assert((await stat('public/admin/affiliate/index.html')).isFile());
+ assert(config.rewrites.some(r=>r.source==='/a/:kode'&&r.destination==='/api/affiliate?go=:kode'));
+ process.env.VOLTIX_AFFILIATE_MEMORY='1';process.env.BLOB_READ_WRITE_TOKEN??='tes';const tok=process.env.BLOB_READ_WRITE_TOKEN;
+ const A=await import('../server/affiliate-store.mjs');const affApi=(await import('../api/affiliate.js')).default;
+ const call=(body,origin='https://voltix.test')=>affApi.fetch(new Request('https://voltix.test/api/affiliate',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(body)}));
+ let r=await call({action:'daftar',nama:'Rina Sari',wa:'0812-3456-7890',pin:'123456',kode:'rina'});assert.equal(r.status,200);assert.equal((await r.json()).affiliate.kode,'RINA');
+ r=await call({action:'daftar',nama:'Rina 2',wa:'081234567890',pin:'123456'});assert.equal(r.status,400);
+ r=await call({action:'daftar',nama:'Budi',wa:'081299990000',pin:'12'});assert.equal(r.status,400);
+ r=await call({action:'masuk',kode:'RINA',pin:'000000'});assert.equal(r.status,400);
+ assert.equal(await A.klik('rina'),true);assert.equal(await A.klik('NOPE'),false);
+ const text='KEBUTUHAN CETAK — VOLTIX PRINTING\nNo. Order: VX-1220-01\n\nNama: Pelanggan Rahasia\nProduk: Banner Ulang Tahun\nUkuran: 200 × 100 cm\nAlamat: Jl. Rahasia 1\n\nKode affiliate: RINA';
+ r=await call({action:'lead',kode:'RINA',text});assert.equal((await r.json()).ok,true);
+ await call({action:'lead',kode:'RINA',text});// dobel klik diabaikan
+ let L=await A.adminList();assert.equal(L.orders.length,1);const o=L.orders[0];
+ assert.equal(o.noOrder,'VX-1220-01');assert.equal(o.produk,'Banner Ulang Tahun · 200 × 100 cm');assert(!JSON.stringify(L.orders).includes('Rahasia'));
+ await assert.rejects(()=>A.adminOrder({id:o.id,status:'disetujui'}));
+ assert.equal((await A.adminOrder({id:o.id,status:'disetujui',total:150000})).komisi,15000);
+ await A.adminAddOrder({kode:'RINA',produk:'Stiker',total:'Rp40.000'});
+ r=await call({action:'masuk',kode:'rina',pin:'123456'});const me=await r.json();
+ assert.equal(me.stats.klik,1);assert.equal(me.stats.order,2);assert.equal(me.stats.saldo,19000);assert(!('pin' in me.affiliate)&&!('wa' in me.affiliate));
+ assert.equal((await A.adminBayar('RINA')).total,19000);
+ r=await call({action:'masuk',kode:'RINA',pin:'123456'});assert.equal((await r.json()).stats.dibayar,19000);
+ r=await call({action:'klik',kode:'RINA'},'https://other.test');assert.equal(r.status,403);
+ r=await affApi.fetch(new Request('https://voltix.test/api/affiliate?go=rina'));assert.equal(r.headers.get('location'),'/?ref=RINA');
+ if(tok==='tes')delete process.env.BLOB_READ_WRITE_TOKEN;delete process.env.VOLTIX_AFFILIATE_MEMORY;
+}
 const listed=await readdir('.');assert(!listed.includes('.openai'));assert(!listed.includes('.env'));assert(!listed.includes('node_modules'));
 console.log('PASS — static assets, hero image, unique IDs, JS syntax, tariffs, safe pin redirects, routes, Vercel endpoint, HTTP errors.');
