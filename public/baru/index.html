@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5F3FF">
+<title>Voltix Printing — Ide Kamu, Jadi Nyata (preview tampilan baru)</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B1F3B;--muted:#4A4F6A;--soft:#5A5F7A;--bg:#F5F3FF;--line:#ECE8FF;--violet:#6C5CE7;--violet-d:#4B3FD6;--yellow:#FFD43B;--pink:#FF8FAB;--mint:#7FD1AE;--lilac:#B9AFFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--violet-d)}a:hover{color:#2E23A8}
+h1,h2,h3,.fd{font-family:'Fredoka',sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;border-radius:18px;padding:16px 26px;font-size:16px;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(4px)}
+.btn-violet{background:var(--violet);color:#fff;box-shadow:0 6px 0 var(--violet-d)}.btn-violet:hover{color:#fff}
+.btn-white{background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:0 6px 0 var(--ink)}.btn-white:hover{color:var(--ink)}
+.btn-yellow{background:var(--yellow);color:var(--ink);box-shadow:0 6px 0 var(--ink)}.btn-yellow:hover{color:var(--ink)}
+.pill{display:inline-block;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600}
+
+/* header */
+.top{background:#fff;border-bottom:2px solid var(--line);position:sticky;top:0;z-index:10}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo-mark{width:44px;height:44px;border-radius:14px;background:var(--yellow);display:flex;align-items:center;justify-content:center}
+.logo-word{font-family:'Fredoka',sans-serif;font-weight:700;font-size:24px}.logo-word span{color:var(--violet)}
+.nav{display:flex;flex-wrap:wrap;gap:22px;font-weight:600;font-size:15px}
+.nav a{color:var(--ink);text-decoration:none}.nav a:hover{color:var(--violet)}
+.wa-btn{background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;font-size:15px;display:flex;align-items:center;gap:8px}.wa-btn:hover{color:#fff}
+
+/* hero */
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-top:56px;padding-bottom:40px}
+.hero-text{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.badge{align-self:flex-start;background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+.hero h1{margin:0;font-weight:700;font-size:64px;line-height:1.05;letter-spacing:-.5px}.hero h1 span{color:var(--violet)}
+.hero p{margin:0;font-size:18px;line-height:1.6;color:var(--muted);max-width:520px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.hero-art{flex:1 1 380px;min-width:0;display:flex;justify-content:center}
+.art{position:relative;width:420px;max-width:100%;aspect-ratio:1/1}
+.blob{position:absolute;inset:6%;border-radius:46% 54% 48% 52%;background:#DCD6FF}
+.circle{position:absolute;inset:18%;border-radius:50%;background:#fff}
+.volti{position:absolute;inset:16%;width:68%;height:68%}
+.chip-ic{position:absolute;width:84px;height:84px;border-radius:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(108,92,231,.18)}
+.hello{position:absolute;left:4%;bottom:4%;background:var(--ink);color:#fff;border-radius:16px;padding:10px 14px;font-weight:700;font-size:14px}
+@keyframes vfloat{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+.vf{animation:vfloat 3.2s ease-in-out infinite alternate}.vf2{animation:vfloat 2.6s ease-in-out infinite alternate-reverse}
+
+/* chips */
+.cats{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:24px}
+.cats a{background:#fff;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px;border:2px solid var(--line)}
+.cats a:hover,.cats a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* produk */
+.sec{padding-top:32px;padding-bottom:56px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:24px}
+.sec-head h2{margin:0;font-weight:700;font-size:40px}.sec-head p{margin:0;font-size:15px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.card{background:#fff;border-radius:24px;padding:16px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:10px;border:2px solid var(--line);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--lilac);color:var(--ink)}
+.card .pic{height:120px;border-radius:18px;display:flex;align-items:center;justify-content:center}
+.card .nm{font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;line-height:1.2}
+.card .ds{font-size:13px;line-height:1.45;color:var(--soft)}
+.card .ft{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.card .pr{font-weight:700;font-size:15px;color:var(--violet-d)}
+.card .go{width:34px;height:34px;border-radius:12px;background:var(--ink);display:flex;align-items:center;justify-content:center}
+
+/* langkah */
+.dark{background:var(--ink);color:#fff}
+.dark .wrap{padding-top:64px;padding-bottom:64px}
+.dark h2{margin:0 0 8px;font-weight:700;font-size:40px}.dark .sub{margin:0 0 32px;font-size:16px;color:#C9CBE0}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.step{background:#2A2F55;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.step .n{width:44px;height:44px;border-radius:14px;color:var(--ink);font-family:'Fredoka',sans-serif;font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center}
+.step .t{font-family:'Fredoka',sans-serif;font-weight:600;font-size:20px}.step .d{font-size:14px;line-height:1.5;color:#C9CBE0}
+
+/* kirim bayar */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;padding-top:64px;padding-bottom:64px}
+.box{background:#fff;border:2px solid var(--line);border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.box-h{display:flex;align-items:center;gap:12px}.box-h h3{margin:0;font-weight:700;font-size:26px}
+.box-ic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{background:var(--bg);padding:8px 14px;border-radius:12px;font-weight:600;font-size:14px}
+.box p{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
+
+/* cta + footer */
+.cta{background:var(--violet);border-radius:32px;padding:44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;color:#fff;margin-bottom:64px}
+.cta-l{display:flex;align-items:center;gap:20px;flex:1 1 420px;min-width:0}
+.cta .big{font-family:'Fredoka',sans-serif;font-weight:700;font-size:34px;line-height:1.1}.cta .small{font-size:16px;margin-top:6px;color:#EDEAFF}
+footer{border-top:2px solid var(--line);background:#fff}
+footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;font-size:14px;color:var(--muted)}
+footer .fl{display:flex;gap:18px;font-weight:600}
+
+@media (max-width:760px){
+  .nav{display:none}
+  .hero{padding-top:32px}
+  .hero h1{font-size:44px}
+  .sec-head h2,.dark h2{font-size:32px}
+  .cta{padding:28px}.cta .big{font-size:26px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card .pic{height:96px}
+  .two{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.vf,.vf2{animation:none}.card,.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<a class="logo" href="/baru/">
+<span class="logo-mark"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#1B1F3B"/></svg></span>
+<span class="logo-word">Voltix<span> Printing</span></span>
+</a>
+<nav class="nav" aria-label="Menu utama">
+<a href="#produk">Produk</a>
+<a href="/template">Template</a>
+<a href="/sheet-book">Sheet Book</a>
+<a href="/undangan-digital">Undangan Digital</a>
+<a href="/#studio-ukuran">Studio 3D</a>
+<a href="#cara">Cara Pesan</a>
+<a href="#kirim">Pengiriman</a>
+</nav>
+<a class="wa-btn" href="https://wa.me/6283893793285?text=Halo%20Voltix%20Printing%2C%20saya%20mau%20tanya."><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFD43B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/></svg>Pesan via WA</a>
+</div>
+</header>
+
+<main>
+<section class="wrap hero">
+<div class="hero-text">
+<span class="badge"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#FFB400"/></svg>4.9 di Shopee · Digital Printing Tangerang</span>
+<h1>Ide Kamu,<br><span>Jadi Nyata</span> <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:middle"><path d="M12 2c.6 4.6 2.4 7 7 8-4.6 1-6.4 3.4-7 8-.6-4.6-2.4-7-7-8 4.6-1 6.4-3.4 7-8z" fill="#FFD43B"/></svg></h1>
+<p>Banner ulang tahun, banner wisuda, poster, stiker, sampai undangan digital — desain dibantu tim kami, cek preview dulu, baru cetak.</p>
+<div class="row">
+<a class="btn btn-violet" href="/?pesan=1">Pesan Sekarang</a>
+<a class="btn btn-white" href="https://shopee.co.id/voltixgraphic">Toko Shopee</a>
+</div>
+<div class="row" style="gap:10px">
+<span class="pill" style="background:#E3F8EE;color:#11734B">Gratis cek preview</span>
+<span class="pill" style="background:#FFF1D6;color:#8A5300">Bayar QRIS / BCA</span>
+<span class="pill" style="background:#FFE4EC;color:#A3214A">Kirim ke seluruh Indonesia</span>
+</div>
+</div>
+<div class="hero-art">
+<div class="art">
+<div class="blob"></div><div class="circle"></div>
+<svg class="volti vf" viewBox="0 0 200 200" role="img" aria-label="Volti, maskot petir Voltix">
+<path d="M116 18 52 112h44l-12 70 66-98h-44z" fill="#FFD43B" stroke="#1B1F3B" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="88" cy="104" r="6" fill="#1B1F3B"/><circle cx="112" cy="104" r="6" fill="#1B1F3B"/>
+<circle cx="90" cy="102" r="2" fill="#fff"/><circle cx="114" cy="102" r="2" fill="#fff"/>
+<path d="M93 116q7 7 14 0" stroke="#1B1F3B" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="78" cy="116" r="6" fill="#FF8FAB" opacity=".75"/><circle cx="122" cy="116" r="6" fill="#FF8FAB" opacity=".75"/>
+</svg>
+<div class="chip-ic vf2" style="left:0;top:10%;background:#FFE4EC"><svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-cake"/></svg></div>
+<div class="chip-ic vf" style="right:0;top:4%;background:#E3F8EE"><svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-cap"/></svg></div>
+<div class="chip-ic vf2" style="right:4%;bottom:6%;background:#FFF1D6"><svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-star"/></svg></div>
+<div class="hello vf">Halo, aku Volti!</div>
+</div>
+</div>
+</section>
+
+<nav class="wrap cats" aria-label="Kategori">
+<a class="on" href="#produk">Semua</a>
+<a href="/template?k=ulang-tahun">Ulang Tahun</a>
+<a href="/#galeri-umkm">Usaha / UMKM</a>
+<a href="/#galeri-wisuda">Wisuda</a>
+<a href="/#galeri-poster">Poster</a>
+<a href="/#galeri-undangan">Undangan</a>
+<a href="/#galeri-baju">Kaos</a>
+<a href="/#galeri-gantungan-kunci">Gantungan Kunci</a>
+<a href="/#galeri-stiker">Stiker</a>
+<a href="/#galeri-google-review">Kartu Review</a>
+</nav>
+
+<section class="wrap sec" id="produk">
+<div class="sec-head"><h2>Mau cetak apa hari ini?</h2><p>Harga mulai dari · harga final dikonfirmasi admin</p></div>
+<div class="grid">
+<a class="card" href="/template?k=ulang-tahun"><div class="pic" style="background:#FFE4EC"><svg width="76" height="76" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-cake"/></svg></div><div class="nm">Banner Ulang Tahun</div><div class="ds">Nama, umur, foto &amp; tema bisa custom. 50+ desain.</div><div class="ft"><span class="pr">mulai Rp32.000</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+<a class="card" href="/#galeri-umkm"><div class="pic" style="background:#E3F8EE"><svg width="76" height="76" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-shop"/></svg></div><div class="nm">Banner Usaha / UMKM</div><div class="ds">Pilih dari 10 desain siap pakai untuk tokomu.</div><div class="ft"><span class="pr">mulai Rp33.500</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+<a class="card" href="/template?k=wisuda"><div class="pic" style="background:#FFF1D6"><svg width="76" height="76" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-cap"/></svg></div><div class="nm">Banner Wisuda</div><div class="ds">Ukuran 60×160 cm sudah termasuk stand.</div><div class="ft"><span class="pr">mulai Rp79.000</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+<a class="card" href="/#galeri-poster"><div class="pic" style="background:#ECE8FF"><svg width="76" height="76" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-poster"/></svg></div><div class="nm">Poster Custom</div><div class="ds">A4, A3, A2 sampai A0, warna tajam.</div><div class="ft"><span class="pr">mulai Rp5.000</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+<a class="card" href="/#galeri-stiker"><div class="pic" style="background:#FFF6C7"><svg width="76" height="76" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-sticker"/></svg></div><div class="nm">Stiker</div><div class="ds">Stiker custom untuk label, kemasan &amp; hadiah.</div><div class="ft"><span class="pr">mulai Rp1.000</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+<a class="card" href="/#galeri-undangan"><div class="pic" style="background:#FFE4EC"><svg width="76" height="76" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-envelope"/></svg></div><div class="nm">Kartu Undangan Anak</div><div class="ds">Rp1.000/lembar atau Rp43.000 isi 50.</div><div class="ft"><span class="pr">mulai Rp1.000</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+<a class="card" href="/undangan-digital"><div class="pic" style="background:#ECE8FF"><svg width="76" height="76" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-phone"/></svg></div><div class="nm">Undangan Digital</div><div class="ds">19 tema 3D, countdown, peta &amp; RSVP.</div><div class="ft"><span class="pr">mulai Rp20.000</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+<a class="card" href="/#galeri-google-review"><div class="pic" style="background:#E3F2FF"><svg width="76" height="76" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-card"/></svg></div><div class="nm">Kartu Google Review</div><div class="ds">Kartu NFC + QR, tap langsung ke ulasan.</div><div class="ft"><span class="pr">mulai Rp10.000</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+<a class="card" href="/#galeri-gantungan-kunci"><div class="pic" style="background:#FFF1D6"><svg width="76" height="76" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-key"/></svg></div><div class="nm">Gantungan Kunci</div><div class="ds">Gantungan kunci custom dengan desainmu.</div><div class="ft"><span class="pr">Tanya admin</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+<a class="card" href="/#galeri-baju"><div class="pic" style="background:#E3F8EE"><svg width="76" height="76" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-shirt"/></svg></div><div class="nm">Kaos &amp; Neon Box</div><div class="ds">Kaos custom dan neon box untuk usaha.</div><div class="ft"><span class="pr">Tanya admin</span><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+</div>
+</section>
+
+<section class="dark" id="cara">
+<div class="wrap">
+<h2>4 langkah gampang</h2>
+<p class="sub">Dari ide sampai barang di tangan.</p>
+<div class="steps">
+<div class="step"><span class="n" style="background:#FFD43B">1</span><div class="t">Pilih produk</div><div class="d">Banner, poster, stiker, undangan — pilih yang kamu butuh.</div></div>
+<div class="step"><span class="n" style="background:#FF8FAB">2</span><div class="t">Ceritakan desainnya</div><div class="d">Kirim nama, foto, tema, dan ukuran lewat WhatsApp.</div></div>
+<div class="step"><span class="n" style="background:#7FD1AE">3</span><div class="t">Konfirmasi dengan tim</div><div class="d">Admin cek detail dan konfirmasi harga final.</div></div>
+<div class="step"><span class="n" style="background:#B9AFFF">4</span><div class="t">Cek preview &amp; cetak</div><div class="d">Setujui preview, lalu kami cetak dan kirim.</div></div>
+</div>
+</div>
+</section>
+
+<section class="wrap two" id="kirim">
+<div class="box">
+<div class="box-h"><span class="box-ic" style="background:#E3F8EE"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="20" width="34" height="24" rx="5" fill="#7FD1AE" stroke="#1B1F3B" stroke-width="2.5"/><path d="M40 28h10l8 9v7H40z" fill="#fff" stroke="#1B1F3B" stroke-width="2.5" stroke-linejoin="round"/><circle cx="18" cy="48" r="5" fill="#1B1F3B"/><circle cx="48" cy="48" r="5" fill="#1B1F3B"/><circle cx="19" cy="31" r="2" fill="#1B1F3B"/><circle cx="27" cy="31" r="2" fill="#1B1F3B"/><path d="M20.5 35.5q2.5 2 5 0" stroke="#1B1F3B" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><h3>Pengiriman</h3></div>
+<div class="tags"><span>JNE</span><span>SPX Express</span><span>J&amp;T</span><span>SiCepat</span><span>GoSend</span><span>Lalamove</span></div>
+<p>GoSend Rp2.500/km (minimal Rp20.000). Ongkir lainnya dikonfirmasi admin. Ambil di titik temu bisa diatur via WhatsApp. <a href="/#pengiriman">Cek ongkir GoSend →</a></p>
+</div>
+<div class="box">
+<div class="box-h"><span class="box-ic" style="background:#FFF1D6"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="16" width="48" height="34" rx="8" fill="#FFD43B" stroke="#1B1F3B" stroke-width="2.5"/><rect x="8" y="24" width="48" height="6" fill="#1B1F3B"/><circle cx="26" cy="40" r="2.2" fill="#1B1F3B"/><circle cx="36" cy="40" r="2.2" fill="#1B1F3B"/><path d="M28.5 44.5q2.5 2.5 5 0" stroke="#1B1F3B" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><h3>Pembayaran</h3></div>
+<div class="tags"><span>QRIS</span><span>Transfer BCA</span></div>
+<p>Bayar setelah harga disepakati, lalu kirim bukti transfer ke admin. Tenang, kamu lihat preview dulu sebelum dicetak.</p>
+</div>
+</section>
+
+<section class="wrap">
+<div class="cta">
+<div class="cta-l">
+<svg width="84" height="84" viewBox="0 0 200 200" aria-hidden="true" style="flex:none"><path d="M116 18 52 112h44l-12 70 66-98h-44z" fill="#FFD43B" stroke="#1B1F3B" stroke-width="7" stroke-linejoin="round"/><circle cx="88" cy="104" r="7" fill="#1B1F3B"/><circle cx="112" cy="104" r="7" fill="#1B1F3B"/><path d="M93 117q7 7 14 0" stroke="#1B1F3B" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div><div class="big">Punya ide? Ngobrol dulu yuk!</div><div class="small">Konsultasi desain gratis, dibalas admin Voltix.</div></div>
+</div>
+<a class="btn btn-yellow" href="https://wa.me/6283893793285?text=Halo%20Voltix%20Printing%2C%20saya%20mau%20konsultasi%20cetak.">Chat 0838-9379-3285</a>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span class="fd" style="font-weight:700;font-size:20px;color:#1B1F3B">Voltix Printing</span>
+<span>Tangerang · Pesan online, kirim ke mana saja</span>
+<div class="fl"><a href="https://wa.me/6283893793285">WhatsApp</a><a href="https://shopee.co.id/voltixgraphic">Shopee</a><a href="/">Tampilan lama</a></div>
+<span>© 2026 Voltix Printing</span>
+</div>
+</footer>
+
+<!-- Ikon lucu (dipakai ulang lewat <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-cake" viewBox="0 0 64 64"><rect x="12" y="30" width="40" height="24" rx="8" fill="#FF8FAB"/><path d="M12 36q5 5 10 0t10 0 10 0 10 0v-2a6 6 0 0 0-6-6H18a6 6 0 0 0-6 6z" fill="#fff"/><rect x="30" y="14" width="4" height="12" rx="2" fill="#6C5CE7"/><path d="M32 6q4 4 0 7-4-3 0-7z" fill="#FFB400"/><circle cx="26" cy="44" r="2.2" fill="#1B1F3B"/><circle cx="38" cy="44" r="2.2" fill="#1B1F3B"/><path d="M29 48q3 3 6 0" stroke="#1B1F3B" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-shop" viewBox="0 0 64 64"><rect x="12" y="26" width="40" height="28" rx="6" fill="#7FD1AE"/><path d="M8 26 14 12h36l6 14z" fill="#fff" stroke="#1B1F3B" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 12l-3 14M32 12v14M44 12l3 14" stroke="#FF8FAB" stroke-width="5"/><circle cx="26" cy="38" r="2.2" fill="#1B1F3B"/><circle cx="38" cy="38" r="2.2" fill="#1B1F3B"/><path d="M29 43q3 3 6 0" stroke="#1B1F3B" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-cap" viewBox="0 0 64 64"><circle cx="32" cy="40" r="16" fill="#FFD9A8"/><path d="M8 22 32 12l24 10-24 10z" fill="#1B1F3B"/><path d="M48 25v12" stroke="#FFB400" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="41" r="2.2" fill="#1B1F3B"/><circle cx="38" cy="41" r="2.2" fill="#1B1F3B"/><path d="M29 46q3 3 6 0" stroke="#1B1F3B" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="21" cy="46" r="2.5" fill="#FF8FAB" opacity=".7"/><circle cx="43" cy="46" r="2.5" fill="#FF8FAB" opacity=".7"/></symbol>
+<symbol id="i-star" viewBox="0 0 64 64"><path d="M32 8l6.5 13.5 15 2-11 10.4 2.8 14.8L32 41.5 18.7 48.7l2.8-14.8-11-10.4 15-2z" fill="#FFD43B" stroke="#1B1F3B" stroke-width="3" stroke-linejoin="round"/><circle cx="27" cy="30" r="2.2" fill="#1B1F3B"/><circle cx="37" cy="30" r="2.2" fill="#1B1F3B"/><path d="M29.5 35q2.5 2.5 5 0" stroke="#1B1F3B" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-poster" viewBox="0 0 64 64"><path d="M14 8h28l10 10v38H14z" fill="#fff" stroke="#1B1F3B" stroke-width="2.5" stroke-linejoin="round"/><path d="M42 8v10h10" fill="#DCD6FF" stroke="#1B1F3B" stroke-width="2.5" stroke-linejoin="round"/><circle cx="33" cy="28" r="7" fill="#FFD43B"/><path d="M15 54V50l11-12 8 8 6-5 11 9v4z" fill="#B9AFFF"/></symbol>
+<symbol id="i-sticker" viewBox="0 0 64 64"><path d="M32 8a24 24 0 1 0 24 24H40a8 8 0 0 1-8-8z" fill="#FFD43B" stroke="#1B1F3B" stroke-width="2.5"/><path d="M32 8v16a8 8 0 0 0 8 8h16z" fill="#fff" stroke="#1B1F3B" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="36" r="2.4" fill="#1B1F3B"/><circle cx="36" cy="40" r="2.4" fill="#1B1F3B"/><path d="M25 45q5 3 9 0" stroke="#1B1F3B" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-envelope" viewBox="0 0 64 64"><rect x="8" y="18" width="48" height="32" rx="6" fill="#fff" stroke="#1B1F3B" stroke-width="2.5"/><path d="M9 20l23 17 23-17" fill="none" stroke="#1B1F3B" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 46c-6-4-8-7-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3-2 6-8 10z" fill="#FF8FAB"/></symbol>
+<symbol id="i-phone" viewBox="0 0 64 64"><rect x="18" y="6" width="28" height="52" rx="7" fill="#6C5CE7"/><rect x="22" y="12" width="20" height="38" rx="3" fill="#fff"/><circle cx="28" cy="27" r="2.2" fill="#1B1F3B"/><circle cx="36" cy="27" r="2.2" fill="#1B1F3B"/><path d="M29 32q3 3 6 0" stroke="#1B1F3B" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M32 46c-4-3-5-4-5-6a2.5 2.5 0 0 1 5-1 2.5 2.5 0 0 1 5 1c0 2-1 3-5 6z" fill="#FF8FAB"/></symbol>
+<symbol id="i-card" viewBox="0 0 64 64"><rect x="8" y="16" width="48" height="32" rx="6" fill="#fff" stroke="#1B1F3B" stroke-width="2.5"/><path d="m22 24 2.4 5 5.4.6-4 3.7 1.1 5.3-4.9-2.7-4.9 2.7 1.1-5.3-4-3.7 5.4-.6z" fill="#FFB400"/><path d="M38 26a8 8 0 0 1 0 12M43 22a14 14 0 0 1 0 20" stroke="#6C5CE7" stroke-width="2.6" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-key" viewBox="0 0 64 64"><circle cx="20" cy="16" r="9" fill="none" stroke="#9AA0B8" stroke-width="3.5"/><rect x="22" y="22" width="32" height="34" rx="10" fill="#FFD43B" stroke="#1B1F3B" stroke-width="2.5"/><circle cx="33" cy="38" r="2.2" fill="#1B1F3B"/><circle cx="43" cy="38" r="2.2" fill="#1B1F3B"/><path d="M35 43q3 3 6 0" stroke="#1B1F3B" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="29" cy="43" r="2.3" fill="#FF8FAB" opacity=".75"/><circle cx="47" cy="43" r="2.3" fill="#FF8FAB" opacity=".75"/></symbol>
+<symbol id="i-shirt" viewBox="0 0 64 64"><path d="M22 8l-14 8 5 11 6-3v32h26V24l6 3 5-11-14-8c-2 4-6 6-10 6s-8-2-10-6z" fill="#B9AFFF" stroke="#1B1F3B" stroke-width="2.5" stroke-linejoin="round"/><circle cx="27" cy="34" r="2.2" fill="#1B1F3B"/><circle cx="37" cy="34" r="2.2" fill="#1B1F3B"/><path d="M29 39q3 3 6 0" stroke="#1B1F3B" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="#FFD43B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+</body>
+</html>
