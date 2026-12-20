@@ -1,5 +1,6 @@
 // Program Affiliate Voltix.
 // Semua data disimpan dalam satu file JSON di Vercel Blob: affiliate/index.json
+//   (nama file acak, lihat FILE_)
 //   {
 //     settings:   {komisi: 10, minCair: 50000, hari: 30},
 //     affiliates: { KODE: {kode, nama, wa, pin:{salt,hash}, status:'aktif'|'nonaktif', klik, createdAt} },
@@ -7,11 +8,12 @@
 //   }
 // Status order: menunggu (baru masuk dari WA) -> disetujui (komisi masuk saldo) -> dibayar. Atau batal.
 // Data pelanggan (nama, alamat, nomor WA) TIDAK disimpan di sini — hanya no. order & produk.
-import {randomBytes, randomInt, scryptSync, timingSafeEqual} from 'node:crypto';
+import {randomBytes, randomInt, scryptSync, timingSafeEqual, createHash} from 'node:crypto';
 const blob = () => import('@vercel/blob'); // dimuat saat dipakai saja (tes lokal tanpa node_modules)
 
 export const storageReady = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
-const FILE = 'affiliate/index.json';
+// Nama file diturunkan dari token Blob (rahasia), jadi tidak bisa ditebak walau store-nya public.
+const FILE_ = () => 'affiliate/data-' + createHash('sha256').update('voltix-affiliate:' + (process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID || '')).digest('hex').slice(0, 32) + '.json';
 export const DEFAULTS = {komisi: 10, minCair: 50000, hari: 30, telegram: '', tgChat: ''};
 const RESERVED = new Set(['ADMIN', 'VOLTIX', 'TEST', 'NULL', 'UNDEFINED', 'API', 'AFFILIATE']);
 const STATUS = ['menunggu', 'disetujui', 'dibayar', 'batal'];
@@ -48,7 +50,7 @@ async function readAll() {
   if (process.env.VOLTIX_AFFILIATE_MEMORY) return fix(mem && JSON.parse(mem));
   for (const access of ['private', 'public']) {
     try {
-      const r = await (await blob()).get(FILE, {access, useCache: false});
+      const r = await (await blob()).get(FILE_(), {access, useCache: false});
       if (r) return fix(JSON.parse(await new Response(r.stream).text()));
     } catch (e) { if (e && e.name === 'BlobNotFoundError') return empty(); }
   }
@@ -59,7 +61,7 @@ async function writeAll(data) {
   const opts = {contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true, cacheControlMaxAge: 60};
   let last;
   for (const access of ['private', 'public']) {
-    try { await (await blob()).put(FILE, JSON.stringify(data), {...opts, access}); return; }
+    try { await (await blob()).put(FILE_(), JSON.stringify(data), {...opts, access}); return; }
     catch (e) { last = e; if (!/private|public|access/i.test(String(e && e.message))) throw e; }
   }
   throw last;
