@@ -56,6 +56,9 @@ input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 
 .thumb.tp{width:120px;aspect-ratio:3/4;background:#eef0f3}.thumb.tp img{object-fit:contain}
 .item.tpl{grid-template-columns:auto 120px 1fr auto}
 .thumb.af{width:220px;aspect-ratio:2/1;background:#eef0f3}.thumb.af img{object-fit:contain}
+.thumb.sm{width:220px;height:124px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;font-weight:800;font-size:15px;text-align:center}.thumb.sm small{font-weight:500;font-size:11px;opacity:.85;word-break:break-all;padding:0 8px}.thumb.sm.instagram{background:linear-gradient(45deg,#f9ce34,#ee2a7b 45%,#6228d7)}.thumb.sm.tiktok{background:#111}
+.smadd{display:flex;gap:8px;margin:0 0 10px}.smadd input{flex:1;min-width:0}.smprof{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-bottom:6px}@media(max-width:640px){.smprof{grid-template-columns:1fr}.smadd{flex-direction:column}}
+.smprev{grid-column:1/-1;margin-top:8px}.smprev iframe{width:100%;max-width:340px;height:520px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .guide{display:flex;gap:16px;align-items:flex-start;background:#fff8dc;border:1px solid #f3dd8a;border-radius:10px;padding:14px 16px;margin:0 0 16px}
 .guide ul{margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:#3d4250}
 .guide li+li{margin-top:3px}
@@ -245,6 +248,7 @@ main{max-width:1360px;padding:24px 20px 120px}
   <button data-tab="products"><span class="ic">🛍️</span>Foto produk<span class="cnt" id="c-products">0</span></button>
   <button data-tab="templates"><span class="ic">🎨</span>Template banner<span class="cnt" id="c-templates">0</span></button>
   <button data-tab="affiliates"><span class="ic">🔗</span>Affiliate<span class="cnt" id="c-affiliates">0</span></button>
+  <button data-tab="social"><span class="ic">📱</span>Instagram &amp; TikTok<span class="cnt" id="c-social">0</span></button>
   <hr><div class="lbl">LAINNYA</div>
   <a class="nav" href="/undangan-digital/admin"><span class="ic">💌</span>Pesanan undangan</a>
   <a class="nav" href="/admin/qr-review/"><span class="ic">⭐</span>QR Google Review</a>
@@ -328,6 +332,24 @@ main{max-width:1360px;padding:24px 20px 120px}
   <div class="drop" data-drop="affiliate"><b>Klik atau seret banner affiliate ke sini</b><br>JPG / PNG / WEBP — bisa beberapa sekaligus</div>
   <div class="list" id="affiliate-list"></div>
  </section>
+
+ <section class="card hidden" data-panel="social">
+  <h2>Konten Instagram &amp; TikTok</h2>
+  <p class="sub">Tampil di beranda pada bagian <b>"Voltix di Instagram &amp; TikTok"</b> (di atas Pengalaman Pelanggan), bisa diputar langsung oleh pengunjung. Kalau belum ada konten atau link akun, bagiannya otomatis tersembunyi.</p>
+  <div class="guide"><ul>
+   <li>Di aplikasi Instagram / TikTok buka postingannya → <b>Bagikan</b> → <b>Salin link</b>, lalu tempel di kolom bawah dan klik <b>Tambah</b>.</li>
+   <li>Bisa postingan foto, carousel, reel Instagram, dan video / foto TikTok. Link pendek (vt.tiktok.com) otomatis dibuka.</li>
+   <li>Akun harus <b>publik</b> supaya kontennya bisa tampil di website.</li>
+   <li>Urutan paling atas tampil paling kiri. Jangan lupa klik <b>Simpan &amp; terbitkan</b>.</li>
+  </ul></div>
+  <div class="smprof">
+   <label>Akun Instagram (opsional)<input type="text" id="sm-ig" maxlength="80" placeholder="@voltixprinting atau link profil"></label>
+   <label>Akun TikTok (opsional)<input type="text" id="sm-tt" maxlength="80" placeholder="@voltixprinting atau link profil"></label>
+  </div>
+  <div class="smadd"><input type="url" id="sm-url" maxlength="400" placeholder="Tempel link postingan Instagram / video TikTok di sini"><button class="btn y" id="sm-add" type="button">＋ Tambah</button></div>
+  <p class="sub" id="sm-msg" style="min-height:1.2em;margin:0 0 10px"></p>
+  <div class="list" id="social-list"></div>
+ </section>
  </div></div>
 </div>
 <datalist id="af-labels"><option>Shopee</option><option>TikTok Shop</option><option>Tokopedia</option><option>Lazada</option></datalist>
@@ -360,6 +382,7 @@ async function load(){
  status('Memuat data…');
  const j=await api('load');data=j.content;
  data.banners=data.banners||[];data.products=data.products||[];data.templates=data.templates||[];data.affiliates=data.affiliates||[];
+ data.social=data.social&&typeof data.social==='object'?data.social:{};data.social.posts=Array.isArray(data.social.posts)?data.social.posts:[];data.social.instagram=data.social.instagram||'';data.social.tiktok=data.social.tiktok||'';
  if(!Array.isArray(data.hiddenDefaults))data.hiddenDefaults=data.showDefaultBanners===false?DEFAULT_SLIDES.map(d=>d.k):[];
  pending={};dirty=false;$('#btn-save').disabled=true;render();status('Data dimuat. '+data.banners.length+' banner, '+data.products.length+' produk, '+data.templates.length+' template, '+data.affiliates.length+' affiliate.');
 }
@@ -378,7 +401,7 @@ function renderExtras(){
  const act=a=>a.filter(x=>x.active!==false).length,sl=slideList();
  const set=(id,v)=>{const e=$(id);if(e)e.textContent=v;};
  set('#s-slides',sl.length);set('#s-products',act(data.products));set('#s-templates',act(data.templates));set('#s-affiliates',act(data.affiliates));
- set('#c-banners',sl.length);set('#c-products',data.products.length);set('#c-templates',data.templates.length);set('#c-affiliates',data.affiliates.length);
+ set('#c-banners',sl.length);set('#c-products',data.products.length);set('#c-templates',data.templates.length);set('#c-affiliates',data.affiliates.length);set('#c-social',data.social.posts.length);
  set('#pv-n',sl.length+' slide');
  const st=$('#pv-stage'),dots=$('#pv-dots');if(!st)return;
  st.innerHTML='';dots.innerHTML='';
@@ -460,6 +483,42 @@ function renderMain(){
   <div class="acts"><label class="switch"><input type="checkbox" data-k="active" ${a.active!==false?'checked':''}> Tampil</label><button class="btn ghost sm" data-act="aphoto">Ganti gambar</button><button class="btn red sm" data-act="del">Hapus</button></div>`;
   wire(el,data.affiliates,i,'affiliate');al.appendChild(el);
  });
+ renderSocial();
+}
+const SM_NAME={instagram:'Instagram',tiktok:'TikTok'};
+const smEmbed=p=>p.platform==='instagram'?'https://www.instagram.com/'+p.kind+'/'+p.id+'/embed/':p.kind==='video'?'https://www.tiktok.com/player/v1/'+p.id+'?rel=0':'https://www.tiktok.com/embed/v2/'+p.id;
+function renderSocial(){
+ const ig=$('#sm-ig'),tt=$('#sm-tt');
+ if(document.activeElement!==ig)ig.value=data.social.instagram||'';
+ if(document.activeElement!==tt)tt.value=data.social.tiktok||'';
+ const sl=$('#social-list'),posts=data.social.posts;
+ sl.innerHTML=posts.length?'':'<p class="empty">Belum ada konten. Tempel link postingan di atas.</p>';
+ posts.forEach((p,i)=>{
+  const el=document.createElement('div');el.className='item'+(p.active===false?' off':'');
+  const kind=p.platform==='instagram'?(p.kind==='reel'?'Reel':'Postingan'):(p.kind==='photo'?'Foto':'Video');
+  el.innerHTML=`<div class="ord"><button title="Naik" data-act="up">▲</button><button title="Turun" data-act="down">▼</button></div>
+  <div class="thumb sm ${esc(p.platform)}">${esc(SM_NAME[p.platform]||'')}<small>${esc(kind)} · ${esc(p.id)}</small></div>
+  <div class="fields"><label style="grid-column:1/-1">Keterangan singkat (opsional)<input type="text" data-k="caption" value="${esc(p.caption||'')}" maxlength="140" placeholder="Proses cetak banner wisuda 60×160"></label>
+  <div style="grid-column:1/-1;font-size:13px"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)} ↗</a></div>
+  <div class="smprev hidden"></div></div>
+  <div class="acts"><label class="switch"><input type="checkbox" data-k="active" ${p.active!==false?'checked':''}> Tampil</label><button class="btn ghost sm" data-sm="prev" type="button">Pratinjau</button><button class="btn red sm" data-act="del">Hapus</button></div>`;
+  el.querySelector('[data-sm=prev]').addEventListener('click',e=>{const box=el.querySelector('.smprev');if(box.classList.toggle('hidden')){box.innerHTML='';e.target.textContent='Pratinjau';}else{box.innerHTML='<iframe src="'+esc(smEmbed(p))+'" loading="lazy" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';e.target.textContent='Tutup pratinjau';}});
+  wire(el,posts,i,'social');sl.appendChild(el);
+ });
+}
+function smMsg(m,cls=''){const e=$('#sm-msg');e.textContent=m;e.style.color=cls==='bad'?'var(--bad)':cls==='ok'?'var(--ok)':'';}
+async function smAdd(){
+ const inp=$('#sm-url'),url=inp.value.trim();
+ if(!url){smMsg('Tempel link postingan dulu.','bad');inp.focus();return;}
+ if(data.social.posts.length>=40){smMsg('Maksimal 40 konten. Hapus yang lama dulu.','bad');return;}
+ const btn=$('#sm-add');btn.disabled=true;smMsg('Membaca link…');
+ try{
+  const r=await api('social-resolve',{url});const p=r.post;
+  if(data.social.posts.some(x=>x.platform===p.platform&&x.id===p.id)){smMsg('Konten ini sudah ada di daftar.','bad');return;}
+  data.social.posts.unshift({platform:p.platform,kind:p.kind,id:p.id,url:p.url,caption:p.title||'',active:true});
+  inp.value='';markDirty();render();smMsg((SM_NAME[p.platform]||'Konten')+' ditambahkan. Klik Simpan & terbitkan supaya tampil di website.','ok');
+ }catch(e){smMsg(e.message,'bad');}
+ finally{btn.disabled=false;}
 }
 let tplFilter='all';
 function wire(el,arr,i,kind){
@@ -664,6 +723,9 @@ $('#file').addEventListener('change',e=>{addFiles(e.target.files);e.target.value
 document.querySelectorAll('#tpl-filter [data-f]').forEach(b=>b.addEventListener('click',()=>{tplFilter=b.dataset.f;document.querySelectorAll('#tpl-filter [data-f]').forEach(x=>x.classList.toggle('on',x===b));render();}));
 
 $('#btn-save').addEventListener('click',save);
+$('#sm-add').addEventListener('click',smAdd);
+$('#sm-url').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();smAdd();}});
+[['#sm-ig','instagram'],['#sm-tt','tiktok']].forEach(([id,k])=>$(id).addEventListener('input',e=>{data.social[k]=e.target.value.trim();markDirty();}));
 $('#btn-reload').addEventListener('click',()=>{if(dirty&&!confirm('Buang perubahan yang belum disimpan?'))return;load().catch(e=>status(e.message,'bad'));});
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
 

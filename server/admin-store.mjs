@@ -2,7 +2,7 @@
 import {createHmac, createHash, timingSafeEqual, scryptSync, randomBytes} from 'node:crypto';
 import {put, get, list} from '@vercel/blob';
 
-export const DEFAULT_CONTENT = {showDefaultBanners: true, hiddenDefaults: [], banners: [], products: [], templates: [], affiliates: []};
+export const DEFAULT_CONTENT = {showDefaultBanners: true, hiddenDefaults: [], banners: [], products: [], templates: [], affiliates: [], social: {instagram: '', tiktok: '', posts: []}};
 export const DEFAULT_SLIDES = ['digital', 'mesin', 'promo', 'wisuda'];
 export const TEMPLATE_CATS = ['wisuda', 'ulang-tahun'];
 export const PRODUCTS = ['Banner Ulang Tahun','Banner Usaha','Banner Wisuda','Banner Acara','Stiker','Gantungan Kunci','Baju Custom','Kartu Undangan','Poster Custom','Neon Box','Google Review Card'];
@@ -179,7 +179,78 @@ export function clean(d) {
     link: /^https:\/\/[^\s"'<>]{3,500}$/i.test(str(a && a.link, 520)) ? str(a.link, 520) : '',
     active: !(a && a.active === false)
   })).filter(a => validImage(a.image) && a.link);
+  const social = cleanSocial(d.social);
   const hiddenDefaults = d.showDefaultBanners === false ? [...DEFAULT_SLIDES]
     : DEFAULT_SLIDES.filter(k => Array.isArray(d.hiddenDefaults) && d.hiddenDefaults.includes(k));
-  return {showDefaultBanners: hiddenDefaults.length < DEFAULT_SLIDES.length, hiddenDefaults, banners, products, templates, affiliates};
+  return {showDefaultBanners: hiddenDefaults.length < DEFAULT_SLIDES.length, hiddenDefaults, banners, products, templates, affiliates, social};
+}
+
+// ---------- Konten Instagram & TikTok ----------
+// Link postingan dinormalkan ke bentuk resmi; link lain (atau link pendek yang belum dibuka) ditolak.
+export function parseSocial(u) {
+  u = String(u || '').trim();
+  let m = u.match(/^https?:\/\/(?:www\.|m\.)?instagram\.com\/(?:[\w.]{1,30}\/)?(p|reels?|tv)\/([\w-]{5,40})(?:[/?#]|$)/i);
+  if (m) {
+    const kind = /^reel/i.test(m[1]) ? 'reel' : m[1].toLowerCase();
+    return {platform: 'instagram', kind, id: m[2], url: `https://www.instagram.com/${kind}/${m[2]}/`};
+  }
+  m = u.match(/^https?:\/\/(?:www\.|m\.)?tiktok\.com\/@([\w.]{1,40})\/(video|photo)\/(\d{8,25})(?:[/?#]|$)/i);
+  if (m) {
+    const kind = m[2].toLowerCase();
+    return {platform: 'tiktok', kind, id: m[3], user: m[1], url: `https://www.tiktok.com/@${m[1]}/${kind}/${m[3]}`};
+  }
+  return null;
+}
+// Link profil: terima "@nama", "nama", atau link profil lengkap.
+export function parseProfile(platform, u) {
+  u = String(u || '').trim();
+  if (!u) return '';
+  let h = '';
+  if (platform === 'instagram') {
+    const m = u.match(/^(?:https?:\/\/(?:www\.)?instagram\.com\/)?@?([A-Za-z0-9._]{1,30})\/?(?:[?#].*)?$/);
+    if (m && !/^(p|reel|reels|tv|explore|stories)$/i.test(m[1])) h = m[1];
+    return h ? `https://www.instagram.com/${h}/` : '';
+  }
+  const m = u.match(/^(?:https?:\/\/(?:www\.)?tiktok\.com\/)?@?([A-Za-z0-9._]{2,30})\/?(?:[?#].*)?$/);
+  if (m) h = m[1];
+  return h ? `https://www.tiktok.com/@${h}` : '';
+}
+export function cleanSocial(s) {
+  s = s && typeof s === 'object' ? s : {};
+  const seen = new Set();
+  const posts = (Array.isArray(s.posts) ? s.posts : []).slice(0, 40).map(p => {
+    const r = parseSocial(p && p.url);
+    if (!r || seen.has(r.platform + r.id)) return null;
+    seen.add(r.platform + r.id);
+    return {...r, caption: str(p && p.caption, 140), active: !(p && p.active === false)};
+  }).filter(Boolean);
+  return {instagram: parseProfile('instagram', s.instagram), tiktok: parseProfile('tiktok', s.tiktok), posts};
+}
+// Buka link pendek (vt.tiktok.com, instagram.com/share/…) jadi link postingan lengkap.
+const SOCIAL_HOST = /^(?:[\w-]+\.)*(?:tiktok\.com|instagram\.com|instagr\.am)$/i;
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+export async function resolveSocial(input, fetcher = fetch) {
+  let u = String(input || '').trim();
+  if (!/^https?:\/\//i.test(u) && /^(?:[\w-]+\.)*(tiktok\.com|instagram\.com|instagr\.am)\//i.test(u)) u = 'https://' + u;
+  let hit = parseSocial(u);
+  for (let hop = 0; !hit && hop < 6; hop++) {
+    let url;
+    try { url = new URL(u); } catch { break; }
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') break;
+    if (!SOCIAL_HOST.test(url.hostname)) break;
+    let r;
+    try { r = await fetcher(url.href, {redirect: 'manual', headers: {'user-agent': UA, accept: 'text/html'}, signal: AbortSignal.timeout(8000)}); } catch { break; }
+    const loc = r.headers.get('location');
+    if (!loc) break;
+    u = new URL(loc, url).href;
+    hit = parseSocial(u);
+  }
+  if (!hit) throw new Error('Link belum dikenali. Pakai link postingan/reel Instagram atau video TikTok (dari tombol Bagikan → Salin link).');
+  if (hit.platform === 'tiktok') {
+    try {
+      const r = await fetcher('https://www.tiktok.com/oembed?url=' + encodeURIComponent(hit.url), {headers: {'user-agent': UA}, signal: AbortSignal.timeout(6000)});
+      if (r.ok) { const j = await r.json(); if (j && j.title) hit.title = str(j.title, 140); }
+    } catch (e) {}
+  }
+  return hit;
 }

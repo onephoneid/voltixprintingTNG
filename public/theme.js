@@ -15,6 +15,8 @@
   if(content){try{localStorage.setItem(KEY,JSON.stringify(content));}catch(e){}}
   else{try{content=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}}
   if(!content)content=await getJson('content.json?t='+Date.now(),4000);
+  window.vxContent=content||null;
+  document.dispatchEvent(new CustomEvent('vx:content',{detail:content||null}));
   if(content){
     const track=document.querySelector('#vx-carousel .vx-slides');
     const banners=(content.banners||[]).filter(b=>b&&b.active!==false&&safeImg(b.image));
