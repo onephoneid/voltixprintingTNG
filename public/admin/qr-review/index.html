@@ -77,10 +77,10 @@ tr.sel td{background:#eff6ff}
 <!-- Login -->
 <section class="card hidden" id="card-login">
   <h2>Masuk admin Voltix</h2>
-  <p class="sub">Pakai akun yang sama dengan Dashboard Voltix.</p>
+  <p class="sub">Pakai password admin yang sama dengan Dashboard Voltix.</p>
   <form id="f-login">
-    <label>Username</label><input name="username" autocomplete="username" required>
-    <label>Password</label><input name="password" type="password" autocomplete="current-password" required>
+    <input name="username" value="admin" autocomplete="username" hidden aria-hidden="true">
+    <label>Password admin</label><input name="password" type="password" autocomplete="current-password" required>
     <div class="actions"><button class="btn" type="submit">Masuk</button></div>
     <div class="msg" id="m-login"></div>
   </form>
@@ -235,7 +235,7 @@ function pngFor(it){const cv=document.createElement('canvas');drawQR(cv,qrTarget
 function showLogin(){$('card-login').classList.remove('hidden');$('app').classList.add('hidden');}
 async function start(){
   const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({action:'status'})}).then(r=>r.json()).catch(()=>({}));
-  if(!r.authed){showLogin();return;}
+  if(!r.authed){if(r.configured&&r.configured.canSetup){location.replace('/admin/?next=/admin/qr-review/');return;}showLogin();return;}
   $('card-login').classList.add('hidden');$('app').classList.remove('hidden');
   const isi=new URLSearchParams(location.search).get('isi');
   if(isi)openIsi(isi.toUpperCase());
@@ -243,7 +243,7 @@ async function start(){
 }
 $('f-login').addEventListener('submit',async e=>{
   e.preventDefault();const f=new FormData(e.target);
-  const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({action:'login',username:f.get('username'),password:f.get('password')})});
+  const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({action:'login',password:f.get('password')})});
   const d=await r.json().catch(()=>({}));
   if(!r.ok){msg($('m-login'),d.error||'Gagal masuk.');return;}
   start();

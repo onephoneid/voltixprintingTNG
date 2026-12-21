@@ -7,27 +7,26 @@ export const DEFAULT_SLIDES = ['digital', 'mesin', 'promo', 'wisuda'];
 export const TEMPLATE_CATS = ['wisuda', 'ulang-tahun'];
 export const PRODUCTS = ['Banner Ulang Tahun','Banner Usaha','Banner Wisuda','Banner Acara','Stiker','Gantungan Kunci','Baju Custom','Kartu Undangan','Poster Custom','Neon Box','Google Review Card'];
 const COOKIE = 'vx_admin';
-const MAX_AGE = 60 * 60 * 24 * 7; // 7 hari
+const MAX_AGE = 60 * 60 * 24 * 30; // 30 hari: cukup masuk sekali sebulan per HP/laptop
 
 export const env = () => ({
-  user: process.env.ADMIN_USERNAME || '',
-  pass: process.env.ADMIN_PASSWORD || '',
   blob: process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID || '',
   reset: String(process.env.ADMIN_RESET_CODE || '').trim()
 });
-// Akun admin: dari Environment Variables (jika diisi) atau dibuat sekali lewat /admin (disimpan ter-hash di Blob).
+// Login admin cukup PASSWORD saja (tanpa username). Password dibuat sekali di /admin,
+// disimpan ter-hash (scrypt) di Vercel Blob: admin/pw-*.json. Berlaku untuk semua halaman admin.
 let credCache = null, credAt = 0;
 async function storedCred() {
   if (!env().blob) return null;
   if (credCache && Date.now() - credAt < 60000) return credCache;
   try {
-    const {blobs} = await list({prefix: 'admin/cred-', limit: 10});
+    const {blobs} = await list({prefix: 'admin/pw-', limit: 20});
     blobs.sort((a, b) => new Date(b.uploadedAt) - new Date(a.uploadedAt));
     for (const b of blobs) {
-      for (const access of ['public', 'private']) {
+      for (const access of ['private', 'public']) {
         try {
           const r = await get(b.url, {access, useCache: false});
-          if (r) { const j = JSON.parse(await new Response(r.stream).text()); if (j && j.u && j.salt && j.hash) { credCache = j; credAt = Date.now(); return j; } }
+          if (r) { const j = JSON.parse(await new Response(r.stream).text()); if (j && j.salt && j.hash) { credCache = j; credAt = Date.now(); return j; } }
         } catch (e) {}
       }
     }
@@ -38,55 +37,45 @@ async function storedCred() {
 const hashPw = (pw, salt) => scryptSync(String(pw), Buffer.from(salt, 'base64'), 32).toString('base64');
 export async function configured() {
   const e = env();
-  const envLogin = !!(e.user && e.pass);
-  const cred = envLogin ? null : await storedCred();
-  return {login: envLogin || !!cred, storage: !!e.blob, canSetup: !envLogin && !cred && !!e.blob,
-    envLogin, canReset: !envLogin && !!cred && !!e.blob && e.reset.length >= 8};
+  const cred = await storedCred();
+  return {login: !!cred, storage: !!e.blob, canSetup: !cred && !!e.blob,
+    canReset: !!cred && !!e.blob && e.reset.length >= 8};
 }
-// Reset akun: hanya dengan ADMIN_RESET_CODE yang dipasang pemilik di Environment Variables Vercel.
+// Reset password: hanya dengan ADMIN_RESET_CODE yang dipasang pemilik di Environment Variables Vercel.
 export function resetCodeOk(code) {
   const r = env().reset;
   return r.length >= 8 && timingSafeEqual(h(code), h(r));
 }
-export async function createAdmin(username, password, resetCode) {
+export async function createAdmin(password, resetCode) {
   const c = await configured();
   const viaReset = !c.canSetup && c.canReset && resetCodeOk(resetCode);
-  if (!c.canSetup && !viaReset) throw new Error(resetCode != null ? 'Kode reset salah.' : 'Akun admin sudah ada.');
-  username = String(username || '').trim();
-  if (!/^[\w.\-]{3,40}$/.test(username)) throw new Error('Username 3–40 karakter (huruf, angka, titik, strip).');
-  if (String(password || '').length < 8) throw new Error('Password minimal 8 karakter.');
+  if (!c.canSetup && !viaReset) throw new Error(resetCode != null ? 'Kode reset salah.' : 'Password admin sudah dibuat.');
+  if (String(password || '').length < 6) throw new Error('Password minimal 6 karakter.');
   const salt = randomBytes(16).toString('base64');
-  const rec = {u: username, salt, hash: hashPw(password, salt), at: new Date().toISOString()};
-  await putAny('admin/cred-' + Date.now().toString(36) + '-' + randomBytes(12).toString('hex') + '.json', JSON.stringify(rec), 'application/json', false, true);
+  const rec = {salt, hash: hashPw(password, salt), at: new Date().toISOString()};
+  await putAny('admin/pw-' + Date.now().toString(36) + '-' + randomBytes(12).toString('hex') + '.json', JSON.stringify(rec), 'application/json', false, true);
   credCache = rec; credAt = Date.now();
 }
 async function secret() {
-  const e = env();
-  const cred = (e.user && e.pass) ? null : await storedCred();
-  return createHash('sha256').update('vx|' + e.user + '|' + e.pass + '|' + e.blob + '|' + (cred ? cred.hash : '')).digest();
+  const cred = await storedCred();
+  return createHash('sha256').update('vx|' + env().blob + '|' + (cred ? cred.hash : '')).digest();
 }
 const signWith = (k, v) => createHmac('sha256', k).update(v).digest('base64url');
 const same = (a, b) => {const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && timingSafeEqual(x, y);};
 const h = v => createHash('sha256').update(String(v || '')).digest();
 
-export async function checkLogin(username, password) {
-  const e = env();
-  if (e.user && e.pass) return timingSafeEqual(h(username), h(e.user)) & timingSafeEqual(h(password), h(e.pass)) ? true : false;
+export async function checkLogin(password) {
   const cred = await storedCred();
   if (!cred) return false;
-  const okU = timingSafeEqual(h(username), h(cred.u));
-  const okP = same(hashPw(password, cred.salt), cred.hash);
-  return okU && okP;
+  return same(hashPw(password, cred.salt), cred.hash);
 }
 export async function sessionCookie() {
   const exp = String(Math.floor(Date.now() / 1000) + MAX_AGE);
-  return `${COOKIE}=${exp}.${signWith(await secret(), exp)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${MAX_AGE}`;
+  return `${COOKIE}=${exp}.${signWith(await secret(), exp)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${MAX_AGE}`;
 }
-export const clearCookie = () => `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`;
-// Login admin dimatikan atas permintaan pemilik (Des 2026): semua halaman admin langsung terbuka.
-// Untuk menyalakan lagi, hapus baris "return true" di bawah ini.
+export const clearCookie = () => `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+// Semua halaman & API admin wajib login (password admin).
 export async function isAuthed(request) {
-  return true;
   if (!(await configured()).login) return false;
   const raw = (request.headers.get('cookie') || '').split(/;\s*/).find(c => c.startsWith(COOKIE + '='));
   if (!raw) return false;
