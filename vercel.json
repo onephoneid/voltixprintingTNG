@@ -32,6 +32,14 @@
     {
       "source": "/c/:id",
       "destination": "/undangan-digital/ucapan/index.html"
+    },
+    {
+      "source": "/jadwal/ig",
+      "destination": "/api/jadwal?cb=instagram"
+    },
+    {
+      "source": "/jadwal/tiktok",
+      "destination": "/api/jadwal?cb=tiktok"
     }
   ],
   "images": {
@@ -52,5 +60,11 @@
         "pathname": "/uploads/**"
       }
     ]
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/jadwal?run=1",
+      "schedule": "0 1 * * *"
+    }
+  ]
 }

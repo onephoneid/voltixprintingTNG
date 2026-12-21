@@ -124,5 +124,61 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  const html=await readFile('public/index.html','utf8');assert(html.includes('id="sosmed"')&&html.includes('social.js')&&html.includes('social.css'));
  assert.equal(spawnSync(process.execPath,['--check','public/social.js']).status,0);
 }
+{ // Jadwal Instagram & TikTok
+ const keep={...process.env};
+ Object.assign(process.env,{VOLTIX_JADWAL_MEMORY:'1',BLOB_READ_WRITE_TOKEN:'vercel_blob_rw_tes',JADWAL_PIN:'123456',CRON_SECRET:'rahasia-cron-1',IG_APP_ID:'111',IG_APP_SECRET:'igs',TIKTOK_CLIENT_KEY:'ttk',TIKTOK_CLIENT_SECRET:'tts'});
+ const J=await import('../server/jadwal-store.mjs');const api=(await import('../api/jadwal.js')).default;
+ assert.equal(spawnSync(process.execPath,['--check','api/jadwal.js']).status,0);
+ assert.deepEqual(J.unseal(J.seal({a:1})),{a:1});assert(!J.seal({tok:'RAHASIA'}).includes('RAHASIA'));
+ assert(J.pinOk('123456')&&!J.pinOk('12345')&&!J.pinOk(''));
+ const st=J.makeState('instagram');assert(J.checkState('instagram',st));assert(!J.checkState('tiktok',st));assert(!J.checkState('instagram',st.slice(0,-2)+'xx'));
+ assert(J.connectUrl('instagram','https://v.test/x').includes('redirect_uri=https%3A%2F%2Fv.test%2Fjadwal%2Fig'));
+ assert(J.connectUrl('tiktok','https://v.test/x').startsWith('https://www.tiktok.com/v2/auth/authorize/?client_key=ttk'));
+ const IMG='https://abc.public.blob.vercel-storage.com/uploads/jadwal-a-XyZ.jpg',VID='https://abc.public.blob.vercel-storage.com/uploads/jadwal-v-XyZ.mp4';
+ assert.throws(()=>J.newPost({platforms:['tiktok'],media:[{url:IMG}],now:true}),/1 video/);
+ assert.throws(()=>J.newPost({platforms:['instagram'],media:[{url:'https://evil.com/a.jpg'}],now:true}),/foto atau video/);
+ assert.throws(()=>J.newPost({platforms:['instagram'],media:[{url:IMG}],at:'2020-01-01T00:00:00Z'}),/lewat/);
+ assert.equal(J.newPost({platforms:['instagram','x'],media:[{url:IMG}],now:true}).platforms.join(),'instagram');
+ assert.deepEqual(J.chunks(3e6),{chunk:3e6,count:1});assert.deepEqual(J.chunks(150*1048576),{chunk:10485760,count:15});
+ // tanpa PIN ditolak, cron tanpa secret ditolak
+ const call=b=>api.fetch(new Request('https://v.test/api/jadwal',{method:'POST',headers:{'content-type':'application/json',origin:'https://v.test'},body:JSON.stringify(b)}));
+ assert.equal((await call({action:'load',pin:'salah1'})).status,401);
+ assert.equal((await api.fetch(new Request('https://v.test/api/jadwal?run=1'))).status,401);
+ assert.equal((await call({action:'status'})).status,200);
+ // login IG + TikTok (respons tiruan)
+ const log=[];
+ const fake=async(u,o={})=>{u=String(u);log.push((o.method||'GET')+' '+u.split('?')[0]);
+  if(u.startsWith('https://api.instagram.com/oauth/access_token'))return Response.json({access_token:'short',user_id:9});
+  if(u.startsWith('https://graph.instagram.com/access_token'))return Response.json({access_token:'IGLONG',expires_in:5184000});
+  if(u.includes('/me?'))return Response.json({user_id:'1784',username:'voltixprinting'});
+  if(u.endsWith('/1784/media'))return Response.json({id:'C1'});
+  if(u.includes('/C1?'))return Response.json({status_code:'FINISHED'});
+  if(u.endsWith('/1784/media_publish'))return Response.json({id:'P1'});
+  if(u.includes('/P1?'))return Response.json({permalink:'https://www.instagram.com/p/P1/'});
+  if(u.endsWith('/v2/oauth/token/'))return Response.json({access_token:'TTACC',expires_in:86400,open_id:'o1',refresh_token:'R',refresh_expires_in:31536000});
+  if(u.includes('/v2/user/info/'))return Response.json({data:{user:{display_name:'Voltix'}},error:{code:'ok'}});
+  if(u===VID)return new Response(new Uint8Array(2000));
+  if(u.endsWith('/video/init/'))return Response.json({data:{publish_id:'PUB1',upload_url:'https://up.tiktok.test/u'},error:{code:'ok',message:''}});
+  if(u==='https://up.tiktok.test/u'){assert.equal(o.headers['content-range'],'bytes 0-1999/2000');return new Response(null,{status:201});}
+  if(u.endsWith('/status/fetch/'))return Response.json({data:{status:'PUBLISH_COMPLETE'},error:{code:'ok',message:''}});
+  return new Response('{"error":{"message":"tak terduga '+u+'"}}',{status:400});};
+ assert.equal(await J.finishLogin('instagram','kode#_','https://v.test/jadwal/ig',fake),'@voltixprinting');
+ assert.equal(await J.finishLogin('tiktok','kode','https://v.test/jadwal/tiktok',fake),'Voltix');
+ const s=await J.readState();assert.equal(s.ig.token,'IGLONG');assert.equal(s.tt.refresh,'R');
+ s.posts.unshift(J.newPost({platforms:['instagram'],media:[{url:IMG}],caption:'Halo',now:true}),J.newPost({platforms:['tiktok','instagram'],media:[{url:VID}],caption:'Video',now:true,ttPrivacy:'SELF_ONLY'}));
+ s.posts.push(J.newPost({platforms:['instagram'],media:[{url:IMG}],at:new Date(Date.now()+86400000).toISOString()}));
+ await J.writeState(s);
+ const out=await J.processDue({f:fake});assert.equal(out.checked,2);
+ const s2=await J.readState();
+ assert.deepEqual(s2.posts.map(p=>p.status),['terbit','terbit','terjadwal']);
+ assert.equal(s2.posts[0].result.instagram.link,'https://www.instagram.com/p/P1/');assert.equal(s2.posts[1].result.tiktok.ok,true);
+ assert(log.includes('PUT https://up.tiktok.test/u'));
+ // kegagalan tercatat, bukan crash
+ s2.posts.push(J.newPost({platforms:['instagram'],media:[{url:IMG}],now:true}));s2.ig.id='999';await J.writeState(s2);
+ await J.processDue({f:fake});const s3=await J.readState();const g=s3.posts.at(-1);assert.equal(g.status,'gagal');assert(g.result.instagram.error);
+ const html=await readFile('public/admin/jadwal/index.html','utf8');assert(html.includes('blob-upload.js'));assert((await stat('public/admin/jadwal/blob-upload.js')).size>10000);
+ assert(config.rewrites.some(r=>r.source==='/jadwal/ig'));
+ for(const k of Object.keys(process.env))if(!(k in keep))delete process.env[k];Object.assign(process.env,keep);
+}
 const listed=await readdir('.');assert(!listed.includes('.openai'));assert(!listed.includes('.env'));assert(!listed.includes('node_modules'));
 console.log('PASS — static assets, hero image, unique IDs, JS syntax, tariffs, safe pin redirects, routes, Vercel endpoint, HTTP errors.');
