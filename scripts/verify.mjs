@@ -103,5 +103,26 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  for(const f of ['server/affiliate-telegram.mjs'])assert.equal(spawnSync(process.execPath,['--check',f]).status,0);
  if(tok==='tes')delete process.env.BLOB_READ_WRITE_TOKEN;delete process.env.VOLTIX_AFFILIATE_MEMORY;
 }
+{ // Konten Instagram & TikTok
+ const S=await import('../server/admin-store.mjs');
+ assert.deepEqual(S.parseSocial('https://www.instagram.com/reel/DAbc123xyz/?igsh=abc'),{platform:'instagram',kind:'reel',id:'DAbc123xyz',url:'https://www.instagram.com/reel/DAbc123xyz/'});
+ assert.equal(S.parseSocial('https://instagram.com/voltix/p/Cxyz_12-34').url,'https://www.instagram.com/p/Cxyz_12-34/');
+ assert.equal(S.parseSocial('https://www.instagram.com/reels/DAbc123xyz').kind,'reel');
+ assert.equal(S.parseSocial('https://www.tiktok.com/@voltix.print/video/7451234567890123456?is_from_webapp=1').url,'https://www.tiktok.com/@voltix.print/video/7451234567890123456');
+ assert.equal(S.parseSocial('https://www.tiktok.com/@a/photo/7451234567890123456').kind,'photo');
+ for(const bad of ['https://evil.com/instagram.com/p/abcdef','javascript:alert(1)','https://www.tiktok.com/@a"><x>/video/123456789','https://vt.tiktok.com/ZSabc/'])assert.equal(S.parseSocial(bad),null,bad);
+ assert.equal(S.parseProfile('instagram','@voltixprinting'),'https://www.instagram.com/voltixprinting/');
+ assert.equal(S.parseProfile('tiktok','https://www.tiktok.com/@voltix.print?lang=id'),'https://www.tiktok.com/@voltix.print');
+ assert.equal(S.parseProfile('instagram','https://www.instagram.com/p/xyz'),'');
+ const c=S.clean({social:{instagram:'voltix',posts:[{url:'https://www.instagram.com/p/AAAAA1/',caption:'Halo'},{url:'https://www.instagram.com/p/AAAAA1/'},{url:'https://bad.example/x'},{url:'https://www.tiktok.com/@v/video/123456789012',active:false}]}});
+ assert.equal(c.social.posts.length,2);assert.equal(c.social.posts[0].caption,'Halo');assert.equal(c.social.posts[1].active,false);assert.equal(c.social.tiktok,'');
+ assert.deepEqual(S.clean({}).social,{instagram:'',tiktok:'',posts:[]});
+ // link pendek dibuka lewat redirect, host lain tidak diikuti
+ const fake=async u=>u.startsWith('https://vt.tiktok.com/')?new Response(null,{status:301,headers:{location:'https://www.tiktok.com/@voltix/video/7451234567890123456?_r=1'}}):u.includes('/oembed')?Response.json({title:'Cetak banner'}):new Response(null,{status:302,headers:{location:'https://evil.example/'}});
+ const r=await S.resolveSocial('https://vt.tiktok.com/ZSabc/',fake);assert.equal(r.id,'7451234567890123456');assert.equal(r.title,'Cetak banner');
+ let calls=0;await assert.rejects(S.resolveSocial('https://evil.example/x',async()=>{calls++;return new Response('');}));assert.equal(calls,0);
+ const html=await readFile('public/index.html','utf8');assert(html.includes('id="sosmed"')&&html.includes('social.js')&&html.includes('social.css'));
+ assert.equal(spawnSync(process.execPath,['--check','public/social.js']).status,0);
+}
 const listed=await readdir('.');assert(!listed.includes('.openai'));assert(!listed.includes('.env'));assert(!listed.includes('node_modules'));
 console.log('PASS — static assets, hero image, unique IDs, JS syntax, tariffs, safe pin redirects, routes, Vercel endpoint, HTTP errors.');

@@ -1,4 +1,4 @@
-import {configured, checkLogin, sessionCookie, clearCookie, isAuthed, readContent, writeContent, saveImage, createAdmin} from '../server/admin-store.mjs';
+import {configured, checkLogin, sessionCookie, clearCookie, isAuthed, readContent, writeContent, saveImage, createAdmin, resolveSocial} from '../server/admin-store.mjs';
 const json = (data, status = 200, extra = {}) => Response.json(data, {status, headers: {'Cache-Control': 'no-store', ...extra}});
 const fails = new Map(); // percobaan login gagal per IP (per instance)
 const ipOf = r => (r.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'x';
@@ -47,6 +47,10 @@ async function POST(request) {
       return json({ok: true}, 200, {'Set-Cookie': clearCookie()});
   }
   if (!(await isAuthed(request))) return json({error: 'Sesi berakhir. Silakan masuk lagi.'}, 401);
+  if (body.action === 'social-resolve') {
+    try { return json({post: await resolveSocial(body.url)}); }
+    catch (e) { return json({error: e instanceof Error ? e.message : 'Link tidak bisa dibuka.'}, 400); }
+  }
   if (!cfg.storage) return json({error: 'Penyimpanan Vercel Blob belum dihubungkan ke project ini.'}, 503);
   try {
     if (body.action === 'load') return json({content: await readContent()});
