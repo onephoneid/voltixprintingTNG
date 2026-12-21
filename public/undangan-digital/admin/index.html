@@ -55,7 +55,7 @@ main{max-width:1100px;margin:0 auto;padding:20px}
 
   function load(){
     fetch('/api/undangan?list=1',{cache:'no-store'}).then(function(r){return r.json().then(function(x){return [r.status,x]})}).then(function(a){
-      if(a[0]===401){$('#main').innerHTML='<div class="login"><b>Masuk sebagai admin dulu.</b><br><a href="/admin">Masuk di dashboard admin</a><p>Setelah masuk, buka lagi halaman ini.</p></div>';return}
+      if(a[0]===401){location.replace('/admin/?next=/undangan-digital/admin/');return}
       if(a[0]!==200){$('#main').innerHTML='<div class="empty">'+esc(a[1].error||'Gagal memuat.')+'</div>';return}
       items=a[1].items||[];PAKET=a[1].paket||{};render();
     }).catch(function(){$('#main').innerHTML='<div class="empty">Gagal memuat. Coba muat ulang.</div>'});

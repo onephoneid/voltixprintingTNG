@@ -122,11 +122,11 @@ td input{width:110px;padding:6px 8px;font-size:13px}
   function el(tag,props,kids){var e=document.createElement(tag);for(var k in props||{}){if(k==='text')e.textContent=props[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),props[k]);else e.setAttribute(k,props[k]);}(kids||[]).forEach(function(c){if(c)e.appendChild(c);});return e;}
   function td(x){return el('td',{},[typeof x==='string'||typeof x==='number'?document.createTextNode(String(x)):x]);}
   function tag(s){return el('span',{class:'tag t-'+s,text:s});}
-  function post(body){return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {};}).then(function(d){if(!r.ok||d.error)throw new Error(d.error||'Gagal.');return d;});});}
+  function post(body){return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(r.status===401){location.replace('/admin/?next=/admin/affiliate/');}return r.json().catch(function(){return {};}).then(function(d){if(!r.ok||d.error)throw new Error(d.error||'Gagal.');return d;});});}
   function load(){
-    return fetch(API+'?admin=1',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    return fetch(API+'?admin=1',{cache:'no-store'}).then(function(r){if(r.status===401){location.replace('/admin/?next=/admin/affiliate/');throw new Error('login');}return r.json();}).then(function(d){
       if(d.error){msg($('m-orders'),d.error);return;}D=d;render();
-    }).catch(function(){msg($('m-orders'),'Gagal memuat data.');});
+    }).catch(function(e){if(e&&e.message==='login')return;msg($('m-orders'),'Gagal memuat data.');});
   }
   function render(){
     var s=D.settings,f=$('f-set');f.komisi.value=s.komisi;f.minCair.value=s.minCair;f.hari.value=s.hari;f.telegram.value=s.telegram||'';f.tgChat.value=s.tgChat||'';$('tg-status').textContent=D.tgToken?'· token bot terpasang ✓':'· token bot BELUM diisi di Vercel (TELEGRAM_AFFILIATE_BOT_TOKEN)';
