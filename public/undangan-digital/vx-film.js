@@ -26,7 +26,7 @@
   var A='/assets/undangan-digital/poster/';
   var CONTOH=[
     ['pesta-permen',.06,.27,.88,'Tante Rina','Foto bareng yang ulang tahun','Kompak banget berdua!'],
-    ['dinosaurus',.26,.5,.52,'Om Bagas','Kue sebelum dipotong',''],
+    ['dinosaurus',.25,.42,.5,'Om Bagas','Kue sebelum dipotong',''],
     ['safari',.02,.22,.72,'Kak Dita','Senyum paling lebar','Yang paling heboh hari ini'],
     ['sirkus-ceria',.12,.24,.84,'Nenek Ratna','',''],
     ['putri-kastil',.02,.24,.66,'Bunda','Senyum paling lebar',''],
