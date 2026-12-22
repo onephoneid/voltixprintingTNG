@@ -111,7 +111,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px
 </main>
 </div>
 <div class="err" id="err" hidden><h1>Link tidak valid</h1><p id="errMsg">Link halaman pemilik ini tidak dikenali. Pakai link yang kamu dapat setelah menyimpan undangan.</p><a href="/undangan-digital">← Kembali ke Undangan Digital</a></div>
-<script src="/undangan-digital/vx-film.js?v=1"></script><script src="/undangan-digital/vx-kelola-kamera.js?v=2"></script>
+<script src="/undangan-digital/vx-film.js?v=1"></script><script src="/undangan-digital/vx-kelola-kamera.js?v=3"></script>
 <script>
 (function(){
   var $=function(s){return document.querySelector(s)};
@@ -167,7 +167,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px
 
   fetch('/api/undangan?id='+encodeURIComponent(id)+'&key='+encodeURIComponent(key),{cache:'no-store'}).then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){
     if(!a[0]){fail(a[1].error&&a[1].error!=='Link edit tidak valid.'?a[1].error:'');return}
-    R=a[1];D=R.data||{};var tl=title();
+    R=a[1];D=R.data||{};if(D.jenis==='album'){location.replace('/kamera-tamu/kelola'+location.search);return}var tl=title();
     $('#ttl').textContent=tl[0];$('#kick').textContent=tl[1]+' · Halaman pemilik';document.title=tl[0]+' · Halaman Pemilik | Voltix';
     var lunas=R.status==='lunas';$('#badge').className='badge '+(lunas?'ok':'wait');$('#badge').textContent=lunas?'✅ Aktif · paket '+(D.paket||''):'⏳ Belum aktif · paket '+(D.paket||'');
     $('#pay').hidden=lunas;$('#payBtn').href='https://wa.me/'+VOLTIX_WA+'?text='+encodeURIComponent('Halo Voltix, saya mau bayar & aktifkan undangan digital ('+tl[1].replace(/^\S+\s/,'')+') "'+tl[0]+'". ID: '+id+', paket '+(D.paket||'')+'. Sudah bayar lewat QRIS / transfer BCA, bukti saya lampirkan.');

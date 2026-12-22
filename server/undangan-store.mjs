@@ -3,7 +3,7 @@
 // Pelanggan memegang "kunci edit" (acak); yang disimpan hanya hash-nya.
 import {createHash, randomBytes, timingSafeEqual} from 'node:crypto';
 import {put, get, list, del} from '@vercel/blob';
-import {publik} from './kamera-fase.mjs';
+import {publik, rapikan} from './kamera-fase.mjs';
 
 export const PAKET = {basic: {name: 'Basic', price: 20000}, premium: {name: 'Premium', price: 39000}, spesial: {name: 'Spesial', price: 59000}};
 export const storageReady = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
@@ -102,6 +102,15 @@ export function cleanKhitan(d, themes) {
     alamatKado: text(d.alamatKado, 200)
   };
 }
+// Album Kamera Tamu tanpa undangan (halaman /kamera-tamu).
+export const ACARA = ['ultah', 'nikah', 'khitan', 'wisuda', 'lainnya'];
+export function cleanAlbum(d) {
+  d = d && typeof d === 'object' ? d : {};
+  return {
+    jenis: 'album', paket: d.paket === 'spesial' ? 'spesial' : 'premium', acara: ACARA.includes(d.acara) ? d.acara : 'lainnya', nama: str(d.nama, 50),
+    tanggal: tgl(d.tanggal), jamMulai: jam(d.jamMulai), jamSelesai: jam(d.jamSelesai), pemesan: str(d.pemesan, 60), waPemesan: normWa(d.waPemesan)
+  };
+}
 export function cleanData(d, themes) {
   d = d && typeof d === 'object' ? d : {};
   const paket = PAKET[d.paket] ? d.paket : 'premium';
@@ -180,12 +189,12 @@ export async function ambil(idOrSlug, terbaru) {
 }
 export const cocok = (key, keyHash) => same(key, keyHash);
 
-export async function create(data) {
+export async function create(data, kamera) {
   let id;
   for (let i = 0; i < 5; i++) { id = randomBytes(6).toString('base64').replace(/[^a-z0-9]/gi, '').toLowerCase().slice(0, 7); if (id.length === 7 && !(await readBlob(fileOf(id)))) break; }
   const key = randomBytes(18).toString('base64url');
   const now = new Date().toISOString();
-  const rec = {id, keyHash: hash(key), status: 'menunggu', data, createdAt: now, updatedAt: now};
+  const rec = {id, keyHash: hash(key), status: 'menunggu', data, createdAt: now, updatedAt: now, ...(kamera ? {kamera: rapikan(kamera)} : {})};
   await writeBlob(fileOf(id), rec);
   return {id, key, rec: pub(rec)};
 }
@@ -203,8 +212,8 @@ export async function update(id, key, data) {
   return pub(rec);
 }
 
-export async function checkKey(id, key) {
-  const rec = validId(id) ? await readBlob(fileOf(id)) : null;
+export async function checkKey(id, key, terbaru) {
+  const rec = validId(id) ? await (terbaru ? bacaTerbaru(id) : readBlob(fileOf(id))) : null;
   return rec && same(key, rec.keyHash) ? {...pub(rec), data: rec.data} : null;
 }
 
@@ -224,7 +233,7 @@ export async function setStatus(id, status, slug) {
   const rec = await bacaTerbaru(id);
   if (!rec) throw new Error('Undangan tidak ditemukan.');
   if (status === 'lunas') {
-    slug = slugify(slug || rec.slug || (rec.data.jenis === 'nikah' ? rec.data.wanita + '-' + rec.data.pria : rec.data.jenis === 'khitan' ? 'khitan-' + rec.data.nama : rec.data.jenis === 'ucapan' ? rec.data.occasion + '-' + rec.data.dari : rec.data.nama + (rec.data.usia ? '-' + rec.data.usia : '')));
+    slug = slugify(slug || rec.slug || (rec.data.jenis === 'nikah' ? rec.data.wanita + '-' + rec.data.pria : rec.data.jenis === 'khitan' ? 'khitan-' + rec.data.nama : rec.data.jenis === 'album' ? 'album-' + rec.data.nama : rec.data.jenis === 'ucapan' ? rec.data.occasion + '-' + rec.data.dari : rec.data.nama + (rec.data.usia ? '-' + rec.data.usia : '')));
     if (!validSlug(slug)) throw new Error('Link nama harus 3–40 huruf kecil/angka/strip, contoh: raka-6.');
     if (validId(slug) && slug !== id && (await readBlob(fileOf(slug)))) throw new Error('Link itu sudah dipakai. Coba nama lain.');
     const ix = await readBlob(slugFile(slug));

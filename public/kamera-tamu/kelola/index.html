@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1d3c"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Halaman Pemilik Album | Voltix Printing</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/kamera-tamu/kt.css?v=1">
+<style>
+body{background:var(--sky)}.top{background:var(--navy);padding-bottom:84px}.top .logo{color:#fff}.top .in{max-width:860px;margin:0 auto;padding:16px 18px 0}.top h1{color:#fff;font-size:clamp(32px,6vw,48px)}.top p{color:#b9c8e6;margin:10px 0 0;font-size:16px;line-height:1.5}
+.top .st{display:inline-block;margin-top:16px;border-radius:99px;padding:8px 15px;font-size:14px;font-weight:700;background:var(--gold);color:#241a00}.top .st.ok{background:#bff3d1;color:#0b4a24}
+main{max-width:860px;margin:-52px auto 0;padding:0 14px 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.card{background:#fff;border-radius:24px;padding:24px}.card h2{font-size:23px}.sub,.tip{color:var(--sub);font-size:15px;line-height:1.55;margin:7px 0 16px}.tip{font-size:13.5px;margin:8px 0 0}
+.lr{display:flex;gap:8px;flex-wrap:wrap}.lr input{flex:1 1 240px;min-width:0}input,select,textarea{width:100%;min-height:48px;border:2px solid var(--line);border-radius:13px;padding:10px 13px;font-size:16px;background:#fff}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}label.f{display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--ink);margin:16px 0 8px}.g3 label.f{margin:0}.g3{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;font-weight:600;z-index:60;max-width:calc(100vw - 32px)}
+.pesan{max-width:480px;margin:90px auto;padding:20px;text-align:center}.pesan p{line-height:1.6}
+.paket{display:flex;gap:10px;flex-wrap:wrap}.paket button{flex:1 1 200px;text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 16px;font-size:14.5px;color:var(--sub)}.paket b{display:block;font:600 18px Fredoka,sans-serif;color:var(--ink)}.paket button[aria-pressed=true]{border-color:var(--blue);background:#eff5ff}
+#kam .btn{min-height:44px;padding:0 18px;font-size:14.5px;border-radius:12px}
+@media (max-width:560px){.card{padding:20px 16px;border-radius:20px}.g3{grid-template-columns:1fr 1fr}.g3 label:first-child{grid-column:1/-1}}
+</style>
+<script defer src="/affiliate-ref.js?v=1"></script>
+</head>
+<body>
+<div id="app" hidden>
+<div class="top"><header class="w kt-h"><a class="logo" href="/kamera-tamu"><img src="/assets/voltix-logo.png" alt="" width="38" height="38" style="background:#fff;border-radius:9px">Kamera Tamu</a></header><div class="in"><h1 id="nm"></h1><p id="ket"></p><span class="st" id="st"></span></div></div>
+<main>
+  <section class="card" id="simpan" hidden><h2>Albummu sudah jadi</h2><p class="sub">Simpan link halaman ini. Hanya lewat link ini kamu bisa mengatur album, jadi jangan bagikan ke tamu.</p><div class="row2"><button class="btn b sm" id="sl" type="button">Salin link pemilik</button><a class="btn wa sm" id="sw2" target="_blank" rel="noopener noreferrer">Kirim ke WhatsApp-ku</a></div></section>
+  <section class="card"><h2>Bagikan ke tamu</h2><p class="sub">Tamu membuka link ini untuk memotret, lalu melihat album di link yang sama.</p><div class="lr"><input id="gl" readonly aria-label="Link untuk tamu"><button class="btn ghost sm" id="gs" type="button">Salin</button><a class="btn ghost sm" id="go" target="_blank" rel="noopener">Buka</a><a class="btn wa sm" id="gw" target="_blank" rel="noopener noreferrer">Kirim lewat WhatsApp</a></div></section>
+  <section class="card" id="kam" hidden></section>
+  <section class="card" id="bayar" hidden><h2>Aktifkan jatah foto penuh</h2><p class="sub">Sekarang albummu dalam mode coba, 5 foto. Foto yang sudah masuk tidak hilang setelah diaktifkan.</p><div class="paket" id="pk" role="group" aria-label="Paket"><button type="button" data-p="premium"><b>Album 60 · Rp39.000</b>Hingga 60 foto</button><button type="button" data-p="spesial"><b>Album 250 · Rp59.000</b>Hingga 250 foto</button></div><a class="btn wa" id="payBtn" target="_blank" rel="noopener noreferrer">Kirim bukti bayar</a></section>
+  <section class="card"><h2>Detail acara</h2><form id="fd"><label class="f">Nama acara<input name="nama" maxlength="50" required minlength="3"></label><div class="g3"><label class="f">Tanggal<input type="date" name="tanggal" required></label><label class="f">Mulai<input type="time" name="jamMulai"></label><label class="f">Selesai<input type="time" name="jamSelesai"></label></div><div class="row2"><button class="btn b sm">Simpan detail</button></div></form></section>
+</main>
+</div>
+<div class="pesan" id="gagal" hidden><h1 style="font-size:32px">Album tidak bisa dibuka</h1><p id="gm">Link pemilik ini tidak dikenali. Pakai link yang kamu dapat setelah membuat album.</p><a class="btn b" href="/kamera-tamu">Ke Kamera Tamu</a></div>
+<script src="/undangan-digital/vx-film.js?v=1"></script><script src="/undangan-digital/vx-kelola-kamera.js?v=3"></script><script src="/undangan-digital/vx-bayar.js?v=1"></script>
+<script>
+'use strict';
+(function(){
+  var $=function(s){return document.querySelector(s)},q=new URLSearchParams(location.search),id=q.get('id')||'',key=q.get('key')||'',WA='6283893793285',R=null,D=null;
+  var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var tt=0;function toast(m){var t=$('.toast')||document.body.appendChild(Object.assign(document.createElement('div'),{className:'toast'}));t.setAttribute('role','status');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},2400)}
+  function copy(v){function lama(){var i=document.createElement('textarea');i.value=v;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove();toast('Tersalin ✓')}if(navigator.clipboard)navigator.clipboard.writeText(v).then(function(){toast('Tersalin ✓')},lama);else lama()}
+  function gagal(m){$('#app').hidden=true;$('#gagal').hidden=false;if(m)$('#gm').textContent=m}
+  if(!/^[a-z0-9]{7}$/.test(id)||!key)return gagal();
+  var pemilik=location.origin+'/kamera-tamu/kelola?id='+id+'&key='+encodeURIComponent(key);
+  function tamu(){return location.origin+'/album/'+(R.slug||R.id)}
+  function isi(){var L=R.status==='lunas',p=D.paket==='spesial'?['Album 250','Rp59.000']:['Album 60','Rp39.000'],t=new Date(D.tanggal+'T00:00');
+    document.title=D.nama+' | Pemilik album';$('#nm').textContent=D.nama;$('#ket').textContent=t.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+(D.jamMulai?', '+D.jamMulai.replace(':','.')+(D.jamSelesai?' sampai '+D.jamSelesai.replace(':','.'):'')+' WIB':'');
+    $('#st').textContent=L?p[0]+' aktif':'Mode coba, 5 foto';$('#st').className='st'+(L?' ok':'');$('#gl').value=tamu();$('#go').href=tamu();
+    $('#gw').href='https://wa.me/?text='+encodeURIComponent('Hai! Di acara '+D.nama+', kamu ikut jadi fotografernya 📸\n\nBuka link ini untuk memotret, lalu lihat albumnya di sini juga:\n'+tamu());
+    $('#sw2').href='https://wa.me/'+(D.waPemesan||'')+'?text='+encodeURIComponent('Link pemilik album '+D.nama+' (rahasia, jangan dibagikan):\n'+pemilik);
+    $('#bayar').hidden=L;document.querySelectorAll('#pk button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.p===D.paket))});
+    $('#payBtn').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Halo Voltix, saya mau aktifkan album Kamera Tamu.\n\nAcara: '+D.nama+'\nKode: '+id+'\nPaket: '+p[0]+' ('+p[1]+')\n\nSaya sudah bayar lewat QRIS / transfer BCA, bukti saya lampirkan.');
+    var f=$('#fd');['nama','tanggal','jamMulai','jamSelesai'].forEach(function(k){f[k].value=D[k]||''})}
+  function simpan(p,m){return fetch('/api/undangan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'update',id:id,key:key,data:Object.assign({},D,p)})}).then(function(r){return r.json().then(function(x){if(!r.ok)throw new Error(x.error||'Gagal menyimpan. Coba lagi.');return x})}).then(function(){Object.assign(D,p);isi();panel();toast(m)}).catch(function(e){toast(e.message)})}
+  function panel(){var k=$('#kam'),n=k.cloneNode(false);k.replaceWith(n);VXKELOLA({id:id,key:key,esc:esc,toast:toast,copy:copy,album:true,judul:function(){return D.nama},edit:'#'})}
+  $('#gs').addEventListener('click',function(){copy(tamu())});$('#sl').addEventListener('click',function(){copy(pemilik)});
+  $('#pk').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.dataset.p!==D.paket)simpan({paket:b.dataset.p},'Paket diganti ✓')});
+  $('#fd').addEventListener('submit',function(e){e.preventDefault();var f=e.target;simpan({nama:f.nama.value.trim(),tanggal:f.tanggal.value,jamMulai:f.jamMulai.value,jamSelesai:f.jamSelesai.value},'Detail tersimpan ✓')});
+  fetch('/api/undangan?id='+id+'&key='+encodeURIComponent(key),{cache:'no-store'}).then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){if(!a[0])return gagal();R=a[1];D=R.data;if(D.jenis!=='album'){location.replace('/undangan-digital/kelola'+location.search);return}
+    try{localStorage.setItem('vxown:'+id,key)}catch(e){}$('#simpan').hidden=q.get('baru')!=='1';$('#app').hidden=false;isi();panel()}).catch(function(){gagal('Periksa koneksi internetmu, lalu muat ulang halaman ini.')});
+})();
+</script>
+</body>
+</html>

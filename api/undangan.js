@@ -1,5 +1,5 @@
 // API undangan digital self-service: pelanggan membuat & mengedit undangan, admin menandai lunas.
-import {PAKET, storageReady, cleanData, cleanNikah, cleanKhitan, cleanUcapan, listUcapan, addUcapan, getPublic, create, update, checkKey, listAll, setStatus, validId} from '../server/undangan-store.mjs';
+import {PAKET, storageReady, cleanData, cleanNikah, cleanKhitan, cleanUcapan, cleanAlbum, listUcapan, addUcapan, getPublic, create, update, checkKey, listAll, setStatus, validId} from '../server/undangan-store.mjs';
 import {isAuthed, saveImage} from '../server/admin-store.mjs';
 
 // harus sama dengan id di public/undangan-digital/tema-ultah.json
@@ -40,7 +40,7 @@ export default {
       if (url.searchParams.get('ucapan')) return json({items: await listUcapan(url.searchParams.get('ucapan'))});
       const id = url.searchParams.get('id');
       const key = url.searchParams.get('key');
-      if (key) { const r = await checkKey(id, key); return r ? json(r) : json({error: 'Link edit tidak valid.'}, 404); }
+      if (key) { const r = await checkKey(id, key, true); return r ? json(r) : json({error: 'Link edit tidak valid.'}, 404); }
       const r = await getPublic(id);
       return r ? json(r) : json({error: 'Undangan tidak ditemukan.'}, 404);
     }
@@ -71,9 +71,12 @@ export default {
       if (b.photo) d.foto = await savePhoto(b.photo);
       if (b.photoPria) d.fotoPria = await savePhoto(b.photoPria);
       if (b.photoWanita) d.fotoWanita = await savePhoto(b.photoWanita);
-      const nikah = d.jenis === 'nikah', khitan = d.jenis === 'khitan', ucapan = d.jenis === 'ucapan';
-      const data = ucapan ? cleanUcapan(d, Object.keys(UCAPAN), t => UCAPAN[t]) : nikah ? cleanNikah(d, THEMES_NIKAH) : khitan ? cleanKhitan(d, THEMES_KHITAN) : cleanData(d, THEMES);
-      if (ucapan) {
+      const nikah = d.jenis === 'nikah', khitan = d.jenis === 'khitan', ucapan = d.jenis === 'ucapan', album = d.jenis === 'album';
+      const data = album ? cleanAlbum(d) : ucapan ? cleanUcapan(d, Object.keys(UCAPAN), t => UCAPAN[t]) : nikah ? cleanNikah(d, THEMES_NIKAH) : khitan ? cleanKhitan(d, THEMES_KHITAN) : cleanData(d, THEMES);
+      if (album) {
+        if (data.nama.length < 3) return json({error: 'Isi nama acara dulu.'}, 400);
+        if (!data.tanggal) return json({error: 'Isi tanggal acara dulu.'}, 400);
+      } else if (ucapan) {
         if (!data.dari) return json({error: 'Isi nama pengirim dulu.'}, 400);
         if (data.amplopAktif && data.amplopMode === 'dana' && !data.danaKaget) return json({error: 'Tempel link DANA Kaget (https://link.dana.id/...) dulu.'}, 400);
         if (data.amplopAktif && data.amplopMode !== 'dana' && !data.waPengirim) return json({error: 'Isi nomor WhatsApp pengirim untuk klaim amplop.'}, 400);
@@ -89,7 +92,7 @@ export default {
       }
       if (!data.waPemesan) return json({error: 'Nomor WhatsApp pemesan belum benar (contoh 0812xxxxxxx).'}, 400);
 
-      if (b.action === 'create') { const r = await create(data); return json({ok: true, id: r.id, key: r.key, invite: r.rec}); }
+      if (b.action === 'create') { const r = await create(data, album ? {...(b.kamera || {}), aktif: true, paksa: ''} : null); return json({ok: true, id: r.id, key: r.key, invite: r.rec}); }
       return json({ok: true, id: b.id, invite: await update(b.id, b.key, data)});
     } catch (e) {
       return json({error: e instanceof Error ? e.message : 'Gagal menyimpan. Coba lagi.'}, 400);

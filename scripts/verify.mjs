@@ -149,5 +149,13 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  const U=(await import('../api/undangan.js')).default;assert.equal((await U.fetch(new Request('https://voltix.test/api/undangan?list=1'))).status,401);
  delete process.env.ADMIN_USERNAME;delete process.env.ADMIN_PASSWORD;if(had)process.env.BLOB_READ_WRITE_TOKEN=had;else delete process.env.BLOB_READ_WRITE_TOKEN;
 }
+{ // Album Kamera Tamu mandiri
+ for(const p of ['kamera-tamu','kamera-tamu/buat','kamera-tamu/kelola'])assert((await stat(`public/${p}/index.html`)).isFile());
+ assert(config.rewrites.some(r=>r.source==='/album/:id'));
+ const U=await import('../server/undangan-store.mjs'),K=await import('../server/kamera-fase.mjs');
+ const d=U.cleanAlbum({nama:'<b>Pesta</b>',paket:'basic',acara:'x',tanggal:'2027-01-05',waPemesan:'0812 3456 7890',foto:'x'});
+ assert.equal(d.paket,'premium');assert.equal(d.acara,'lainnya');assert.equal(d.waPemesan,'6281234567890');assert(!d.nama.includes('<'));assert(!('foto' in d));
+ assert.equal(K.publik({status:'lunas',data:d,kamera:K.rapikan({aktif:true,maks:999,misi:[' a ','']})},Date.parse('2027-01-05T12:00+07:00')).maks,30);
+}
 const listed=await readdir('.');assert(!listed.includes('.openai'));assert(!listed.includes('.env'));assert(!listed.includes('node_modules'));
 console.log('PASS — static assets, hero image, unique IDs, JS syntax, tariffs, safe pin redirects, routes, Vercel endpoint, HTTP errors.');

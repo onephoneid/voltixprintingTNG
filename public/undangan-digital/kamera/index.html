@@ -101,7 +101,7 @@ h1,h2{font-family:Fredoka,system-ui,sans-serif;font-weight:700;letter-spacing:-.
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)},app=$('#app'),q=new URLSearchParams(location.search);
   var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
-  var pm=location.pathname.match(/^\/foto\/([a-z0-9-]{3,40})\/?$/i),ID=pm?pm[1]:(q.get('id')||''),DEMO=!ID,SHOW=q.get('showcase')==='1';
+  var pm=location.pathname.match(/^\/(?:foto|album)\/([a-z0-9-]{3,40})\/?$/i),ID=pm?pm[1]:(q.get('id')||''),DEMO=!ID,SHOW=q.get('showcase')==='1';
   var mem={};
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){if(v===undefined)return mem[k]||null;mem[k]=v}}
   var A=null,K=null,stream=null,depan=false,misi='',jepret=null,timer=0,selesai={},sibuk=false,arah=0;
@@ -109,8 +109,9 @@ h1,h2{font-family:Fredoka,system-ui,sans-serif;font-weight:700;letter-spacing:-.
   var nama=(DEMO?'Tamu contoh':ls('vxkam:nama')||'');
   if(SHOW)document.documentElement.classList.add('show'),document.body.classList.add('show');
 
-  function acara(){var n=A.nama||'';return A.jenis==='nikah'?n:A.jenis==='khitan'?'Khitanan '+n:(A.judul||'Ulang Tahun')+' '+n}
+  function acara(){var n=A.nama||'';return A.jenis==='nikah'||A.jenis==='album'?n:A.jenis==='khitan'?'Khitanan '+n:(A.judul||'Ulang Tahun')+' '+n}
   function undangan(){return DEMO?'/undangan-digital/ulang-tahun?tema=dinosaurus':({nikah:'/w/',khitan:'/k/'}[A.jenis]||'/u/')+(A.slug||A.id)}
+  function linkUnd(kelas,t){return A.jenis==='album'?'':'<a'+(kelas?' class="'+kelas+'"':'')+' href="'+undangan()+'">'+t+'</a>'}
   function waktu(ms){return new Date(ms).toLocaleString('id-ID',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'})+' WIB'}
   function kunci(){return 'vxkam:pakai:'+A.id}
   function sisa(){return Math.max(0,K.maks-(+ls(kunci())||0))}
@@ -127,10 +128,10 @@ h1,h2{font-family:Fredoka,system-ui,sans-serif;font-weight:700;letter-spacing:-.
   }
   function tunggu(){
     app.innerHTML='<div class="mid"><div class="roll" aria-hidden="true"><s></s><i></i></div><h1>Di acara ini, kamu fotografernya.</h1><p>Kamera untuk <b>'+esc(acara())+'</b> '+(K.buka?'terbuka '+esc(waktu(K.buka))+'.':'terbuka di hari acara.')+' Simpan link ini, lalu buka lagi saat kamu sampai.</p>'+(K.buka?CD:'')+
-      (K.misi.length?'<p><b style="color:#fff">Misi foto yang menunggumu</b></p><ul class="misi-l">'+K.misi.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+'</ul>':'')+'<a class="btn l" href="'+undangan()+'">Lihat undangan</a></div>';
+      (K.misi.length?'<p><b style="color:#fff">Misi foto yang menunggumu</b></p><ul class="misi-l">'+K.misi.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+'</ul>':'')+linkUnd('btn l','Lihat undangan')+'</div>';
     if(K.buka)mundur(K.buka)}
   function cuci(){
-    app.innerHTML='<div class="mid"><div class="roll" aria-hidden="true"><s></s><i></i></div><h1>Fotonya sedang dicuci.</h1><p>Kamera sudah ditutup. Album <b>'+esc(acara())+'</b> terbuka untuk semua tamu pada '+esc(waktu(K.terbit))+'.</p>'+CD+'<a class="btn l" href="'+undangan()+'">Lihat undangan</a></div>';mundur(K.terbit)}
+    app.innerHTML='<div class="mid"><div class="roll" aria-hidden="true"><s></s><i></i></div><h1>Fotonya sedang dicuci.</h1><p>Kamera sudah ditutup. Album <b>'+esc(acara())+'</b> terbuka untuk semua tamu pada '+esc(waktu(K.terbit))+'.</p>'+CD+linkUnd('btn l','Lihat undangan')+'</div>';mundur(K.terbit)}
   function tanyaNama(){
     app.innerHTML='<div class="mid"><h1>Hai, siapa namamu?</h1><p>Namamu tampil di bawah setiap foto yang kamu ambil di '+esc(acara())+'.</p><form class="nama"><label>Nama panggilan<input name="n" maxlength="24" required minlength="2" autocomplete="nickname" placeholder="Contoh: Tante Rina" value="'+esc((q.get('to')||'').slice(0,24))+'"></label><button class="btn full">Mulai memotret</button></form><p class="kecil">Semua tamu dengan link ini bisa melihat foto yang kamu kirim. Pemilik acara bisa menghapusnya.</p></div>';
     $('form').addEventListener('submit',function(e){e.preventDefault();var v=e.target.n.value.trim();if(v.length<2)return;nama=v;ls('vxkam:nama',v);kamera()})}
@@ -138,7 +139,7 @@ h1,h2{font-family:Fredoka,system-ui,sans-serif;font-weight:700;letter-spacing:-.
   function kamera(){
     var fl=VXFILM.daftar[K.preset]||VXFILM.daftar.senja;
     try{selesai=JSON.parse(ls('vxkam:misi:'+A.id)||'{}')||{}}catch(e){selesai={}}
-    app.innerHTML='<div class="cam"><div class="cam-t"><h1>'+esc(acara())+'</h1><a href="'+undangan()+'">Undangan</a></div>'+
+    app.innerHTML='<div class="cam"><div class="cam-t"><h1>'+esc(acara())+'</h1>'+linkUnd('','Undangan')+'</div>'+
       '<div class="kotak"><div class="vf" id="vf"><video id="vid" playsinline muted autoplay hidden></video><img id="cuplik" alt="Hasil jepretanmu" hidden>'+
       '<div class="siap" id="siap"><p>Izinkan kamera supaya kamu bisa memotret langsung dari sini.</p><button class="btn" id="nyala" type="button">Nyalakan kamera</button></div>'+
       '<button class="flip" id="flip" type="button" aria-label="Ganti kamera depan atau belakang" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.3L3 9M4 13a8 8 0 0 0 14.3 4.3L21 15"/><path d="M3 4v5h5M21 20v-5h-5"/></svg></button><div class="kilat" id="kilat"></div></div>'+
@@ -198,7 +199,7 @@ h1,h2{font-family:Fredoka,system-ui,sans-serif;font-weight:700;letter-spacing:-.
   var saring='',foto=[],buka=-1;
   function album(){
     foto=A.foto||[];var org={};foto.forEach(function(f){org[f.nama]=(org[f.nama]||0)+1});var ms=[];foto.forEach(function(f){if(f.misi&&ms.indexOf(f.misi)<0)ms.push(f.misi)});saring='';
-    app.innerHTML='<header class="alb-h"><h1>'+esc(acara())+'</h1><p>'+(foto.length?foto.length+' foto dari '+Object.keys(org).length+' tamu, dibuka bersama-sama.':'Album sudah terbuka.')+'</p><div class="alb-a">'+(K.fase==='kamera'?'<button class="btn" id="balik" type="button">Kembali memotret</button>':'')+'<button class="btn b" id="bagi" type="button">Bagikan album</button><a class="btn l" href="'+undangan()+'">Lihat undangan</a></div></header>'+
+    app.innerHTML='<header class="alb-h"><h1>'+esc(acara())+'</h1><p>'+(foto.length?foto.length+' foto dari '+Object.keys(org).length+' tamu, dibuka bersama-sama.':'Album sudah terbuka.')+'</p><div class="alb-a">'+(K.fase==='kamera'?'<button class="btn" id="balik" type="button">Kembali memotret</button>':'')+'<button class="btn b" id="bagi" type="button">Bagikan album</button>'+linkUnd('btn l','Lihat undangan')+'</div></header>'+
       (ms.length?'<div class="saring" role="group" aria-label="Saring foto per misi"><button type="button" data-s="" aria-pressed="true">Semua foto</button>'+ms.map(function(m){return '<button type="button" data-s="'+esc(m)+'" aria-pressed="false">'+esc(m)+'</button>'}).join('')+'</div>':'')+'<div class="lembar" id="lbr"></div>';
     isi();var s=$('.saring');if(s)s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;saring=b.dataset.s;s.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});isi()});
     $('#lbr').addEventListener('click',function(e){var b=e.target.closest('.ft');if(b)besar(+b.dataset.i)});
@@ -215,7 +216,7 @@ h1,h2{font-family:Fredoka,system-ui,sans-serif;font-weight:700;letter-spacing:-.
   document.addEventListener('visibilitychange',function(){if(document.hidden){henti()}else if(A&&K.fase==='kamera'&&!jepret&&$('#vid')&&!$('#vid').hidden&&sisa()>0)nyala()});
 
   function gagal(m){document.body.classList.add('dark');app.innerHTML='<div class="mid"><h1>Kamera belum bisa dibuka.</h1><p>'+esc(m)+'</p><button class="btn" type="button" onclick="location.reload()">Coba lagi</button><a class="btn l" href="/undangan-digital">Ke Undangan Digital</a></div>'}
-  function muat(kealbum){fetch('/api/kamera?id='+encodeURIComponent(ID)).then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){if(!a[0])return gagal(a[1].error);A=a[1];K=A.kamera;if(kealbum===true&&K.terbuka){henti();document.body.classList.remove('dark');album()}else tampil()}).catch(function(){gagal('Periksa koneksi internetmu, lalu coba lagi.')})}
+  function muat(kealbum){fetch('/api/kamera?id='+encodeURIComponent(ID)).then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){if(!a[0])return gagal(a[1].error);A=a[1];K=A.kamera;if(A.jenis==='album')$('#foot a').href='/kamera-tamu',$('#foot a').textContent='Voltix Printing';if(kealbum===true&&K.terbuka){henti();document.body.classList.remove('dark');album()}else tampil()}).catch(function(){gagal('Periksa koneksi internetmu, lalu coba lagi.')})}
 
   /* contoh tanpa server: foto hanya tersimpan di halaman ini */
   function ganti(f){K.fase=f;K.terbuka=f==='album';document.querySelectorAll('.demo button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.b===f))});
@@ -227,7 +228,7 @@ h1,h2{font-family:Fredoka,system-ui,sans-serif;font-weight:700;letter-spacing:-.
     K={fase:'kamera',preset:VXFILM.daftar[p]?p:'senja',misi:['Kue sebelum dipotong','Senyum paling lebar','Foto bareng yang ulang tahun','Momen tiup lilin','Kado paling besar'],maks:12,buka:+b0,tutup:0,terbit:0,terbuka:false};
     try{localStorage.removeItem('vxkam:pakai:contoh');localStorage.removeItem('vxkam:misi:contoh')}catch(e){}
     $('#demo').hidden=false;$('#demo').addEventListener('click',function(e){var b=e.target.closest('button');if(b)ganti(b.dataset.b)});
-    window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.type==='vx-babak')ganti(e.data.babak)});
+    window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.type==='vx-babak')ganti(e.data.babak);if(e.origin===location.origin&&e.data&&e.data.type==='vx-isi'){A.jenis='album';A.nama=String(e.data.nama||'Nama acaramu').slice(0,50);if(VXFILM.daftar[e.data.film])K.preset=e.data.film;K.misi=(e.data.misi||[]).slice(0,10);K.maks=e.data.maks||12;ganti(K.fase)}});if(SHOW)parent.postMessage({type:'vx-kamera-siap'},location.origin);
     ganti(['tunggu','kamera','album'].indexOf(q.get('babak'))>-1?q.get('babak'):'kamera');
   }else muat();
 })();

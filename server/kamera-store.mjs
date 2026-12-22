@@ -4,7 +4,7 @@
 import {randomBytes} from 'node:crypto';
 import {put, get, list, del} from '@vercel/blob';
 import {ambil, simpan, cocok, validId} from './undangan-store.mjs';
-import {PRESET, RILIS, publik, misiBawaan, kuotaOf} from './kamera-fase.mjs';
+import {publik, misiBawaan, kuotaOf, rapikan} from './kamera-fase.mjs';
 
 const str = (v, n) => [...String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim()].slice(0, n).join('');
 const POLA = /^kamera\/([a-z0-9]{6,12})\/([a-z0-9]{7,10})-([a-z0-9]{8})-([a-f0-9]{16})-([A-Za-z0-9_-]{2,900})\.(webp|jpg)$/;
@@ -53,7 +53,7 @@ export async function untukPemilik(id, key) {
 async function lihatPemilik(rec) {
   const jenis = rec.data.jenis || 'ultah', k = rec.kamera || {};
   return {...info(rec), paket: rec.data.paket, kuota: kuotaOf(rec.data.paket, rec.status), dukung: jenis !== 'ucapan',
-    atur: {aktif: !!k.aktif, preset: k.preset || 'senja', rilis: k.rilis || 'besok', maks: k.maks || 12, misi: k.misi || misiBawaan(jenis), paksa: k.paksa || ''},
+    atur: {aktif: !!k.aktif, preset: k.preset || 'senja', rilis: k.rilis || 'besok', maks: k.maks || 12, misi: k.misi || misiBawaan(jenis === 'album' ? rec.data.acara : jenis), paksa: k.paksa || ''},
     kamera: publik(rec), foto: rec.kamera ? (await daftar(rec.id)).map(f => ({...keluar(f), path: f.path})) : []};
 }
 export async function atur(id, key, a) {
@@ -61,11 +61,7 @@ export async function atur(id, key, a) {
   if (!rec || !cocok(key, rec.keyHash)) throw new Error('Link pemilik tidak valid.');
   if ((rec.data.jenis || 'ultah') === 'ucapan') throw new Error('Kamera Tamu tidak tersedia untuk kartu ucapan.');
   if (a.aktif && !kuotaOf(rec.data.paket, rec.status)) throw new Error('Kamera Tamu ada di paket Premium dan Spesial.');
-  const misi = (Array.isArray(a.misi) ? a.misi : []).map(m => str(m, 50)).filter(Boolean).slice(0, 10);
-  rec.kamera = {
-    aktif: a.aktif === true, preset: PRESET.includes(a.preset) ? a.preset : 'senja', rilis: RILIS.includes(a.rilis) ? a.rilis : 'besok',
-    maks: Math.max(3, Math.min(30, parseInt(a.maks, 10) || 12)), misi, paksa: ['kamera', 'album'].includes(a.paksa) ? a.paksa : ''
-  };
+  rec.kamera = rapikan(a);
   await simpan(rec);
   return lihatPemilik(rec); // dari data yang baru disimpan, bukan dibaca ulang
 }

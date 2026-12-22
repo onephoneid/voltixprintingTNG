@@ -11,9 +11,21 @@ export const kuotaOf = (paket, status) => paket === 'basic' ? 0 : status === 'lu
 const MISI = {
   ultah: ['Kue sebelum dipotong', 'Senyum paling lebar', 'Foto bareng yang ulang tahun', 'Momen tiup lilin', 'Ayah & Ibu yang sibuk', 'Kado paling besar'],
   nikah: ['Pengantin saat tidak sadar kamera', 'Orang tua yang terharu', 'Foto bareng teman semeja', 'Detail dekorasi favoritmu', 'Tamu paling kece', 'Hidangan yang bikin nambah'],
+  wisuda: ['Toga yang dilempar', 'Pelukan pertama setelah wisuda', 'Bareng ayah & ibu', 'Geng seperjuangan', 'Buket paling besar', 'Ekspresi paling lega'],
+  lainnya: ['Foto bareng teman semeja', 'Tawa paling lepas', 'Momen di balik layar', 'Hidangan favoritmu', 'Tamu paling kece', 'Semua dalam satu bingkai'],
   khitan: ['Foto bareng si jagoan', 'Senyum kakek & nenek', 'Keluarga besar satu bingkai', 'Hidangan favoritmu', 'Momen doa bersama', 'Kado paling seru']
 };
 export const misiBawaan = jenis => [...(MISI[jenis] || MISI.ultah)];
+
+const teks = (v, n) => [...String(v == null ? '' : v).replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim()].slice(0, n).join('');
+export function rapikan(a) {
+  a = a && typeof a === 'object' ? a : {};
+  return {
+    aktif: a.aktif === true, preset: PRESET.includes(a.preset) ? a.preset : 'senja', rilis: RILIS.includes(a.rilis) ? a.rilis : 'besok',
+    maks: Math.max(3, Math.min(30, parseInt(a.maks, 10) || 12)), misi: (Array.isArray(a.misi) ? a.misi : []).map(m => teks(m, 50)).filter(Boolean).slice(0, 10),
+    paksa: ['kamera', 'album'].includes(a.paksa) ? a.paksa : ''
+  };
+}
 
 const ms = (tgl, jam) => Date.parse(`${tgl}T${jam}:00.000Z`) - WIB;
 function sesi(tgl, mulai, selesai) {
