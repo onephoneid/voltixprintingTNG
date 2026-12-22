@@ -159,5 +159,28 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  assert.equal(d.paket,'premium');assert.equal(d.acara,'lainnya');assert.equal(d.waPemesan,'6281234567890');assert(!d.nama.includes('<'));assert(!('foto' in d));
  assert.equal(K.publik({status:'lunas',data:d,kamera:K.rapikan({aktif:true,maks:999,misi:[' a ','']})},Date.parse('2027-01-05T12:00+07:00')).maks,30);
 }
+// Tanya Volti (Gemini): key tidak bocor, mati tanpa key, harga sama dengan katalog.
+{
+ for(const f of ['api/volti.js','server/volti-ai.mjs','public/volti-ai.js'])assert.equal(spawnSync(process.execPath,['--check',f]).status,0,f);
+ const V=await import('../server/volti-ai.mjs');const vApi=(await import('../api/volti.js')).default;
+ const lama=process.env.GEMINI_API_KEY,asli=globalThis.fetch,err=console.error;console.error=()=>{};
+ const kirim=(b,origin='https://voltix.test',ip='1')=>vApi.fetch(new Request('https://voltix.test/api/volti',{method:'POST',headers:{'x-forwarded-for':ip,...(origin?{origin}:{})},body:JSON.stringify(b)}));
+ const tanya={pesan:[{dari:'kakak',teks:'Harga banner?'}]};
+ try{
+  delete process.env.GEMINI_API_KEY;
+  assert.deepEqual(await (await vApi.fetch(new Request('https://voltix.test/api/volti'))).json(),{aktif:false});
+  assert.equal((await kirim(tanya)).status,503);
+  process.env.GEMINI_API_KEY='kunci-tes';
+  const minta=[];globalThis.fetch=async(u,o)=>{minta.push({u,o});return minta.length===1?new Response('kunci-tes',{status:500}):Response.json({candidates:[{content:{parts:[{text:'mikir',thought:true},{text:'Mulai **Rp32.000**, Kak.'}]}}]});};
+  let r=await kirim(tanya);assert.equal(r.status,200);assert.deepEqual(await r.json(),{teks:'Mulai Rp32.000, Kak.'});
+  assert.equal(minta.length,2);assert(minta.every(m=>!m.u.includes('kunci-tes')&&m.o.headers['x-goog-api-key']==='kunci-tes'));
+  globalThis.fetch=async()=>new Response('kunci-tes',{status:403});
+  r=await kirim(tanya);assert.equal(r.status,502);assert(!(await r.text()).includes('kunci-tes'));
+  assert.equal((await kirim(tanya,'https://lain.test')).status,403);assert.equal((await kirim(tanya,null)).status,403);
+  assert.equal((await kirim({pesan:[{dari:'kakak',teks:'x'.repeat(501)}]})).status,400);assert.equal((await kirim({})).status,400);
+  let s;for(let i=0;i<9;i++)s=(await kirim({},undefined,'2')).status;assert.equal(s,429);
+ }finally{globalThis.fetch=asli;console.error=err;if(lama===undefined)delete process.env.GEMINI_API_KEY;else process.env.GEMINI_API_KEY=lama;}
+ for(const p of JSON.parse(await readFile('public/products.json','utf8')).products)if(/Rp/.test(p.price))assert(V.PENGETAHUAN.includes(p.price),'Harga Volti AI beda dari katalog: '+p.name);
+}
 const listed=await readdir('.');assert(!listed.includes('.openai'));assert(!listed.includes('.env'));assert(!listed.includes('node_modules'));
 console.log('PASS — static assets, hero image, unique IDs, JS syntax, tariffs, safe pin redirects, routes, Vercel endpoint, HTTP errors.');
