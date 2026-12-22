@@ -178,9 +178,8 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
   <h1>Produk</h1>
   <div class="shop">
     <aside class="side" aria-label="Filter produk">
-      <div class="blk av"><div class="tog"><div>Siap pesan<small>Sembunyikan yang harganya via admin</small></div><label class="switch"><input type="checkbox" id="ready"><i></i><span class="sr">Hanya produk dengan harga tertera</span></label></div></div>
       <div class="blk cats"><button class="blk-h" type="button" data-toggle>Kategori<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="blk-b" id="cats"></div></div>
-      <div class="blk srt"><div class="sort"><label for="sort" class="blk-h" style="cursor:default">Urutkan</label><select id="sort"><option value="new">Terbaru</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="az">Nama A–Z</option></select></div></div>
+      <div class="blk srt"><div class="sort"><label for="sort" class="blk-h" style="cursor:default">Urutkan</label><select id="sort"><option value="new">Terbaru</option><option value="az">Nama A–Z</option></select></div></div>
     </aside>
     <section aria-label="Daftar produk">
       <p class="count" id="count" aria-live="polite">Memuat…</p>
@@ -276,7 +275,6 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a:hover{color:var(--blue)
 
   var t=0;$('#q').addEventListener('input',function(e){clearTimeout(t);t=setTimeout(function(){q=e.target.value;render()},120)});
   $('#sort').addEventListener('change',function(e){sort=e.target.value;render()});
-  $('#ready').addEventListener('change',function(e){ready=e.target.checked;render()});
   document.querySelectorAll('[data-toggle]').forEach(function(b){b.addEventListener('click',function(){b.parentElement.classList.toggle('closed')})});
   var cb=$('#catbtn'),cm=$('#catmenu');
   cb.addEventListener('click',function(e){e.stopPropagation();var o=cm.classList.toggle('open');cb.setAttribute('aria-expanded',String(o))});

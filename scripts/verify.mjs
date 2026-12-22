@@ -159,7 +159,7 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  assert.equal(d.paket,'premium');assert.equal(d.acara,'lainnya');assert.equal(d.waPemesan,'6281234567890');assert(!d.nama.includes('<'));assert(!('foto' in d));
  assert.equal(K.publik({status:'lunas',data:d,kamera:K.rapikan({aktif:true,maks:999,misi:[' a ','']})},Date.parse('2027-01-05T12:00+07:00')).maks,30);
 }
-// Tanya Volti (Gemini): key tidak bocor, mati tanpa key, harga sama dengan katalog.
+// Tanya Volti (Gemini): key tidak bocor, mati tanpa key, harga produk cetak tidak bocor.
 {
  for(const f of ['server/volti-api.mjs','server/volti-ai.mjs','public/volti-ai.js'])assert.equal(spawnSync(process.execPath,['--check',f]).status,0,f);
  const V=await import('../server/volti-ai.mjs');const vApi=(await import('../api/recent-orders.js')).default;
@@ -180,7 +180,8 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
   assert.equal((await kirim({pesan:[{dari:'kakak',teks:'x'.repeat(501)}]})).status,400);assert.equal((await kirim({})).status,400);
   let s;for(let i=0;i<9;i++)s=(await kirim({},undefined,'2')).status;assert.equal(s,429);
  }finally{globalThis.fetch=asli;console.error=err;if(lama===undefined)delete process.env.GEMINI_API_KEY;else process.env.GEMINI_API_KEY=lama;}
- for(const p of JSON.parse(await readFile('public/products.json','utf8')).products)if(/Rp/.test(p.price))assert(V.PENGETAHUAN.includes(p.price),'Harga Volti AI beda dari katalog: '+p.name);
+ // Harga produk cetak disembunyikan: tidak boleh muncul di katalog maupun data Volti AI.
+ assert(!/Rp\s?\d/.test(await readFile('public/products.json','utf8')));assert(!/Rp\s?\d/.test(V.PENGETAHUAN.split('UNDANGAN DIGITAL (')[0]));
 }
 const listed=await readdir('.');assert(!listed.includes('.openai'));assert(!listed.includes('.env'));assert(!listed.includes('node_modules'));
 console.log('PASS — static assets, hero image, unique IDs, JS syntax, tariffs, safe pin redirects, routes, Vercel endpoint, HTTP errors.');

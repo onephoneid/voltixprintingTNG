@@ -24,7 +24,7 @@
     var wrap = el('div', 'vai');
     log = el('div', 'vai-log'); log.setAttribute('role', 'log'); log.setAttribute('aria-live', 'polite');
     saran = el('div', 'vai-saran');
-    ['Harga banner ulang tahun?', 'Bedanya paket undangan digital?', 'Cara pesannya gimana?'].forEach(function (t) {
+    ['Bisa pakai desain sendiri?', 'Bedanya paket undangan digital?', 'Cara pesannya gimana?'].forEach(function (t) {
       var c = el('button', '', t); c.type = 'button'; c.addEventListener('click', function () { kirim(t); }); saran.append(c);
     });
     form = el('form', 'vai-form');

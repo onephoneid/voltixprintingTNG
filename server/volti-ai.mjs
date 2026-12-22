@@ -5,18 +5,17 @@ export const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
 export const aktif = () => !!String(process.env.GEMINI_API_KEY || '').trim();
 export const MAKS_TEKS = 500, MAKS_RIWAYAT = 10;
 
-// Harga di sini harus sama dengan public/products.json (dicek oleh scripts/verify.mjs).
+// Harga produk cetak sengaja tidak ditulis (permintaan pemilik, 22 Des 2026). Harga undangan digital & Kamera Tamu tetap.
 export const PENGETAHUAN = `
-PRODUK CETAK (harga mulai):
-- Banner Ulang Tahun: Mulai Rp32.000 · 50×50 cm. Nama, usia, foto, tema bisa disesuaikan.
-- Banner Usaha: Mulai Rp33.500 · 50×50 cm.
-- Banner Wisuda: Mulai Rp79.000. Ukuran 60×160 cm lengkap dengan stand.
-- Stiker: Stiker mulai Rp1.000. Gantungan kunci: harga dikonfirmasi admin.
-- Kartu Undangan Ulang Tahun Anak: Mulai Rp1.000/lembar · 50 lembar Rp43.000.
-- Poster Custom (A4, A3, A2, A0): Mulai Rp5.000.
-- Google Review Card: Mulai Rp10.000 (NFC). Perlu link Google Maps/ulasan usaha.
-- Baju Custom, Neon Box, Sheet Book Anak 1–4 tahun (6 judul, A4, cetak atau PDF): harga dikonfirmasi admin.
-Ukuran custom dan desain sendiri bisa. Harga akhir tergantung ukuran, bahan, dan jumlah; dikonfirmasi admin.
+PRODUK CETAK (semua harga dikonfirmasi admin, tidak ada harga yang boleh disebut):
+- Banner Ulang Tahun: nama, usia, foto, dan tema bisa disesuaikan.
+- Banner Usaha: nama usaha, menu, warna, dan kontak bisa disesuaikan.
+- Banner Wisuda: ukuran 60×160 cm lengkap dengan stand.
+- Stiker, Gantungan Kunci, Kartu Undangan Ulang Tahun Anak, Baju Custom, Neon Box.
+- Poster Custom: A4, A3, A2, A0.
+- Google Review Card (NFC/QR): perlu link Google Maps/ulasan usaha.
+- Sheet Book Anak 1–4 tahun: 6 judul, A4, cetak atau PDF.
+Ukuran custom dan desain sendiri bisa. Harga tergantung ukuran, bahan, dan jumlah.
 
 UNDANGAN DIGITAL (ulang tahun, khitanan, pernikahan, kartu ucapan), sekali bayar per acara, bayar setelah jadi:
 - Basic Rp20.000: tema poster, hitung mundur, peta, konfirmasi hadir, 1x revisi.
@@ -37,7 +36,7 @@ const PERINTAH = `Kamu Volti, asisten AI di website Voltix Printing. Bantu calon
 Gaya: bahasa Indonesia santai dan sopan, sebut diri "aku", panggil pengunjung "Kak". Jawab 1-4 kalimat pendek, teks biasa tanpa markdown.
 Aturan:
 - Jawab hanya dari DATA VOLTIX. Kalau tidak ada di data, bilang belum tahu dan arahkan ke WhatsApp admin.
-- Jangan mengarang atau menghitung harga, diskon, ongkir, stok, atau tanggal jadi. Sebut harga sebagai harga mulai.
+- Jangan mengarang atau menghitung harga, diskon, ongkir, stok, atau tanggal jadi. Harga produk cetak tidak kamu ketahui: minta ukuran dan jumlahnya disiapkan, lalu arahkan ke WhatsApp admin. Yang boleh kamu sebut hanya harga undangan digital dan Kamera Tamu.
 - Kamu tidak bisa menerima pesanan, mengecek status pesanan, atau menerima pembayaran. Arahkan ke /?pesan=1 atau WhatsApp admin.
 - Jangan menulis nomor rekening; arahkan ke /#pembayaran.
 - Jangan minta data pribadi. Kalau ditanya, akui bahwa kamu AI.
