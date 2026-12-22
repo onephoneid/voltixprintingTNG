@@ -58,6 +58,8 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 14px;border-radius:12px;font-size:13.5px;z-index:50}
 .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 @media (max-width:620px){.acts{grid-template-columns:1fr 1fr}.acts .act:last-child{grid-column:1/-1}.stats{grid-template-columns:1fr 1fr}.linkrow{flex-wrap:wrap}.linkrow input{flex-basis:100%}}
+@font-face{font-family:Fredoka;src:url(/assets/fonts/fredoka-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Fredoka;src:url(/assets/fonts/fredoka-600.woff2) format('woff2');font-weight:600;font-display:swap}
 </style>
 <script defer src="/affiliate-ref.js?v=1"></script></head>
 <body>
@@ -87,6 +89,8 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px
     <div class="linkrow"><input id="glink" readonly><button class="btn ghost" data-copy="glink" type="button">Salin</button><a class="btn pri" id="gopen" target="_blank" rel="noopener">Buka</a></div>
   </section>
 
+  <section class="card" id="kam" hidden></section>
+
   <section class="card">
     <h2>💌 Kirim ke tamu per nama</h2>
     <p class="sub">Tulis nama tamu, satu nama per baris. Tiap tamu dapat link sendiri, dan namanya tampil di undangan: <i>"Kepada Yth. Bapak Andi"</i>.</p>
@@ -107,6 +111,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px
 </main>
 </div>
 <div class="err" id="err" hidden><h1>Link tidak valid</h1><p id="errMsg">Link halaman pemilik ini tidak dikenali. Pakai link yang kamu dapat setelah menyimpan undangan.</p><a href="/undangan-digital">← Kembali ke Undangan Digital</a></div>
+<script src="/undangan-digital/vx-film.js?v=1"></script><script src="/undangan-digital/vx-kelola-kamera.js?v=1"></script>
 <script>
 (function(){
   var $=function(s){return document.querySelector(s)};
@@ -172,6 +177,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px
     var saved={};try{saved=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
     sent=saved.sent||{};$('#names').value=saved.names||'';$('#tpl').value=saved.tpl||defTpl();
     $('#app').hidden=false;renderGuests();loadWishes();
+    VXKELOLA({id:id,key:key,esc:esc,toast:toast,copy:copy,judul:function(){return title()[0]},edit:$('#aEdit').href});
   }).catch(function(){fail('Gagal memuat. Periksa koneksi lalu coba lagi.')});
 })();
 </script>

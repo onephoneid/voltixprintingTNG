@@ -3,6 +3,7 @@
 // Pelanggan memegang "kunci edit" (acak); yang disimpan hanya hash-nya.
 import {createHash, randomBytes, timingSafeEqual} from 'node:crypto';
 import {put, get, list, del} from '@vercel/blob';
+import {publik} from './kamera-fase.mjs';
 
 export const PAKET = {basic: {name: 'Basic', price: 20000}, premium: {name: 'Premium', price: 39000}, spesial: {name: 'Spesial', price: 59000}};
 export const storageReady = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
@@ -144,18 +145,25 @@ async function writeBlob(pathname, data) {
   throw last;
 }
 
-const pub = r => r && {id: r.id, slug: r.status === 'lunas' ? (r.slug || '') : '', status: r.status, data: {...r.data, waPemesan: undefined, pemesan: undefined}, updatedAt: r.updatedAt};
+const pub = r => r && {id: r.id, slug: r.status === 'lunas' ? (r.slug || '') : '', status: r.status, data: {...r.data, waPemesan: undefined, pemesan: undefined}, kamera: publik(r), updatedAt: r.updatedAt};
 
 // Bisa dibuka dengan kode (sebelum/sesudah bayar) atau link nama (setelah lunas).
 export async function getPublic(idOrSlug) {
   const k = String(idOrSlug || '').toLowerCase();
-  if (validId(k)) { const r = await readBlob(fileOf(k)); if (r) return pub(r); }
+  return pub(await ambil(k));
+}
+// Catatan lengkap (hanya untuk server) dari kode atau link nama.
+export async function ambil(idOrSlug) {
+  const k = String(idOrSlug || '').toLowerCase();
+  if (validId(k)) { const r = await readBlob(fileOf(k)); if (r) return r; }
   if (!validSlug(k)) return null;
   const ix = await readBlob(slugFile(k));
   if (!ix || !validId(ix.id)) return null;
   const r = await readBlob(fileOf(ix.id));
-  return r && r.status === 'lunas' && r.slug === k ? pub(r) : null;
+  return r && r.status === 'lunas' && r.slug === k ? r : null;
 }
+export const simpan = rec => writeBlob(fileOf(rec.id), rec);
+export const cocok = (key, keyHash) => same(key, keyHash);
 
 export async function create(data) {
   let id;

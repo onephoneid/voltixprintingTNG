@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="noindex,nofollow">
+<title>Kamera Tamu | Voltix Printing</title>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<style>
+@font-face{font-family:Fredoka;src:url(/assets/fonts/fredoka-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Fredoka;src:url(/assets/fonts/fredoka-600.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{--navy:#0b1220;--body:#14264d;--body2:#0f1d3c;--blue:#1668e8;--gold:#f5b700;--ink:#0f172a;--sub:#5b6b85;--line:#dbe4f2;--sky:#eaf1fc}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--sky);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+h1,h2{font-family:Fredoka,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.1;margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.demo{display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 10px;background:var(--gold);color:#241a00;font-size:13px;font-weight:700}
+.demo button{border:0;background:transparent;border-radius:99px;padding:7px 12px;font-weight:700}.demo button[aria-pressed=true]{background:#241a00;color:#fff}
+.demo a{text-decoration:none;padding:7px 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border:0;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;background:var(--gold);color:#241a00}
+.btn.b{background:var(--blue);color:#fff}.btn.l{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn:disabled{opacity:.55;cursor:default}
+.full{width:100%}
+
+/* babak gelap: menunggu, kamera, dicuci */
+.dark{background:radial-gradient(90% 60% at 50% 0,#1b3a7a 0,transparent 70%),var(--navy);color:#fff}
+.mid{max-width:460px;margin:0 auto;padding:36px 20px 48px;text-align:center;display:grid;gap:18px;justify-items:center}
+.mid h1{font-size:32px}.mid p{margin:0;color:#c3d0ea;line-height:1.6;font-size:16px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.cd div{background:#ffffff12;border-radius:14px;padding:12px 4px}.cd b{display:block;font:700 28px/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums}.cd span{font-size:12px;color:#a9bbde}
+.misi-l{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:8px;text-align:left}
+.misi-l li{background:#ffffff10;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:600}
+.roll{position:relative;width:190px;height:120px}
+.roll i{position:absolute;inset:14px auto 14px 0;width:92px;border-radius:12px;background:linear-gradient(90deg,#c99300,var(--gold) 40%,#ffd75a 60%,#c99300)}
+.roll i::before,.roll i::after{content:"";position:absolute;left:-4px;right:-4px;height:12px;border-radius:5px;background:#33456e}.roll i::before{top:-7px}.roll i::after{bottom:-7px}
+.roll s{position:absolute;left:84px;top:24px;bottom:24px;right:0;border-radius:0 8px 8px 0;background:repeating-linear-gradient(90deg,transparent 0 6px,#cfe0ff 6px 12px,transparent 12px 14px) 0 5px/14px 6px repeat-x,repeating-linear-gradient(90deg,transparent 0 6px,#cfe0ff 6px 12px,transparent 12px 14px) 0 calc(100% - 5px)/14px 6px repeat-x,#2a2440}
+
+/* kamera */
+.cam{max-width:480px;margin:0 auto;padding:12px 14px calc(18px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.cam-t{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cam-t h1{font-size:21px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cam-t a{font-size:14px;font-weight:600;color:#c3d0ea;text-decoration:none;white-space:nowrap;padding:8px 0}
+.kotak{background:linear-gradient(180deg,#24407c,var(--body) 30%,var(--body2));border-radius:28px;padding:14px;box-shadow:0 2px 0 #3c5da3 inset,0 24px 50px -24px #000}
+.vf{position:relative;aspect-ratio:3/4;width:min(100%,max(190px,calc((100dvh - 330px)*.75)));margin:0 auto;border-radius:18px;overflow:hidden;background:#060b16;box-shadow:0 0 0 5px #0a1429}
+.vf video,.vf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.vf video.m{transform:scaleX(-1)}
+.vf .siap{position:absolute;inset:0;display:grid;place-content:center;gap:14px;justify-items:center;text-align:center;padding:20px}.vf .siap p{margin:0;font-size:15px;line-height:1.5;color:#c3d0ea;max-width:270px}
+.kilat{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.kilat.on{animation:kl .5s ease-out}@keyframes kl{0%{opacity:1}to{opacity:0}}
+.flip{position:absolute;right:10px;top:10px;width:46px;height:46px;border-radius:50%;border:0;background:#0b1220a8;display:grid;place-items:center;color:#fff}.flip svg{width:22px;height:22px}
+.pita{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:14px}
+.sisa{justify-self:start;display:flex;align-items:center;gap:9px;font-size:12.5px;line-height:1.25;color:#c3d0ea}
+.sisa b{min-width:46px;text-align:center;background:#f7fafc;color:#c2261a;border-radius:8px;padding:7px 6px;font:700 22px/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums;box-shadow:inset 0 2px 5px #0005}
+.rana{width:76px;height:76px;border-radius:50%;border:6px solid #0a1429;background:var(--gold);box-shadow:0 5px 0 #a87d00,0 0 0 3px #4467ad;transition:transform .08s,box-shadow .08s}
+.rana:active{transform:translateY(4px);box-shadow:0 1px 0 #a87d00,0 0 0 3px #4467ad}.rana:disabled{background:#8a93a8;box-shadow:0 5px 0 #596278,0 0 0 3px #4467ad;cursor:default}
+.film{justify-self:end;text-align:right;font-size:12.5px;color:#c3d0ea;line-height:1.3}.film b{display:block;color:#fff;font-size:14.5px}
+.lab{font-size:14px;font-weight:700;margin:2px 0 0}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -14px;padding:2px 14px 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;min-height:42px;border:1.5px solid #ffffff30;background:transparent;border-radius:99px;padding:0 14px;font-size:14px;font-weight:600}
+.chips button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}.chips button.ok::before{content:"✓ ";color:#5ee08f}.chips button.ok[aria-pressed=true]::before{color:#15803d}
+.kirim{display:grid;gap:10px}.kirim input{width:100%;min-height:50px;border-radius:14px;border:1.5px solid #ffffff30;background:#ffffff14;color:#fff;padding:0 16px;font-size:16px}.kirim input::placeholder{color:#a9bbde}
+.dua{display:grid;grid-template-columns:auto 1fr;gap:10px}.dua .btn.l{background:#ffffff1a;color:#fff;box-shadow:none}
+.pesan-s{margin:0;font-size:14.5px;text-align:center;color:#c3d0ea;min-height:1.4em;line-height:1.4}.pesan-s.e{color:#ffb4a8;font-weight:600}.pesan-s.o{color:#8df0b0;font-weight:600}
+.nama{display:grid;gap:12px;width:100%;text-align:left}.nama label{font-weight:700;font-size:15px}.nama input{width:100%;min-height:54px;border:0;border-radius:14px;padding:0 16px;font-size:17px;color:var(--ink);margin-top:8px}
+.kecil{font-size:13.5px!important;color:#a9bbde!important}
+
+/* album */
+.alb-h{padding:40px 18px 22px;text-align:center;max-width:720px;margin:0 auto}
+.alb-h h1{font-size:clamp(32px,8vw,52px)}.alb-h p{margin:10px 0 0;color:var(--sub);font-size:16px;line-height:1.5}
+.alb-a{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.saring{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 14px;max-width:1080px;margin:0 auto;scrollbar-width:none}
+.saring button{flex:0 0 auto;min-height:42px;border:0;border-radius:99px;padding:0 15px;font-size:14px;font-weight:600;background:#fff;color:#334155;box-shadow:inset 0 0 0 1.5px var(--line)}
+.saring button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.lembar{max-width:1080px;margin:0 auto;padding:4px 14px 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:16px 14px}
+.ft{border:0;padding:8px 8px 11px;background:#fff;border-radius:4px;text-align:left;box-shadow:0 1px 2px #0f172a1f,0 14px 26px -18px #0f172a80;transition:transform .18s;display:block;width:100%}
+@media (hover:hover){.ft:hover{transform:translateY(-4px)}}
+.ft img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#d5deec;border-radius:2px}
+.ft b{display:block;font:600 15px/1.3 Fredoka,sans-serif;margin-top:8px}.ft small{display:block;color:var(--sub);font-size:12.5px;line-height:1.35;margin-top:1px}
+.kosong{grid-column:1/-1;text-align:center;color:var(--sub);padding:40px 16px;line-height:1.6}
+.lb{position:fixed;inset:0;z-index:50;background:#070d19;color:#fff;display:grid;grid-template-rows:1fr auto;padding:14px 14px calc(16px + env(safe-area-inset-bottom))}
+.lb figure{margin:0;min-height:0;display:grid;place-items:center}.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;min-height:0}
+.lb-i{text-align:center;padding:12px 0}.lb-i b{font:600 19px Fredoka,sans-serif}.lb-i p{margin:4px auto 0;color:#c3d0ea;font-size:15px;max-width:46ch;line-height:1.45}
+.lb-b{display:grid;grid-template-columns:54px 1fr 54px;gap:10px;max-width:420px;margin:0 auto;width:100%}
+.lb-b button{border:0;border-radius:14px;background:#ffffff1f;min-height:50px;font-size:20px;color:#fff}
+.lb .x{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:50%;border:0;background:#0b1220b8;color:#fff;font-size:24px;line-height:1}
+.foot{text-align:center;font-size:13.5px;color:var(--sub);padding:0 16px 34px}.dark .foot{color:#8fa3ca}.foot a{font-weight:700}
+@media (prefers-reduced-motion:reduce){.kilat.on{animation:none}.ft{transition:none}}
+@media (min-width:700px){.lembar{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
+@media (max-width:330px){.film{display:none}.pita{grid-template-columns:1fr auto}.sisa{font-size:11.5px;gap:6px}.rana{width:64px;height:64px}}
+.show .demo,.show .foot{display:none}.show{scrollbar-width:none}
+</style>
+</head>
+<body class="dark">
+<div class="demo" id="demo" hidden><a href="/undangan-digital#kamera" aria-label="Kembali ke Undangan Digital">←</a><button type="button" data-b="tunggu">Sebelum</button><button type="button" data-b="kamera">Saat acara</button><button type="button" data-b="album">Sesudah</button></div>
+<main id="app"><div class="mid"><p>Memuat kamera…</p></div></main>
+<p class="foot" id="foot">Kamera Tamu dari <a href="/undangan-digital">Voltix Undangan Digital</a></p>
+<input type="file" id="berkas" accept="image/*" capture="environment" hidden>
+<script src="/undangan-digital/vx-film.js?v=1"></script>
+<script>
+'use strict';
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)},app=$('#app'),q=new URLSearchParams(location.search);
+  var esc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var pm=location.pathname.match(/^\/foto\/([a-z0-9-]{3,40})\/?$/i),ID=pm?pm[1]:(q.get('id')||''),DEMO=!ID,SHOW=q.get('showcase')==='1';
+  var mem={};
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){if(v===undefined)return mem[k]||null;mem[k]=v}}
+  var A=null,K=null,stream=null,depan=false,misi='',jepret=null,timer=0,selesai={},sibuk=false,arah=0;
+  var tamu=ls('vxkam:tamu');if(!/^[a-z0-9]{8}$/.test(tamu||'')){tamu='';for(var i=0;i<8;i++)tamu+='abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random()*36)];ls('vxkam:tamu',tamu)}
+  var nama=(DEMO?'Tamu contoh':ls('vxkam:nama')||'');
+  if(SHOW)document.documentElement.classList.add('show'),document.body.classList.add('show');
+
+  function acara(){var n=A.nama||'';return A.jenis==='nikah'?n:A.jenis==='khitan'?'Khitanan '+n:(A.judul||'Ulang Tahun')+' '+n}
+  function undangan(){return DEMO?'/undangan-digital/ulang-tahun?tema=dinosaurus':({nikah:'/w/',khitan:'/k/'}[A.jenis]||'/u/')+(A.slug||A.id)}
+  function waktu(ms){return new Date(ms).toLocaleString('id-ID',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'})+' WIB'}
+  function kunci(){return 'vxkam:pakai:'+A.id}
+  function sisa(){return Math.max(0,K.maks-(+ls(kunci())||0))}
+  function mundur(ke){clearInterval(timer);function t(){var d=Math.max(0,ke-Date.now()),v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];
+      document.querySelectorAll('.cd b').forEach(function(b,i){b.textContent=String(v[i]).padStart(2,'0')});if(d<=0){clearInterval(timer);if(!DEMO)setTimeout(muat,16000)}}t();timer=setInterval(t,1000)}
+  var CD='<div class="cd"><div><b>00</b><span>Hari</span></div><div><b>00</b><span>Jam</span></div><div><b>00</b><span>Menit</span></div><div><b>00</b><span>Detik</span></div></div>';
+  function henti(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
+
+  function tampil(){
+    clearInterval(timer);henti();jepret=null;var f=K.fase;
+    document.body.classList.toggle('dark',f!=='album');document.title=(f==='album'?'Album ':'Kamera Tamu ')+acara()+' | Voltix';
+    if(f==='tunggu')return tunggu();if(f==='cuci')return cuci();if(f==='album')return album();
+    nama?kamera():tanyaNama();
+  }
+  function tunggu(){
+    app.innerHTML='<div class="mid"><div class="roll" aria-hidden="true"><s></s><i></i></div><h1>Di acara ini, kamu fotografernya.</h1><p>Kamera untuk <b>'+esc(acara())+'</b> '+(K.buka?'terbuka '+esc(waktu(K.buka))+'.':'terbuka di hari acara.')+' Simpan link ini, lalu buka lagi saat kamu sampai.</p>'+(K.buka?CD:'')+
+      (K.misi.length?'<p><b style="color:#fff">Misi foto yang menunggumu</b></p><ul class="misi-l">'+K.misi.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+'</ul>':'')+'<a class="btn l" href="'+undangan()+'">Lihat undangan</a></div>';
+    if(K.buka)mundur(K.buka)}
+  function cuci(){
+    app.innerHTML='<div class="mid"><div class="roll" aria-hidden="true"><s></s><i></i></div><h1>Fotonya sedang dicuci.</h1><p>Kamera sudah ditutup. Album <b>'+esc(acara())+'</b> terbuka untuk semua tamu pada '+esc(waktu(K.terbit))+'.</p>'+CD+'<a class="btn l" href="'+undangan()+'">Lihat undangan</a></div>';mundur(K.terbit)}
+  function tanyaNama(){
+    app.innerHTML='<div class="mid"><h1>Hai, siapa namamu?</h1><p>Namamu tampil di bawah setiap foto yang kamu ambil di '+esc(acara())+'.</p><form class="nama"><label>Nama panggilan<input name="n" maxlength="24" required minlength="2" autocomplete="nickname" placeholder="Contoh: Tante Rina" value="'+esc((q.get('to')||'').slice(0,24))+'"></label><button class="btn full">Mulai memotret</button></form><p class="kecil">Semua tamu dengan link ini bisa melihat foto yang kamu kirim. Pemilik acara bisa menghapusnya.</p></div>';
+    $('form').addEventListener('submit',function(e){e.preventDefault();var v=e.target.n.value.trim();if(v.length<2)return;nama=v;ls('vxkam:nama',v);kamera()})}
+
+  function kamera(){
+    var fl=VXFILM.daftar[K.preset]||VXFILM.daftar.senja;
+    try{selesai=JSON.parse(ls('vxkam:misi:'+A.id)||'{}')||{}}catch(e){selesai={}}
+    app.innerHTML='<div class="cam"><div class="cam-t"><h1>'+esc(acara())+'</h1><a href="'+undangan()+'">Undangan</a></div>'+
+      '<div class="kotak"><div class="vf" id="vf"><video id="vid" playsinline muted autoplay hidden></video><img id="cuplik" alt="Hasil jepretanmu" hidden>'+
+      '<div class="siap" id="siap"><p>Izinkan kamera supaya kamu bisa memotret langsung dari sini.</p><button class="btn" id="nyala" type="button">Nyalakan kamera</button></div>'+
+      '<button class="flip" id="flip" type="button" aria-label="Ganti kamera depan atau belakang" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.3L3 9M4 13a8 8 0 0 0 14.3 4.3L21 15"/><path d="M3 4v5h5M21 20v-5h-5"/></svg></button><div class="kilat" id="kilat"></div></div>'+
+      '<div class="pita"><div class="sisa"><b id="sisa">'+sisa()+'</b><span>jepretan<br>tersisa</span></div><button class="rana" id="rana" type="button" aria-label="Jepret" disabled></button><div class="film"><b>'+esc(fl.nama)+'</b>'+esc(fl.ket)+'</div></div></div>'+
+      '<div id="bawah"></div><p class="pesan-s" id="st" role="status"></p>'+(K.terbuka?'<button class="btn l full" id="lihat" type="button">Lihat album</button>':'')+'</div>';
+    $('#vid').style.filter=fl.css;bawah();
+    $('#nyala').addEventListener('click',nyala);$('#flip').addEventListener('click',function(){depan=!depan;nyala()});$('#rana').addEventListener('click',ambil);
+    if($('#lihat'))$('#lihat').addEventListener('click',function(){henti();if(DEMO)return ganti('album');muat(true)});
+    if(SHOW)return contohLayar();
+    if(sisa()<1)habis();
+    else if(ls('vxkam:izin')==='1')nyala();
+  }
+  function contohLayar(){VXFILM.contoh(0,K.preset,600).then(function(c){$('#siap').hidden=true;$('#cuplik').src=c.url;$('#cuplik').hidden=false;$('#cuplik').alt='';$('#rana').disabled=false})}
+  function habis(){$('#siap').hidden=false;$('#siap').innerHTML='<p><b style="color:#fff;font-size:18px">Rolmu sudah habis.</b><br>Semua jepretanmu aman. '+(K.terbuka?'Lihat albumnya di bawah.':K.terbit?'Album terbuka '+esc(waktu(K.terbit))+'.':'Tunggu albumnya terbuka ya.')+'</p>';$('#rana').disabled=true;$('#flip').hidden=true;$('#vid').hidden=true;$('#bawah').innerHTML='';henti()}
+  function bawah(){
+    if(jepret){
+      $('#bawah').innerHTML='<div class="kirim"><input id="ps" maxlength="80" placeholder="Tulis pesan singkat (boleh kosong)" aria-label="Pesan singkat"><div class="dua"><button class="btn l" id="ulang" type="button">Ulangi</button><button class="btn" id="krm" type="button">Masukkan ke album</button></div></div>';
+      $('#ulang').addEventListener('click',function(){lepas();st('')});$('#krm').addEventListener('click',kirim);return}
+    $('#bawah').innerHTML=K.misi.length?'<p class="lab">Pilih misi, atau jepret bebas</p><div class="chips"><button type="button" data-m="" aria-pressed="'+(misi===''?'true':'false')+'">Bebas</button>'+K.misi.map(function(m){return '<button type="button" data-m="'+esc(m)+'" class="'+(selesai[m]?'ok':'')+'" aria-pressed="'+(misi===m)+'">'+esc(m)+'</button>'}).join('')+'</div>':'';
+    var c=$('.chips');if(c)c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;misi=b.dataset.m;c.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})})}
+  function st(t,k){var s=$('#st');if(s){s.textContent=t;s.className='pesan-s '+(k||'')}}
+  function lepas(){jepret=null;$('#cuplik').hidden=true;$('#rana').disabled=false;if(stream)$('#flip').hidden=false;bawah()}
+
+  function nyala(){
+    var no=++arah;henti();st('');
+    if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return cadangan();
+    navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:depan?'user':'environment',width:{ideal:1920},height:{ideal:1440}}}).then(function(s){
+      if(no!==arah||!$('#vid')||K.fase!=='kamera'){s.getTracks().forEach(function(t){t.stop()});return}
+      stream=s;ls('vxkam:izin','1');var v=$('#vid');v.srcObject=s;v.classList.toggle('m',depan);v.hidden=false;$('#siap').hidden=true;$('#flip').hidden=false;$('#rana').disabled=false;var p=v.play();if(p)p.catch(function(){});
+    }).catch(cadangan)}
+  /* Browser dalam aplikasi sering memblokir kamera langsung: pakai kamera bawaan HP. */
+  function cadangan(){if(!$('#siap'))return;$('#vid').hidden=true;$('#flip').hidden=true;$('#siap').hidden=false;$('#siap p').textContent='Kamera langsung tidak bisa dipakai di browser ini. Tekan tombol untuk membuka kamera HP.';var b=$('#nyala');b.textContent='Buka kamera HP';b.onclick=function(e){e.stopImmediatePropagation();$('#berkas').click()};b.removeEventListener('click',nyala);$('#rana').disabled=false}
+  $('#berkas').addEventListener('change',function(){var f=this.files[0];this.value='';if(!f)return;var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){olah(im,im.naturalWidth,im.naturalHeight,false);URL.revokeObjectURL(u)};im.onerror=function(){st('Foto itu tidak bisa dibaca. Coba lagi.','e');URL.revokeObjectURL(u)};im.src=u});
+  function ambil(){
+    if(sisa()<1)return habis();
+    if(!stream){$('#berkas').click();return}
+    var v=$('#vid');if(!v.videoWidth)return;var k=$('#kilat');k.classList.remove('on');void k.offsetWidth;k.classList.add('on');if(navigator.vibrate)navigator.vibrate(30);
+    olah(v,v.videoWidth,v.videoHeight,depan)}
+  function olah(src,sw,sh,balik){
+    var w=1080,h=1440,r=w/h,cw=sw,ch=sh;if(sw/sh>r)cw=sh*r;else ch=sw/r;
+    var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d',{willReadFrequently:true});
+    if(balik){x.translate(w,0);x.scale(-1,1)}x.drawImage(src,(sw-cw)/2,(sh-ch)/2,cw,ch,0,0,w,h);x.setTransform(1,0,0,1,0,0);
+    VXFILM.olah(x,w,h,K.preset,VXFILM.cap());
+    var ty='image/webp',u=c.toDataURL(ty,.78);if(u.indexOf('data:image/webp')!==0){ty='image/jpeg';u=c.toDataURL(ty,.8)}
+    for(var k=.65;u.length>5e5&&k>.3;k-=.12)u=c.toDataURL(ty,k);
+    jepret={foto:u,misi:misi,at:Date.now()};var g=$('#cuplik');g.src=u;g.hidden=false;$('#siap').hidden=true;$('#rana').disabled=true;$('#flip').hidden=true;bawah();st('')}
+  function kirim(){
+    if(sibuk||!jepret)return;sibuk=true;var b=$('#krm'),p=$('#ps').value.trim();b.disabled=true;$('#ulang').disabled=true;b.textContent='Mengirim…';
+    var kerja=DEMO?Promise.resolve({ok:true,sisa:sisa()-1}):fetch('/api/kamera',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'foto',id:A.id,tamu:tamu,nama:nama,misi:jepret.misi,pesan:p,foto:jepret.foto})}).then(function(r){return r.json().then(function(x){if(!r.ok)throw Object.assign(new Error(x.error||'Gagal mengirim.'),{s:1});return x})});
+    kerja.then(function(x){sibuk=false;
+      if(DEMO)A.milikku.unshift({url:jepret.foto,at:jepret.at,nama:nama,misi:jepret.misi,pesan:p});
+      if(jepret.misi){selesai[jepret.misi]=1;ls('vxkam:misi:'+A.id,JSON.stringify(selesai))}
+      ls(kunci(),String(K.maks-x.sisa));$('#sisa').textContent=x.sisa;misi='';lepas();
+      st(K.terbuka?'Masuk! Fotomu sudah ada di album.':'Masuk! Fotomu tersimpan sampai album dibuka.','o');if(x.sisa<1)habis();
+    }).catch(function(e){sibuk=false;b.disabled=false;$('#ulang').disabled=false;b.textContent='Kirim lagi';st(e.s?e.message:'Sinyal terputus. Fotomu masih di sini, tekan Kirim lagi.','e')})}
+
+  var saring='',foto=[],buka=-1;
+  function album(){
+    foto=A.foto||[];var org={};foto.forEach(function(f){org[f.nama]=(org[f.nama]||0)+1});var ms=[];foto.forEach(function(f){if(f.misi&&ms.indexOf(f.misi)<0)ms.push(f.misi)});saring='';
+    app.innerHTML='<header class="alb-h"><h1>'+esc(acara())+'</h1><p>'+(foto.length?foto.length+' foto dari '+Object.keys(org).length+' tamu, dibuka bersama-sama.':'Album sudah terbuka.')+'</p><div class="alb-a">'+(K.fase==='kamera'?'<button class="btn" id="balik" type="button">Kembali memotret</button>':'')+'<button class="btn b" id="bagi" type="button">Bagikan album</button><a class="btn l" href="'+undangan()+'">Lihat undangan</a></div></header>'+
+      (ms.length?'<div class="saring" role="group" aria-label="Saring foto per misi"><button type="button" data-s="" aria-pressed="true">Semua foto</button>'+ms.map(function(m){return '<button type="button" data-s="'+esc(m)+'" aria-pressed="false">'+esc(m)+'</button>'}).join('')+'</div>':'')+'<div class="lembar" id="lbr"></div>';
+    isi();var s=$('.saring');if(s)s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;saring=b.dataset.s;s.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});isi()});
+    $('#lbr').addEventListener('click',function(e){var b=e.target.closest('.ft');if(b)besar(+b.dataset.i)});
+    if($('#balik'))$('#balik').addEventListener('click',function(){document.body.classList.add('dark');kamera()});
+    $('#bagi').addEventListener('click',function(){var u=location.href.split('?')[0],t='Album foto '+acara()+' sudah terbuka. Lihat di sini: ';if(DEMO)u=location.origin+'/undangan-digital/kamera';if(navigator.share)navigator.share({title:acara(),text:t,url:u}).catch(function(){});else window.open('https://wa.me/?text='+encodeURIComponent(t+u),'_blank','noopener')})}
+  function pilih(){return foto.filter(function(f){return !saring||f.misi===saring})}
+  function isi(){var L=pilih();$('#lbr').innerHTML=L.length?L.map(function(f,i){return '<button class="ft" type="button" data-i="'+i+'"><img src="'+esc(f.url)+'" alt="Foto dari '+esc(f.nama)+'" loading="lazy" decoding="async"><b>'+esc(f.nama)+'</b>'+(f.pesan||f.misi?'<small>'+esc(f.pesan||f.misi)+'</small>':'')+'</button>'}).join(''):'<p class="kosong">Belum ada foto di album ini.</p>'}
+  function besar(i){var L=pilih(),d=$('.lb');if(!d){d=document.createElement('div');d.className='lb';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Foto');document.body.appendChild(d);document.body.style.overflow='hidden';
+      d.addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(b)besar(buka+(+b.dataset.g));else if(e.target.closest('.x')||e.target.tagName==='FIGURE')tutup()})}
+    buka=(i+L.length)%L.length;var f=L[buka];
+    d.innerHTML='<figure><img src="'+esc(f.url)+'" alt="Foto dari '+esc(f.nama)+'"></figure><div><div class="lb-i"><b>'+esc(f.nama)+'</b>'+(f.misi?'<p>Misi: '+esc(f.misi)+'</p>':'')+(f.pesan?'<p>“'+esc(f.pesan)+'”</p>':'')+'</div><div class="lb-b"><button type="button" data-g="-1" aria-label="Foto sebelumnya">‹</button><a class="btn" download="foto-'+esc(f.nama.replace(/[^A-Za-z0-9]+/g,'-'))+'-'+f.at+(/\.jpg$|^data:image\/jpeg/.test(f.url)?'.jpg':'.webp')+'" href="'+esc(f.url)+'">Unduh foto</a><button type="button" data-g="1" aria-label="Foto berikutnya">›</button></div></div><button class="x" type="button" aria-label="Tutup">×</button>';$('.x',d).focus()}
+  function tutup(){var d=$('.lb');if(d){d.remove();document.body.style.overflow=''}var b=document.querySelectorAll('.ft')[buka];if(b)b.focus()}
+  document.addEventListener('keydown',function(e){if(!$('.lb'))return;if(e.key==='Escape')tutup();else if(e.key==='ArrowRight')besar(buka+1);else if(e.key==='ArrowLeft')besar(buka-1)});
+  document.addEventListener('visibilitychange',function(){if(document.hidden){henti()}else if(A&&K.fase==='kamera'&&!jepret&&$('#vid')&&!$('#vid').hidden&&sisa()>0)nyala()});
+
+  function gagal(m){document.body.classList.add('dark');app.innerHTML='<div class="mid"><h1>Kamera belum bisa dibuka.</h1><p>'+esc(m)+'</p><button class="btn" type="button" onclick="location.reload()">Coba lagi</button><a class="btn l" href="/undangan-digital">Ke Undangan Digital</a></div>'}
+  function muat(kealbum){fetch('/api/kamera?id='+encodeURIComponent(ID)).then(function(r){return r.json().then(function(x){return [r.ok,x]})}).then(function(a){if(!a[0])return gagal(a[1].error);A=a[1];K=A.kamera;if(kealbum===true&&K.terbuka){henti();document.body.classList.remove('dark');album()}else tampil()}).catch(function(){gagal('Periksa koneksi internetmu, lalu coba lagi.')})}
+
+  /* contoh tanpa server: foto hanya tersimpan di halaman ini */
+  function ganti(f){K.fase=f;K.terbuka=f==='album';document.querySelectorAll('.demo button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.b===f))});
+    if(f!=='album')return tampil();
+    Promise.all(Array.from({length:VXFILM.jumlahContoh},function(_,i){return VXFILM.contoh(i,K.preset,540)})).then(function(L){if(K.fase!=='album')return;A.foto=A.milikku.concat(L);tampil()}).catch(function(){A.foto=A.milikku;tampil()})}
+  if(DEMO){
+    var p=q.get('film'),b0=new Date();b0.setDate(b0.getDate()+12);b0.setHours(9,0,0,0);
+    A={id:'contoh',jenis:'ultah',nama:'Raka',judul:'Ulang Tahun',milikku:[]};
+    K={fase:'kamera',preset:VXFILM.daftar[p]?p:'senja',misi:['Kue sebelum dipotong','Senyum paling lebar','Foto bareng yang ulang tahun','Momen tiup lilin','Kado paling besar'],maks:12,buka:+b0,tutup:0,terbit:0,terbuka:false};
+    try{localStorage.removeItem('vxkam:pakai:contoh');localStorage.removeItem('vxkam:misi:contoh')}catch(e){}
+    $('#demo').hidden=false;$('#demo').addEventListener('click',function(e){var b=e.target.closest('button');if(b)ganti(b.dataset.b)});
+    window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.type==='vx-babak')ganti(e.data.babak)});
+    ganti(['tunggu','kamera','album'].indexOf(q.get('babak'))>-1?q.get('babak'):'kamera');
+  }else muat();
+})();
+</script>
+</body>
+</html>

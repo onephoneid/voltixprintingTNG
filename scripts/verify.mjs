@@ -124,5 +124,22 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  const html=await readFile('public/index.html','utf8');assert(html.includes('id="sosmed"')&&html.includes('social.js')&&html.includes('social.css'));
  assert.equal(spawnSync(process.execPath,['--check','public/social.js']).status,0);
 }
+{ // Kamera Tamu: jadwal babak (WIB), kuota paket, dan alamat foto
+ for(const f of ['api/kamera.js','server/kamera-store.mjs','server/kamera-fase.mjs','public/undangan-digital/vx-film.js','public/undangan-digital/vx-kamera.js','public/undangan-digital/vx-kelola-kamera.js'])assert.equal(spawnSync(process.execPath,['--check',f]).status,0,f);
+ assert(config.rewrites.some(r=>r.source==='/foto/:id'));
+ const K=await import('../server/kamera-fase.mjs'),t=s=>Date.parse(s+'+07:00');
+ const d={paket:'premium',tanggal:'2027-01-05',jamMulai:'11:00',jamSelesai:'14:00'},j=K.jadwal(d,'besok');
+ assert.deepEqual(j,{buka:t('2027-01-05T09:00'),tutup:t('2027-01-05T16:00'),rilis:t('2027-01-06T09:00')});
+ const n=K.jadwal({jenis:'nikah',akadTanggal:'2027-02-06',akadMulai:'08:00',akadSelesai:'10:00',resepsiTanggal:'2027-02-07',resepsiMulai:'19:00',resepsiSelesai:'01:00'},'selesai');
+ assert.deepEqual(n,{buka:t('2027-02-06T06:00'),tutup:t('2027-02-08T03:00'),rilis:t('2027-02-08T03:00')});
+ assert.equal(K.jadwal({tanggal:''},'besok'),null);
+ const rec={status:'lunas',data:d,kamera:{aktif:true,preset:'senja',rilis:'besok',maks:12,misi:[],paksa:''}},f=s=>K.publik(rec,t(s));
+ assert.deepEqual(['2027-01-05T08:59','2027-01-05T09:00','2027-01-05T16:00','2027-01-06T09:00'].map(s=>f(s).fase),['tunggu','kamera','cuci','album']);
+ assert.equal(f('2027-01-05T12:00').terbuka,false);assert.equal(f('2027-01-06T09:00').terbuka,true);
+ assert.equal(K.publik({...rec,data:{...d,paket:'basic'}}),null);assert.equal(K.publik({...rec,kamera:{aktif:false}}),null);assert.equal(K.publik({status:'lunas',data:d}),null);
+ assert.equal(K.kuotaOf('spesial','menunggu'),K.KUOTA.coba);assert.equal(K.kuotaOf('spesial','lunas'),250);
+ const S=await import('../server/kamera-store.mjs');
+ for(const bad of ['admin/cred-1.json','kamera/abc1234/../../content.json','undangan/abc1234.json',''])assert.equal(S.bacaPath(bad),null);
+}
 const listed=await readdir('.');assert(!listed.includes('.openai'));assert(!listed.includes('.env'));assert(!listed.includes('node_modules'));
 console.log('PASS — static assets, hero image, unique IDs, JS syntax, tariffs, safe pin redirects, routes, Vercel endpoint, HTTP errors.');
