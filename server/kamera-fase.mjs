@@ -1,7 +1,7 @@
 // Kamera Tamu: aturan murni (tanpa penyimpanan). Satu link undangan punya tiga babak:
 // tunggu (undangan) -> kamera (saat acara) -> cuci (menunggu dibuka) -> album.
 export const PRESET = ['senja', 'permen', 'koran', 'malam', 'saku'];
-export const RILIS = ['langsung', 'selesai', 'besok'];
+export const RILIS = ['langsung', 'selesai', '3jam', 'besok'];
 // Batas jumlah foto per acara. Naikkan di sini kalau paket Vercel Blob sudah di-upgrade.
 export const KUOTA = {coba: 5, basic: 0, premium: 60, spesial: 250};
 const JAM = 36e5, WIB = 7 * JAM;
@@ -23,7 +23,8 @@ export function rapikan(a) {
   return {
     aktif: a.aktif === true, preset: PRESET.includes(a.preset) ? a.preset : 'senja', rilis: RILIS.includes(a.rilis) ? a.rilis : 'besok',
     maks: Math.max(3, Math.min(30, parseInt(a.maks, 10) || 12)), misi: (Array.isArray(a.misi) ? a.misi : []).map(m => teks(m, 50)).filter(Boolean).slice(0, 10),
-    paksa: ['kamera', 'album'].includes(a.paksa) ? a.paksa : ''
+    paksa: ['kamera', 'album'].includes(a.paksa) ? a.paksa : '',
+    lihat: a.lihat === 'pemilik' ? 'pemilik' : 'tamu', galeri: a.galeri !== false, suara: a.suara !== false, unduh: a.unduh !== false, tampilNama: a.tampilNama !== false
   };
 }
 
@@ -46,7 +47,7 @@ export function jadwal(d, rilis) {
   const buka = s[0].a - (s[0].jam ? 2 * JAM : 0), tutup = akhir + 2 * JAM;
   const hari = Math.floor((akhir + WIB) / (24 * JAM));
   const besok = (hari + 1) * 24 * JAM - WIB + 9 * JAM; // besok pukul 09.00 WIB
-  return {buka, tutup, rilis: rilis === 'langsung' ? buka : rilis === 'selesai' ? tutup : Math.max(besok, tutup)};
+  return {buka, tutup, rilis: rilis === 'langsung' ? buka : rilis === 'selesai' ? tutup : rilis === '3jam' ? akhir + 3 * JAM : Math.max(besok, tutup)};
 }
 export function faseOf(k, j, now = Date.now()) {
   if (k.paksa === 'album') return 'album';
@@ -64,5 +65,6 @@ export function publik(rec, now = Date.now()) {
   const j = jadwal(d, k.rilis), fase = faseOf(k, j, now);
   return {fase, preset: k.preset, misi: k.misi, maks: k.maks, rilis: k.rilis, kuota,
     buka: j ? j.buka : 0, tutup: j ? j.tutup : 0, terbit: j ? j.rilis : 0,
-    terbuka: fase === 'album' || (fase === 'kamera' && k.rilis === 'langsung')};
+    lihat: k.lihat || 'tamu', galeri: k.galeri !== false, suara: k.suara !== false, unduh: k.unduh !== false, tampilNama: k.tampilNama !== false,
+    terbuka: k.lihat !== 'pemilik' && (fase === 'album' || (fase === 'kamera' && k.rilis === 'langsung'))};
 }

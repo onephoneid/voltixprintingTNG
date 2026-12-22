@@ -138,7 +138,9 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  assert.equal(f('2027-01-05T12:00').terbuka,false);assert.equal(f('2027-01-06T09:00').terbuka,true);
  assert.equal(K.publik({...rec,data:{...d,paket:'basic'}}),null);assert.equal(K.publik({...rec,kamera:{aktif:false}}),null);assert.equal(K.publik({status:'lunas',data:d}),null);
  assert.equal(K.kuotaOf('spesial','menunggu'),K.KUOTA.coba);assert.equal(K.kuotaOf('spesial','lunas'),250);
- const S=await import('../server/kamera-store.mjs');
+ assert.equal(K.jadwal(d,'3jam').rilis,t('2027-01-05T17:00'));
+ const pr=K.publik({...rec,kamera:{...K.rapikan({aktif:true,lihat:'pemilik',suara:false}),paksa:'album'}},t('2027-01-06T10:00'));assert.equal(pr.terbuka,false);assert.equal(pr.suara,false);assert.equal(pr.unduh,true);
+ const S=await import('../server/kamera-store.mjs');assert.equal(S.jenisFile('a.m4a'),'audio/mp4');
  for(const bad of ['admin/cred-1.json','kamera/abc1234/../../content.json','undangan/abc1234.json',''])assert.equal(S.bacaPath(bad),null);
 }
 { // Halaman admin wajib login

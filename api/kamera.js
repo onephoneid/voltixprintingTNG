@@ -1,6 +1,6 @@
 // API Kamera Tamu: tamu memotret saat acara, album terbuka bersama setelahnya. Aturan babak: server/kamera-fase.mjs
 import {storageReady} from '../server/undangan-store.mjs';
-import {untukTamu, untukPemilik, atur, kirim, hapus, bacaFoto} from '../server/kamera-store.mjs';
+import {untukTamu, untukPemilik, atur, kirim, hapus, bacaFoto, jenisFile, pasangSampul, kosongkan} from '../server/kamera-store.mjs';
 
 const json = (data, status = 200, cache = 'no-store') => Response.json(data, {status, headers: {'Cache-Control': cache}});
 const hits = new Map();
@@ -19,7 +19,7 @@ export default {
       if (q.get('f')) {
         const r = await bacaFoto(q.get('f'));
         if (!r) return new Response('Tidak ditemukan', {status: 404});
-        return new Response(r.stream, {headers: {'Content-Type': /\.jpg$/.test(q.get('f')) ? 'image/jpeg' : 'image/webp', 'X-Content-Type-Options': 'nosniff',
+        return new Response(r.stream, {headers: {'Content-Type': jenisFile(q.get('f')), 'X-Content-Type-Options': 'nosniff',
           'X-Robots-Tag': 'noindex', 'Cache-Control': 'public, max-age=3600, s-maxage=86400'}});
       }
       try {
@@ -39,6 +39,8 @@ export default {
     try {
       if (b.action === 'foto') return json({ok: true, ...(await kirim(b))});
       if (b.action === 'atur') return json({ok: true, ...(await atur(b.id, b.key, b.atur || {}))});
+      if (b.action === 'sampul') return json({ok: true, ...(await pasangSampul(b.id, b.key, b.foto || ''))});
+      if (b.action === 'kosongkan') return json({ok: true, ...(await kosongkan(b.id, b.key))});
       if (b.action === 'hapus') { await hapus(b.id, b.key, b.path); return json({ok: true}); }
     } catch (e) { return json({error: e instanceof Error ? e.message : 'Gagal. Coba lagi.'}, 400); }
     return json({error: 'Aksi tidak dikenal.'}, 400);
