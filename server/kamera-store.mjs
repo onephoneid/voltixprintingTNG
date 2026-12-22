@@ -47,15 +47,17 @@ export async function untukTamu(id) {
   return out;
 }
 export async function untukPemilik(id, key) {
-  const rec = await ambil(id);
-  if (!rec || !validId(id) || !cocok(key, rec.keyHash)) return null;
+  const rec = validId(id) ? await ambil(id, true) : null;
+  return rec && cocok(key, rec.keyHash) ? lihatPemilik(rec) : null;
+}
+async function lihatPemilik(rec) {
   const jenis = rec.data.jenis || 'ultah', k = rec.kamera || {};
   return {...info(rec), paket: rec.data.paket, kuota: kuotaOf(rec.data.paket, rec.status), dukung: jenis !== 'ucapan',
     atur: {aktif: !!k.aktif, preset: k.preset || 'senja', rilis: k.rilis || 'besok', maks: k.maks || 12, misi: k.misi || misiBawaan(jenis), paksa: k.paksa || ''},
     kamera: publik(rec), foto: rec.kamera ? (await daftar(rec.id)).map(f => ({...keluar(f), path: f.path})) : []};
 }
 export async function atur(id, key, a) {
-  const rec = validId(id) ? await ambil(id) : null;
+  const rec = validId(id) ? await ambil(id, true) : null;
   if (!rec || !cocok(key, rec.keyHash)) throw new Error('Link pemilik tidak valid.');
   if ((rec.data.jenis || 'ultah') === 'ucapan') throw new Error('Kamera Tamu tidak tersedia untuk kartu ucapan.');
   if (a.aktif && !kuotaOf(rec.data.paket, rec.status)) throw new Error('Kamera Tamu ada di paket Premium dan Spesial.');
@@ -65,6 +67,7 @@ export async function atur(id, key, a) {
     maks: Math.max(3, Math.min(30, parseInt(a.maks, 10) || 12)), misi, paksa: ['kamera', 'album'].includes(a.paksa) ? a.paksa : ''
   };
   await simpan(rec);
+  return lihatPemilik(rec); // dari data yang baru disimpan, bukan dibaca ulang
 }
 
 function periksa(dataUrl) {

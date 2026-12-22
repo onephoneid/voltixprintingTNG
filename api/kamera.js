@@ -38,7 +38,7 @@ export default {
     if (limited(ip, 400)) return json({error: 'Terlalu sering. Coba lagi nanti.'}, 429);
     try {
       if (b.action === 'foto') return json({ok: true, ...(await kirim(b))});
-      if (b.action === 'atur') { await atur(b.id, b.key, b.atur || {}); return json({ok: true, ...(await untukPemilik(b.id, b.key))}); }
+      if (b.action === 'atur') return json({ok: true, ...(await atur(b.id, b.key, b.atur || {}))});
       if (b.action === 'hapus') { await hapus(b.id, b.key, b.path); return json({ok: true}); }
     } catch (e) { return json({error: e instanceof Error ? e.message : 'Gagal. Coba lagi.'}, 400); }
     return json({error: 'Aksi tidak dikenal.'}, 400);
