@@ -1,7 +1,7 @@
 // Otak "Tanya Volti": menjawab pertanyaan pengunjung lewat Gemini.
 // Key HANYA dibaca dari Environment Variable GEMINI_API_KEY di Vercel. Jangan pernah tulis key di file ini
 // (repo ini publik) atau di folder public/.
-export const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+export const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash'];
 export const aktif = () => !!String(process.env.GEMINI_API_KEY || '').trim();
 export const MAKS_TEKS = 500, MAKS_RIWAYAT = 10;
 
@@ -65,13 +65,17 @@ export async function jawab(contents, panggil = fetch) {
     systemInstruction: {parts: [{text: PERINTAH}]}, contents,
     generationConfig: {maxOutputTokens: 1024, thinkingConfig: {thinkingLevel: 'low'}}
   });
-  for (const model of MODELS) {
+  // Gemini kadang sibuk sesaat (429/503): coba semua model, jeda sebentar, lalu ulangi sekali lagi.
+  const batas = Date.now() + 35000;
+  for (const [i, model] of [...MODELS, ...MODELS].entries()) {
+    if (Date.now() > batas) break;
+    if (i === MODELS.length) await new Promise(r => setTimeout(r, 1200));
     try {
       const r = await panggil(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: 'POST', body, signal: AbortSignal.timeout(15000),
+        method: 'POST', body, signal: AbortSignal.timeout(12000),
         headers: {'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY.trim()}
       });
-      if (!r.ok) { console.error('volti-ai', model, r.status); continue; }
+      if (!r.ok) { console.error('volti-ai', model, r.status); if (r.status === 401 || r.status === 403) return null; continue; }
       const d = await r.json();
       const teks = (d.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
       if (teks) return teks.replace(/\*\*/g, '').slice(0, 1500);
