@@ -141,5 +141,13 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  const S=await import('../server/kamera-store.mjs');
  for(const bad of ['admin/cred-1.json','kamera/abc1234/../../content.json','undangan/abc1234.json',''])assert.equal(S.bacaPath(bad),null);
 }
+{ // Halaman admin wajib login
+ const had=process.env.BLOB_READ_WRITE_TOKEN;process.env.BLOB_READ_WRITE_TOKEN='tes';process.env.ADMIN_USERNAME='uji';process.env.ADMIN_PASSWORD='rahasia-uji';
+ const A=await import('../server/admin-store.mjs'),R=c=>new Request('https://voltix.test/',{headers:c?{cookie:c}:{}});
+ assert.equal(await A.isAuthed(R()),false);assert.equal(await A.isAuthed(R('vx_admin=9999999999.palsu')),false);
+ assert.equal(await A.isAuthed(R((await A.sessionCookie()).split(';')[0])),true);
+ const U=(await import('../api/undangan.js')).default;assert.equal((await U.fetch(new Request('https://voltix.test/api/undangan?list=1'))).status,401);
+ delete process.env.ADMIN_USERNAME;delete process.env.ADMIN_PASSWORD;if(had)process.env.BLOB_READ_WRITE_TOKEN=had;else delete process.env.BLOB_READ_WRITE_TOKEN;
+}
 const listed=await readdir('.');assert(!listed.includes('.openai'));assert(!listed.includes('.env'));assert(!listed.includes('node_modules'));
 console.log('PASS — static assets, hero image, unique IDs, JS syntax, tariffs, safe pin redirects, routes, Vercel endpoint, HTTP errors.');

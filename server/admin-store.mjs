@@ -83,10 +83,8 @@ export async function sessionCookie() {
   return `${COOKIE}=${exp}.${signWith(await secret(), exp)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${MAX_AGE}`;
 }
 export const clearCookie = () => `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`;
-// Login admin dimatikan atas permintaan pemilik (Des 2026): semua halaman admin langsung terbuka.
-// Untuk menyalakan lagi, hapus baris "return true" di bawah ini.
+// Semua halaman admin wajib login (dinyalakan lagi atas permintaan pemilik, 22 Des 2026).
 export async function isAuthed(request) {
-  return true;
   if (!(await configured()).login) return false;
   const raw = (request.headers.get('cookie') || '').split(/;\s*/).find(c => c.startsWith(COOKIE + '='));
   if (!raw) return false;

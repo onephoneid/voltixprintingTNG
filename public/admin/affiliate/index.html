@@ -124,7 +124,7 @@ td input{width:110px;padding:6px 8px;font-size:13px}
   function tag(s){return el('span',{class:'tag t-'+s,text:s});}
   function post(body){return fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {};}).then(function(d){if(!r.ok||d.error)throw new Error(d.error||'Gagal.');return d;});});}
   function load(){
-    return fetch(API+'?admin=1',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+    return fetch(API+'?admin=1',{cache:'no-store'}).then(function(r){if(r.status===401)location.href='/admin';return r.json();}).then(function(d){
       if(d.error){msg($('m-orders'),d.error);return;}D=d;render();
     }).catch(function(){msg($('m-orders'),'Gagal memuat data.');});
   }

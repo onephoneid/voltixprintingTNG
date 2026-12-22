@@ -730,7 +730,7 @@ $('#btn-reload').addEventListener('click',()=>{if(dirty&&!confirm('Buang perubah
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
 
 function showLogin(msg){$('#app').classList.add('hidden');$('#setup').classList.add('hidden');$('#savebar').classList.add('hidden');$('#login').classList.remove('hidden');if(msg){$('#login-msg').textContent=msg;$('#login-msg').style.color='var(--bad)';}}
-async function enter(){await load();$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#savebar').classList.remove('hidden');}
+async function enter(){await load();$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#savebar').classList.remove('hidden');$('#btn-logout').classList.remove('hidden');}
 $('#login-form').addEventListener('submit',async e=>{
  e.preventDefault();$('#btn-login').disabled=true;$('#login-msg').style.color='';$('#login-msg').textContent='Memeriksa…';
  try{await api('login',{username:$('#username').value.trim(),password:$('#password').value});$('#password').value='';$('#login-msg').textContent='';await enter();}
@@ -774,6 +774,7 @@ $('#btn-logout').addEventListener('click',async()=>{if(dirty&&!confirm('Ada peru
   if(location.hash==='#reset'){showReset();return;}
   const miss=[];if(!st.configured.storage)miss.push('Penyimpanan <b>Vercel Blob</b> belum dihubungkan (Vercel → project → Storage → Create → Blob → Connect), lalu Redeploy.');
   if(miss.length){$('#setup-help').innerHTML='<b>Dashboard belum siap:</b><ul style="margin:6px 0 0;padding-left:18px">'+miss.map(m=>'<li>'+m+'</li>').join('')+'</ul>';$('#setup-help').classList.remove('hidden');}
+  if(st.configured.canSetup){$('#login').classList.add('hidden');$('#setup').classList.remove('hidden');}
   if(st.authed&&st.configured.storage)await enter();
  }catch(e){}
 })();
