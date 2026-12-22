@@ -35,8 +35,11 @@
     ['bawah-laut',.02,.26,.7,'Mama Naura','Kado paling besar',''],
     ['dinosaurus',.3,.24,.46,'Kak Dimas','Senyum paling lebar','Ketawanya nular']
   ];
+  /* ilustrasi 3D per jenis acara */
+  function acara(j,id,lebar){if(['nikah','khitan','wisuda','lainnya'].indexOf(j)<0)return contoh(0,id,lebar);var w=lebar||480,h=Math.round(w*4/3);
+    return new Promise(function(ok,no){var im=new Image();im.onload=function(){var cv=document.createElement('canvas');cv.width=w;cv.height=h;var x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);olah(x,w,h,id||'senja',cap());ok({url:cv.toDataURL('image/jpeg',.86)})};im.onerror=no;im.src='/assets/kamera-tamu/acara-'+j+'.webp'})}
   function contoh(i,id,lebar){var c=CONTOH[i%CONTOH.length],w=lebar||480,h=Math.round(w*4/3);
     return new Promise(function(ok,no){var im=new Image();im.onload=function(){var cv=document.createElement('canvas');cv.width=w;cv.height=h;var x=cv.getContext('2d',{willReadFrequently:true}),sw=c[3]*im.width,sh=sw*4/3;
       x.drawImage(im,c[1]*im.width,Math.min(c[2]*im.height,im.height-sh),sw,sh,0,0,w,h);olah(x,w,h,id||'senja',cap());ok({url:cv.toDataURL('image/jpeg',.86),at:Date.now()-i*42e4,nama:c[4],misi:c[5],pesan:c[6]})};im.onerror=no;im.src=A+c[0]+'.webp'})}
-  window.VXFILM={daftar:F,olah:olah,cap:cap,contoh:contoh,jumlahContoh:CONTOH.length};
+  window.VXFILM={daftar:F,olah:olah,cap:cap,contoh:contoh,acara:acara,jumlahContoh:CONTOH.length};
 })();

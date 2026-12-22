@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://voltixprintingtng.vercel.app/kamera-tamu/buat">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/assets/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="/kamera-tamu/kt.css?v=2">
+<link rel="stylesheet" href="/kamera-tamu/kt.css?v=3">
 <style>
 body{background:var(--sky)}
 .gr{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start;padding-top:18px;padding-bottom:80px}
@@ -25,6 +25,7 @@ input,select,textarea{width:100%;min-height:52px;border:2px solid var(--line);bo
 aside{position:sticky;top:22px}.hp{width:100%;aspect-ratio:300/600;border-radius:44px;background:#0b1220;padding:11px;box-shadow:0 40px 70px -40px #0f172a}.hp iframe{width:100%;height:100%;border:0;border-radius:34px;display:block;background:#0b1220}aside p{text-align:center;font-size:14px;color:var(--sub);margin:14px 0 0}
 @media (max-width:980px){.gr{grid-template-columns:minmax(0,1fr);gap:30px}aside{position:static;max-width:300px;margin:0 auto;order:2}}
 @media (max-width:560px){.kt{padding:20px 16px;border-radius:20px}.k3{grid-template-columns:1fr 1fr}.k3 label:first-child{grid-column:1/-1}.k2,.pk{grid-template-columns:minmax(0,1fr)}.fl{grid-template-columns:repeat(3,minmax(0,1fr))}form .btn{width:100%}}
+.pk label{padding-left:96px!important;min-height:112px;align-content:center;position:relative}.pk label img{position:absolute;left:16px;top:50%;height:84px;width:auto;transform:translateY(-50%)}
 </style>
 <script defer src="/affiliate-ref.js?v=1"></script>
 </head>
@@ -48,7 +49,7 @@ aside{position:sticky;top:22px}.hp{width:100%;aspect-ratio:300/600;border-radius
         <label class="f">Yang bisa melihat album<select name="lihat"><option value="tamu">Semua tamu yang punya link</option><option value="pemilik">Hanya aku</option></select></label>
         <div><label class="tg"><input type="checkbox" name="suara" checked><span><b>Buku tamu suara</b>Tamu merekam ucapan sampai 30 detik. Hanya kamu yang bisa mendengar.</span></label><label class="tg"><input type="checkbox" name="galeri" checked><span><b>Unggah dari galeri</b>Tamu boleh memilih foto yang sudah ada di HP.</span></label><label class="tg"><input type="checkbox" name="unduh" checked><span><b>Tamu boleh mengunduh</b>Tombol unduh tampil di album tamu.</span></label><label class="tg"><input type="checkbox" name="tampilNama" checked><span><b>Tampilkan nama tamu</b>Nama muncul di bawah setiap foto.</span></label></div></section>
       <section class="kt"><h2>Paket dan kontak</h2>
-        <div class="pk"><label><input type="radio" name="paket" value="premium" checked><b>Album 60 · Rp39.000</b><span>Hingga 60 foto</span></label><label><input type="radio" name="paket" value="spesial"><b>Album 250 · Rp59.000</b><span>Hingga 250 foto</span></label></div>
+        <div class="pk"><label><input type="radio" name="paket" value="premium" checked><img src="/assets/kamera-tamu/kotak-60.webp" width="315" height="398" alt=""><b>Album 60 · Rp39.000</b><span>Hingga 60 foto</span></label><label><input type="radio" name="paket" value="spesial"><img src="/assets/kamera-tamu/kotak-250.webp" width="315" height="398" alt=""><b>Album 250 · Rp59.000</b><span>Hingga 250 foto</span></label></div>
         <p class="no">Belum perlu bayar sekarang. Albummu langsung bisa dicoba dengan 5 foto.</p>
         <div class="k2"><label class="f">Nama kamu<input name="pemesan" maxlength="60" autocomplete="name"></label><label class="f">Nomor WhatsApp<input name="waPemesan" inputmode="tel" autocomplete="tel" placeholder="0812xxxxxxx"></label></div>
         <p class="er" id="er" role="alert"></p><button class="btn b" id="sv">Buat album</button></section>
@@ -56,7 +57,7 @@ aside{position:sticky;top:22px}.hp{width:100%;aspect-ratio:300/600;border-radius
   </div>
   <aside><div class="hp"><iframe id="pv" title="Pratinjau kamera tamu" src="/undangan-digital/kamera/?showcase=1&amp;babak=kamera"></iframe></div><p>Yang dilihat tamu saat acara</p></aside>
 </main>
-<script src="/undangan-digital/vx-film.js?v=2"></script>
+<script src="/undangan-digital/vx-film.js?v=3"></script>
 <script>
 'use strict';
 (function(){
@@ -64,16 +65,18 @@ aside{position:sticky;top:22px}.hp{width:100%;aspect-ratio:300/600;border-radius
   var M={ultah:['Kue sebelum dipotong','Senyum paling lebar','Foto bareng yang ulang tahun','Momen tiup lilin','Ayah & Ibu yang sibuk','Kado paling besar'],nikah:['Pengantin saat tidak sadar kamera','Orang tua yang terharu','Foto bareng teman semeja','Detail dekorasi favoritmu','Tamu paling kece','Hidangan yang bikin nambah'],khitan:['Foto bareng si jagoan','Senyum kakek & nenek','Keluarga besar satu bingkai','Hidangan favoritmu','Momen doa bersama','Kado paling seru'],wisuda:['Toga yang dilempar','Pelukan pertama setelah wisuda','Bareng ayah & ibu','Geng seperjuangan','Buket paling besar','Ekspresi paling lega'],lainnya:['Foto bareng teman semeja','Tawa paling lepas','Momen di balik layar','Hidangan favoritmu','Tamu paling kece','Semua dalam satu bingkai']};
   var PH={ultah:'Ulang Tahun Raka ke-5',nikah:'Pernikahan Rani & Dimas',khitan:'Khitanan Rafa',wisuda:'Wisuda Nadia',lainnya:'Gathering Tim Kreatif'};
   function misi(){return f.misi.value.split('\n').map(function(s){return s.trim()}).filter(Boolean).slice(0,10)}
-  function kirim(){if(siap)$('#pv').contentWindow.postMessage({type:'vx-isi',nama:f.nama.value.trim()||PH[acara],film:film,misi:misi(),maks:+f.maks.value},location.origin)}
+  function kirim(){if(siap)$('#pv').contentWindow.postMessage({type:'vx-isi',nama:f.nama.value.trim()||PH[acara],acara:acara,film:film,misi:misi(),maks:+f.maks.value},location.origin)}
   window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.type==='vx-kamera-siap'){siap=true;kirim()}});
   $('#pv').addEventListener('load',function(){siap=true;kirim()});siap=true;kirim();
   var t=0;function nanti(){clearTimeout(t);t=setTimeout(kirim,350)}
   f.misi.value=M.ultah.join('\n');f.misi.addEventListener('input',function(){ubah=true});f.addEventListener('input',function(){$('#er').textContent='';nanti()});
   var hari=new Date(Date.now()+7*36e5).toISOString().slice(0,10);f.tanggal.min=hari;
   if(q.get('paket')==='spesial')f.paket.value='spesial';
-  $('#ac').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;acara=b.dataset.a;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});f.nama.placeholder='Contoh: '+PH[acara];if(!ubah)f.misi.value=M[acara].join('\n');nanti()});
+  $('#ac').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;acara=b.dataset.a;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});f.nama.placeholder='Contoh: '+PH[acara];if(!ubah)f.misi.value=M[acara].join('\n');gaya();nanti()});
   $('#fl').innerHTML=Object.keys(VXFILM.daftar).map(function(k){return '<button type="button" data-f="'+k+'" aria-pressed="'+(k===film)+'"><img alt="">'+VXFILM.daftar[k].nama+'</button>'}).join('');
-  document.querySelectorAll('#fl button').forEach(function(b){VXFILM.contoh(0,b.dataset.f,180).then(function(c){b.querySelector('img').src=c.url})});
+  function gaya(){
+  document.querySelectorAll('#fl button').forEach(function(b){VXFILM.acara(acara,b.dataset.f,180).then(function(c){b.querySelector('img').src=c.url})});
+  }gaya();
   $('#fl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;film=b.dataset.f;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});nanti()});
   var sampul='';$('#spb').addEventListener('click',function(){$('#spf').click()});$('#spf').addEventListener('change',function(){var x=this.files[0];if(!x)return;var im=new Image(),u=URL.createObjectURL(x);im.onload=function(){var s=Math.min(1,1400/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);sampul=c.toDataURL('image/webp',.8);if(sampul.indexOf('data:image/webp')!==0)sampul=c.toDataURL('image/jpeg',.8);var g=document.createElement('img');g.alt='Foto sampul';g.id='spv';g.src=sampul;$('#spv').replaceWith(g);$('#spb').textContent='Ganti foto'};im.onerror=function(){salah('Gambar itu tidak bisa dibaca. Pilih foto lain.')};im.src=u});
   function salah(m,el){$('#er').textContent=m;if(el)el.focus()}
