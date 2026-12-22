@@ -128,15 +128,9 @@ export function cleanData(d, themes) {
   };
 }
 
-// useCache:false hanya berlaku untuk store privat. Di store publik, CDN bisa memberi isi lama sampai 60 detik,
-// jadi sebelum menulis (dan di halaman pemilik) dibaca lewat URL unik supaya perubahan terakhir tidak tertimpa.
-function urlSegar(pathname) {
-  const id = String(process.env.BLOB_READ_WRITE_TOKEN || '').split('_')[3] || String(process.env.BLOB_STORE_ID || '').replace(/^store_/, '');
-  return id ? `https://${id.toLowerCase()}.public.blob.vercel-storage.com/${pathname}?v=${Date.now().toString(36)}${randomBytes(3).toString('hex')}` : pathname;
-}
-async function readBlob(pathname, segar) {
+async function readBlob(pathname) {
   for (const access of ['private', 'public']) {
-    try { const r = await get(segar && access === 'public' ? urlSegar(pathname) : pathname, {access, useCache: false}); if (r) return JSON.parse(await new Response(r.stream).text()); }
+    try { const r = await get(pathname, {access, useCache: false}); if (r) return JSON.parse(await new Response(r.stream).text()); }
     catch (e) { if (e && e.name === 'BlobNotFoundError') return null; }
   }
   return null;
@@ -151,6 +145,22 @@ async function writeBlob(pathname, data) {
   throw last;
 }
 
+// CDN store publik bisa memberi isi lama sampai 60 detik (useCache:false hanya berlaku untuk store privat).
+// Maka setiap perubahan juga ditulis ke nama file baru, dan proses ubah membaca versi terbaru lewat list() yang selalu
+// mutakhir. Tanpa ini, edit yang berdekatan bisa menimpa status lunas atau pengaturan kamera.
+const versiDir = id => `undangan-versi/${id}/`;
+async function bacaTerbaru(id) {
+  const {blobs} = await list({prefix: versiDir(id), limit: 100});
+  const p = blobs.map(b => b.pathname).sort().pop();
+  return (p && await readBlob(p)) || readBlob(fileOf(id));
+}
+export async function simpan(rec) {
+  const {blobs} = await list({prefix: versiDir(rec.id), limit: 100});
+  await writeBlob(versiDir(rec.id) + Date.now().toString(36).padStart(9, '0') + '-' + randomBytes(3).toString('hex') + '.json', rec);
+  await writeBlob(fileOf(rec.id), rec);
+  await Promise.all(blobs.map(b => del(b.pathname).catch(() => {})));
+}
+
 const pub = r => r && {id: r.id, slug: r.status === 'lunas' ? (r.slug || '') : '', status: r.status, data: {...r.data, waPemesan: undefined, pemesan: undefined}, kamera: publik(r), updatedAt: r.updatedAt};
 
 // Bisa dibuka dengan kode (sebelum/sesudah bayar) atau link nama (setelah lunas).
@@ -159,16 +169,15 @@ export async function getPublic(idOrSlug) {
   return pub(await ambil(k));
 }
 // Catatan lengkap (hanya untuk server) dari kode atau link nama.
-export async function ambil(idOrSlug, segar) {
+export async function ambil(idOrSlug, terbaru) {
   const k = String(idOrSlug || '').toLowerCase();
-  if (validId(k)) { const r = await readBlob(fileOf(k), segar); if (r) return r; }
+  if (validId(k)) { const r = await (terbaru ? bacaTerbaru(k) : readBlob(fileOf(k))); if (r) return r; }
   if (!validSlug(k)) return null;
   const ix = await readBlob(slugFile(k));
   if (!ix || !validId(ix.id)) return null;
   const r = await readBlob(fileOf(ix.id));
   return r && r.status === 'lunas' && r.slug === k ? r : null;
 }
-export const simpan = rec => writeBlob(fileOf(rec.id), rec);
 export const cocok = (key, keyHash) => same(key, keyHash);
 
 export async function create(data) {
@@ -183,19 +192,19 @@ export async function create(data) {
 
 export async function update(id, key, data) {
   if (!validId(id)) throw new Error('Undangan tidak ditemukan.');
-  const rec = await readBlob(fileOf(id), true);
+  const rec = await bacaTerbaru(id);
   if (!rec) throw new Error('Undangan tidak ditemukan.');
   if (!same(key, rec.keyHash)) throw new Error('Link edit tidak valid.');
   // setelah lunas, paket tidak bisa diganti sendiri (hubungi admin)
   if (data.jenis !== rec.data.jenis) throw new Error('Jenis undangan tidak bisa diganti.');
   if (rec.status === 'lunas' && data.paket !== rec.data.paket) { data.paket = rec.data.paket; if (data.paket === 'basic') { data.foto = ''; data.musik = false; } }
   rec.data = data; rec.updatedAt = new Date().toISOString();
-  await writeBlob(fileOf(id), rec);
+  await simpan(rec);
   return pub(rec);
 }
 
 export async function checkKey(id, key) {
-  const rec = validId(id) ? await readBlob(fileOf(id), true) : null;
+  const rec = validId(id) ? await readBlob(fileOf(id)) : null;
   return rec && same(key, rec.keyHash) ? {...pub(rec), data: rec.data} : null;
 }
 
@@ -212,7 +221,7 @@ export async function listAll() {
 }
 export async function setStatus(id, status, slug) {
   if (!validId(id) || !['menunggu', 'lunas'].includes(status)) throw new Error('Data tidak valid.');
-  const rec = await readBlob(fileOf(id), true);
+  const rec = await bacaTerbaru(id);
   if (!rec) throw new Error('Undangan tidak ditemukan.');
   if (status === 'lunas') {
     slug = slugify(slug || rec.slug || (rec.data.jenis === 'nikah' ? rec.data.wanita + '-' + rec.data.pria : rec.data.jenis === 'khitan' ? 'khitan-' + rec.data.nama : rec.data.jenis === 'ucapan' ? rec.data.occasion + '-' + rec.data.dari : rec.data.nama + (rec.data.usia ? '-' + rec.data.usia : '')));
@@ -228,7 +237,7 @@ export async function setStatus(id, status, slug) {
     rec.slug = slug;
   }
   rec.status = status; rec.paidAt = status === 'lunas' ? new Date().toISOString() : '';
-  await writeBlob(fileOf(id), rec);
+  await simpan(rec);
   return rec;
 }
 
@@ -256,7 +265,7 @@ export async function listUcapan(id) {
 }
 export async function addUcapan(id, e) {
   if (!validId(id)) throw new Error('Undangan tidak ditemukan.');
-  const rec = await readBlob(fileOf(id), true);
+  const rec = await readBlob(fileOf(id));
   if (!rec || !['ultah', 'nikah', 'khitan', 'ucapan'].includes(rec.data.jenis || 'ultah')) throw new Error('Undangan tidak ditemukan.');
   if (rec.data.paket === 'basic' && (rec.data.jenis || 'ultah') !== 'ultah') throw new Error('Buku tamu tidak tersedia di undangan ini.');
   const item = {
