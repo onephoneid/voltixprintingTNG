@@ -8,7 +8,7 @@
   buka.addEventListener('click', cek);
   function cek() {
     if (dicek) return; dicek = true;
-    fetch('/api/volti').then(function (r) { return r.json(); })
+    fetch('/api/recent-orders?volti=1').then(function (r) { return r.json(); })
       .then(function (d) { if (d.aktif) pasang(); }).catch(function () { dicek = false; });
   }
   function el(tag, cls, teks) { var e = document.createElement(tag); if (cls) e.className = cls; if (teks) e.textContent = teks; return e; }
@@ -54,7 +54,7 @@
     sibuk = true; input.value = ''; saran.hidden = true;
     tulis('kakak', t); pesan.push({dari: 'kakak', teks: t});
     var tunggu = tulis('volti', 'Volti mengetik…');
-    fetch('/api/volti', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({pesan: pesan.slice(-9)})})
+    fetch('/api/recent-orders?volti=1', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({pesan: pesan.slice(-9)})})
       .then(function (r) { return r.json(); })
       .then(function (d) {
         tunggu.remove();

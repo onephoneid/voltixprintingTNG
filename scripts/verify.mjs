@@ -161,14 +161,14 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
 }
 // Tanya Volti (Gemini): key tidak bocor, mati tanpa key, harga sama dengan katalog.
 {
- for(const f of ['api/volti.js','server/volti-ai.mjs','public/volti-ai.js'])assert.equal(spawnSync(process.execPath,['--check',f]).status,0,f);
- const V=await import('../server/volti-ai.mjs');const vApi=(await import('../api/volti.js')).default;
+ for(const f of ['server/volti-api.mjs','server/volti-ai.mjs','public/volti-ai.js'])assert.equal(spawnSync(process.execPath,['--check',f]).status,0,f);
+ const V=await import('../server/volti-ai.mjs');const vApi=(await import('../api/recent-orders.js')).default;
  const lama=process.env.GEMINI_API_KEY,asli=globalThis.fetch,err=console.error;console.error=()=>{};
- const kirim=(b,origin='https://voltix.test',ip='1')=>vApi.fetch(new Request('https://voltix.test/api/volti',{method:'POST',headers:{'x-forwarded-for':ip,...(origin?{origin}:{})},body:JSON.stringify(b)}));
+ const kirim=(b,origin='https://voltix.test',ip='1')=>vApi.fetch(new Request('https://voltix.test/api/recent-orders?volti=1',{method:'POST',headers:{'x-forwarded-for':ip,...(origin?{origin}:{})},body:JSON.stringify(b)}));
  const tanya={pesan:[{dari:'kakak',teks:'Harga banner?'}]};
  try{
   delete process.env.GEMINI_API_KEY;
-  assert.deepEqual(await (await vApi.fetch(new Request('https://voltix.test/api/volti'))).json(),{aktif:false});
+  assert.deepEqual(await (await vApi.fetch(new Request('https://voltix.test/api/recent-orders?volti=1'))).json(),{aktif:false});
   assert.equal((await kirim(tanya)).status,503);
   process.env.GEMINI_API_KEY='kunci-tes';
   const minta=[];globalThis.fetch=async(u,o)=>{minta.push({u,o});return minta.length===1?new Response('kunci-tes',{status:500}):Response.json({candidates:[{content:{parts:[{text:'mikir',thought:true},{text:'Mulai **Rp32.000**, Kak.'}]}}]});};

@@ -1,5 +1,6 @@
-// API "Tanya Volti". GET: apakah AI aktif. POST {pesan:[{dari:'kakak'|'volti',teks}]}: jawaban AI.
-import {aktif, rapikan, jawab} from '../server/volti-ai.mjs';
+// API "Tanya Volti", dilayani lewat /api/recent-orders?volti=1 karena paket Vercel gratis dibatasi 12 fungsi.
+// GET: apakah AI aktif. POST {pesan:[{dari:'kakak'|'volti',teks}]}: jawaban AI.
+import {aktif, rapikan, jawab} from './volti-ai.mjs';
 
 const json = (data, status = 200) => Response.json(data, {status, headers: {'Cache-Control': 'no-store'}});
 const hits = new Map(); // batas per IP (per instance): 8/menit, 60/hari
@@ -14,7 +15,7 @@ function kebanyakan(ip) {
   return h.m > 8 || h.d > 60;
 }
 
-export default {
+export const voltiApi = {
   async fetch(request) {
     if (request.method === 'GET') return json({aktif: aktif()});
     if (request.method !== 'POST') return new Response(null, {status: 405, headers: {Allow: 'GET, POST'}});

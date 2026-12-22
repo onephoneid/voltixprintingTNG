@@ -1,7 +1,9 @@
 import {fetchRecentOrders} from '../server/recent-orders.mjs';
+import {voltiApi} from '../server/volti-api.mjs';
 
 export default {
   async fetch(request) {
+    if (new URL(request.url).searchParams.get('volti') === '1') return voltiApi.fetch(request); // chat "Tanya Volti"
     if (request.method !== 'GET') return new Response(null, {status: 405, headers: {Allow: 'GET'}});
     try {
       const items = await fetchRecentOrders();
