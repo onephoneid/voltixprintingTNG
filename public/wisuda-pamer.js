@@ -23,7 +23,7 @@
       if (countEl) countEl.textContent = list.length + '+';
       // Yang terbaru selalu ikut tampil, sisanya diacak supaya tiap kunjungan beda.
       var sorted = list.slice().sort(function (a, b) { return num(b.code) - num(a.code); });
-      var total = Math.min(PER_COL * COLS, sorted.length), nFresh = Math.min(12, total);
+      var total = Math.min(PER_COL * COLS, sorted.length), nFresh = Math.min(16, total);
       var pick = shuffle(sorted.slice(0, nFresh).concat(shuffle(sorted.slice(nFresh)).slice(0, total - nFresh)));
       var per = Math.ceil(pick.length / COLS), html = '';
       for (var c = 0; c < COLS; c++) {
