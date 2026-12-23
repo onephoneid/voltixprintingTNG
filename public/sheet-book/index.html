@@ -195,7 +195,7 @@ dialog.view::backdrop{background:rgba(17,24,39,.7)}
       <li>Kertas <b>A4</b></li>
       <li>Ada <b>sertifikat</b> di akhir</li>
     </ul>
-    <div class="price">Harga <b>dikonfirmasi admin</b> · buku cetak atau PDF</div>
+    <div class="price">Buku cetak <b>Rp45.000</b> · PDF <b>Rp15.000</b> per buku</div>
     <div class="cta">
       <a class="btn pri" href="#katalog">Lihat semua buku</a>
       <a class="btn wa" href="https://wa.me/6283893793285?text=Halo%20Voltix%20Printing%2C%20saya%20mau%20tanya%20Sheet%20Book%20anak." target="_blank" rel="noopener noreferrer">Tanya via WhatsApp</a>
@@ -231,7 +231,7 @@ dialog.view::backdrop{background:rgba(17,24,39,.7)}
 <section class="blk"><div class="wrap">
   <div class="eyebrow">Pilih format</div>
   <h2>Buku cetak atau PDF</h2>
-  <p class="sec-sub">Harga dan ongkir dikonfirmasi admin melalui WhatsApp sebelum pembayaran.</p>
+  <p class="sec-sub">Harga per buku, sama untuk semua usia. Ongkir buku cetak dikonfirmasi admin melalui WhatsApp sebelum pembayaran.</p>
   <div class="opts">
     <div class="opt best">
       <small>Paling praktis</small>
@@ -243,7 +243,7 @@ dialog.view::backdrop{background:rgba(17,24,39,.7)}
         <li>Jilid spiral, bisa dibuka rata di meja</li>
         <li>Dikirim atau ambil sendiri di Voltix</li>
       </ul>
-      <div class="p">Harga: <b>dikonfirmasi admin</b></div>
+      <div class="p">Harga: <b>Rp45.000</b> per buku + ongkir</div>
     </div>
     <div class="opt">
       <small>Cetak sendiri</small>
@@ -254,7 +254,7 @@ dialog.view::backdrop{background:rgba(17,24,39,.7)}
         <li>Cocok untuk kakak-adik atau kelas PAUD</li>
         <li>Untuk pemakaian pribadi, tidak untuk dijual ulang</li>
       </ul>
-      <div class="p">Harga: <b>dikonfirmasi admin</b></div>
+      <div class="p">Harga: <b>Rp15.000</b> per buku</div>
     </div>
   </div>
 </div></section>
@@ -397,9 +397,11 @@ dialog.view::backdrop{background:rgba(17,24,39,.7)}
       'Buku: '+(b?b.title+' (usia '+AGES[b.age]+', '+b.pages.length+' hal. A4)':'Paket semua buku ('+books.length+' judul)'),
       'Format: '+form.format.value,
       'Jumlah: '+(parseInt(form.qty.value,10)||1)];
+    var hb=pdf?15000:45000,jb=(b?1:books.length)*(parseInt(form.qty.value,10)||1);
+    lines.push('Harga: Rp'+hb.toLocaleString('id-ID')+' per buku x '+jb+' buku = Rp'+(hb*jb).toLocaleString('id-ID')+(pdf?'':' (belum ongkir)'));
     if(!pdf)lines.push('Pengiriman: '+form.ship.value);
     var n=form.notes.value.trim();if(n)lines.push('','Catatan:',n);
-    lines.push('','Mohon konfirmasi harga'+(pdf?'':', ongkir,')+' dan jadwalnya. Terima kasih.');
+    lines.push('',pdf?'Mohon info pembayarannya. Terima kasih.':'Mohon konfirmasi ongkir dan jadwalnya. Terima kasih.');
     window.open('https://wa.me/6283893793285?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
   });
 })();
