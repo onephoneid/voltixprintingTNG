@@ -43,7 +43,7 @@
         d.innerHTML=link?(link==='?pesan=1'?'<a href="?pesan=1" data-order-open aria-haspopup="dialog" aria-controls="order-dialog">'+inner+'</a>':'<a href="'+esc(link)+'"'+(/^https?:/.test(link)?' target="_blank" rel="noopener noreferrer"':'')+'>'+inner+'</a>'):inner;
         frag.appendChild(d);
       });
-      track.appendChild(frag); /* slide utama dulu, lalu banner dari dashboard */
+      track.insertBefore(frag,track.firstChild);
     }
     const row=document.querySelector('#cetak-favorit .vx-fav-row');
     const prods=(content.products||[]).filter(p=>p&&p.active!==false&&safeImg(p.image)&&p.name);
@@ -90,7 +90,7 @@
   if(form){
     const input=document.getElementById('vx-search-input');const box=document.getElementById('vx-search-results');
     const index=[];
-    document.querySelectorAll('.lu-card, .display-card, .vx-fav-card').forEach(card=>{
+    document.querySelectorAll('#layanan .product, .display-card, .vx-fav-card').forEach(card=>{
       const t=card.querySelector('h3');if(!t)return;
       const section=card.closest('section');const sh=section&&section.querySelector('h2');
       index.push({title:t.textContent.trim(),where:sh?sh.textContent.trim():'',el:card});
@@ -105,7 +105,7 @@
       {const a=document.createElement('a');a.href='/template?q='+encodeURIComponent(q);a.innerHTML='<b></b><span>Lihat semua template banner ↗</span>';a.querySelector('b').textContent='Cari “'+q+'” di semua template';box.appendChild(a);}
       box.hidden=false;
     }
-    function jump(el){box.hidden=true;if(el.classList.contains('lu-card')){el.click();return;}if(window.luGaleri)window.luGaleri(el);el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('vx-flash');void el.offsetWidth;el.classList.add('vx-flash');}
+    function jump(el){box.hidden=true;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('vx-flash');void el.offsetWidth;el.classList.add('vx-flash');}
     input.addEventListener('input',()=>render(input.value.trim()));
     input.addEventListener('focus',()=>render(input.value.trim()));
     form.addEventListener('submit',e=>{e.preventDefault();const first=box.querySelector('button,a');if(first)first.click();});
