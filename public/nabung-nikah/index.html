@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D3336">
+<title>Nabung Nikah: Aplikasi Tabungan Pernikahan Berdua, 10 Tema | Voltix Printing</title>
+<meta name="description" content="Aplikasi tabungan nikah untuk berdua dengan 10 tema bergerak: wayang, Bali, Minang, Betawi, dan lainnya. Sekali bayar Rp5.000, data tersambung di dua HP.">
+<link rel="canonical" href="https://voltixprintingtng.vercel.app/nabung-nikah">
+<meta property="og:title" content="Nabung Nikah | Voltix Printing"><meta property="og:description" content="Aplikasi tabungan nikah untuk berdua dengan 10 tema bergerak: wayang, Bali, Minang, Betawi, dan lainnya. Sekali bayar Rp5.000, data tersambung di dua HP."><meta property="og:url" content="https://voltixprintingtng.vercel.app/nabung-nikah"><meta property="og:image" content="https://voltixprintingtng.vercel.app/assets/nabung-nikah/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/assets/favicon-64.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/kamera-tamu/kt.css?v=3">
+<style>
+:root{--m:#0D3336;--x:#F6A94A}
+.hero{background:var(--m);color:#fff;transition:background .6s;overflow:hidden}.hero h1,.hero .logo{color:#fff}.hero .kt-h nav a:not(.btn){color:#fff}
+.hero .btn{background:var(--x);color:#1a1210!important}.hero .btn.l{background:transparent;color:#fff!important;box-shadow:inset 0 0 0 2px #ffffff80}.hero .btn:hover{filter:brightness(1.07)}
+.in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-top:26px;padding-bottom:0}
+.hero h1{font-size:clamp(40px,5vw,68px);line-height:1.03}.hero .ld{font-size:18.5px;line-height:1.6;color:#ffffffd9;max-width:30em;margin:20px 0 28px}
+.main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 26px;align-items:end;max-width:520px;margin:0 0 30px}
+.main label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}.ini{display:flex;gap:8px}.ini input{width:58px;height:58px;text-align:center;font:700 28px/1 Fredoka,sans-serif;border:0;border-radius:14px;background:#fff;color:#0f172a;text-transform:uppercase}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--x);cursor:pointer}.main output{float:right;font-weight:700}
+.cta{display:flex;gap:12px;flex-wrap:wrap}.kc{font-size:15px;color:#ffffffd0;margin:16px 0 56px}
+.hp{width:min(340px,100%);margin:0 auto -90px;aspect-ratio:300/600;border-radius:46px;background:#05070d;padding:10px;box-shadow:0 0 0 3px #ffffff40}.hp iframe{width:100%;height:100%;border:0;border-radius:37px;display:block;background:var(--m)}
+section.s{padding:92px 0}h2{font-size:clamp(32px,4.2vw,52px)}.ld2{font-size:18px;line-height:1.6;color:var(--sub);max-width:36em;margin:16px 0 0}
+.tema{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:40px 24px}
+.ps{display:grid;grid-template-columns:1fr auto;align-items:baseline;width:100%;padding:0;border:0;background:none;text-align:left}.ps img{grid-column:1/-1;display:block;width:100%;height:auto;border-radius:14px;outline:4px solid transparent;outline-offset:3px;transition:outline-color .2s}.ps[aria-pressed=true] img{outline-color:var(--blue)}
+.nm{font:600 21px/1.2 Fredoka,sans-serif;color:var(--ink);margin-top:14px}.as{font-size:14px;color:var(--sub);font-weight:600}.tema p{margin:6px 0 12px;font-size:15.5px;line-height:1.5}
+.ak2{display:flex;gap:4px 18px;flex-wrap:wrap}.ak2 a{font-weight:700;font-size:15px;color:var(--blue-d);text-decoration:underline;text-underline-offset:4px;padding:9px 0}
+.dpt{background:var(--sky)}.dua{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+.isi2{margin:0;display:grid}.isi2 div{padding:20px 0;border-top:2px solid #cbd9ee}.isi2 div:last-child{border-bottom:2px solid #cbd9ee}.isi2 dt{font:600 21px/1.25 Fredoka,sans-serif;color:var(--ink)}.isi2 dd{margin:6px 0 0;font-size:16.5px;line-height:1.6}
+.lk{list-style:none;margin:0;padding:46px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}.lk li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px}.lk b{grid-row:span 2;font:700 62px/.86 Fredoka,sans-serif;color:var(--blue)}.lk h3{font-size:22px}.lk p{margin:0;font-size:16px;line-height:1.55;color:var(--sub)}
+.hrg{background:var(--gold);color:#3b2d00}.hrg .w{display:flex;justify-content:space-between;align-items:center;gap:30px 60px;flex-wrap:wrap}.hrg .rp{font:700 clamp(64px,10vw,120px)/.95 Fredoka,sans-serif;color:#241a00}.hrg p{font-size:18px;line-height:1.55;margin:10px 0 0;max-width:24em}
+.tj details{border-bottom:2px solid var(--line)}.tj details:first-child{border-top:2px solid var(--line)}.tj summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font:600 20px/1.3 Fredoka,sans-serif;color:var(--ink)}.tj summary::-webkit-details-marker{display:none}.tj summary::after{content:"+";font:600 26px/1 Inter,sans-serif;color:var(--blue)}.tj details[open] summary::after{content:"–"}.tj p{margin:0 0 22px;font-size:16.5px;line-height:1.65;max-width:58ch}
+@media(min-width:1100px){.tema{grid-template-columns:repeat(5,minmax(0,1fr));gap:44px 22px}.ps{display:block}.nm{display:block;font-size:19px}}
+@media(max-width:900px){.in,.dua{grid-template-columns:minmax(0,1fr);gap:34px}.lk{grid-template-columns:minmax(0,1fr);gap:26px;max-width:560px}.kc{margin-bottom:0}.hp{width:300px}section.s{padding:68px 0}}
+@media(max-width:560px){.tema{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.ps{display:block}.nm{display:block;font-size:18px;margin-top:10px}.tema p{font-size:14.5px}.cta .btn{width:100%}.ak2 a{padding:7px 0}.main{gap:14px 18px}}
+@media(prefers-reduced-motion:reduce){.hero,.ps img{transition:none}html{scroll-behavior:auto}}
+</style>
+<script defer src="/affiliate-ref.js?v=1"></script><script defer src="/livechat.js?v=2"></script>
+</head>
+<body>
+<div class="hero" id="hero">
+  <header class="w kt-h"><a class="logo" href="/"><img src="/assets/voltix-logo.png" alt="" width="38" height="38">Voltix Printing</a><nav aria-label="Navigasi"><a href="#tema">Tema</a><a href="#cara">Cara beli</a><a href="/undangan-digital">Undangan Digital</a><a class="btn" href="/nabung-nikah/app/">Masuk</a></nav></header>
+  <div class="w in">
+    <div>
+      <h1>Makin rajin nabung, makin dekat ke pelaminan.</h1>
+      <p class="ld">Aplikasi tabungan nikah untuk berdua. Setiap setoran membuat kalian melangkah mendekat, sampai akhirnya bertemu.</p>
+      <div class="main">
+        <div><label for="ia">Inisial kalian</label><div class="ini"><input id="ia" maxlength="1" value="D" autocomplete="off"><input id="ib" maxlength="1" value="N" autocomplete="off" aria-label="Inisial pasangan"></div></div>
+        <div><label for="gs">Coba geser tabungannya <output id="ps" for="gs">35%</output></label><input type="range" id="gs" min="0" max="100" value="35"></div>
+      </div>
+      <div class="cta"><a class="btn" id="beli" href="/nabung-nikah/beli?tema=bali">Beli Rp5.000</a><a class="btn l" href="#tema">Lihat 10 tema</a></div>
+      <p class="kc">Sekali bayar. Dipakai berdua di dua HP.</p>
+    </div>
+    <div class="hp"><iframe id="fr" title="Contoh aplikasi Nabung Nikah" src="/nabung-nikah/app/?demo=1&amp;bingkai=1&amp;tema=bali&amp;a=D&amp;b=N"></iframe></div>
+  </div>
+</div>
+<main>
+<section class="s" id="tema"><div class="w"><h2>Pilih panggung kalian.</h2><p class="ld2">Tekan gambarnya untuk melihat tema itu bergerak di HP contoh di atas.</p><ul class="tema"><li><button type="button" class="ps" data-t="jawa" aria-pressed="false"><img src="/assets/nabung-nikah/jawa.webp" width="720" height="444" alt="Tema Wayang: Sepasang wayang melangkah di depan kelir, dibuka gunungan." loading="lazy"><span class="nm">Wayang</span><span class="as">Jawa</span></button><p>Sepasang wayang melangkah di depan kelir, dibuka gunungan.</p><div class="ak2"><a href="/nabung-nikah/app/?demo=1&amp;tema=jawa">Coba contoh</a><a class="pk" href="/nabung-nikah/beli?tema=jawa">Pilih tema ini</a></div></li><li><button type="button" class="ps" data-t="bali" aria-pressed="true"><img src="/assets/nabung-nikah/bali.webp" width="720" height="444" alt="Tema Penjor: Bertemu di depan candi bentar, penjor berayun tertiup angin." loading="lazy"><span class="nm">Penjor</span><span class="as">Bali</span></button><p>Bertemu di depan candi bentar, penjor berayun tertiup angin.</p><div class="ak2"><a href="/nabung-nikah/app/?demo=1&amp;tema=bali">Coba contoh</a><a class="pk" href="/nabung-nikah/beli?tema=bali">Pilih tema ini</a></div></li><li><button type="button" class="ps" data-t="minang" aria-pressed="false"><img src="/assets/nabung-nikah/minang.webp" width="720" height="444" alt="Tema Rumah Gadang: Suntiang emas dan marawa berkibar di halaman rumah gadang." loading="lazy"><span class="nm">Rumah Gadang</span><span class="as">Minangkabau</span></button><p>Suntiang emas dan marawa berkibar di halaman rumah gadang.</p><div class="ak2"><a href="/nabung-nikah/app/?demo=1&amp;tema=minang">Coba contoh</a><a class="pk" href="/nabung-nikah/beli?tema=minang">Pilih tema ini</a></div></li><li><button type="button" class="ps" data-t="betawi" aria-pressed="false"><img src="/assets/nabung-nikah/betawi.webp" width="720" height="444" alt="Tema Ondel-ondel: Sepasang ondel-ondel berjoget dengan kembang kelapa warna-warni." loading="lazy"><span class="nm">Ondel-ondel</span><span class="as">Betawi</span></button><p>Sepasang ondel-ondel berjoget dengan kembang kelapa warna-warni.</p><div class="ak2"><a href="/nabung-nikah/app/?demo=1&amp;tema=betawi">Coba contoh</a><a class="pk" href="/nabung-nikah/beli?tema=betawi">Pilih tema ini</a></div></li><li><button type="button" class="ps" data-t="megamendung" aria-pressed="false"><img src="/assets/nabung-nikah/megamendung.webp" width="720" height="444" alt="Tema Mega Mendung: Menyeberang langit di atas awan batik mega mendung." loading="lazy"><span class="nm">Mega Mendung</span><span class="as">Cirebon</span></button><p>Menyeberang langit di atas awan batik mega mendung.</p><div class="ak2"><a href="/nabung-nikah/app/?demo=1&amp;tema=megamendung">Coba contoh</a><a class="pk" href="/nabung-nikah/beli?tema=megamendung">Pilih tema ini</a></div></li><li><button type="button" class="ps" data-t="melati" aria-pressed="false"><img src="/assets/nabung-nikah/melati.webp" width="720" height="444" alt="Tema Roncean Melati: Empat puluh melati mekar satu per satu melingkari inisial kalian." loading="lazy"><span class="nm">Roncean Melati</span><span class="as">Pelaminan</span></button><p>Empat puluh melati mekar satu per satu melingkari inisial kalian.</p><div class="ak2"><a href="/nabung-nikah/app/?demo=1&amp;tema=melati">Coba contoh</a><a class="pk" href="/nabung-nikah/beli?tema=melati">Pilih tema ini</a></div></li><li><button type="button" class="ps" data-t="lentera" aria-pressed="false"><img src="/assets/nabung-nikah/lentera.webp" width="720" height="444" alt="Tema Lentera Malam: Dua lentera berayun mendekat di bawah bulan sabit dan kubah masjid." loading="lazy"><span class="nm">Lentera Malam</span><span class="as">Islami</span></button><p>Dua lentera berayun mendekat di bawah bulan sabit dan kubah masjid.</p><div class="ak2"><a href="/nabung-nikah/app/?demo=1&amp;tema=lentera">Coba contoh</a><a class="pk" href="/nabung-nikah/beli?tema=lentera">Pilih tema ini</a></div></li><li><button type="button" class="ps" data-t="perahu" aria-pressed="false"><img src="/assets/nabung-nikah/perahu.webp" width="720" height="444" alt="Tema Perahu Kertas: Dua perahu kertas berlayar menuju mercusuar yang sama." loading="lazy"><span class="nm">Perahu Kertas</span><span class="as">Laut</span></button><p>Dua perahu kertas berlayar menuju mercusuar yang sama.</p><div class="ak2"><a href="/nabung-nikah/app/?demo=1&amp;tema=perahu">Coba contoh</a><a class="pk" href="/nabung-nikah/beli?tema=perahu">Pilih tema ini</a></div></li><li><button type="button" class="ps" data-t="antariksa" aria-pressed="false"><img src="/assets/nabung-nikah/antariksa.webp" width="720" height="444" alt="Tema Dua Astronaut: Melayang dari planet berbeda, bertemu di bulan." loading="lazy"><span class="nm">Dua Astronaut</span><span class="as">Antariksa</span></button><p>Melayang dari planet berbeda, bertemu di bulan.</p><div class="ak2"><a href="/nabung-nikah/app/?demo=1&amp;tema=antariksa">Coba contoh</a><a class="pk" href="/nabung-nikah/beli?tema=antariksa">Pilih tema ini</a></div></li><li><button type="button" class="ps" data-t="kucing" aria-pressed="false"><img src="/assets/nabung-nikah/kucing.webp" width="720" height="444" alt="Tema Kucing Atap: Dua kucing berjalan di atap genteng saat bulan purnama." loading="lazy"><span class="nm">Kucing Atap</span><span class="as">Lucu</span></button><p>Dua kucing berjalan di atap genteng saat bulan purnama.</p><div class="ak2"><a href="/nabung-nikah/app/?demo=1&amp;tema=kucing">Coba contoh</a><a class="pk" href="/nabung-nikah/beli?tema=kucing">Pilih tema ini</a></div></li></ul></div></section>
+<section class="s dpt"><div class="w dua"><h2>Bukan cuma catatan angka.</h2><dl class="isi2">
+  <div><dt>Tersambung di dua HP</dt><dd>Kamu mencatat, pasangan melihatnya begitu membuka aplikasi. Setoran ditandai dari siapa, jadi jelas siapa menyumbang berapa.</dd></div>
+  <div><dt>Tahu harus menabung berapa</dt><dd>Isi target dan tanggal nikah, aplikasi menghitung jatah tiap bulan dan sisa bulan ini.</dd></div>
+  <div><dt>Anggaran per kebutuhan</dt><dd>Gedung, katering, busana, cincin, dan lainnya. Tambah atau hapus sesuka kalian, totalnya dihitung otomatis.</dd></div>
+  <div><dt>Transfer tidak terlewat</dt><dd>Simpan nomor rekening tabungan, catat transfer, lalu tandai setelah uangnya benar-benar masuk.</dd></div>
+  <div><dt>Bisa dipasang di HP</dt><dd>Muncul di layar utama seperti aplikasi lain, dan tetap bisa mencatat saat tidak ada internet.</dd></div>
+</dl></div></section>
+<section class="s" id="cara"><div class="w"><h2>Cara belinya.</h2><ol class="lk">
+  <li><b aria-hidden="true">1</b><h3>Pilih tema</h3><p>Isi inisial kalian, nomor WhatsApp, dan buat PIN sendiri.</p></li>
+  <li><b aria-hidden="true">2</b><h3>Bayar Rp5.000</h3><p>Lewat QRIS atau transfer BCA, lalu kirim buktinya ke WhatsApp Voltix.</p></li>
+  <li><b aria-hidden="true">3</b><h3>Masuk berdua</h3><p>Setelah diaktifkan admin, masuk di dua HP dengan nomor dan PIN yang sama.</p></li>
+</ol></div></section>
+<section class="s hrg"><div class="w"><div><div class="rp">Rp5.000</div><p>Sekali bayar untuk satu tema dan satu pasangan. Tidak ada langganan.</p></div><a class="btn" href="/nabung-nikah/beli">Pilih tema dan beli</a></div></section>
+<section class="s"><div class="w dua"><h2>Yang sering ditanyakan</h2><div class="tj">
+  <details open><summary>Apakah uangnya disimpan di aplikasi ini?</summary><p>Tidak. Uang tetap di rekening kalian sendiri. Aplikasi ini hanya mencatat dan menghitung.</p></details>
+  <details><summary>Bagaimana cara mengunduhnya?</summary><p>Tidak lewat Play Store atau App Store. Setelah masuk, tekan Pasang aplikasi dan ikonnya muncul di layar utama HP Android maupun iPhone.</p></details>
+  <details><summary>Kapan aplikasinya aktif?</summary><p>Setelah admin mencocokkan bukti pembayaranmu. Buka lagi aplikasinya lalu tekan cek status.</p></details>
+  <details><summary>Siapa yang bisa melihat tabungan kami?</summary><p>Hanya yang tahu nomor WhatsApp dan PIN kalian. Halaman admin Voltix tidak menampilkan isi tabungan.</p></details>
+  <details><summary>Kalau lupa PIN?</summary><p>Hubungi admin lewat WhatsApp dari nomor yang didaftarkan. Admin akan membuatkan PIN baru, dan catatan kalian tidak hilang.</p></details>
+  <details><summary>Apakah saldo bank terbaca otomatis?</summary><p>Tidak. Setiap setoran dicatat sendiri, supaya aplikasi tidak perlu akses ke rekening kalian.</p></details>
+</div></div></section>
+</main>
+<footer class="kt-f"><div class="w"><nav><a href="/">Beranda</a><a href="/produk">Produk</a><a href="/undangan-digital">Undangan Digital</a><a href="/kamera-tamu">Kamera Tamu</a><a href="/nabung-nikah/app/">Masuk aplikasi</a></nav><span>© 2026 Voltix Printing</span></div></footer>
+<script>
+'use strict';
+(function(){
+  var T={"jawa":{"n":"Wayang","k":"Sepasang wayang melangkah di depan kelir, dibuka gunungan.","m":"#24100A","x":"#E9B24A"},"bali":{"n":"Penjor","k":"Bertemu di depan candi bentar, penjor berayun tertiup angin.","m":"#0D3336","x":"#F6A94A"},"minang":{"n":"Rumah Gadang","k":"Suntiang emas dan marawa berkibar di halaman rumah gadang.","m":"#43090F","x":"#F2BC3A"},"betawi":{"n":"Ondel-ondel","k":"Sepasang ondel-ondel berjoget dengan kembang kelapa warna-warni.","m":"#A3154F","x":"#FFD23F"},"megamendung":{"n":"Mega Mendung","k":"Menyeberang langit di atas awan batik mega mendung.","m":"#122A6B","x":"#FFC857"},"melati":{"n":"Roncean Melati","k":"Empat puluh melati mekar satu per satu melingkari inisial kalian.","m":"#174A37","x":"#E9D35B"},"lentera":{"n":"Lentera Malam","k":"Dua lentera berayun mendekat di bawah bulan sabit dan kubah masjid.","m":"#0B1F3A","x":"#F3C969"},"perahu":{"n":"Perahu Kertas","k":"Dua perahu kertas berlayar menuju mercusuar yang sama.","m":"#0B4A66","x":"#FFB65C"},"antariksa":{"n":"Dua Astronaut","k":"Melayang dari planet berbeda, bertemu di bulan.","m":"#0A1030","x":"#8CE3FF"},"kucing":{"n":"Kucing Atap","k":"Dua kucing berjalan di atap genteng saat bulan purnama.","m":"#44294F","x":"#FFC49B"}},id='bali',$=function(s){return document.querySelector(s)},f=$('#fr'),jam;
+  var h=function(v,d){var m=String(v).toUpperCase().match(/[A-Z]/);return m?m[0]:d};
+  function geser(){var p=+$('#gs').value;$('#ps').textContent=p+'%';try{f.contentWindow.aturPersen(p/100)}catch(e){}}
+  function muat(){f.src='/nabung-nikah/app/?demo=1&bingkai=1&tema='+id+'&a='+h($('#ia').value,'D')+'&b='+h($('#ib').value,'N')}
+  f.addEventListener('load',geser);
+  function pilih(k){id=k;var r=document.documentElement.style;r.setProperty('--m',T[k].m);r.setProperty('--x',T[k].x);document.querySelectorAll('.ps').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===k)});$('#beli').href='/nabung-nikah/beli?tema='+k;muat()}
+  document.querySelectorAll('.ps').forEach(function(b){b.addEventListener('click',function(){pilih(b.dataset.t);var hp=document.querySelector('.hp');hp.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})})});
+  $('#gs').addEventListener('input',geser);$('#gs').addEventListener('change',function(){if(+this.value===100)try{f.contentWindow.rayakan()}catch(e){}});
+  ['#ia','#ib'].forEach(function(s){$(s).addEventListener('focus',function(){this.select()});$(s).addEventListener('input',function(){clearTimeout(jam);jam=setTimeout(muat,350)})});
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /nabung-nikah/admin/
+Disallow: /nabung-nikah/app/
 
 Sitemap: https://voltixprintingtng.vercel.app/sitemap.xml

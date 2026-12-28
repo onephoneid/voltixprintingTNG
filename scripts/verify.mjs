@@ -159,6 +159,23 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  assert.equal(d.paket,'premium');assert.equal(d.acara,'lainnya');assert.equal(d.waPemesan,'6281234567890');assert(!d.nama.includes('<'));assert(!('foto' in d));
  assert.equal(K.publik({status:'lunas',data:d,kamera:K.rapikan({aktif:true,maks:999,misi:[' a ','']})},Date.parse('2027-01-05T12:00+07:00')).maks,30);
 }
+{ // Nabung Nikah: akun, tema, dan penggabung data dua HP
+ for(const f of ['api/nabung.js','server/nabung-store.mjs','server/nabung-gabung.mjs','public/nabung-nikah/tema.js','public/nabung-nikah/app/sw.js'])assert.equal(spawnSync(process.execPath,['--check',f]).status,0,f);
+ const N=await import('../server/nabung-store.mjs'),{gabung}=await import('../server/nabung-gabung.mjs'),app=await readFile('public/nabung-nikah/app/index.html','utf8');
+ const W={};vm.runInNewContext(await readFile('public/nabung-nikah/tema.js','utf8'),{window:W});assert.deepEqual(Object.keys(W.TEMA),N.TEMA);
+ for(const t of N.TEMA)for(const f of [`nabung-nikah/app/${t}.webmanifest`,`nabung-nikah/app/ikon/${t}-512.png`,`assets/nabung-nikah/${t}.webp`])assert((await stat('public/'+f)).isFile(),f);
+ const sumber=(await readFile('server/nabung-gabung.mjs','utf8')).split('\n').slice(2).join('\n').replaceAll('export ','').trim();assert(app.includes(sumber),'penggabung di aplikasi harus sama dengan server');
+ assert.equal(N.HARGA,5000);assert(app.includes('Tinggal bayar Rp5.000'));
+ assert.equal(N.rapikanWa('0812-3456-7890'),'6281234567890');assert.equal(N.rapikanWa('123'),'');for(const p of ['111111','123456','12345','abcdef'])assert.throws(()=>N.cekPin(p));
+ const x=(id,u,j)=>({id,u,jumlah:j,tanggal:'2027-01-01'}),a={items:[x('aaaaaa',1,10),x('bbbbbb',5,20)],w:{target:9},target:7,hapus:{}},b={items:[x('aaaaaa',3,11)],w:{target:2},target:1,hapus:{bbbbbb:6}};
+ for(const g of [gabung(a,b),gabung(b,a)]){assert.deepEqual(g.items.map(i=>[i.id,i.jumlah]),[['aaaaaa',11]]);assert.equal(g.target,7);}
+ const k=N.bersihkan({items:[{id:'aaaaaa',jumlah:5e3,tanggal:'2027-01-01',catatan:'<b>x',oleh:'Z'},{id:'../x',jumlah:1,tanggal:'2027-01-01'}],rek:{no:'12-34'}});assert.equal(k.items.length,1);assert.equal(k.items[0].catatan,'bx');assert.equal(k.items[0].oleh,'');assert.equal(k.rek.no,'1234');
+ const had=process.env.BLOB_READ_WRITE_TOKEN;process.env.BLOB_READ_WRITE_TOKEN='tes';process.env.ADMIN_USERNAME='uji';process.env.ADMIN_PASSWORD='rahasia-uji';const A=(await import('../api/nabung.js')).default,P=(b,o)=>A.fetch(new Request('https://voltix.test/api/nabung',{method:'POST',headers:o?{origin:o}:{},body:JSON.stringify(b)}));
+ assert.equal((await A.fetch(new Request('https://voltix.test/api/nabung?list=1'))).status,401);assert.equal((await A.fetch(new Request('https://voltix.test/api/nabung'))).status,401);
+ assert.equal((await P({action:'status',id:'x',status:'lunas'})).status,401);assert.equal((await P({action:'simpan',data:{}})).status,401);assert.equal((await P({action:'masuk'},'https://jahat.test')).status,403);
+ delete process.env.ADMIN_USERNAME;delete process.env.ADMIN_PASSWORD;
+ if(had)process.env.BLOB_READ_WRITE_TOKEN=had;else delete process.env.BLOB_READ_WRITE_TOKEN;
+}
 // Tanya Volti (Gemini): key tidak bocor, mati tanpa key, harga produk cetak tidak bocor.
 {
  for(const f of ['server/volti-api.mjs','server/volti-ai.mjs','public/volti-ai.js'])assert.equal(spawnSync(process.execPath,['--check',f]).status,0,f);
