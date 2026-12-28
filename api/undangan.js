@@ -1,6 +1,7 @@
 // API undangan digital self-service: pelanggan membuat & mengedit undangan, admin menandai lunas.
 import {PAKET, storageReady, cleanData, cleanNikah, cleanKhitan, cleanUcapan, cleanAlbum, listUcapan, addUcapan, getPublic, create, update, checkKey, listAll, setStatus, validId} from '../server/undangan-store.mjs';
 import {isAuthed, saveImage} from '../server/admin-store.mjs';
+import nabung from '../server/nabung-api.mjs';
 
 // harus sama dengan id di public/undangan-digital/tema-ultah.json
 const THEMES = ['dinosaurus', 'luar-angkasa', 'putri-kastil', 'unicorn-pelangi', 'bawah-laut', 'safari', 'konstruksi', 'superhero', 'balap-mobil', 'kereta-api', 'pesta-gamer', 'pesta-permen', 'pemadam-kebakaran', 'bajak-laut', 'sirkus-ceria', 'robot-pintar', 'sepak-bola', 'balerina', 'taman-peri', 'petualang-blok', 'arcade-piksel', 'penyihir-ungu', 'peternakan-ceria', 'ksatria-naga', 'koki-cilik', 'detektif-cilik', 'kemah-petualang', 'bintang-pop', 'kucing-kawaii'];
@@ -30,6 +31,7 @@ async function savePhoto(photo) {
 export default {
   async fetch(request) {
     const url = new URL(request.url);
+    if (url.searchParams.has('nabung')) return nabung.fetch(request);
     if (!storageReady()) return json({error: 'Penyimpanan belum siap. Hubungi admin Voltix.'}, 503);
 
     if (request.method === 'GET') {

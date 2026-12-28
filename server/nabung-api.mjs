@@ -1,6 +1,6 @@
-// API aplikasi Nabung Nikah: daftar, masuk (WA + PIN), simpan tabungan, dan halaman pesanan admin.
-import * as N from '../server/nabung-store.mjs';
-import {isAuthed} from '../server/admin-store.mjs';
+// API aplikasi Nabung Nikah (lewat /api/undangan?nabung=1, karena paket Vercel dibatasi 12 fungsi): daftar, masuk (WA + PIN), simpan tabungan, dan halaman pesanan admin.
+import * as N from './nabung-store.mjs';
+import {isAuthed} from './admin-store.mjs';
 
 const json = (data, status = 200, extra = {}) => Response.json(data, {status, headers: {'Cache-Control': 'no-store', ...extra}});
 const hits = new Map();

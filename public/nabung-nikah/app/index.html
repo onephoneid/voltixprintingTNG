@@ -460,7 +460,7 @@ function simpan(){
   kotor=true;setLokal();$('sinkron').textContent='Menyimpan…';clearTimeout(jamKirim);jamKirim=setTimeout(kirim,2500);
 }
 async function api(isi){
-  const r=await fetch('/api/nabung',isi?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(isi),keepalive:JSON.stringify(isi).length<6e4}:{cache:'no-store'});
+  const r=await fetch('/api/undangan?nabung=1',isi?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(isi),keepalive:JSON.stringify(isi).length<6e4}:{cache:'no-store'});
   const j=await r.json().catch(()=>({error:'Server belum bisa dihubungi.'}));if(!r.ok){const e=new Error(j.error||'Gagal.');e.status=r.status;throw e}return j;
 }
 function terima(j,gambarUlang=true){

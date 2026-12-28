@@ -45,7 +45,7 @@ fieldset{border:0;margin:0 0 34px;padding:0}legend,.lb{display:block;padding:0;f
   function lihat(){if(matchMedia('(min-width:981px)').matches)$('#fr').src='/nabung-nikah/app/?demo=1&bingkai=1&tema='+tema()+'&a='+h($('#a').value,'D')+'&b='+h($('#b').value,'N')}
   r.forEach(function(x){x.addEventListener('change',lihat)});['#a','#b'].forEach(function(s){$(s).addEventListener('input',function(){clearTimeout(jam);jam=setTimeout(lihat,350)})});lihat();
   $('#f').addEventListener('submit',function(e){e.preventDefault();var b=$('#kirim'),er=$('#er');er.hidden=true;b.disabled=true;b.textContent='Membuat akun…';
-    fetch('/api/nabung',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'daftar',tema:tema(),a:$('#a').value,b:$('#b').value,wa:$('#wa').value,pin:$('#pin').value})})
+    fetch('/api/undangan?nabung=1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'daftar',tema:tema(),a:$('#a').value,b:$('#b').value,wa:$('#wa').value,pin:$('#pin').value})})
     .then(function(x){return x.json()}).then(function(j){if(j.error)throw new Error(j.error);try{localStorage.removeItem('vxNabung.v1')}catch(e){}location.href='/nabung-nikah/app/'})
     .catch(function(x){er.textContent=x instanceof TypeError?'Tidak bisa terhubung. Periksa internet lalu coba lagi.':x.message;er.hidden=false;b.disabled=false;b.textContent='Lanjut ke pembayaran'})});
 })();
