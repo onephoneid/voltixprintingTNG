@@ -1,6 +1,48 @@
 {
- "_info": "Tema undangan digital pernikahan. Poster: /assets/undangan-digital/nikah/<id>.webp (720x1280, tanpa tulisan). name: 'script' (Great Vibes) atau 'serif' (Playfair Display). Tambah tema baru = tambah objek di 'themes' + id di api/undangan.js (THEMES_NIKAH).",
+ "_info": "Tema undangan digital pernikahan. Poster: /assets/undangan-digital/nikah/<id>.webp (720x1280, tanpa tulisan). name: 'script' (Great Vibes) atau 'serif' (Playfair Display). Tambah tema baru = tambah objek di 'themes' + id di api/undangan.js (THEMES_NIKAH). cerita: 'wayang'|'popup'|'film' = tema bergerak dari vx-cerita.js.",
  "themes": [
+  {
+   "id": "pagelaran-wayang",
+   "name": "Pagelaran Wayang",
+   "desc": "Gunungan terangkat, dua wayang mendekat setiap digeser.",
+   "bg": "#5c2211",
+   "bg2": "#35130a",
+   "ink": "#f8e3b4",
+   "acc": "#e9b24a",
+   "card": "rgba(36,16,10,.94)",
+   "dark": true,
+   "name_font": "serif",
+   "cerita": "wayang",
+   "hijab": false
+  },
+  {
+   "id": "buku-popup",
+   "name": "Buku Pop-up",
+   "desc": "Buku terbuka, taman dan pelaminan kertas berdiri.",
+   "bg": "#fff7e6",
+   "bg2": "#aedfe0",
+   "ink": "#23395b",
+   "acc": "#c73f2c",
+   "card": "rgba(255,255,255,.8)",
+   "dark": false,
+   "name_font": "serif",
+   "cerita": "popup",
+   "hijab": true
+  },
+  {
+   "id": "layar-lebar",
+   "name": "Film Layar Lebar",
+   "desc": "Tirai terbuka, hitung mundur, lalu kisah kalian tayang.",
+   "bg": "#3d1020",
+   "bg2": "#1d0710",
+   "ink": "#f6e4c3",
+   "acc": "#f2a93b",
+   "card": "rgba(29,7,16,.7)",
+   "dark": true,
+   "name_font": "serif",
+   "cerita": "film",
+   "hijab": false
+  },
   {
    "id": "adat-jawa-solo",
    "name": "Adat Jawa Solo",

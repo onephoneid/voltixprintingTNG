@@ -248,8 +248,9 @@ textarea{min-height:80px;resize:vertical}
   <button class="open" id="open" type="button">💌 Buka Undangan</button>
 </div></div>
 
-<script src="/undangan-digital/vx-fx.js?v=4"></script>
+<script src="/undangan-digital/vx-fx.js?v=5"></script>
 <script src="/undangan-digital/vx-kamera.js?v=1"></script>
+<script src="/undangan-digital/vx-cerita.js?v=1"></script>
 <script>
 'use strict';
 (function(){
@@ -334,7 +335,7 @@ textarea{min-height:80px;resize:vertical}
     if(adatOn){var pim=$('#padat img');if(pim.getAttribute('src')!==cpUrl)pim.src=cpUrl}
     FXC=[t.acc,t.dark?'#f4e7c5':'#ffffff','#f6b8c8'];
     $('#closeNames').textContent=p1+' & '+p2;$('#closeNames').style.fontFamily=t.name_font==='serif'?"'Playfair Display',Georgia,serif":'';
-    tick();
+    tick();if(window.VXCERITA)VXCERITA.pasang(t,D);
     if(MODE==='demo'){$('#pick').value=t.id;var u=new URL(location.href);u.searchParams.set('tema',t.id);history.replaceState(null,'',u);
       $('#order').href=$('#order2').href='/undangan-digital/buat-nikah?tema='+t.id}
     document.title=(MODE==='demo'?'Contoh Undangan Pernikahan Tema '+t.name:'Undangan Pernikahan '+p1+' & '+p2)+' | Voltix Printing';
@@ -369,7 +370,7 @@ textarea{min-height:80px;resize:vertical}
   $('#pick').addEventListener('change',function(e){D.tema=e.target.value;render()});
 
   var obs='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}})},{threshold:.12}):null;
-  $('#open').addEventListener('click',function(ev){burst(ev.clientX,ev.clientY);setTimeout(function(){$('.poster').classList.add('play')},350);$('#cover').classList.add('gone');$('#bnav').hidden=false;if(D&&D.paket!=='basic'&&D.musik!==false)startMusic();
+  $('#open').addEventListener('click',function(ev){if(window.VXCERITA)VXCERITA.buka();burst(ev.clientX,ev.clientY);setTimeout(function(){$('.poster').classList.add('play')},350);$('#cover').classList.add('gone');$('#bnav').hidden=false;if(D&&D.paket!=='basic'&&D.musik!==false)startMusic();
     document.querySelectorAll('.reveal').forEach(function(el){obs?obs.observe(el):el.classList.add('in')})});
 
   // musik lembut (progresi akor klasik, Web Audio)

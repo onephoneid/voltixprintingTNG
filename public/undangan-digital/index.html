@@ -426,9 +426,9 @@ body{overflow-x:clip}
 </div></section>
 
 <section class="sec alt" id="pernikahan"><div class="wrap">
-  <div class="sec-h"><span class="k">UNDANGAN PERNIKAHAN</span><h2><span class="nNikah">26</span> tema pernikahan, termasuk adat Nusantara.</h2><p>Nama mempelai, orang tua, Akad &amp; Resepsi, peta, hitung mundur, dan konfirmasi hadir. Isi sendiri, lihat hasilnya langsung.</p>
+  <div class="sec-h"><span class="k">UNDANGAN PERNIKAHAN</span><h2><span class="nNikah">29</span> tema pernikahan, dari cerita bergerak sampai adat Nusantara.</h2><p>Nama mempelai, orang tua, Akad &amp; Resepsi, peta, hitung mundur, dan konfirmasi hadir. Isi sendiri, lihat hasilnya langsung.</p>
     <p style="margin-top:18px"><a class="btn pri" href="/undangan-digital/buat-nikah">Buat undangan pernikahan →</a></p></div>
-  <p class="swipe"><span><span class="nNikah">26</span> tema pernikahan</span> <b>Geser →</b></p>
+  <p class="swipe"><span><span class="nNikah">29</span> tema pernikahan</span> <b>Geser →</b></p>
   <div class="gal gal5" id="galNikah"></div>
 </div></section>
 
@@ -541,7 +541,7 @@ body{overflow-x:clip}
     document.querySelectorAll('.nNikah').forEach(function(n){n.textContent=th.length});
     $('#galNikah').innerHTML=th.map(function(t,i){var n=NK[i%NK.length];
       return '<article class="card"><a href="/undangan-digital/pernikahan?tema='+t.id+'" class="mw'+(t.name_font==='serif'?' serif':'')+'" style="--ink:'+e(t.ink)+';--acc:'+e(t.acc)+'" aria-label="Contoh tema '+e(t.name)+'">'+
-        '<img src="/assets/undangan-digital/nikah/'+t.id+'.webp" alt="" loading="lazy">'+(t.adat?'<img class="mw-cp" src="/assets/undangan-digital/adat/'+t.id+'/couple-modern.webp" alt="" loading="lazy"><span class="baru" title="Tema adat baru">BARU</span>':'')+'<div class="mw-c'+(t.adat?' up':'')+'"><div class="mw-k">The Wedding of</div><div class="mw-n">'+e(n[0])+'</div><div class="mw-a">&amp;</div><div class="mw-n">'+e(n[1])+'</div><div class="mw-d">'+ds+'</div></div></a>'+
+        '<img src="/assets/undangan-digital/nikah/'+t.id+'.webp" alt="" loading="lazy">'+(t.adat?'<img class="mw-cp" src="/assets/undangan-digital/adat/'+t.id+'/couple-modern.webp" alt="" loading="lazy"><span class="baru" title="Tema adat baru">BARU</span>':'')+(t.cerita?'<span class="baru" title="Tema cerita, bergerak saat digeser">CERITA</span>':'')+'<div class="mw-c'+(t.adat||t.cerita&&t.cerita!=='wayang'?' up':'')+'"'+(t.cerita==='wayang'?' style="top:57%"':'')+'><div class="mw-k">The Wedding of</div><div class="mw-n">'+e(n[0])+'</div><div class="mw-a">&amp;</div><div class="mw-n">'+e(n[1])+'</div><div class="mw-d">'+ds+'</div></div></a>'+
         '<h3>'+e(t.name)+'</h3><div class="acts"><a href="/undangan-digital/pernikahan?tema='+t.id+'">Lihat contoh</a><a class="use" href="/undangan-digital/buat-nikah?tema='+t.id+'">Pakai tema</a></div></article>';
     }).join('');
   }).catch(function(){});

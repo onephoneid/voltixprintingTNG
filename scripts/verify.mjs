@@ -160,6 +160,10 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  assert.equal(K.publik({status:'lunas',data:d,kamera:K.rapikan({aktif:true,maks:999,misi:[' a ','']})},Date.parse('2027-01-05T12:00+07:00')).maks,30);
 }
 { // Nabung Nikah: akun, tema, dan penggabung data dua HP
+ // tema cerita pernikahan: terdaftar di server, punya sampul, skrip sah
+ {const TN=JSON.parse(await readFile('public/undangan-digital/tema-nikah.json','utf8')).themes,srv=(await readFile('api/undangan.js','utf8')).match(/THEMES_NIKAH = \[([^\]]+)\]/)[1];
+ for(const t of TN){assert(srv.includes(`'${t.id}'`),'tema belum di server: '+t.id);assert((await stat(`public/assets/undangan-digital/nikah/${t.id}.webp`)).isFile())}
+ assert.deepEqual(TN.filter(t=>t.cerita).map(t=>t.cerita).sort(),['film','popup','wayang']);assert.equal(spawnSync(process.execPath,['--check','public/undangan-digital/vx-cerita.js']).status,0)}
  for(const f of ['server/nabung-api.mjs','server/nabung-store.mjs','server/nabung-gabung.mjs','public/nabung-nikah/tema.js','public/nabung-nikah/app/sw.js'])assert.equal(spawnSync(process.execPath,['--check',f]).status,0,f);
  const N=await import('../server/nabung-store.mjs'),{gabung}=await import('../server/nabung-gabung.mjs'),app=await readFile('public/nabung-nikah/app/index.html','utf8');
  const W={};vm.runInNewContext(await readFile('public/nabung-nikah/tema.js','utf8'),{window:W});assert.deepEqual(Object.keys(W.TEMA),N.TEMA);
