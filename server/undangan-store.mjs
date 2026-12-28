@@ -4,6 +4,7 @@
 import {createHash, randomBytes, timingSafeEqual} from 'node:crypto';
 import {put, get, list, del} from '@vercel/blob';
 import {publik, rapikan} from './kamera-fase.mjs';
+import {simpanBukti} from './bukti.mjs';
 
 export const PAKET = {basic: {name: 'Basic', price: 20000}, premium: {name: 'Premium', price: 39000}, spesial: {name: 'Spesial', price: 59000}};
 export const storageReady = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
@@ -214,7 +215,7 @@ export async function update(id, key, data) {
 
 export async function checkKey(id, key, terbaru) {
   const rec = validId(id) ? await (terbaru ? bacaTerbaru(id) : readBlob(fileOf(id))) : null;
-  return rec && same(key, rec.keyHash) ? {...pub(rec), data: rec.data} : null;
+  return rec && same(key, rec.keyHash) ? {...pub(rec), data: rec.data, bukti: rec.bukti ? (rec.bukti.cek || 'baru') : ''} : null;
 }
 
 // ---------- admin ----------
@@ -223,12 +224,12 @@ export async function listAll() {
   do {
     const r = await list({prefix: 'undangan/', limit: 1000, cursor});
     const recs = await Promise.all(r.blobs.map(b => readBlob(b.pathname)));
-    out.push(...recs.filter(Boolean).map(x => ({id: x.id, slug: x.slug || '', status: x.status, data: x.data, createdAt: x.createdAt, updatedAt: x.updatedAt, paidAt: x.paidAt || ''})));
+    out.push(...recs.filter(Boolean).map(x => ({id: x.id, slug: x.slug || '', status: x.status, data: x.data, createdAt: x.createdAt, updatedAt: x.updatedAt, paidAt: x.paidAt || '', bukti: x.bukti ? {at: x.bukti.at, cek: x.bukti.cek || ''} : null})));
     cursor = r.hasMore ? r.cursor : undefined;
   } while (cursor);
   return out.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 }
-export async function setStatus(id, status, slug) {
+export async function setStatus(id, status, slug, bukti) {
   if (!validId(id) || !['menunggu', 'lunas'].includes(status)) throw new Error('Data tidak valid.');
   const rec = await bacaTerbaru(id);
   if (!rec) throw new Error('Undangan tidak ditemukan.');
@@ -246,8 +247,31 @@ export async function setStatus(id, status, slug) {
     rec.slug = slug;
   }
   rec.status = status; rec.paidAt = status === 'lunas' ? new Date().toISOString() : '';
+  if (bukti) rec.bukti = bukti;                                                       // dari pelanggan: aktif dulu, dicek admin belakangan
+  else if (rec.bukti) rec.bukti = status === 'lunas' ? {...rec.bukti, cek: 'cocok'} : {...rec.bukti, cek: 'tolak', tolak: (rec.bukti.tolak || 0) + 1};
   await simpan(rec);
   return rec;
+}
+export async function buktiCocok(id) {
+  const rec = validId(id) ? await bacaTerbaru(id) : null;
+  if (!rec || !rec.bukti) throw new Error('Bukti tidak ditemukan.');
+  rec.bukti = {...rec.bukti, cek: 'cocok'}; await simpan(rec); return rec;
+}
+export async function letakBukti(id) { const rec = validId(id) ? await bacaTerbaru(id) : null; return rec && rec.bukti ? rec.bukti.p : ''; }
+
+// Pelanggan mengunggah bukti transfer: undangan langsung aktif. Kalau buktinya pernah ditolak admin, bukti berikutnya menunggu dicek.
+export async function terimaBukti(id, key, foto, asli) {
+  const rec = validId(id) ? await bacaTerbaru(id) : null;
+  if (!rec || !same(key, rec.keyHash)) throw new Error('Pesanan tidak ditemukan.');
+  if (rec.status === 'lunas') return pub(rec);
+  const bukti = {...(await simpanBukti('undangan:' + id, foto, asli)), cek: ''};
+  if (rec.bukti && rec.bukti.tolak) { rec.bukti = {...bukti, tolak: rec.bukti.tolak}; await simpan(rec); return pub(rec); }
+  const d = rec.data, dasar = (rec.slug || slugify(d.jenis === 'nikah' ? d.wanita + '-' + d.pria : d.jenis === 'khitan' ? 'khitan-' + d.nama : d.jenis === 'album' ? 'album-' + d.nama : d.jenis === 'ucapan' ? d.occasion + '-' + d.dari : d.nama + (d.usia ? '-' + d.usia : '')) || 'undangan').slice(0, 36).replace(/-+$/, '');
+  for (const s of [dasar, ...Array.from({length: 8}, (_, i) => dasar + '-' + (i + 2)), 'undangan-' + id]) {
+    if (!validSlug(s)) continue;
+    try { return pub(await setStatus(id, 'lunas', s, bukti)); } catch (e) { if (!/sudah dipakai/.test(String(e && e.message))) throw e; }
+  }
+  throw new Error('Link undangan belum bisa dibuat. Coba lagi.');
 }
 
 // ---------- musik unggahan ----------

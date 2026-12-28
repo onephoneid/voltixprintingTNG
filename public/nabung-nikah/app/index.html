@@ -266,9 +266,9 @@ body.terkunci :is(.uang,.navi,main.isi,#suara,#aturTarget,#jarakBaris){display:n
     <div class="lain"><a class="tautan" href="/nabung-nikah">Belum punya? Lihat 10 temanya</a><a class="tautan" target="_blank" rel="noopener" href="https://wa.me/6283893793285?text=Halo%20Voltix%2C%20saya%20lupa%20PIN%20aplikasi%20Nabung%20Nikah.">Lupa PIN</a></div>
   </form>
   <div id="pBayar" hidden>
-    <h1>Tinggal bayar Rp5.000</h1><p class="redup">Pesananmu sudah tercatat. Bayar sekali, lalu kirim buktinya lewat WhatsApp. Admin akan mengaktifkan aplikasinya.</p>
+    <h1>Tinggal bayar Rp5.000</h1><p class="redup">Pesananmu sudah tercatat. Bayar sekali, unggah bukti transfernya, lalu aplikasi langsung terbuka.</p>
     <div class="status"><span>Kode pesanan</span><span id="kodeP"></span></div>
-    <a class="utama" id="payBtn" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">Kirim bukti lewat WhatsApp</a>
+    <a class="utama" id="payBtn" data-nabung="1" data-harga="5000" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">Kirim bukti lewat WhatsApp</a>
     <div class="lain"><button class="kedua" type="button" id="cekBayar">Saya sudah bayar, cek status</button><button class="tautan" type="button" data-keluar>Keluar</button></div>
   </div>
 </section>
@@ -777,7 +777,8 @@ function sesudahMasuk(j){
 $('pMasuk').onsubmit=async e=>{e.preventDefault();const b=$('tblMasuk');b.disabled=true;b.textContent='Memeriksa…';$('salahMasuk').hidden=true;
   try{const j=await api({action:'masuk',wa:$('wa').value,pin:$('pin').value});$('pin').value='';sesudahMasuk(j)}
   catch(x){$('salahMasuk').textContent=navigator.onLine?x.message:'Tidak ada internet. Coba lagi setelah tersambung.';$('salahMasuk').hidden=false}b.disabled=false;b.textContent='Masuk'};
-$('cekBayar').onclick=async()=>{const b=$('cekBayar');b.disabled=true;try{const j=await api();if(j.akun.status==='lunas'){sesudahMasuk(j);taburMelati();bunyi()}else kabari('Belum aktif. Kirim buktinya lewat WhatsApp, lalu cek lagi.')}catch(x){x.status===401?tampilPintu('pMasuk'):kabari(x.message)}b.disabled=false};
+$('cekBayar').onclick=async()=>{const b=$('cekBayar');b.disabled=true;try{const j=await api();if(j.akun.status==='lunas'){sesudahMasuk(j);taburMelati();bunyi()}else kabari('Belum aktif. Unggah bukti transfernya dulu.')}catch(x){x.status===401?tampilPintu('pMasuk'):kabari(x.message)}b.disabled=false};
+document.addEventListener('vxbayar',e=>{sesudahMasuk(e.detail);taburMelati();bunyi();setTimeout(()=>$('tblPasang').click(),2600)});
 document.querySelectorAll('[data-keluar]').forEach(b=>b.onclick=async()=>{
   if(kotor){await kirim();if(kotor)return kabari('Masih ada catatan yang belum terkirim. Sambungkan internet dulu.')}
   try{await api({action:'keluar'})}catch(e){return kabari('Tidak ada internet. Coba lagi nanti.')}
@@ -803,6 +804,6 @@ if(CONTOH){
   .catch(e=>{if(e.status===401)tampilPintu('pMasuk');else if(AKUN&&AKUN.status==='lunas')$('sinkron').textContent='Tanpa internet';else{tampilPintu('pMasuk');$('salahMasuk').textContent='Belum tersambung ke server. Periksa internet lalu coba lagi.';$('salahMasuk').hidden=false}});
 }
 </script>
-<script src="/undangan-digital/vx-bayar.js"></script>
+<script src="/undangan-digital/vx-bayar.js?v=2"></script>
 </body>
 </html>

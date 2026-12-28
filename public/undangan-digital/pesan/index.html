@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1668e8">
+<title>Pesan Undangan Digital, Bayar QRIS | Voltix Printing</title>
+<meta name="description" content="Pilih tema undangan digital, bayar lewat QRIS, unggah bukti transfer, dan undanganmu langsung aktif. Mulai Rp20.000.">
+<link rel="canonical" href="https://voltixprintingtng.vercel.app/undangan-digital/pesan">
+<link rel="icon" type="image/png" href="/assets/voltix-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>
+:root{--blue:#1668e8;--blue-d:#0b49b8;--ink:#111827;--sub:#4b5563;--line:#d9dfe9;--soft:#eef2f9}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2937;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--blue-d)}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hd{border-bottom:1px solid var(--line)}.hd div{max-width:1060px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.hd a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}.hd .lg{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.02em}.hd img{width:34px;height:34px;object-fit:contain}
+main{max-width:1060px;margin:0 auto;padding:28px 20px 80px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px 64px;align-items:start}
+h1{font-size:clamp(28px,4vw,38px);line-height:1.15;letter-spacing:-.025em;color:var(--ink);margin:0}.ld{margin:8px 0 0;color:var(--sub);max-width:34em}
+.kpl{grid-column:1/-1}
+fieldset{border:0;margin:0 0 30px;padding:0;min-width:0}legend,.lg2{display:block;padding:0;font-weight:700;font-size:18px;color:var(--ink);margin:0 0 12px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:14px}.seg label{position:relative;flex:1;text-align:center}.seg span{display:grid;place-items:center;min-height:44px;padding:0 6px;border-radius:9px;font-weight:600;font-size:15px;line-height:1.2;cursor:pointer}.seg input:checked+span{background:#fff;color:var(--blue-d);box-shadow:0 1px 3px rgba(17,24,39,.18)}
+.seg input,.pk input,.tm input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.seg input:focus-visible+span{outline:3px solid var(--blue)}
+.tm{display:flex;gap:12px;overflow-x:auto;padding:5px 20px 12px 5px;margin:0 -20px 0 -5px;scroll-snap-type:x proximity}.tm label{position:relative;flex:0 0 104px;scroll-snap-align:start;scroll-margin-left:5px;font-size:13.5px;font-weight:600;line-height:1.3;cursor:pointer}.tm img{display:block;width:104px;height:185px;object-fit:cover;border-radius:10px;background:var(--soft);margin-bottom:7px;outline:3px solid transparent;outline-offset:2px}.tm input:checked~img{outline-color:var(--blue)}.tm input:checked~span{color:var(--blue-d)}.tm input:focus-visible~img{outline-color:var(--ink)}
+.lc{margin:2px 0 0;font-size:15px}
+.pk{border:1px solid var(--line);border-radius:14px;overflow:hidden}.pk label{position:relative;display:grid;grid-template-columns:22px 1fr auto;gap:2px 12px;align-items:center;padding:14px 16px;cursor:pointer}.pk label+label{border-top:1px solid var(--line)}.pk i{width:22px;height:22px;border-radius:50%;border:2px solid #9aa6ba}.pk b{color:var(--ink)}.pk strong{color:var(--ink);font-size:17px}.pk small{grid-column:2/4;font-size:14px;color:var(--sub);line-height:1.45}
+.pk label:has(:checked){background:#edf3ff}.pk :checked~i{border:7px solid var(--blue)}.pk label:has(:focus-visible){outline:3px solid var(--blue);outline-offset:-3px}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:16px}.gr label{font-weight:600;font-size:15px;color:var(--ink)}.gr small{display:block;font-weight:400;font-size:14px;color:var(--sub);margin-top:5px}.gr input{display:block;width:100%;height:50px;margin-top:6px;border:1.5px solid #aab4c5;border-radius:11px;padding:0 14px;font-size:16px;background:#fff}.gr .l{grid-column:1/-1}
+.bt{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-weight:700;font-size:16.5px;text-decoration:none;text-align:center;cursor:pointer;width:100%}.bt:hover{background:var(--blue-d)}.bt:disabled{background:#8fa6cc;cursor:wait}.bt.g{background:#fff;color:var(--ink);border:1.5px solid #aab4c5}.bt.g:hover{background:var(--soft)}
+.er{color:#b42318;font-weight:600;margin:0 0 12px}.al{text-align:center;font-size:15px;margin:16px 0 0;color:var(--sub)}
+.sm{position:sticky;top:20px}.sm canvas{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:16px;background:var(--soft)}.sm p{margin:10px 0 0;font-size:14px;color:var(--sub)}
+.pes{display:grid;grid-template-columns:76px 1fr;gap:4px 16px;align-items:center;padding:16px 0;border:solid var(--line);border-width:1px 0;margin-top:20px}.pes img{width:76px;height:112px;object-fit:cover;border-radius:8px}.pes b{display:block;color:var(--ink);font-size:18px;line-height:1.3}.pes p{margin:3px 0 0;font-size:15px;color:var(--sub)}
+.tl{border:0;background:none;padding:6px 0;color:var(--blue-d);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ln{display:flex;gap:8px;margin:20px 0 28px}.ln input{flex:1;min-width:0;height:52px;border:1.5px solid #aab4c5;border-radius:12px;padding:0 14px;font-weight:600;font-size:16px;background:#fff}.ln .bt{width:auto;flex:none}
+.un{display:grid;grid-template-columns:1fr 1fr;gap:10px}.blk{margin:0 0 30px}.blk p{margin:-6px 0 14px;color:var(--sub);font-size:15px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);padding-top:22px}.sm{position:static;width:min(260px,72vw);margin:0 auto}#fPesan+.sm{order:-1}main.isi .sm{display:none}main.jadi .sm{order:0}}
+@media(max-width:460px){.un{grid-template-columns:1fr}}
+</style>
+<script defer src="/affiliate-ref.js?v=1"></script>
+</head>
+<body>
+<header class="hd"><div><a class="lg" href="/"><img src="/assets/voltix-logo.png" alt="" width="34" height="34">Voltix Printing</a><a href="/undangan-digital">Lihat semua tema</a></div></header>
+<main id="m" class="isi">
+  <div class="kpl"><h1 id="jd">Pesan undangan</h1><p class="ld" id="ld">Pilih tema, bayar lewat QRIS, unggah buktinya. Undanganmu langsung aktif.</p></div>
+
+  <form id="fPesan" novalidate>
+    <fieldset><legend>Tema</legend>
+      <div class="seg" id="seg"><label><input type="radio" name="jenis" value="nikah" checked><span>Pernikahan</span></label><label><input type="radio" name="jenis" value="ultah"><span>Ulang tahun</span></label><label><input type="radio" name="jenis" value="khitan"><span>Khitanan</span></label></div>
+      <div class="tm" id="tm" role="radiogroup" aria-label="Pilih tema"></div><p class="lc"><a id="lihat" target="_blank" rel="noopener">Lihat contoh tema ini</a></p>
+    </fieldset>
+    <fieldset><legend>Paket</legend><div class="pk">
+      <label><input type="radio" name="paket" value="basic"><i></i><b>Basic</b><strong>Rp20.000</strong><small>Tema, hitung mundur, peta, konfirmasi hadir.</small></label>
+      <label><input type="radio" name="paket" value="premium" checked><i></i><b>Premium</b><strong>Rp39.000</strong><small>Ditambah foto, musik, nama tamu, dan Kamera Tamu 60 foto.</small></label>
+      <label><input type="radio" name="paket" value="spesial"><i></i><b>Spesial</b><strong>Rp59.000</strong><small>Ditambah Kamera Tamu 250 foto, dirapikan tim desain, revisi sepuasnya.</small></label>
+    </div></fieldset>
+    <fieldset><legend>Data undangan</legend><div class="gr">
+      <label data-j="nikah">Mempelai wanita<input name="wanita" maxlength="30" autocomplete="off" placeholder="Nama panggilan"></label>
+      <label data-j="nikah">Mempelai pria<input name="pria" maxlength="30" autocomplete="off" placeholder="Nama panggilan"></label>
+      <label data-j="ultah khitan">Nama anak<input name="nama" maxlength="30" autocomplete="off" placeholder="Nama panggilan"></label>
+      <label data-j="ultah khitan">Usia<input name="usia" inputmode="numeric" maxlength="2" autocomplete="off"></label>
+      <label>Tanggal acara<input name="tanggal" type="date" required></label>
+      <label>Nomor WhatsApp<input name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812xxxxxxxx" required></label>
+      <small class="l">Jam, tempat, dan foto diisi setelah bayar. Nama dan tanggal juga masih bisa diubah.</small>
+    </div></fieldset>
+    <p class="er" id="er" role="alert" hidden></p>
+    <button class="bt" id="lanjut" type="submit">Lanjut bayar Rp39.000</button>
+    <p class="al">Mau isi dan lihat hasilnya dulu? <a id="dulu">Buat dulu, bayar nanti</a></p>
+  </form>
+
+  <section id="sBayar" hidden>
+    <div class="pes"><img id="pg" alt=""><div><b id="pn"></b><p id="pt"></p><button class="tl" type="button" id="ubah">Ubah pesanan</button></div></div>
+    <div id="byr"></div>
+  </section>
+
+  <section id="sJadi" hidden>
+    <span class="lg2">Link undangan</span><div class="ln" style="margin-top:0"><input id="lnk" readonly aria-label="Link undangan"><button class="bt" type="button" id="slin">Salin</button></div>
+    <div class="blk" id="bIsi"><span class="lg2">Lengkapi isinya</span><p>Isi jam, tempat, foto, dan musik sebelum link disebar ke tamu.</p><a class="bt" id="isi">Isi data undangan</a></div>
+    <div class="blk"><span class="lg2">Unduh</span><p id="uk">Gambar cocok untuk status WhatsApp. Kode QR cocok ditempel di undangan cetak.</p><div class="un"><button class="bt g" type="button" id="uGbr">Unduh gambar undangan</button><button class="bt g" type="button" id="uQr">Unduh kode QR</button></div><p class="er" id="uer" role="alert" style="margin:12px 0 0" hidden></p></div>
+    <div class="blk"><span class="lg2">Bagikan ke tamu</span><p>Buat link dengan nama tamu dan lihat siapa yang hadir.</p><div class="un"><a class="bt g" id="buka" target="_blank" rel="noopener">Buka undangan</a><a class="bt g" id="kel">Halaman pemilik</a></div></div>
+    <p class="al" style="text-align:left">Simpan alamat halaman ini. Kamu butuh alamat ini untuk mengubah undangan nanti. <button class="tl" type="button" id="slk">Salin alamat halaman</button></p>
+  </section>
+
+  <aside class="sm"><canvas id="cv" width="1080" height="1920" role="img" aria-label="Gambar undangan dengan nama dan tanggalmu"></canvas><p id="cap">Gambar ini ikut bisa diunduh setelah bayar.</p></aside>
+</main>
+<script src="/undangan-digital/vx-fx.js?v=5"></script><script src="/undangan-digital/vx-poster.js?v=1"></script><script src="/undangan-digital/vx-bayar.js?v=2"></script>
+<script>
+'use strict';
+(function(){
+  var $=function(i){return document.getElementById(i)},f=$('fPesan'),Q=new URLSearchParams(location.search),HARGA={basic:20000,premium:39000,spesial:59000},NAMA={basic:'Basic',premium:'Premium',spesial:'Spesial'};
+  var J={nikah:{file:'nikah',dir:'nikah',contoh:'pernikahan',buat:'buat-nikah',p:'/w/',t:'Pernikahan'},ultah:{file:'ultah',dir:'poster',contoh:'ulang-tahun',buat:'buat',p:'/u/',t:'Ulang tahun'},khitan:{file:'khitan',dir:'khitan',contoh:'khitanan',buat:'buat-khitan',p:'/k/',t:'Khitanan'},ucapan:{file:'ucapan',dir:'ucapan',contoh:'ucapan',buat:'buat-ucapan',p:'/c/',t:'Kartu ucapan'}};
+  var TEMA={},jenis=J[Q.get('jenis')]&&Q.get('jenis')!=='ucapan'?Q.get('jenis'):'nikah',tema=Q.get('tema')||'',id=Q.get('id')||'',key=Q.get('key')||'',R=null,rp=VXBAYAR.rp;
+  if(HARGA[Q.get('paket')])f.paket.value=Q.get('paket');
+  function ambilTema(j){return TEMA[j]?Promise.resolve(TEMA[j]):fetch('/undangan-digital/tema-'+J[j].file+'.json').then(function(r){return r.json()}).then(function(x){return TEMA[j]=(x.themes||[]).filter(function(t){return /^[a-z0-9-]+$/.test(t.id)})})}
+  var kini=function(){return (TEMA[jenis]||[]).filter(function(t){return t.id===tema})[0]||(TEMA[jenis]||[])[0]};
+  var src=function(j,t){return '/assets/undangan-digital/'+(t.adat?'adat/'+t.id+'/thumb':J[j].dir+'/'+t.id)+'.webp'};
+  function data(){ // isi lama (kalau ada) tetap dipertahankan
+    var o=Object.assign({},R&&R.data||{}),v=function(n){return f[n].value.trim()};o.paket=f.paket.value;o.tema=kini().id;o.waPemesan=v('wa');
+    if(jenis==='nikah'){o.jenis='nikah';o.wanita=v('wanita');o.pria=v('pria');o.akadTanggal=v('tanggal');
+      if(!R){o.arab=true;o.quote='Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.';o.quoteSumber='QS. Ar-Rum: 21'}}
+    else{o.nama=v('nama');o.usia=v('usia').replace(/\D/g,'');o.tanggal=v('tanggal');if(jenis==='khitan'){o.jenis='khitan';if(!R)o.quote='Semoga ananda tumbuh menjadi anak yang sholeh, berbakti kepada orang tua, agama, nusa, dan bangsa.'}}
+    return o}
+  var tj=0;function lukis(link){var t=kini();if(!t||!J[jenis]||jenis==='ucapan')return Promise.resolve();var d=R&&!$('sJadi').hidden?R.data:data();return VXPOSTER.gambar($('cv'),{jenis:jenis,tema:t,d:d,link:link||''})}
+  function pratinjau(){clearTimeout(tj);tj=setTimeout(function(){lukis()},180)}
+  function pilih(){var t=kini();tema=t.id;$('lihat').href='/undangan-digital/'+J[jenis].contoh+'?tema='+t.id;$('dulu').href='/undangan-digital/'+J[jenis].buat+(id?'?id='+id+'&key='+encodeURIComponent(key):'?tema='+t.id+'&paket='+f.paket.value);$('lanjut').textContent='Lanjut bayar '+rp(HARGA[f.paket.value]);pratinjau()}
+  function gambarTema(){return ambilTema(jenis).then(function(L){var w=$('tm');w.textContent='';var k=kini();tema=k.id;
+    document.querySelectorAll('[data-j]').forEach(function(e){e.hidden=e.dataset.j.split(' ').indexOf(jenis)<0});
+    L.forEach(function(t){var l=document.createElement('label'),i=document.createElement('input'),g=document.createElement('img'),s=document.createElement('span');i.type='radio';i.name='tema';i.value=t.id;i.checked=t.id===tema;g.src=src(jenis,t);g.alt='';g.loading='lazy';g.width=104;g.height=185;s.textContent=t.name;l.append(i,g,s);w.append(l);if(i.checked)setTimeout(function(){w.scrollLeft=l.offsetLeft-w.offsetLeft-5},0)});pilih()})}
+  function layar(n){['fPesan','sBayar','sJadi'].forEach(function(x){$(x).hidden=x!==n});$('m').className=n==='sJadi'?'jadi':'isi';$('seg').hidden=!!id}
+  function judul(d){return jenis==='nikah'?d.wanita+' & '+d.pria:jenis==='ucapan'?'Kartu dari '+d.dari:d.nama+(d.usia?', '+d.usia+' tahun':'')}
+  function bayar(){var d=R.data,t=kini();layar('sBayar');$('jd').textContent='Bayar dan unggah bukti';$('ld').textContent=R.bukti==='tolak'?'Bukti sebelumnya belum cocok dengan pembayaran yang masuk. Unggah bukti yang benar di bawah.':'Undangan langsung aktif setelah bukti transfer terkirim.';
+    $('pg').src=src(jenis,t);$('pn').textContent=judul(d);$('pt').textContent=J[jenis].t+', tema '+t.name+', paket '+NAMA[d.paket];
+    VXBAYAR.pasang($('byr'),{harga:HARGA[d.paket],id:id,key:key,sukses:function(j){R.status=j.status;R.slug=j.slug;setTimeout(function(){jadi();scrollTo(0,0)},700)}});scrollTo(0,0);lukis()}
+  function jadi(){var d=R.data,link=location.origin+J[jenis].p+(R.slug||id);layar('sJadi');$('jd').textContent='Undanganmu sudah aktif';$('ld').textContent=judul(d)+', paket '+NAMA[d.paket]+'.';
+    var kos=jenis!=='ucapan'&&!(d.tempat||d.akadTempat||d.resepsiTempat);$('bIsi').querySelector('span').textContent=kos?'Lengkapi isinya':'Ubah isi';$('bIsi').querySelector('p').textContent=kos?'Isi jam, tempat, foto, dan musik sebelum link disebar ke tamu.':'Perubahan langsung tampil di link yang sama.';$('isi').textContent=kos?'Isi data undangan':'Ubah data undangan';
+    var q='?id='+id+'&key='+encodeURIComponent(key);$('lnk').value=link;$('buka').href=link;$('isi').href='/undangan-digital/'+J[jenis].buat+q;$('kel').href='/undangan-digital/kelola'+q;$('cap').textContent='Gambar undangan yang bisa diunduh.';
+    if(jenis==='ucapan'){$('uGbr').hidden=true;$('uk').textContent='Kode QR cocok ditempel di kartu atau hampers.';document.querySelector('.sm').hidden=true}else lukis(link.replace(/^https?:\/\//,''))}
+  function salin(b,v){var a=b.textContent,ok=function(){b.textContent='Tersalin';setTimeout(function(){b.textContent=a},1600)};if(navigator.clipboard)navigator.clipboard.writeText(v).then(ok,function(){});else{$('lnk').select();document.execCommand('copy');ok()}}
+  function ingat(){try{var l=JSON.parse(localStorage.getItem('vx_undangan')||'[]').filter(function(x){return x.id!==id});l.unshift({id:id,key:key});localStorage.setItem('vx_undangan',JSON.stringify(l.slice(0,10)));localStorage.setItem('vxown:'+id,key)}catch(e){}}
+  function unduh(b,kerja){var a=b.textContent;b.disabled=true;b.textContent='Menyiapkan…';$('uer').hidden=true;kerja().catch(function(){$('uer').textContent='Belum bisa diunduh. Periksa internet lalu coba lagi.';$('uer').hidden=false}).then(function(){b.disabled=false;b.textContent=a})}
+  var nm=function(){return (R.slug||id)};
+  $('uGbr').onclick=function(){unduh(this,function(){return lukis($('lnk').value.replace(/^https?:\/\//,'')).then(function(){return VXPOSTER.simpan($('cv'),'undangan-'+nm()+'.jpg','image/jpeg')})})};
+  $('uQr').onclick=function(){unduh(this,function(){return VXPOSTER.qr($('lnk').value,judul(R.data)).then(function(c){return VXPOSTER.simpan(c,'qr-'+nm()+'.png')})})};
+  $('slin').onclick=function(){salin(this,$('lnk').value)};$('slk').onclick=function(){salin(this,location.href)};
+  $('ubah').onclick=function(){layar('fPesan');$('jd').textContent='Ubah pesanan';$('ld').textContent='Setelah diubah, lanjut ke pembayaran lagi.';isiForm();scrollTo(0,0)};
+  function isiForm(){var d=R.data;f.paket.value=d.paket;f.wa.value=d.waPemesan||'';f.tanggal.value=jenis==='nikah'?(d.akadTanggal||d.resepsiTanggal):d.tanggal;['wanita','pria','nama','usia'].forEach(function(k){f[k].value=d[k]||''});return gambarTema()}
+  f.addEventListener('change',function(e){if(e.target.name==='jenis'){jenis=e.target.value;tema='';gambarTema()}else if(e.target.name==='tema'){tema=e.target.value;pilih()}else pilih()});f.addEventListener('input',function(e){if(e.target.type!=='radio')pratinjau()});
+  var er=$('er');function salah(t,el){er.textContent=t;er.hidden=false;if(el)el.focus()}
+  f.addEventListener('submit',function(e){e.preventDefault();er.hidden=true;
+    if(jenis==='nikah'){if(!f.wanita.value.trim())return salah('Isi nama mempelai wanita.',f.wanita);if(!f.pria.value.trim())return salah('Isi nama mempelai pria.',f.pria)}else if(f.nama.value.trim().length<2)return salah('Isi nama anak.',f.nama);
+    if(!f.tanggal.value)return salah('Isi tanggal acara. Masih bisa diubah nanti.',f.tanggal);var w=f.wa.value.replace(/\D/g,'').replace(/^(0|62)/,'');if(!/^8\d{7,11}$/.test(w))return salah('Nomor WhatsApp belum benar, contoh 081234567890.',f.wa);
+    var b=$('lanjut'),t=b.textContent;b.disabled=true;b.textContent='Menyimpan…';
+    fetch('/api/undangan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:id?'update':'create',id:id||undefined,key:key||undefined,data:data()})}).then(function(r){return r.json()}).then(function(j){if(j.error)throw new Error(j.error);
+      if(j.key)key=j.key;id=j.id;var wa=f.wa.value;R={data:Object.assign({},j.invite.data,{waPemesan:wa}),status:j.invite.status,slug:j.invite.slug,bukti:R&&R.bukti};ingat();history.replaceState(null,'','/undangan-digital/pesan?id='+id+'&key='+encodeURIComponent(key));bayar()})
+      .catch(function(x){salah(x instanceof TypeError?'Tidak ada internet. Coba lagi setelah tersambung.':x.message)}).then(function(){b.disabled=false;b.textContent=t})});
+  if(id&&key){$('fPesan').hidden=true;$('jd').textContent='Membuka pesanan…';$('ld').textContent='';
+    fetch('/api/undangan?id='+encodeURIComponent(id)+'&key='+encodeURIComponent(key),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j.error)throw new Error(j.error);if(j.data.jenis==='album'){location.replace('/kamera-tamu/kelola'+location.search);return}
+      R=j;jenis=J[j.data.jenis]?j.data.jenis:'ultah';tema=j.data.tema;ingat();return ambilTema(jenis).then(function(){R.status==='lunas'?jadi():jenis==='ucapan'?(function(){bayar();$('ubah').hidden=true;document.querySelector('.sm').hidden=true})():bayar()})})
+      .catch(function(x){$('jd').textContent='Pesanan tidak bisa dibuka';$('ld').textContent=x instanceof TypeError?'Periksa internet, lalu muat ulang halaman ini.':'Alamatnya tidak lengkap atau salah. Buka lagi dari link yang kamu simpan.';document.querySelector('.sm').hidden=true})}
+  else{id=key='';f.jenis.value=jenis;gambarTema().catch(function(){salah('Tema belum bisa dimuat. Periksa internet, lalu muat ulang.')})}
+})();
+</script>
+</body>
+</html>

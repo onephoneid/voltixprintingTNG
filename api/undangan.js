@@ -1,6 +1,7 @@
 // API undangan digital self-service: pelanggan membuat & mengedit undangan, admin menandai lunas.
-import {PAKET, storageReady, cleanData, cleanNikah, cleanKhitan, cleanUcapan, cleanAlbum, listUcapan, addUcapan, getPublic, create, update, checkKey, listAll, setStatus, validId} from '../server/undangan-store.mjs';
+import {PAKET, storageReady, cleanData, cleanNikah, cleanKhitan, cleanUcapan, cleanAlbum, listUcapan, addUcapan, getPublic, create, update, checkKey, listAll, setStatus, validId, terimaBukti, buktiCocok, letakBukti} from '../server/undangan-store.mjs';
 import {isAuthed, saveImage} from '../server/admin-store.mjs';
+import {gambarBukti} from '../server/bukti.mjs';
 import nabung from '../server/nabung-api.mjs';
 
 // harus sama dengan id di public/undangan-digital/tema-ultah.json
@@ -39,6 +40,10 @@ export default {
         if (!(await isAuthed(request))) return json({error: 'Silakan masuk sebagai admin.'}, 401);
         return json({items: await listAll(), paket: PAKET});
       }
+      if (url.searchParams.get('bukti')) {
+        if (!(await isAuthed(request))) return json({error: 'Silakan masuk sebagai admin.'}, 401);
+        return gambarBukti(await letakBukti(url.searchParams.get('bukti')));
+      }
       if (url.searchParams.get('ucapan')) return json({items: await listUcapan(url.searchParams.get('ucapan'))});
       const id = url.searchParams.get('id');
       const key = url.searchParams.get('key');
@@ -59,6 +64,15 @@ export default {
         if (!(await isAuthed(request))) return json({error: 'Silakan masuk sebagai admin.'}, 401);
         const r = await setStatus(b.id, b.status, b.slug);
         return json({ok: true, id: r.id, status: r.status, slug: r.slug || ''});
+      }
+      if (b.action === 'bukti-cocok') {
+        if (!(await isAuthed(request))) return json({error: 'Silakan masuk sebagai admin.'}, 401);
+        await buktiCocok(b.id); return json({ok: true});
+      }
+      if (b.action === 'bukti') {
+        if (limited(ip, 'bukti', 12, 60 * 60 * 1000)) return json({error: 'Terlalu sering mencoba. Coba lagi satu jam lagi.'}, 429);
+        const r = await terimaBukti(b.id, b.key, b.foto, b.asli);
+        return json({ok: true, status: r.status, slug: r.slug});
       }
       if (b.action === 'ucapan') {
         if (limited(ip, 'ucapan', 12, 60 * 60 * 1000)) return json({error: 'Terlalu sering. Coba lagi nanti.'}, 429);

@@ -160,6 +160,8 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  assert.equal(K.publik({status:'lunas',data:d,kamera:K.rapikan({aktif:true,maks:999,misi:[' a ','']})},Date.parse('2027-01-05T12:00+07:00')).maks,30);
 }
 { // Nabung Nikah: akun, tema, dan penggabung data dua HP
+ // bayar otomatis: harga di halaman pesan sama dengan server
+ {const {PAKET}=await import('../server/undangan-store.mjs'),ps=await readFile('public/undangan-digital/pesan/index.html','utf8');for(const k in PAKET)assert(ps.includes(`${k}:${PAKET[k].price}`),'harga '+k);assert((await stat('public/assets/pembayaran/qris-bca.png')).isFile());for(const f of ['server/bukti.mjs','public/undangan-digital/vx-bayar.js','public/undangan-digital/vx-poster.js'])assert.equal(spawnSync(process.execPath,['--check',f]).status,0,f)}
  // tema cerita pernikahan: terdaftar di server, punya sampul, skrip sah
  {const TN=JSON.parse(await readFile('public/undangan-digital/tema-nikah.json','utf8')).themes,srv=(await readFile('api/undangan.js','utf8')).match(/THEMES_NIKAH = \[([^\]]+)\]/)[1];
  for(const t of TN){assert(srv.includes(`'${t.id}'`),'tema belum di server: '+t.id);assert((await stat(`public/assets/undangan-digital/nikah/${t.id}.webp`)).isFile())}

@@ -1,4 +1,4 @@
-const V='vxn-f05b0e04',F='vxn-font',A='/nabung-nikah/app/';
+const V='vxn-b0a5ab17',F='vxn-font',A='/nabung-nikah/app/';
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll([A,'/nabung-nikah/tema.js?v=1'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('vxn-')&&n!==V&&n!==F).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

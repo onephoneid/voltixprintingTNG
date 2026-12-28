@@ -525,7 +525,7 @@ body{overflow-x:clip}
         '<img src="/assets/undangan-digital/poster/'+t.id+'.webp" alt="" loading="lazy">'+(t.baru?'<span class="baru" title="Tema baru, poster bergerak">BARU</span>':'')+
         '<div class="mp-t"><div class="mp-rib">Undangan Ulang Tahun</div><div class="mp-name">'+e(s[0])+'</div><div class="mp-age"><small>yang ke-</small><b>'+e(s[1])+'</b></div></div>'+
         '<div class="mp-pills"><div class="mp-pill"><i>📅</i><span>'+e(tgl)+'</span></div><div class="mp-pill"><i>⏰</i><span>11.00 – 14.00 WIB</span></div><div class="mp-pill"><i>📍</i><span>Rumah '+e(s[0])+'</span></div></div></a>'+
-        '<h3>'+e(t.name)+'</h3><div class="acts"><a href="/undangan-digital/ulang-tahun?tema='+t.id+'">Lihat contoh</a><a class="use" href="/undangan-digital/buat?tema='+t.id+'">Pakai tema</a></div></article>';
+        '<h3>'+e(t.name)+'</h3><div class="acts"><a href="/undangan-digital/ulang-tahun?tema='+t.id+'">Lihat contoh</a><a class="use" href="/undangan-digital/pesan?jenis=ultah&tema='+t.id+'">Pesan</a></div></article>';
     }).join('');
     document.querySelectorAll('.nUltah').forEach(function(n){n.textContent=themes.length});
     show(cur);
@@ -542,7 +542,7 @@ body{overflow-x:clip}
     $('#galNikah').innerHTML=th.map(function(t,i){var n=NK[i%NK.length];
       return '<article class="card"><a href="/undangan-digital/pernikahan?tema='+t.id+'" class="mw'+(t.name_font==='serif'?' serif':'')+'" style="--ink:'+e(t.ink)+';--acc:'+e(t.acc)+'" aria-label="Contoh tema '+e(t.name)+'">'+
         '<img src="/assets/undangan-digital/nikah/'+t.id+'.webp" alt="" loading="lazy">'+(t.adat?'<img class="mw-cp" src="/assets/undangan-digital/adat/'+t.id+'/couple-modern.webp" alt="" loading="lazy"><span class="baru" title="Tema adat baru">BARU</span>':'')+(t.cerita?'<span class="baru" title="Tema cerita, bergerak saat digeser">CERITA</span>':'')+'<div class="mw-c'+(t.adat||t.cerita&&t.cerita!=='wayang'?' up':'')+'"'+(t.cerita==='wayang'?' style="top:57%"':'')+'><div class="mw-k">The Wedding of</div><div class="mw-n">'+e(n[0])+'</div><div class="mw-a">&amp;</div><div class="mw-n">'+e(n[1])+'</div><div class="mw-d">'+ds+'</div></div></a>'+
-        '<h3>'+e(t.name)+'</h3><div class="acts"><a href="/undangan-digital/pernikahan?tema='+t.id+'">Lihat contoh</a><a class="use" href="/undangan-digital/buat-nikah?tema='+t.id+'">Pakai tema</a></div></article>';
+        '<h3>'+e(t.name)+'</h3><div class="acts"><a href="/undangan-digital/pernikahan?tema='+t.id+'">Lihat contoh</a><a class="use" href="/undangan-digital/pesan?jenis=nikah&tema='+t.id+'">Pesan</a></div></article>';
     }).join('');
   }).catch(function(){});
 
@@ -554,7 +554,7 @@ body{overflow-x:clip}
       return '<article class="card"><a href="/undangan-digital/khitanan?tema='+t.id+'" class="mw'+(t.name_font==='serif'?' serif':t.name_font==='fun'?' fun':'')+'" style="--ink:'+e(t.ink)+';--acc:'+e(t.acc)+'" aria-label="Contoh tema '+e(t.name)+'">'+
         '<img src="/assets/undangan-digital/khitan/'+t.id+'.webp" alt="" loading="lazy"><div class="mw-c"><div class="mw-badge">Tasyakuran Khitanan</div><div class="mw-n">'+e(n[0])+'</div><div class="mw-age">Usia '+e(n[1])+' tahun</div><div class="mw-d">'+ds+'</div></div>'+
         '<img class="mw-kid" src="/assets/undangan-digital/motion/anak-koko.webp" alt="" loading="lazy" style="position:absolute;inset:auto 3cqw 3cqw auto;width:30cqw;height:auto;z-index:1;object-fit:contain"></a>'+
-        '<h3>'+e(t.name)+'</h3><div class="acts"><a href="/undangan-digital/khitanan?tema='+t.id+'">Lihat contoh</a><a class="use" href="/undangan-digital/buat-khitan?tema='+t.id+'">Pakai tema</a></div></article>';
+        '<h3>'+e(t.name)+'</h3><div class="acts"><a href="/undangan-digital/khitanan?tema='+t.id+'">Lihat contoh</a><a class="use" href="/undangan-digital/pesan?jenis=khitan&tema='+t.id+'">Pesan</a></div></article>';
     }).join('');
   }).catch(function(){});
 

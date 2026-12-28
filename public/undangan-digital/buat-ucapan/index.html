@@ -184,7 +184,7 @@ label.f small{font-weight:400;color:var(--sub)}
 
   <section class="box done" id="done" hidden>
     <h2>✅ Undanganmu sudah dibuat</h2>
-    <p class="hint" id="doneStatus">Statusnya <b>belum aktif</b>: ada tanda "CONTOH" sampai pembayaran dikonfirmasi.</p>
+    <p class="hint" id="doneStatus">Statusnya <b>belum aktif</b>: ada tanda "CONTOH" sampai bukti transfer diunggah.</p>
     <label class="f" id="lnkLabel">Link undangan</label>
     <div class="linkrow"><input id="lnk" readonly><button class="btn ghost sm" type="button" data-copy="lnk">Salin</button><a class="btn ghost sm" id="openLnk" target="_blank" rel="noopener">Buka</a></div>
     <label class="f">Link edit (rahasia, simpan baik-baik)</label>
@@ -193,8 +193,8 @@ label.f small{font-weight:400;color:var(--sub)}
     <div class="linkrow"><input id="own" readonly><a class="btn pri sm" id="openOwn" target="_blank" rel="noopener">Buka halaman pemilik</a></div>
     <ol class="steps" id="paySteps">
       <li>Cek undangannya lewat tombol <b>Buka</b>. Mau ubah? Edit form di atas lalu simpan lagi.</li>
-      <li>Kalau sudah sesuai, bayar lewat QRIS atau transfer BCA di bawah, lalu klik <b>Bayar &amp; aktifkan</b> untuk kirim bukti bayar ke admin Voltix via WhatsApp.</li>
-      <li>Setelah pembayaran dikonfirmasi, tanda "CONTOH" hilang dan kamu mendapat <b>link resmi dengan nama</b>, misalnya <i>/c/imlek-keluarga-budi</i>. Link resmi juga muncul di halaman edit ini.</li>
+      <li>Kalau sudah sesuai, bayar lewat QRIS atau transfer BCA di bawah, lalu unggah bukti transfernya.</li>
+      <li>Undangan langsung aktif: tanda "CONTOH" hilang dan kamu mendapat <b>link resmi dengan nama</b>, misalnya <i>/c/imlek-keluarga-budi</i>. Link resmi juga muncul di halaman edit ini.</li>
     </ol>
     <a class="btn wa" id="pay" target="_blank" rel="noopener noreferrer">Bayar &amp; aktifkan via WhatsApp</a>
   </section>
@@ -318,12 +318,12 @@ label.f small{font-weight:400;color:var(--sub)}
     $('#lnkLabel').textContent=state.status==='lunas'&&state.slug?'Link kartu resmi (bagikan ke penerima)':'Link kartu sementara (link resmi dengan nama diberikan setelah lunas)';
     $('#edt').value=base+'/undangan-digital/buat-ucapan?id='+state.id+'&key='+encodeURIComponent(state.key);$('#own').value=base+'/undangan-digital/kelola?id='+state.id+'&key='+encodeURIComponent(state.key);$('#openOwn').href=$('#own').value;try{localStorage.setItem('vxown:'+state.id,state.key)}catch(e){}
     var lunas=state.status==='lunas';
-    $('#doneStatus').innerHTML=lunas?'Status: <b>aktif</b>. Link siap dibagikan ke tamu. Perubahan yang kamu simpan langsung tampil.':'Statusnya <b>belum aktif</b>: ada tanda "CONTOH" sampai pembayaran dikonfirmasi.';
+    $('#doneStatus').innerHTML=lunas?'Status: <b>aktif</b>. Link siap dibagikan ke tamu. Perubahan yang kamu simpan langsung tampil.':'Statusnya <b>belum aktif</b>: ada tanda "CONTOH" sampai bukti transfer diunggah.';
     $('#paySteps').hidden=$('#pay').hidden=lunas;
     var o=data();
     var txt='Halo Voltix Printing, saya mau bayar & aktifkan Kartu Ucapan Digital.\n\nKode: '+state.id+'\nPaket: '+NAMES[o.paket]+' ('+rp(PRICE[o.paket])+')\nTema: '+((themes.filter(function(t){return t.id===o.tema})[0]||{}).name||o.tema)+
       '\nKartu: '+((OCC[themeOcc(o.tema)]||{}).label||'Ucapan')+' dari '+o.dari+(o.amplopAktif?'\nAmplop digital: ya':'')+'\nPemesan: '+(o.pemesan||'-')+'\nLink: '+base+'/c/'+state.id+'\n\nSaya sudah bayar lewat QRIS / transfer BCA 7655090851 a.n. Rifki Kurniawan. Bukti bayar saya lampirkan. Terima kasih!';
-    $('#pay').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
+    $('#pay').href='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);var pd=$('#pay').dataset;pd.harga=PRICE[o.paket]||PRICE.premium;pd.key=state.key;pd.id=state.id;
     $('#done').hidden=false;
   }
   document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var i=$('#'+b.dataset.copy);i.select();
@@ -377,6 +377,6 @@ label.f small{font-weight:400;color:var(--sub)}
   $('#closePrev').addEventListener('click',function(){document.body.classList.remove('show-prev');$('#closePrev').hidden=true});
 })();
 </script>
-<script src="/undangan-digital/vx-bayar.js?v=1" defer></script>
+<script src="/undangan-digital/vx-bayar.js?v=2" defer></script>
 </body>
 </html>

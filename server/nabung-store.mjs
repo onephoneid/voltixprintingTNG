@@ -3,6 +3,7 @@
 import {createHash, randomBytes, randomInt, scryptSync, timingSafeEqual} from 'node:crypto';
 import {put, get, list, del} from '@vercel/blob';
 import {gabung} from './nabung-gabung.mjs';
+import {simpanBukti} from './bukti.mjs';
 
 export const HARGA = 5000;
 export const TEMA = ['jawa', 'bali', 'minang', 'betawi', 'megamendung', 'melati', 'lentera', 'perahu', 'antariksa', 'kucing'];
@@ -90,7 +91,7 @@ export async function masukDariKue(request) {
   if (!(a.rec.sesi || []).some(s => sama(s.h, h) && Date.now() - s.t < UMUR * 1000)) return null;
   return {id: k.id, token: k.token, ...a};
 }
-export const akun = r => ({kode: r.kode, wa: r.wa, tema: r.tema, a: r.a, b: r.b, status: r.status, harga: HARGA});
+export const akun = r => ({kode: r.kode, wa: r.wa, tema: r.tema, a: r.a, b: r.b, status: r.status, harga: HARGA, bukti: r.bukti ? (r.bukti.cek || 'baru') : ''});
 export const keluaran = r => ({akun: akun(r), ...(r.status === 'lunas' ? {data: r.data || {}} : {})});
 
 // ---------- tindakan pelanggan ----------
@@ -145,14 +146,25 @@ export async function gantiPin(s, lama, baru) {
 export async function semua() {
   const per = new Map(); let cursor;
   do { const r = await list({prefix: 'nabung/', limit: 1000, cursor}); for (const b of r.blobs) { const id = b.pathname.split('/')[1]; if (!per.has(id) || per.get(id) < b.pathname) per.set(id, b.pathname); } cursor = r.hasMore ? r.cursor : undefined; } while (cursor);
-  const recs = await Promise.all([...per].map(async ([id, p]) => { const r = await bacaBerkas(p); return r && {id, ...akun(r), createdAt: r.createdAt, paidAt: r.paidAt || ''}; }));
+  const recs = await Promise.all([...per].map(async ([id, p]) => { const r = await bacaBerkas(p); return r && {id, ...akun(r), createdAt: r.createdAt, paidAt: r.paidAt || '', buktiAt: r.bukti ? r.bukti.at : ''}; }));
   return recs.filter(Boolean).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 }
 const cari = async id => { const a = /^[0-9a-f]{32}$/.test(String(id)) ? await ambil(id) : null; if (!a) throw new Salah('Pesanan tidak ditemukan.', 404); return a; };
 export async function setStatus(id, status) {
   if (!['menunggu', 'lunas'].includes(status)) throw new Salah('Data tidak valid.');
   const a = await cari(id); a.rec.status = status; a.rec.paidAt = status === 'lunas' ? new Date().toISOString() : '';
+  if (a.rec.bukti) a.rec.bukti = status === 'lunas' ? {...a.rec.bukti, cek: 'cocok'} : {...a.rec.bukti, cek: 'tolak', tolak: (a.rec.bukti.tolak || 0) + 1};
   await simpan(id, a.rec, a.nama); return akun(a.rec);
+}
+export async function letakBukti(id) { const a = await cari(id); return a.rec.bukti ? a.rec.bukti.p : ''; }
+// Pelanggan mengunggah bukti transfer: aplikasi langsung terbuka, kecuali buktinya pernah ditolak admin.
+export async function terimaBukti(s, foto, asli) {
+  const r = s.rec; if (r.status === 'lunas') return r;
+  let b; try { b = await simpanBukti('nabung:' + s.id, foto, asli); } catch (e) { throw new Salah(e.message); }
+  const tolak = r.bukti && r.bukti.tolak || 0;
+  r.bukti = {...b, cek: '', ...(tolak ? {tolak} : {})};
+  if (!tolak) { r.status = 'lunas'; r.paidAt = b.at; }
+  await simpan(s.id, r, s.nama); return r;
 }
 export async function resetPin(id) {
   const a = await cari(id); let pin; do { pin = String(randomInt(0, 1e6)).padStart(6, '0'); try { cekPin(pin); break; } catch (e) {} } while (true);
