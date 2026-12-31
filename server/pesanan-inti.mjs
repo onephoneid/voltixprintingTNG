@@ -1,5 +1,9 @@
 // Aturan jadwal pesanan banner (murni, tanpa penyimpanan): dipakai server dan tes.
 // Data: {atur:{buka,kuota,minHari,maksHari,libur:[0-6],tutup:['YYYY-MM-DD']}, orders:[...]}
+// Tarif perkiraan kurir (Rp), dipakai kalau belum ada API key. 0 = dikabari admin. Bisa diubah admin di Atur jadwal.
+// JNE REG per kg menurut wilayah tujuan; GoSend & Lalamove menurut jarak jalan. Dicek 31 Desember 2026.
+export const HARGA = {jneJabodetabek: 10000, jneJabar: 12000, jneJateng: 19000, jneJatim: 20000, jneSumatra: 47000, jneBali: 30000, jneNusa: 0, jneKalimantan: 0, jneSulawesi: 0, jneMaluku: 0, jnePapua: 0,
+  gosendMin: 13000, gosendKm: 2815, gosendJauh: 3000, motorDasar: 9200, motorKm: 2300, sedanDasar: 22000, sedanKm: 3400};
 export const ATUR = {buka: true, kuota: 5, minHari: 2, maksHari: 90, libur: [], tutup: [], posAsal: '', beratM2: 350, beratKemas: 300, beratStand: 1000};
 export const STATUS = ['baru', 'desain', 'cetak', 'siap', 'dikirim', 'selesai', 'batal'];
 export const PRODUK = ['Banner Ulang Tahun', 'Banner Wisuda', 'Banner Usaha', 'Banner Acara'];
@@ -36,7 +40,8 @@ function aturBersih(a) {
     buka: a.buka !== false, kuota: bulat(a.kuota, 1, 200, ATUR.kuota), minHari: bulat(a.minHari, 0, 30, ATUR.minHari), maksHari: bulat(a.maksHari, 7, 365, ATUR.maksHari),
     libur: [...new Set(list(a.libur).map(Number).filter(n => Number.isInteger(n) && n >= 0 && n <= 6))].sort(),
     tutup: [...new Set(list(a.tutup).filter(tglOk))].sort().slice(-400),
-    posAsal: /^[1-9]\d{4}$/.test(String(a.posAsal || '')) ? String(a.posAsal) : '', beratM2: bulat(a.beratM2, 50, 5000, ATUR.beratM2), beratKemas: bulat(a.beratKemas, 0, 10000, ATUR.beratKemas), beratStand: bulat(a.beratStand, 0, 20000, ATUR.beratStand)
+    posAsal: /^[1-9]\d{4}$/.test(String(a.posAsal || '')) ? String(a.posAsal) : '', beratM2: bulat(a.beratM2, 50, 5000, ATUR.beratM2), beratKemas: bulat(a.beratKemas, 0, 10000, ATUR.beratKemas), beratStand: bulat(a.beratStand, 0, 20000, ATUR.beratStand),
+    harga: Object.fromEntries(Object.keys(HARGA).map(k => [k, bulat((a.harga || {})[k], 0, 1000000, HARGA[k])]))
   };
 }
 export const terisi = (d, tgl, kecuali) => d.orders.filter(o => o.tgl === tgl && o.status !== 'batal' && o.id !== kecuali).length;
@@ -178,3 +183,24 @@ export const tglPanjang = t => `${HR[dow(t)]}, ${+t.slice(8)} ${BLN[+t.slice(5, 
 // Teks WhatsApp: judul & baris "No. Order/Produk/Ukuran" dibaca Kantor AI Voltix dan program affiliate.
 export const teksWa = (o, link = '', no = o.no) => ['KEBUTUHAN CETAK — VOLTIX PRINTING', ...(no ? ['No. Order: ' + no] : []), '', 'Nama: ' + o.nama, 'WhatsApp: ' + o.wa, 'Produk: ' + o.produk, 'Ukuran: ' + o.ukuran, 'Jumlah: ' + o.jumlah,
   'Jadwal jadi: ' + tglPanjang(o.tgl), 'Penerimaan: ' + o.kirim + (o.layanan ? ' ' + o.layanan : ''), ...(o.ongkir ? ['Perkiraan ongkir: Rp' + o.ongkir.toLocaleString('id-ID')] : []), ...(o.alamat ? ['Alamat: ' + o.alamat.replace(/\n/g, ', ') + (o.pos ? ' ' + o.pos : '')] : []), ...(o.maps ? ['Maps: ' + o.maps] : []), '', 'Tulisan di banner:', o.teks, ...(o.catatan ? ['', 'Tema & catatan:', o.catatan] : []), ...(link ? ['', 'Foto & status pesanan: ' + link] : []), '', 'Mohon konfirmasi harga dan jadwalnya. '].join('\n');
+
+// ---------- tarif kurir dari tabel di Atur jadwal ----------
+const PAKAI = {JNE: /^jne/, GoSend: /^gosendKm$/, Lalamove: /^(motor|sedan)Km$/};
+export const adaTabel = (h, kurir) => !!PAKAI[kurir] && Object.keys(h || {}).some(n => PAKAI[kurir].test(n) && h[n] > 0);
+export function wilayah(pos) { // dari dua angka depan kode pos tujuan
+  const n = +String(pos).slice(0, 2);
+  return n < 10 ? '' : n <= 17 ? 'Jabodetabek' : n < 20 ? '' : n <= 39 ? 'Sumatra' : n <= 46 ? 'Jabar' : n < 50 ? '' : n <= 59 ? 'Jateng' : n <= 69 ? 'Jatim' : n <= 79 ? 'Kalimantan' : n <= 82 ? 'Bali' : n <= 87 ? 'Nusa' : n < 90 ? '' : n <= 96 ? 'Sulawesi' : n === 97 ? 'Maluku' : 'Papua';
+}
+const ratusan = n => Math.ceil(Math.round(n) / 100) * 100;
+export function hitungTarif(h, kurir, {pos, km, gram}) { // [] = dikabari admin
+  if (kurir === 'JNE') { const kg = Math.max(1, Math.ceil(gram / 1000)), p = h['jne' + wilayah(pos)]; return p ? [{layanan: 'REG', lama: 'Dihitung ' + kg + ' kg', harga: kg * p}] : []; }
+  const lama = 'Jarak ' + km.toLocaleString('id-ID') + ' km', l = [];
+  if (kurir === 'GoSend') {
+    if (km > 40) throw new Salah(lama + ', di luar jangkauan GoSend (40 km). Pilih JNE atau Lalamove.', 409);
+    if (gram <= 20000 && h.gosendKm) l.push({layanan: 'Instant', lama, harga: ratusan(Math.max(h.gosendMin, Math.min(km, 10) * h.gosendKm + Math.max(0, km - 10) * h.gosendJauh))});
+  } else if (kurir === 'Lalamove' && km <= 150) { // lebih jauh dari itu memakai tarif antarkota
+    if (gram <= 20000 && h.motorKm) l.push({layanan: 'Motor', lama, harga: ratusan(h.motorDasar + Math.max(0, km - 4) * h.motorKm)});
+    if (gram <= 100000 && h.sedanKm) l.push({layanan: 'Sedan', lama, harga: ratusan(h.sedanDasar + Math.max(0, km - 3) * h.sedanKm)});
+  }
+  return l;
+}

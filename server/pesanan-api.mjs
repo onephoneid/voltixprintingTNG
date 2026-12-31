@@ -10,6 +10,7 @@ import * as I from './pesanan-inti.mjs';
 import * as S from './pesanan-store.mjs';
 import {dariKue} from './akun-store.mjs';
 import * as O from './ongkir.mjs';
+import {cariAlamat} from './lokasi.mjs';
 const lihatPublik = o => ({...I.publik(o), lacak: O.bisaLacak(o)});
 // Pemeriksaan admin membaca daftar Blob (kuota gratis 2.000/bulan), jadi hasil "boleh" diingat 20 menit per sesi.
 const sah = new Map();
@@ -63,7 +64,8 @@ export const pesananApi = {
           if (kebanyakan(request, 'lacak', 20)) return json({error: 'Terlalu sering dicek. Coba lagi 10 menit lagi.'}, 429);
           return json(await O.lacak(I.cariId(await S.lihat(), q.get('lacak'))));
         }
-        return json({...I.ketersediaan(await S.lihat()), tarif: O.kurirTarif()}, 200, q.has('segar') ? 'no-store' : 'public, max-age=0, s-maxage=20, stale-while-revalidate=40');
+        const d = await S.lihat();
+        return json({...I.ketersediaan(d), tarif: O.kurirTarif(d.atur)}, 200, q.has('segar') ? 'no-store' : 'public, max-age=0, s-maxage=20, stale-while-revalidate=40');
       }
       const raw = await request.text();
       if (raw.length > 4.2 * 1024 * 1024) return json({error: 'Gambarnya terlalu besar.'}, 413);
@@ -75,15 +77,17 @@ export const pesananApi = {
       if (b.action === 'pesan') {
         if (b.situs) return json({error: 'Permintaan tidak diizinkan.'}, 400); // kolom jebakan bot
         if (kebanyakan(request, 'pesan', 6)) return json({error: 'Terlalu banyak pesanan dari perangkat ini. Hubungi admin lewat WhatsApp ya.'}, 429);
-        const coba = I.pesan(I.rapikan(JSON.parse(JSON.stringify(await S.lihat()))), b, '', Date.now(), O.periksa(b)); // periksa dulu sebelum meminta nomor order
+        const tarif = O.periksa(b); // dicek terhadap data asli dari formulir, sebelum kode pos dilengkapi
+        if (!b.pos && b.alamat && b.kirim !== 'Ambil sendiri') { const t = await cariAlamat(b.alamat); if (t && t.posPasti) b.pos = t.pos; }
+        const coba = I.pesan(I.rapikan(JSON.parse(JSON.stringify(await S.lihat()))), b, '', Date.now(), tarif); // periksa dulu sebelum meminta nomor order
         const no = await nomor(I.teksWa({...coba, no: ''}));
         const akun = await dariKue(request).catch(() => null);
-        const {hasil: o} = await S.ubahData(d => { const x = I.pesan(d, b, no, Date.now(), O.periksa(b)); if (akun) x.akun = akun.id; return x; });
+        const {hasil: o} = await S.ubahData(d => { const x = I.pesan(d, b, no, Date.now(), tarif); if (akun) x.akun = akun.id; return x; });
         await kantor({text: I.teksWa(o, link(o)), label: 'Jadwal pesanan banner', page: '/pesan-banner'});
         return json({pesanan: lihatPublik(o), teks: I.teksWa(o, link(o))});
       }
       if (b.action === 'ongkir') {
-        if (kebanyakan(request, 'ongkir', 20)) return json({error: 'Terlalu sering cek ongkir. Lanjut pesan saja, ongkirnya dikabari admin.'}, 429);
+        if (kebanyakan(request, 'ongkir', 60)) return json({error: 'Terlalu sering cek ongkir. Lanjut pesan saja, ongkirnya dikabari admin.'}, 429);
         return json(await O.tarif((await S.lihat()).atur, b));
       }
       if (b.action === 'cek') {
