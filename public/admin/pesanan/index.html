@@ -279,9 +279,9 @@ $('t-papan').onclick=function(){tampil('papan')};$('t-daftar').onclick=function(
 $('cari').addEventListener('input',function(){gambar()});$('fs').addEventListener('change',function(){gambar()});
 function muat(awal){return api().then(function(){if(awal){pilih=D.hariIni;bln=pilih.slice(0,7)}gambar(awal?pilih:null)}).catch(function(e){if(awal){$('isi').textContent='';$('isi').appendChild(el('div',{class:'nihil',style:'flex:1'},[el('p',{text:e.message}),el('button',{class:'b',text:'Muat ulang',onclick:function(){muat(true)}})]))}})}
 muat(true);
-// Pesanan baru muncul sendiri: dimuat ulang saat halaman dibuka lagi dan tiap 2 menit.
+// Pesanan baru muncul sendiri: dimuat ulang saat halaman dibuka lagi dan tiap 5 menit.
 function segar(){if(D&&!document.hidden&&!document.querySelector('dialog[open]')&&!tarik)muat()}
-document.addEventListener('visibilitychange',segar);setInterval(segar,120000);
+document.addEventListener('visibilitychange',segar);setInterval(segar,300000);
 })();
 </script>
 </body>
