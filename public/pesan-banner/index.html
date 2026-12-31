@@ -147,6 +147,7 @@ dialog .btn{width:100%}.x{float:right;width:44px;height:44px;border:0;background
   .tk{grid-template-columns:minmax(0,1fr);padding:22px}.jalan{grid-template-columns:minmax(0,1fr);gap:0}.jalan li{border-top:0;border-left:5px solid var(--line);padding:7px 12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#l-maps{margin-top:10px;max-width:520px}#l-maps summary{cursor:pointer;font-size:.9rem;color:var(--blue);padding:8px 0}
 </style>
 <script defer src="/affiliate-ref.js?v=1"></script><script defer src="/order-notify.js?v=1"></script>
 </head>
@@ -183,9 +184,8 @@ dialog .btn{width:100%}.x{float:right;width:44px;height:44px;border:0;background
         <p class="sub" style="margin-top:0">Foto atau contoh desain <small style="font-weight:400;color:var(--sub)">(boleh kosong, paling banyak 4)</small></p><div class="foto" id="foto"></div>
         <p class="sub" style="margin-top:0">Cara terima</p><div class="opts" id="o-kirim"></div>
         <div id="antar" hidden style="margin-top:16px"><label class="f">Alamat lengkap penerima<textarea id="alamat" maxlength="300" autocomplete="street-address" placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota"></textarea></label>
-          <label class="f" id="l-pos">Kode pos<input id="pos" inputmode="numeric" maxlength="5" autocomplete="postal-code"></label>
-          <label class="f" id="l-maps">Link Google Maps tujuan <small>(boleh kosong)</small><input id="maps" type="url" inputmode="url" maxlength="500" placeholder="https://maps.app.goo.gl/..."></label>
-          <button class="btn sec" type="button" id="cek-ongkir" hidden>Cek ongkir</button><div id="tarif" role="radiogroup" aria-label="Pilihan ongkir"></div><p class="note" id="n-ongkir" role="status"></p></div>
+          <div id="tarif" role="radiogroup" aria-label="Pilihan ongkir"></div><p class="note" id="n-ongkir" role="status"></p>
+          <details id="l-maps" class="f"><summary>Titik kurang pas? Pakai link Google Maps</summary><input id="maps" type="url" inputmode="url" maxlength="500" aria-label="Link Google Maps tujuan" placeholder="https://maps.app.goo.gl/..."></details></div>
         <label class="trap" aria-hidden="true">Situs<input id="situs" tabindex="-1" autocomplete="off"></label>
       </fieldset>
       <p class="pesan-err" id="err" role="alert"></p>
@@ -237,7 +237,7 @@ var UK=['100 × 100','150 × 100','200 × 100','150 × 150','200 × 150','200 ×
 var S={produk:'Banner Ulang Tahun',ukuran:'200 × 100',kirim:'Ambil sendiri',tgl:'',contoh:''},ukPilih=false,foto=[],T=null,J=null,hasil=null,teksWa='';
 
 function el(t,p,k){var e=document.createElement(t);for(var n in p||{})n==='text'?e.textContent=p[n]:n.slice(0,2)==='on'?e.addEventListener(n.slice(2),p[n]):e.setAttribute(n,p[n]);(k||[]).forEach(function(c){e.appendChild(c)});return e}
-function pilihan(id,nama,list){list.forEach(function(v){var i=el('input',{type:'radio',name:nama,value:v,onchange:function(){S[nama]=v;T=null;if(nama==='kirim')$('n-ongkir').textContent='';if(nama==='ukuran')ukPilih=true;if(nama==='produk')S.contoh='';if(nama==='produk'&&v==='Banner Wisuda')set('ukuran','60 × 160');if(nama==='produk'&&v!=='Banner Wisuda'&&S.ukuran==='60 × 160')set('ukuran','200 × 100');gambar()}});i.checked=S[nama]===v;$(id).appendChild(el('label',{class:'opt'},[i,el('span',{text:nama==='produk'?v.replace('Banner ',''):v})]))})}
+function pilihan(id,nama,list){list.forEach(function(v){var i=el('input',{type:'radio',name:nama,value:v,onchange:function(){S[nama]=v;T=null;if(nama==='ukuran')ukPilih=true;if(nama==='produk')S.contoh='';if(nama==='produk'&&v==='Banner Wisuda')set('ukuran','60 × 160');if(nama==='produk'&&v!=='Banner Wisuda'&&S.ukuran==='60 × 160')set('ukuran','200 × 100');gambar()}});i.checked=S[nama]===v;$(id).appendChild(el('label',{class:'opt'},[i,el('span',{text:nama==='produk'?v.replace('Banner ',''):v})]))})}
 function set(n,v){S[n]=v;document.querySelectorAll('input[name="'+n+'"]').forEach(function(i){i.checked=i.value===v})}
 function api(b,q){return fetch(API+(q||''),b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok||d.error){var e=new Error(d.error||'Jadwal belum bisa dibuka. Coba lagi sebentar.');e.status=r.status;throw e}return d})},function(){throw new Error('Koneksi terputus. Coba lagi.')})}
 
@@ -294,29 +294,34 @@ function muat(segar){return api(null,segar?'&segar=1':'').then(function(d){J=d;i
 
 // ---------- pengiriman ----------
 var rp=function(n){return 'Rp'+n.toLocaleString('id-ID')},tarifNow='';
-function permintaan(){return{kirim:S.kirim,produk:S.produk,ukuran:ukuran(),jumlah:+$('jumlah').value||1,pos:$('pos').value.trim(),maps:$('maps').value.trim()}}
+function permintaan(){return{kirim:S.kirim,produk:S.produk,ukuran:ukuran(),jumlah:+$('jumlah').value||1,alamat:$('alamat').value.trim(),maps:INSTAN.indexOf(S.kirim)>=0?$('maps').value.trim():''}}
+var INSTAN=['GoSend','Lalamove'],tunda=0,tunggu=null;
+// Ongkir dihitung sendiri begitu pelanggan berhenti mengetik alamat, ganti kurir, ukuran, atau jumlah.
 function antar(){
-  var a=S.kirim!=='Ambil sendiri',paket=S.kirim==='JNE'||S.kirim==='SPX',bisa=a&&J&&(J.tarif||[]).indexOf(S.kirim)>=0,k=JSON.stringify(permintaan());
-  $('antar').hidden=!a;$('l-pos').hidden=!paket;$('l-maps').hidden=paket;$('cek-ongkir').hidden=!bisa;
-  if(k!==tarifNow){tarifNow=k;T=null;$('tarif').textContent=''} // tujuan atau ukuran berubah: tarif lama tidak berlaku
-  if(a&&!T&&!$('tarif').childElementCount&&!$('n-ongkir').textContent&&!bisa)$('n-ongkir').textContent='Ongkir '+S.kirim+' dikabari admin, lalu muncul di halaman jadwalmu.';
-  $('s4b').hidden=!a;$('s4k').textContent='Ongkir '+S.kirim;$('s4').textContent=T?rp(T.harga):'Dikabari admin'
+  var a=S.kirim!=='Ambil sendiri',bisa=a&&J&&(J.tarif||[]).indexOf(S.kirim)>=0,m=permintaan(),k=bisa+JSON.stringify(m);
+  $('antar').hidden=!a;$('l-maps').hidden=!bisa||INSTAN.indexOf(S.kirim)<0;
+  if(k!==tarifNow){
+    tarifNow=k;T=null;$('tarif').textContent='';clearTimeout(tunda);tunggu=null;
+    $('n-ongkir').textContent=!a?'':!bisa?(J?'Ongkir '+S.kirim+' dikabari admin, lalu muncul di halaman jadwalmu.':''):m.alamat.length<10?'Ongkir muncul sendiri setelah alamat diisi.':'Menghitung ongkir…';
+    if(bisa&&m.alamat.length>=10)tunda=setTimeout(function(){hitung(m,k)},700);
+  }
+  $('s4b').hidden=!a;$('s4k').textContent='Ongkir '+S.kirim;$('s4').textContent=T?rp(T.harga):!bisa?'Dikabari admin':m.alamat.length<10?'Isi alamat dulu':$('n-ongkir').textContent==='Menghitung ongkir…'?'Menghitung…':'Dikabari admin'
 }
-$('cek-ongkir').onclick=function(){
-  var b=this,m=permintaan();b.disabled=true;b.textContent='Mengecek…';$('n-ongkir').textContent='';$('tarif').textContent='';T=null;
-  api(Object.assign({action:'ongkir'},m)).then(function(d){
-    if(JSON.stringify(m)!==JSON.stringify(permintaan()))return;
-    d.pilihan.forEach(function(x,n){var i=el('input',{type:'radio',name:'tarif',value:n,onchange:function(){T=x;gambar()}});if(!n){i.checked=true;T=x}$('tarif').appendChild(el('label',{class:'trf'},[i,el('span',{},[el('span',{text:S.kirim+' '+x.layanan}),x.lama?el('small',{text:x.lama.replace(/days?/i,'hari').replace(/hours?/i,'jam')}):el('small',{})]),el('b',{text:rp(x.harga)})]))});
-    $('n-ongkir').textContent='Perkiraan untuk paket '+(d.gram/1000).toLocaleString('id-ID',{maximumFractionDigits:1})+' kg. Ongkir pasti dikonfirmasi admin setelah paket ditimbang.';gambar()
-  }).catch(function(e){$('n-ongkir').textContent=e.message}).then(function(){b.disabled=false;b.textContent='Cek ongkir'})
-};
+function hitung(m,k){
+  clearTimeout(tunda);tunda=0;
+  return tunggu=api(Object.assign({action:'ongkir'},m)).then(function(d){
+    if(k!==tarifNow)return;
+    d.pilihan.forEach(function(x,n){var i=el('input',{type:'radio',name:'tarif',value:n,onchange:function(){T=x;gambar()}});if(!n){i.checked=true;T=x}$('tarif').appendChild(el('label',{class:'trf'},[i,el('span',{},[el('span',{text:S.kirim+' '+x.layanan}),x.lama?el('small',{text:x.lama.replace(/days?/i,'hari').replace(/hours?/i,'jam').replace(/minutes?/i,'menit')}):el('small',{})]),el('b',{text:rp(x.harga)})]))});
+    $('n-ongkir').textContent=(d.tujuan?'Tujuan: '+d.tujuan+(d.pos?' '+d.pos:'')+'. ':'')+'Ini perkiraan, admin memastikan ongkirnya sebelum paket dikirim.';gambar()
+  }).catch(function(e){if(k===tarifNow){$('n-ongkir').textContent=e.message;gambar()}})
+}
 var LACAK={JNE:'https://www.jne.co.id/tracking-package',SPX:'https://spx.co.id/track'};
 function pengiriman(o){
   var a=o.kirim!=='Ambil sendiri'&&o.status!=='batal',link=/^https:/.test(o.resi)?o.resi:'';$('h-krm').hidden=!a;if(!a)return;
   $('k-kurir').textContent=o.kirim+(o.layanan?' '+o.layanan:'');$('k-ongkir').textContent=o.ongkir===null?'Dikabari admin':rp(o.ongkir);if(o.ongkir!==null&&!o.ongkirPasti)$('k-ongkir').appendChild(el('small',{text:'Perkiraan, menunggu konfirmasi admin'}));
   $('k-rb').hidden=!o.resi||!!link;$('k-resi').textContent=o.resi;$('k-salin').hidden=$('k-rb').hidden;$('k-salin').textContent='Salin resi';
   $('k-link').hidden=!o.resi||!(link||LACAK[o.kirim]);$('k-link').href=link||LACAK[o.kirim]||'#';$('k-link').textContent=link?'Lacak kurir':'Lacak di situs '+o.kirim;$('k-aksi').hidden=!o.resi;
-  $('k-ket').textContent=o.resi?'':o.status==='dikirim'?'Paket sudah diserahkan ke kurir. Resi menyusul.':'Nomor resi muncul di sini setelah paket dikirim.';$('k-jln').textContent='';
+  $('k-ket').textContent=o.resi?'':o.status==='dikirim'?'Paket sudah diserahkan ke kurir. Resi menyusul.':INSTAN.indexOf(o.kirim)>=0?'Link lacak '+o.kirim+' muncul di sini setelah kurir menjemput paket.':'Nomor resi muncul di sini setelah paket dikirim.';$('k-jln').textContent='';
   if(o.lacak&&(o.status==='dikirim'||o.status==='selesai')){$('k-ket').textContent='Mengecek perjalanan paket…';api(null,'&lacak='+o.id).then(function(d){if(!hasil||hasil.id!==o.id)return;$('k-ket').textContent=d.riwayat.length?'':'Kurir belum mencatat perjalanan paket ini. Biasanya muncul beberapa jam setelah resi dibuat.';d.riwayat.forEach(function(h){var w=new Date(h.waktu);$('k-jln').appendChild(el('li',{},[document.createTextNode(h.ket),el('time',{text:isNaN(w)?'':w.toLocaleString('id-ID',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})})]))})}).catch(function(e){$('k-ket').textContent=e.message})}
 }
 $('k-salin').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(hasil.resi):Promise.reject()).then(function(){b.textContent='Resi tersalin'},function(){b.textContent='Salin manual ya'})};
@@ -345,10 +350,9 @@ $('form').addEventListener('submit',function(ev){
   if(!$('teks').value.trim())return gagal('Isi tulisan yang mau dicetak di banner.',$('teks'));
   if($('nama').value.trim().length<2)return gagal('Isi namamu.',$('nama'));
   if(S.kirim!=='Ambil sendiri'&&$('alamat').value.trim().length<10)return gagal('Isi alamat lengkap penerima.',$('alamat'));
-  if($('pos').value.trim()&&!$('l-pos').hidden&&!/^[1-9]\d{4}$/.test($('pos').value.trim()))return gagal('Kode pos harus 5 angka.',$('pos'));
   if(!/^8\d{7,11}$/.test(hp))return gagal('Nomor WhatsApp belum benar, contoh 0812xxxxxxxx.',$('wa'));
   var bs=document.querySelectorAll('#form [type=submit]');bs.forEach(function(b){b.disabled=true;b.dataset.t=b.textContent;b.textContent='Menyimpan…'});
-  api({action:'pesan',alamat:$('alamat').value,pos:$('l-pos').hidden?'':$('pos').value.trim(),maps:$('l-maps').hidden?'':$('maps').value.trim(),tarif:T,produk:S.produk,ukuran:ukuran(),jumlah:+$('jumlah').value||1,tgl:S.tgl,teks:$('teks').value,catatan:$('catatan').value,nama:$('nama').value,wa:$('wa').value,kirim:S.kirim,contoh:S.contoh,situs:$('situs').value})
+  var m0=permintaan();(tunda?hitung(m0,tarifNow):tunggu||Promise.resolve()).then(function(){return api({action:'pesan',alamat:m0.alamat,maps:m0.maps,tarif:T,produk:S.produk,ukuran:ukuran(),jumlah:+$('jumlah').value||1,tgl:S.tgl,teks:$('teks').value,catatan:$('catatan').value,nama:$('nama').value,wa:$('wa').value,kirim:S.kirim,contoh:S.contoh,situs:$('situs').value})})
   .then(function(d){
     if(!foto.length)return d;
     return unggah(d.pesanan.id,foto,function(t){bs.forEach(function(b){b.textContent=t})}).then(function(o){d.pesanan=o;return d},function(e){if(e.pesanan)d.pesanan=e.pesanan;d.fotoGagal=true;return d})})
@@ -401,7 +405,7 @@ if(q.get('tema'))$('catatan').value=q.get('tema').slice(0,150);
 fotoForm();
 pilihan('o-produk','produk',Object.keys(tema));pilihan('o-ukuran','ukuran',UK);pilihan('o-kirim','kirim',['Ambil sendiri','JNE','SPX','GoSend','Lalamove']);
 document.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){$('jumlah').value=Math.min(1000,Math.max(1,(+$('jumlah').value||1)+ +b.dataset.j));gambar()}});
-['teks','cl','ct','jumlah','pos','maps'].forEach(function(i){$(i).addEventListener('input',gambar)});addEventListener('resize',gambar);
+['teks','cl','ct','jumlah','alamat','maps'].forEach(function(i){$(i).addEventListener('input',gambar)});addEventListener('resize',gambar);
 fetch('/api/recent-orders?akun=1',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){var a=d.akun;if(!a)return;$('n-akun').textContent='Akun saya';$('n-akun').href='/akun';$('ajak').textContent='Pesanan ini akan tersimpan di akun '+a.email+'.';if(!$('nama').value)$('nama').value=a.nama;if(!$('wa').value&&a.wa)$('wa').value='0'+a.wa.slice(2)}).catch(function(){});
 $('yr').textContent=new Date().getFullYear();terakhir();gambar();muat();
 if(q.get('p'))lihat(q.get('p')).catch(function(e){$('err').textContent=e.message;form()});

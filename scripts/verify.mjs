@@ -249,9 +249,28 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  const had=process.env.BLOB_READ_WRITE_TOKEN,asli=globalThis.fetch;Object.assign(process.env,{BLOB_READ_WRITE_TOKEN:'tes',VOLTIX_PESANAN_MEMORY:'1',ADMIN_USERNAME:'uji',ADMIN_PASSWORD:'rahasia-uji'});
  const A=(await import('../api/recent-orders.js')).default,I=await import('../server/pesanan-inti.mjs'),O=await import('../server/ongkir.mjs'),adm=(await (await import('../server/admin-store.mjs')).sessionCookie()).split(';')[0];let ip=0;
  const u='https://voltix.test/api/recent-orders?pesanan=1',P=async(b,c)=>{const r=await A.fetch(new Request(u,{method:'POST',headers:{origin:'https://voltix.test','x-forwarded-for':'o'+(++ip),...(c?{cookie:c}:{})},body:JSON.stringify(b)}));return {s:r.status,d:await r.json()}},G=async q=>(await A.fetch(new Request(u+q))).json();
- await P({action:'atur',atur:{buka:true,kuota:50,posAsal:'15151'}},adm);assert.deepEqual((await G('&segar=1')).tarif,[]);
+ await P({action:'atur',atur:{buka:true,kuota:50,posAsal:'15151'}},adm);assert.deepEqual((await G('&segar=1')).tarif,['JNE','GoSend','Lalamove']);
  const b={action:'pesan',produk:'Banner Acara',ukuran:'200 × 100 cm',jumlah:1,tgl:I.tambah(I.hariIni(),25),teks:'x',nama:'Sari Dewi',wa:'081277770001',kirim:'JNE',alamat:'Jalan Mawar Rahasia 7, Bandung',pos:'40115'};
- assert.equal((await P({...b,alamat:''})).s,400);assert.equal((await P({...b,pos:'12'})).s,400);assert.equal((await P({...b,action:'ongkir'})).s,409);
+ assert.equal((await P({...b,alamat:''})).s,400);assert.equal((await P({...b,pos:'12'})).s,400);assert.equal((await P({...b,action:'ongkir',kirim:'SPX'})).s,409);
+ { // tabel tarif tanpa API key
+  const cek=async x=>P({...b,action:'ongkir',maps:'https://www.google.com/maps/place/-6.2088,106.8456',...x}),h=I.HARGA;
+  let q=await cek({});assert.equal(q.s,200);assert.equal(q.d.pilihan[0].harga,12000);assert.equal((await P({...b,wa:'081277770003',maps:'https://www.google.com/maps/place/-6.2088,106.8456',tarif:q.d.pilihan[0]})).d.pesanan.ongkir,12000);
+  assert.equal((await cek({pos:'12950'})).d.pilihan[0].harga,10000);assert.equal((await cek({pos:'60111',jumlah:3})).d.pilihan[0].harga,60000);assert.equal((await cek({pos:'99111'})).s,409);
+  globalThis.fetch=async()=>Response.json({code:'Ok',routes:[{distance:27400}]});q=await cek({kirim:'Lalamove'});assert.deepEqual(q.d.pilihan.map(x=>x.harga),[63100,105000]);
+  globalThis.fetch=async()=>{throw Error('sibuk')};q=await cek({kirim:'GoSend',maps:'https://www.google.com/maps/place/-6.2189,106.8456'});assert.equal(q.s,200);assert(q.d.pilihan[0].harga>=40000&&q.d.pilihan[0].harga<=65000,String(q.d.pilihan[0].harga));globalThis.fetch=asli;
+  assert.equal(I.hitungTarif(h,'GoSend',{km:2,gram:1000})[0].harga,13000);assert.equal(I.hitungTarif(h,'GoSend',{km:12,gram:1000})[0].harga,34200);assert.throws(()=>I.hitungTarif(h,'GoSend',{km:41,gram:1000}));assert.equal(I.hitungTarif(h,'Lalamove',{km:12,gram:30000}).length,1);
+  { // cukup alamat: kode pos, wilayah, dan jarak dicari sendiri
+   const L=await import('../server/lokasi.mjs'),a='Jl Mawar no 7 rt 2 rw 5, petogogan kebayoran baru jaksel',x={...b,wa:'081277770002',pos:'',alamat:a};
+   assert.equal((await L.cariAlamat(a)).pos,'12170');assert.equal(await L.cariAlamat('Ciledug'),null);assert.equal((await L.cariAlamat('Jl Ciledug Raya 5, Pesanggrahan, Jakarta Selatan')).label,'Pesanggrahan, Jakarta Selatan');assert.equal((await L.cariAlamat('sudimara barat ciledug')).label,'Sudimara Barat, Ciledug, Tangerang');
+   globalThis.fetch=async()=>Response.json({code:'Ok',routes:[{distance:12000}]});
+   let q=await P({...x,action:'ongkir'});assert.equal(q.d.pilihan[0].harga,10000);assert.equal(q.d.tujuan,'Petogogan, Kebayoran Baru, Jakarta Selatan');
+   const o=(await P({...x,tarif:q.d.pilihan[0]})).d.pesanan;assert.equal(o.ongkir,10000);assert.equal((await P({...x,alamat:'Jl Mawar 7, Coblong, Bandung',tarif:q.d.pilihan[0]})).d.pesanan.ongkir,null);
+   q=await P({...x,action:'ongkir',kirim:'GoSend'});assert(q.d.pilihan[0].harga>32000&&q.d.pilihan[0].harga<38000,String(q.d.pilihan[0].harga));assert.equal((await P({...x,action:'ongkir',kirim:'Lalamove',alamat:'Jalan Sudirman 1, Jakarta Selatan'})).s,400);assert.equal((await P({...x,action:'ongkir',alamat:'rumah bu ani'})).s,400);
+   globalThis.fetch=asli;
+  }
+  await P({action:'atur',atur:{buka:true,kuota:50,posAsal:'15151',harga:{...h,jneJabar:13500}}},adm);assert.equal((await cek({})).d.pilihan[0].harga,13500);
+  await P({action:'atur',atur:{buka:true,kuota:50,posAsal:'15151',harga:h}},adm);
+ }
  process.env.BITESHIP_API_KEY='biteship_test.x';let minta=[];
  globalThis.fetch=async(x,o={})=>{minta.push([String(x),o.body&&JSON.parse(o.body)]);return String(x).includes('/trackings/')?Response.json({success:true,history:[{note:'Paket diterima kurir',updated_at:'2026-12-30T10:00:00+07:00'},{note:'Paket tiba di Bandung',updated_at:'2026-12-31T09:00:00+07:00'}]}):Response.json({success:true,pricing:[{courier_service_name:'YES',duration:'1 day',price:28000},{courier_service_name:'Reguler',duration:'2 - 3 days',price:14000}]})};
  let r=await P({...b,action:'ongkir'});assert.equal(r.s,200);assert.equal(r.d.pilihan[0].harga,14000);assert.equal(r.d.gram,1000);assert.equal(minta[0][1].origin_postal_code,15151);assert.equal(minta[0][1].items[0].weight,1000);await P({...b,action:'ongkir'});assert.equal(minta.length,1);
@@ -262,6 +281,14 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  assert(!JSON.stringify(await G('&id='+o.id)).includes('Mawar'));assert.equal((await P({action:'kirim',id:o.id,kirim:'JNE'})).s,401);assert.equal((await P({action:'kirim',id:o.id,kirim:'JNE',resi:'javascript:alert(1)'},adm)).s,400);
  assert.equal((await P({action:'kirim',id:o.id,kirim:'JNE',layanan:'REG',ongkir:'Rp 16.000',resi:'JX1234567890'},adm)).s,200);const p=(await G('&id='+o.id)).pesanan;assert.equal(p.status,'dikirim');assert.equal(p.ongkir,16000);assert.equal(p.ongkirPasti,true);assert.equal(p.lacak,true);
  assert.equal((await G('&lacak='+o.id)).riwayat[0].ket,'Paket tiba di Bandung');delete process.env.BITESHIP_API_KEY;assert.equal((await G('&id='+o.id)).pesanan.lacak,false);
+ // AgenWebsite (4 kurir) + KlikResi (lacak JNE & SPX)
+ process.env.AGENWEBSITE_API_KEY='awk_live_x';process.env.KLIKRESI_API_KEY='klik-uji-1';minta=[];
+ globalThis.fetch=async(x,o={})=>{x=String(x);const m=o.body&&JSON.parse(o.body);minta.push([x,m,o.headers]);if(x.includes('klikresi'))return Response.json({data:{status:'IN_TRANSIT',histories:[{message:'Dijemput kurir',date:'2026-12-30T10:00:00+07:00'},{message:'Tiba di hub',date:'2026-12-31T09:00:00+07:00'}]}});const c=m.couriers[0],s={jne:'JNE Reguler',spx:'SPX Standard',gosend:'GoSend Instant',lalamove:'Lalamove Motorcycle'}[c];return Response.json({success:true,data:{rates:[{courier_code:c,service_name:s,cost:12000.4,etd_text:'2-3 days'},{courier_code:'lain',service_name:'x',cost:1}]}})};
+ assert.deepEqual((await G('&segar=1')).tarif,['JNE','SPX','GoSend','Lalamove']);
+ for(const [k,n] of [['JNE','Reguler'],['SPX','Standard'],['GoSend','Instant'],['Lalamove','Motorcycle']]){const r=await P({...b,action:'ongkir',kirim:k,pos:'12950',maps:'https://www.google.com/maps/place/-6.21,106.81'});assert.equal(r.s,200,k);assert.equal(r.d.pilihan.length,1);assert.equal(r.d.pilihan[0].layanan,n);assert.equal(r.d.pilihan[0].harga,12000);const q=minta.at(-1);assert.equal(q[2]['x-api-key'],'awk_live_x');assert.equal(q[1].shipper.zipcode,'15151');assert.equal(q[1].destination.latlng,k==='GoSend'||k==='Lalamove'?'-6.21,106.81':undefined)}
+ {const o=(await P({...b,kirim:'SPX'})).d.pesanan;await P({action:'kirim',id:o.id,kirim:'SPX',resi:'SPXID0123456789'},adm);assert.equal((await G('&id='+o.id)).pesanan.lacak,true);assert.equal((await G('&lacak='+o.id)).riwayat[0].ket,'Tiba di hub');assert(minta.at(-1)[0].endsWith('/api/trackings/SPXID0123456789/couriers/spx'));}
+ {const o=(await P({...b,kirim:'Lalamove'})).d.pesanan;await P({action:'kirim',id:o.id,kirim:'Lalamove',resi:'https://share.lalamove.com/abc'},adm);assert.equal((await G('&id='+o.id)).pesanan.lacak,false);}
+ delete process.env.AGENWEBSITE_API_KEY;delete process.env.KLIKRESI_API_KEY;
  globalThis.fetch=asli;for(const x of ['VOLTIX_PESANAN_MEMORY','ADMIN_USERNAME','ADMIN_PASSWORD'])delete process.env[x];if(had)process.env.BLOB_READ_WRITE_TOKEN=had;else delete process.env.BLOB_READ_WRITE_TOKEN;
 }
 // Tanya Volti (Gemini): key tidak bocor, mati tanpa key, harga produk cetak tidak bocor.
