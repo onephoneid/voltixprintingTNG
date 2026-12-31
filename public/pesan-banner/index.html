@@ -150,7 +150,7 @@ dialog .btn{width:100%}.x{float:right;width:44px;height:44px;border:0;background
 <body>
 <header class="head"><div class="wrap">
   <a class="logo" href="/"><img src="/assets/voltix-logo-128.webp" alt="" width="40" height="40"><span><em>Voltix</em>Printing</span></a>
-  <nav class="nav" aria-label="Navigasi"><a href="/pesan-banner" aria-current="page">Pesan Banner</a><a href="/produk">Produk</a><a href="/template">Template</a><a href="/undangan-digital">Undangan Digital</a><a href="https://wa.me/6283893793285?text=Halo%20Voltix%20Printing%2C%20saya%20mau%20tanya%20jadwal%20banner." target="_blank" rel="noopener noreferrer">Hubungi</a></nav>
+  <nav class="nav" aria-label="Navigasi"><a href="/pesan-banner" aria-current="page">Pesan Banner</a><a href="/produk">Produk</a><a href="/template">Template</a><a href="/undangan-digital">Undangan Digital</a><a href="https://wa.me/6283893793285?text=Halo%20Voltix%20Printing%2C%20saya%20mau%20tanya%20jadwal%20banner." target="_blank" rel="noopener noreferrer">Hubungi</a><a href="/akun?ke=pesan" id="n-akun">Masuk</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -175,6 +175,7 @@ dialog .btn{width:100%}.x{float:right;width:44px;height:44px;border:0;background
       <fieldset><legend>Isi banner dan kontakmu</legend>
         <label class="f">Tulisan di banner<textarea id="teks" maxlength="300" placeholder="Happy Birthday Aiman, 5 Tahun"></textarea></label>
         <label class="f">Tema atau catatan <small>(boleh kosong)</small><input id="catatan" maxlength="600" placeholder="Tema dinosaurus, warna hijau, pakai foto anak"></label>
+        <p class="note" id="ajak" style="margin:0 0 12px"><a href="/akun?ke=pesan" style="color:var(--blue);font-weight:700;text-decoration:underline">Masuk atau buat akun</a> kalau mau pesananmu tersimpan. Pesan tanpa akun juga bisa.</p>
         <div class="row"><label class="f">Nama<input id="nama" autocomplete="name" maxlength="60"></label><label class="f">Nomor WhatsApp<input id="wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="0812xxxxxxxx"></label></div>
         <p class="sub" style="margin-top:0">Foto atau contoh desain <small style="font-weight:400;color:var(--sub)">(boleh kosong, paling banyak 4)</small></p><div class="foto" id="foto"></div>
         <p class="sub" style="margin-top:0">Cara terima</p><div class="opts" id="o-kirim"></div>
@@ -363,6 +364,7 @@ fotoForm();
 pilihan('o-produk','produk',Object.keys(tema));pilihan('o-ukuran','ukuran',UK);pilihan('o-kirim','kirim',['Ambil sendiri','JNE','GoSend']);
 document.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){$('jumlah').value=Math.min(1000,Math.max(1,(+$('jumlah').value||1)+ +b.dataset.j));gambar()}});
 ['teks','cl','ct','jumlah'].forEach(function(i){$(i).addEventListener('input',gambar)});addEventListener('resize',gambar);
+fetch('/api/recent-orders?akun=1',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){var a=d.akun;if(!a)return;$('n-akun').textContent='Akun saya';$('n-akun').href='/akun';$('ajak').textContent='Pesanan ini akan tersimpan di akun '+a.email+'.';if(!$('nama').value)$('nama').value=a.nama;if(!$('wa').value&&a.wa)$('wa').value='0'+a.wa.slice(2)}).catch(function(){});
 $('yr').textContent=new Date().getFullYear();terakhir();gambar();muat();
 if(q.get('p'))lihat(q.get('p')).catch(function(e){$('err').textContent=e.message;form()});
 })();

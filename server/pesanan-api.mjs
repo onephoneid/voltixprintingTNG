@@ -7,6 +7,7 @@
 //  POST {action:'simpan'|'ubah'|'hapus'|'atur'|'hari'|'desain'} (admin)
 import * as I from './pesanan-inti.mjs';
 import * as S from './pesanan-store.mjs';
+import {dariKue} from './akun-store.mjs';
 const isAuthed = async r => (await import('./admin-store.mjs')).isAuthed(r);
 const json = (data, status = 200, cache = 'no-store') => Response.json(data, {status, headers: {'Cache-Control': cache}});
 const KANTOR = 'https://voltix-ai-office.vercel.app/api/telegram/order', SITUS = 'https://voltixprintingtng.vercel.app';
@@ -60,7 +61,8 @@ export const pesananApi = {
         if (kebanyakan(request, 'pesan', 6)) return json({error: 'Terlalu banyak pesanan dari perangkat ini. Hubungi admin lewat WhatsApp ya.'}, 429);
         const coba = I.pesan(I.rapikan(JSON.parse(JSON.stringify(await S.lihat()))), b, ''); // periksa dulu sebelum meminta nomor order
         const no = await nomor(I.teksWa({...coba, no: ''}));
-        const {hasil: o} = await S.ubahData(d => I.pesan(d, b, no));
+        const akun = await dariKue(request).catch(() => null);
+        const {hasil: o} = await S.ubahData(d => { const x = I.pesan(d, b, no); if (akun) x.akun = akun.id; return x; });
         await kantor({text: I.teksWa(o, link(o)), label: 'Jadwal pesanan banner', page: '/pesan-banner'});
         return json({pesanan: I.publik(o), teks: I.teksWa(o, link(o))});
       }
@@ -114,7 +116,7 @@ export const pesananApi = {
       if (b.action === 'hapus') await S.hapusGambar(hasil.id, [...(hasil.foto || []), hasil.desain?.file].filter(Boolean));
       return json({ok: true, hasil, ...data, hariIni: I.hariIni()});
     } catch (e) {
-      if (e instanceof I.Salah) return json({error: e.message}, e.status);
+      if (e && e.status) return json({error: e.message}, e.status);
       console.error('pesanan', e && e.name, e && e.message);
       return json({error: 'Jadwal belum bisa dibuka. Coba lagi sebentar.'}, 500);
     }

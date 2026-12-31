@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1668e8">
+<meta name="robots" content="noindex">
+<title>Akun saya | Voltix Printing</title>
+<meta name="description" content="Masuk atau buat akun Voltix Printing untuk melihat semua pesanan bannermu di satu tempat.">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/assets/favicon-64.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>
+:root{color-scheme:light;--blue:#1668e8;--blue-d:#0b49b8;--ink:#111827;--text:#1f2937;--sub:#5b6472;--line:#dfe3e9;--soft:#f3f5f8;--yellow:#f5b700;--red:#b42318;--green:#15803d;--font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:16px/1.5 var(--font);color:var(--text);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img,svg{display:block;max-width:100%}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid rgba(22,104,232,.45);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.head{border-bottom:1px solid var(--line);background:#fff}
+.head .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-size:22px;letter-spacing:-.03em;color:var(--ink);font-weight:800}
+.logo img{width:40px;height:40px;object-fit:contain}.logo em{font-style:normal;color:var(--blue)}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:10px 12px;font-weight:500;font-size:15px;white-space:nowrap;border-radius:6px}.nav a:hover{background:var(--soft)}.nav a[aria-current]{color:var(--blue);font-weight:700}
+
+
+h1{font-size:clamp(27px,4.4vw,38px);line-height:1.1;letter-spacing:-.03em;font-weight:800;color:var(--ink);margin:0 0 8px;text-wrap:balance}
+h2{font-size:20px;letter-spacing:-.02em;color:var(--ink);margin:0 0 12px}
+.sub{color:var(--sub);margin:0 0 22px;max-width:56ch}
+.link{background:none;border:0;padding:10px 0;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.f{display:block;font-weight:600;font-size:15px;color:var(--ink);margin-bottom:14px}.f small{font-weight:400;color:var(--sub);font-size:14px}
+.f input{display:block;width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;height:48px;font-weight:400;font-size:16px;background:#fff}
+.f input:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 3px rgba(22,104,232,.15)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;border:0;font-weight:700;font-size:16px;background:var(--blue);color:#fff}.btn:hover{background:var(--blue-d)}.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.btn.sec:hover{border-color:#9db7e4}.btn.bad{background:#fff;color:var(--red);border:1.5px solid #ecc5c1}.btn:disabled{opacity:.6;cursor:default}
+.err{color:var(--red);font-weight:600;margin:12px 0 0;font-size:15px}.ok{color:var(--green);font-weight:600;margin:12px 0 0;font-size:15px}.err:empty,.ok:empty{display:none}
+.masuk{max-width:960px;margin:44px auto 70px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:56px;align-items:center}
+.poin{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}.poin li{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:center;font-weight:600;color:var(--ink)}.poin svg{width:46px;height:46px;padding:11px;border-radius:12px;background:#e9f1fe;color:var(--blue)}
+.kotak{border:1.5px solid var(--line);border-radius:18px;padding:22px}
+.tab{display:flex;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:18px}.tab button{flex:1;border:0;background:none;min-height:44px;border-radius:9px;font-weight:700;color:var(--sub)}.tab [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0002}
+.kotak .btn{width:100%}.atau{display:flex;align-items:center;gap:12px;color:var(--sub);font-size:14.5px;margin:16px 0}.atau::before,.atau::after{content:"";flex:1;height:1px;background:var(--line)}
+#g-btn{min-height:44px;display:flex;justify-content:center}
+.saya{max-width:860px;margin:34px auto 70px}.kepala{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}.kepala .sub{margin:0}
+.ps{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:14px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px}.ps:hover{border-color:#9db7e4}
+.ps time{background:var(--blue);color:#fff;border-radius:11px;text-align:center;padding:8px 4px;line-height:1.15;font-weight:600;font-size:14px}.ps time b{color:#fff;display:block;font-size:27px;font-weight:800;letter-spacing:-.03em}
+.ps b{color:var(--ink)}.ps p{margin:2px 0 0;font-size:14.5px;color:var(--sub);font-variant-numeric:tabular-nums}.ps .perlu{color:#8a4b00;font-weight:700}
+.st{font-size:13.5px;font-weight:700;border-radius:99px;padding:5px 12px;background:#e9f1fe;color:#0d45a8;white-space:nowrap}.st.siap{background:#d5f3df;color:#11602f}.st.selesai,.st.batal{background:var(--soft);color:var(--sub)}.ps.lama time{background:#8a94a5}
+.kosong{background:var(--soft);border-radius:14px;padding:26px;margin:0 0 10px}.kosong p{margin:0 0 14px}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:34px;border-top:1px solid var(--line);margin-top:30px;padding-top:26px}.dua section{min-width:0}
+.akhir{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:30px;padding-top:22px}
+dialog{border:0;border-radius:16px;padding:24px;width:min(440px,calc(100% - 32px));box-shadow:0 30px 70px -20px rgba(0,0,0,.45)}dialog::backdrop{background:rgba(17,24,39,.55)}dialog div{display:flex;gap:10px;flex-wrap:wrap}dialog .btn{flex:1 1 150px}
+@media(max-width:820px){.masuk{grid-template-columns:minmax(0,1fr);gap:26px;margin:24px auto 50px}.masuk .poin{display:none}.masuk .sub{margin:0}}
+@media(max-width:560px){.wrap{padding:0 16px}.head .wrap{gap:8px;flex-wrap:wrap;padding-top:8px}.nav{margin:0 -16px;padding:0 8px;width:calc(100% + 32px)}.dua{grid-template-columns:minmax(0,1fr);gap:28px}.ps{grid-template-columns:64px 1fr;gap:12px}.ps .st{grid-column:2;justify-self:start}.saya{margin-top:22px}}
+</style>
+</head>
+<body>
+<header class="head"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/voltix-logo-128.webp" alt="" width="40" height="40"><span><em>Voltix</em>Printing</span></a>
+  <nav class="nav" aria-label="Navigasi"><a href="/pesan-banner">Pesan Banner</a><a href="/produk">Produk</a><a href="/template">Template</a><a href="/undangan-digital">Undangan Digital</a><a href="https://wa.me/6283893793285?text=Halo%20Voltix%20Printing%2C%20saya%20mau%20tanya%20jadwal%20banner." target="_blank" rel="noopener noreferrer">Hubungi</a></nav>
+</div></header>
+<main class="wrap">
+<p id="muat" style="padding:60px 0;color:var(--sub)">Membuka akun…</p>
+
+<section class="masuk" id="v-masuk" hidden>
+  <div><h1>Semua pesanan bannermu di satu akun</h1><p class="sub">Boleh pesan tanpa akun. Dengan akun, kamu tidak perlu menyimpan link satu per satu.</p>
+    <ul class="poin"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Lihat jadwal dan status setiap banner</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Setujui desain langsung dari daftar pesanan</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Nama dan nomor terisi otomatis saat pesan lagi</li></ul></div>
+  <div class="kotak">
+    <div id="g-blok" hidden><div id="g-btn"></div><p class="atau">atau pakai email</p></div>
+    <div class="tab" role="group" aria-label="Masuk atau buat akun"><button type="button" id="t-m" aria-pressed="true">Masuk</button><button type="button" id="t-d" aria-pressed="false">Buat akun</button></div>
+    <form id="f-m" novalidate><label class="f">Email<input id="m-e" type="email" autocomplete="username" inputmode="email"></label><label class="f">Sandi<input id="m-s" type="password" autocomplete="current-password"></label><button class="btn">Masuk</button>
+      <a class="link" style="display:inline-block" id="lupa" target="_blank" rel="noopener noreferrer" href="https://wa.me/6283893793285?text=Halo%20Voltix%2C%20saya%20lupa%20sandi%20akun.%20Email%20saya%3A%20">Lupa sandi? Minta bantuan admin</a></form>
+    <form id="f-d" novalidate hidden><label class="f">Nama<input id="d-n" autocomplete="name" maxlength="60"></label><label class="f">Nomor WhatsApp<input id="d-w" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="0812xxxxxxxx"></label><label class="f">Email<input id="d-e" type="email" autocomplete="username" inputmode="email"></label><label class="f">Sandi <small>(minimal 8 karakter)</small><input id="d-s" type="password" autocomplete="new-password"></label><button class="btn">Buat akun</button></form>
+    <p class="err" id="e-m" role="alert"></p>
+  </div>
+</section>
+
+<section class="saya" id="v-saya" hidden>
+  <div class="kepala"><div><h1 id="halo"></h1><p class="sub" id="surel"></p></div><a class="btn" href="/pesan-banner">Pesan banner</a></div>
+  <div id="lengkapi" class="kosong" hidden><p><b>Lengkapi nomor WhatsApp-mu</b> supaya terisi otomatis saat pesan.</p><button class="btn sec" type="button" id="ke-profil">Isi nomor</button></div>
+  <h2>Pesanan saya</h2><div id="daftar"></div>
+  <div class="dua">
+    <section><h2>Tambahkan pesanan lama</h2><form id="f-t" novalidate><label class="f">Nomor order<input id="t-no" autocomplete="off" placeholder="VX-1231-01" style="text-transform:uppercase"></label><label class="f">Nomor WhatsApp saat pesan<input id="t-wa" type="tel" inputmode="tel" autocomplete="tel"></label><button class="btn sec">Tambahkan</button><p class="err" id="e-t" role="alert"></p><p class="ok" id="o-t" role="status"></p></form></section>
+    <section><h2>Data saya</h2><form id="f-p" novalidate><label class="f">Nama<input id="p-n" autocomplete="name" maxlength="60"></label><label class="f">Nomor WhatsApp<input id="p-w" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label><button class="btn sec">Simpan</button><p class="err" id="e-p" role="alert"></p><p class="ok" id="o-p" role="status"></p></form></section>
+  </div>
+  <div class="akhir"><button class="btn sec" type="button" id="keluar">Keluar</button><button class="btn sec" type="button" id="sandi"></button><button class="btn bad" type="button" id="hapus">Hapus akun</button></div>
+</section>
+</main>
+
+<dialog id="d-sandi" aria-labelledby="dj"><form id="f-s" novalidate><h2 id="dj"></h2><input type="text" autocomplete="username" id="s-u" hidden><label class="f" id="l-lama">Sandi sekarang<input id="s-l" type="password" autocomplete="current-password"></label><label class="f">Sandi baru <small>(minimal 8 karakter)</small><input id="s-b" type="password" autocomplete="new-password"></label><div><button class="btn sec" type="button" data-t>Batal</button><button class="btn">Simpan sandi</button></div><p class="err" id="e-s" role="alert"></p></form></dialog>
+<dialog id="d-hapus" aria-labelledby="hj"><h2 id="hj">Hapus akun ini?</h2><p>Akunmu dihapus permanen. Pesanan yang sedang dikerjakan tetap jalan dan masih bisa dicek dengan nomor order.</p><div><button class="btn sec" type="button" data-t>Tidak jadi</button><button class="btn bad" type="button" id="hapus-ya">Hapus akun</button></div><p class="err" id="e-h" role="alert"></p></dialog>
+
+<footer style="border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--sub)"><div class="wrap">Voltix Printing. Data akun hanya dipakai untuk pesananmu di website ini.</div></footer>
+<script>
+(function(){
+'use strict';
+var API='/api/recent-orders?akun=1',$=function(i){return document.getElementById(i)},A=null,G='',P=null;
+var BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],ST={baru:'Dicek admin',desain:'Desain',cetak:'Dicetak',siap:'Siap',selesai:'Selesai',batal:'Batal'};
+var ke=new URLSearchParams(location.search).get('ke')==='pesan'?'/pesan-banner':'';
+function el(t,p,k){var e=document.createElement(t);for(var n in p||{})n==='text'?e.textContent=p[n]:e.setAttribute(n,p[n]);(k||[]).forEach(function(c){if(c)e.appendChild(c)});return e}
+function api(b,q){return fetch(API+(q||''),b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{cache:'no-store'}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok||d.error){if(r.status===401&&A&&b&&b.action!=='sandi')muat();throw new Error(d.error||'Akun belum bisa dibuka. Coba lagi sebentar.')}return d})},function(){throw new Error('Koneksi terputus. Coba lagi.')})}
+function kirim(form,err,isi,ok){$(form).addEventListener('submit',function(ev){ev.preventDefault();var b=ev.target.querySelector('.btn:not([type=button])');$(err).textContent='';b.disabled=true;api(isi()).then(ok).catch(function(e){$(err).textContent=e.message}).then(function(){b.disabled=false})})}
+function masuk(d){if(ke){location.href=ke;return}muat()}
+function pesanan(l){
+  var h=$('daftar');h.textContent='';
+  if(!l.length){h.appendChild(el('div',{class:'kosong'},[el('p',{text:'Belum ada pesanan di akun ini. Pesanan yang kamu buat saat sudah masuk akan muncul di sini.'}),el('a',{class:'btn sec',href:'/pesan-banner',text:'Pilih tanggal banner'})]));return}
+  l.forEach(function(o){var perlu=o.status==='desain'&&o.desain&&o.desain.hasil==='menunggu';h.appendChild(el('a',{class:'ps'+(o.status==='selesai'||o.status==='batal'?' lama':''),href:'/pesan-banner?p='+o.id},[
+    el('time',{datetime:o.tgl},[el('b',{text:+o.tgl.slice(8)}),el('span',{text:BLN[+o.tgl.slice(5,7)-1]+' '+o.tgl.slice(0,4)})]),
+    el('div',{},[el('b',{text:o.produk}),el('p',{text:o.ukuran+' · '+o.jumlah+' pcs · '+o.no}),perlu?el('p',{class:'perlu',text:'Desain menunggu persetujuanmu'}):null]),el('span',{class:'st '+o.status,text:ST[o.status]})]))})
+}
+function google(){
+  $('g-blok').hidden=!G;if(!G||$('g-btn').childElementCount)return;
+  function siap(){window.google.accounts.id.initialize({client_id:G,callback:function(r){$('e-m').textContent='';api({action:'google',credential:r.credential}).then(masuk).catch(function(e){$('e-m').textContent=e.message})}});window.google.accounts.id.renderButton($('g-btn'),{theme:'outline',size:'large',text:'continue_with',locale:'id',width:Math.min(376,$('g-btn').clientWidth||320)})}
+  var s=el('script',{src:'https://accounts.google.com/gsi/client',async:''});s.onload=siap;s.onerror=function(){$('g-blok').hidden=true};document.head.appendChild(s)
+}
+function gambar(){
+  $('muat').hidden=true;$('v-masuk').hidden=!!A;$('v-saya').hidden=!A;if(!A){google();return}
+  $('halo').textContent='Halo, '+A.nama.split(' ')[0];$('surel').textContent=A.email;$('p-n').value=A.nama;$('p-w').value=A.wa?'0'+A.wa.slice(2):'';$('t-wa').value=$('p-w').value;$('lengkapi').hidden=!!A.wa;$('sandi').textContent=A.sandi?'Ganti sandi':'Buat sandi';
+  try{var l=JSON.parse(localStorage.getItem('vx_pesanan_banner')||'null');if(l&&l.no&&!$('t-no').value&&!(P||[]).some(function(o){return o.no===l.no}))$('t-no').value=l.no}catch(e){}
+}
+function muat(){return api(null,'&daftar=1').then(function(d){A=d.akun;G=d.google;P=d.pesanan;gambar();if(A)pesanan(d.pesanan)}).catch(function(e){$('muat').hidden=false;$('muat').textContent=e.message})}
+function tab(d){$('t-m').setAttribute('aria-pressed',!d);$('t-d').setAttribute('aria-pressed',d);$('f-m').hidden=d;$('f-d').hidden=!d;$('e-m').textContent=''}
+$('t-m').onclick=function(){tab(false)};$('t-d').onclick=function(){tab(true)};if(location.hash==='#daftar')tab(true);
+kirim('f-m','e-m',function(){return{action:'masuk',email:$('m-e').value,sandi:$('m-s').value}},masuk);
+kirim('f-d','e-m',function(){return{action:'daftar',nama:$('d-n').value,wa:$('d-w').value,email:$('d-e').value,sandi:$('d-s').value}},masuk);
+kirim('f-t','e-t',function(){$('o-t').textContent='';return{action:'tambah',no:$('t-no').value,wa:$('t-wa').value}},function(d){pesanan(d.pesanan);$('t-no').value='';$('o-t').textContent='Pesanan sudah masuk ke akunmu.'});
+kirim('f-p','e-p',function(){$('o-p').textContent='';return{action:'profil',nama:$('p-n').value,wa:$('p-w').value}},function(d){A=d.akun;gambar();$('o-p').textContent='Data tersimpan.'});
+kirim('f-s','e-s',function(){return{action:'sandi',lama:$('s-l').value,baru:$('s-b').value}},function(d){A=d.akun;gambar();$('d-sandi').close();$('f-s').reset();$('o-p').textContent='Sandi tersimpan. Perangkat lain otomatis keluar.'});
+$('ke-profil').onclick=function(){$('p-w').focus();$('p-w').scrollIntoView({block:'center'})};
+$('sandi').onclick=function(){$('dj').textContent=A.sandi?'Ganti sandi':'Buat sandi';$('l-lama').hidden=!A.sandi;$('s-u').value=A.email;$('e-s').textContent='';$('d-sandi').showModal()};
+$('keluar').onclick=function(){api({action:'keluar'}).then(function(){A=null;$('f-m').reset();$('f-d').reset();muat()}).catch(function(e){$('e-p').textContent=e.message})};
+$('hapus').onclick=function(){$('e-h').textContent='';$('d-hapus').showModal()};$('hapus-ya').onclick=function(){var b=this;b.disabled=true;api({action:'hapus'}).then(function(){$('d-hapus').close();A=null;muat()}).catch(function(e){$('e-h').textContent=e.message}).then(function(){b.disabled=false})};
+document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+muat();
+})();
+</script>
+</body>
+</html>
