@@ -48,7 +48,7 @@ h2{font-size:20px;letter-spacing:-.02em;color:var(--ink);margin:0 0 12px}
 .ps{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:14px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px}.ps:hover{border-color:#9db7e4}
 .ps time{background:var(--blue);color:#fff;border-radius:11px;text-align:center;padding:8px 4px;line-height:1.15;font-weight:600;font-size:14px}.ps time b{color:#fff;display:block;font-size:27px;font-weight:800;letter-spacing:-.03em}
 .ps b{color:var(--ink)}.ps p{margin:2px 0 0;font-size:14.5px;color:var(--sub);font-variant-numeric:tabular-nums}.ps .perlu{color:#8a4b00;font-weight:700}
-.st{font-size:13.5px;font-weight:700;border-radius:99px;padding:5px 12px;background:#e9f1fe;color:#0d45a8;white-space:nowrap}.st.siap{background:#d5f3df;color:#11602f}.st.selesai,.st.batal{background:var(--soft);color:var(--sub)}.ps.lama time{background:#8a94a5}
+.st{font-size:13.5px;font-weight:700;border-radius:99px;padding:5px 12px;background:#e9f1fe;color:#0d45a8;white-space:nowrap}.st.dikirim{background:#cdf0f3;color:#075a63}.st.siap{background:#d5f3df;color:#11602f}.st.selesai,.st.batal{background:var(--soft);color:var(--sub)}.ps.lama time{background:#8a94a5}
 .kosong{background:var(--soft);border-radius:14px;padding:26px;margin:0 0 10px}.kosong p{margin:0 0 14px}
 .dua{display:grid;grid-template-columns:1fr 1fr;gap:34px;border-top:1px solid var(--line);margin-top:30px;padding-top:26px}.dua section{min-width:0}
 .akhir{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:30px;padding-top:22px}
@@ -98,7 +98,7 @@ dialog{border:0;border-radius:16px;padding:24px;width:min(440px,calc(100% - 32px
 (function(){
 'use strict';
 var API='/api/recent-orders?akun=1',$=function(i){return document.getElementById(i)},A=null,G='',P=null;
-var BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],ST={baru:'Dicek admin',desain:'Desain',cetak:'Dicetak',siap:'Siap',selesai:'Selesai',batal:'Batal'};
+var BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],ST={baru:'Dicek admin',desain:'Desain',cetak:'Dicetak',siap:'Siap',dikirim:'Dikirim',selesai:'Selesai',batal:'Batal'};
 var ke=new URLSearchParams(location.search).get('ke')==='pesan'?'/pesan-banner':'';
 function el(t,p,k){var e=document.createElement(t);for(var n in p||{})n==='text'?e.textContent=p[n]:e.setAttribute(n,p[n]);(k||[]).forEach(function(c){if(c)e.appendChild(c)});return e}
 function api(b,q){return fetch(API+(q||''),b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{cache:'no-store'}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok||d.error){if(r.status===401&&A&&b&&b.action!=='sandi')muat();throw new Error(d.error||'Akun belum bisa dibuka. Coba lagi sebentar.')}return d})},function(){throw new Error('Koneksi terputus. Coba lagi.')})}

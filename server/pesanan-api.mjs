@@ -2,12 +2,15 @@
 //  GET                  -> tanggal yang bisa dipilih (publik, tanpa data pesanan)
 //  GET  &id=<rahasia>   -> status satu pesanan (link milik pelanggan)
 //  GET  &foto=<id>/<nama> -> foto pelanggan / desain (butuh id rahasia)
+//  GET  &lacak=<rahasia> -> perjalanan paket dari kurir
 //  GET  &admin=1        -> semua pesanan + pengaturan (admin)
-//  POST {action:'pesan'|'cek'|'pindah'|'batal'|'foto'|'jawab'}  (publik)
-//  POST {action:'simpan'|'ubah'|'hapus'|'atur'|'hari'|'desain'} (admin)
+//  POST {action:'pesan'|'cek'|'pindah'|'batal'|'foto'|'jawab'|'ongkir'}  (publik)
+//  POST {action:'simpan'|'ubah'|'hapus'|'atur'|'hari'|'desain'|'kirim'} (admin)
 import * as I from './pesanan-inti.mjs';
 import * as S from './pesanan-store.mjs';
 import {dariKue} from './akun-store.mjs';
+import * as O from './ongkir.mjs';
+const lihatPublik = o => ({...I.publik(o), lacak: O.bisaLacak(o)});
 const isAuthed = async r => (await import('./admin-store.mjs')).isAuthed(r);
 const json = (data, status = 200, cache = 'no-store') => Response.json(data, {status, headers: {'Cache-Control': cache}});
 const KANTOR = 'https://voltix-ai-office.vercel.app/api/telegram/order', SITUS = 'https://voltixprintingtng.vercel.app';
@@ -46,8 +49,12 @@ export const pesananApi = {
           if (!isi) return new Response(null, {status: 404});
           return new Response(isi, {headers: {'Content-Type': m[3] === 'jpg' ? 'image/jpeg' : 'image/' + m[3], 'Cache-Control': 'private, max-age=86400', 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex'}});
         }
-        if (q.has('id')) return json({pesanan: I.publik(I.cariId(await S.lihat(), q.get('id')))});
-        return json(I.ketersediaan(await S.lihat()), 200, q.has('segar') ? 'no-store' : 'public, max-age=0, s-maxage=20, stale-while-revalidate=40');
+        if (q.has('id')) return json({pesanan: lihatPublik(I.cariId(await S.lihat(), q.get('id')))});
+        if (q.has('lacak')) {
+          if (kebanyakan(request, 'lacak', 20)) return json({error: 'Terlalu sering dicek. Coba lagi 10 menit lagi.'}, 429);
+          return json(await O.lacak(I.cariId(await S.lihat(), q.get('lacak'))));
+        }
+        return json({...I.ketersediaan(await S.lihat()), tarif: O.kurirTarif()}, 200, q.has('segar') ? 'no-store' : 'public, max-age=0, s-maxage=20, stale-while-revalidate=40');
       }
       const raw = await request.text();
       if (raw.length > 4.2 * 1024 * 1024) return json({error: 'Gambarnya terlalu besar.'}, 413);
@@ -59,42 +66,46 @@ export const pesananApi = {
       if (b.action === 'pesan') {
         if (b.situs) return json({error: 'Permintaan tidak diizinkan.'}, 400); // kolom jebakan bot
         if (kebanyakan(request, 'pesan', 6)) return json({error: 'Terlalu banyak pesanan dari perangkat ini. Hubungi admin lewat WhatsApp ya.'}, 429);
-        const coba = I.pesan(I.rapikan(JSON.parse(JSON.stringify(await S.lihat()))), b, ''); // periksa dulu sebelum meminta nomor order
+        const coba = I.pesan(I.rapikan(JSON.parse(JSON.stringify(await S.lihat()))), b, '', Date.now(), O.periksa(b)); // periksa dulu sebelum meminta nomor order
         const no = await nomor(I.teksWa({...coba, no: ''}));
         const akun = await dariKue(request).catch(() => null);
-        const {hasil: o} = await S.ubahData(d => { const x = I.pesan(d, b, no); if (akun) x.akun = akun.id; return x; });
+        const {hasil: o} = await S.ubahData(d => { const x = I.pesan(d, b, no, Date.now(), O.periksa(b)); if (akun) x.akun = akun.id; return x; });
         await kantor({text: I.teksWa(o, link(o)), label: 'Jadwal pesanan banner', page: '/pesan-banner'});
-        return json({pesanan: I.publik(o), teks: I.teksWa(o, link(o))});
+        return json({pesanan: lihatPublik(o), teks: I.teksWa(o, link(o))});
+      }
+      if (b.action === 'ongkir') {
+        if (kebanyakan(request, 'ongkir', 20)) return json({error: 'Terlalu sering cek ongkir. Lanjut pesan saja, ongkirnya dikabari admin.'}, 429);
+        return json(await O.tarif((await S.lihat()).atur, b));
       }
       if (b.action === 'cek') {
         if (kebanyakan(request, 'cek', 15)) return json({error: 'Terlalu banyak percobaan. Coba lagi 10 menit lagi.'}, 429);
-        return json({pesanan: I.publik(I.cari(await S.lihat(), b.no, b.wa))});
+        return json({pesanan: lihatPublik(I.cari(await S.lihat(), b.no, b.wa))});
       }
       if (b.action === 'pindah') {
         if (kebanyakan(request, 'pindah', 10)) return json({error: 'Terlalu sering ganti tanggal. Hubungi admin lewat WhatsApp ya.'}, 429);
         let lama; const {hasil: o} = await S.ubahData(d => { lama = I.cariId(d, b.id).tgl; return I.pindah(d, b.id, b.tgl); });
         if (lama !== o.tgl) await kabar(o, 'Pelanggan ganti tanggal', `Dari ${I.tglPanjang(lama)} ke ${I.tglPanjang(o.tgl)}.`);
-        return json({pesanan: I.publik(o)});
+        return json({pesanan: lihatPublik(o)});
       }
 
       if (b.action === 'batal') {
         if (kebanyakan(request, 'pindah', 10)) return json({error: 'Terlalu banyak permintaan. Hubungi admin lewat WhatsApp ya.'}, 429);
         const {hasil: o} = await S.ubahData(d => I.batal(d, b.id));
         await kabar(o, 'Pelanggan membatalkan', `Jadwal ${I.tglPanjang(o.tgl)} kosong lagi.`);
-        return json({pesanan: I.publik(o)});
+        return json({pesanan: lihatPublik(o)});
       }
       if (b.action === 'foto') {
         if (kebanyakan(request, 'foto', 20)) return json({error: 'Terlalu banyak foto. Sisanya kirim lewat WhatsApp admin.'}, 429);
         I.bolehFoto(await S.lihat(), b.id);
         const nama = await S.simpanGambar(b.id, b.data);
-        try { return json({pesanan: I.publik((await S.ubahData(d => I.tambahFoto(d, b.id, nama))).hasil)}); }
+        try { return json({pesanan: lihatPublik((await S.ubahData(d => I.tambahFoto(d, b.id, nama))).hasil)}); }
         catch (e) { await S.hapusGambar(b.id, [nama]); throw e; }
       }
       if (b.action === 'jawab') {
         if (kebanyakan(request, 'jawab', 15)) return json({error: 'Terlalu banyak permintaan. Hubungi admin lewat WhatsApp ya.'}, 429);
         const {hasil: o} = await S.ubahData(d => I.jawabDesain(d, b.id, b.setuju === true, b.catatan));
         await kabar(o, b.setuju === true ? 'Desain disetujui' : 'Pelanggan minta revisi', b.setuju === true ? `Siap cetak untuk ${I.tglPanjang(o.tgl)}.` : 'Revisi: ' + o.desain.catatan);
-        return json({pesanan: I.publik(o)});
+        return json({pesanan: lihatPublik(o)});
       }
 
       if (!(await isAuthed(request))) return json({error: 'Sesi berakhir. Silakan masuk lagi.'}, 401);
@@ -108,7 +119,7 @@ export const pesananApi = {
         } catch (e) { await S.hapusGambar(b.id, [nama]); throw e; }
       }
       const kerja = {
-        simpan: d => I.simpan(d, b, I.nomorCadangan()), ubah: d => I.ubah(d, b), hapus: d => I.hapus(d, b.id),
+        simpan: d => I.simpan(d, b, I.nomorCadangan()), kirim: d => I.kirimPaket(d, b), ubah: d => I.ubah(d, b), hapus: d => I.hapus(d, b.id),
         atur: d => I.atur(d, b.atur && typeof b.atur === 'object' ? b.atur : {}), hari: d => I.hari(d, b.tgl, b.tutup === true)
       };
       if (!Object.hasOwn(kerja, b.action)) return json({error: 'Aksi tidak dikenal.'}, 400);

@@ -1,10 +1,10 @@
 // Aturan jadwal pesanan banner (murni, tanpa penyimpanan): dipakai server dan tes.
 // Data: {atur:{buka,kuota,minHari,maksHari,libur:[0-6],tutup:['YYYY-MM-DD']}, orders:[...]}
-export const ATUR = {buka: true, kuota: 5, minHari: 2, maksHari: 90, libur: [], tutup: []};
-export const STATUS = ['baru', 'desain', 'cetak', 'siap', 'selesai', 'batal'];
+export const ATUR = {buka: true, kuota: 5, minHari: 2, maksHari: 90, libur: [], tutup: [], posAsal: '', beratM2: 350, beratKemas: 300, beratStand: 1000};
+export const STATUS = ['baru', 'desain', 'cetak', 'siap', 'dikirim', 'selesai', 'batal'];
 export const PRODUK = ['Banner Ulang Tahun', 'Banner Wisuda', 'Banner Usaha', 'Banner Acara'];
 export const SUMBER = ['Website', 'WhatsApp', 'Shopee', 'Langsung'];
-export const KIRIM = ['Ambil sendiri', 'JNE', 'GoSend', 'Lainnya'];
+export const KIRIM = ['Ambil sendiri', 'JNE', 'SPX', 'GoSend', 'Lalamove', 'Lainnya'];
 export const MAKS_FOTO = 4;
 const okFile = n => /^[a-z0-9]{24}\.(webp|jpg|png)$/.test(String(n || ''));
 // Gambar template yang dipilih dari galeri: hanya gambar milik website sendiri.
@@ -35,7 +35,8 @@ function aturBersih(a) {
   return {
     buka: a.buka !== false, kuota: bulat(a.kuota, 1, 200, ATUR.kuota), minHari: bulat(a.minHari, 0, 30, ATUR.minHari), maksHari: bulat(a.maksHari, 7, 365, ATUR.maksHari),
     libur: [...new Set(list(a.libur).map(Number).filter(n => Number.isInteger(n) && n >= 0 && n <= 6))].sort(),
-    tutup: [...new Set(list(a.tutup).filter(tglOk))].sort().slice(-400)
+    tutup: [...new Set(list(a.tutup).filter(tglOk))].sort().slice(-400),
+    posAsal: /^[1-9]\d{4}$/.test(String(a.posAsal || '')) ? String(a.posAsal) : '', beratM2: bulat(a.beratM2, 50, 5000, ATUR.beratM2), beratKemas: bulat(a.beratKemas, 0, 10000, ATUR.beratKemas), beratStand: bulat(a.beratStand, 0, 20000, ATUR.beratStand)
   };
 }
 export const terisi = (d, tgl, kecuali) => d.orders.filter(o => o.tgl === tgl && o.status !== 'batal' && o.id !== kecuali).length;
@@ -62,21 +63,25 @@ function isi(b, publik) {
   if (!publik && b.wa && !wa) throw new Salah('Nomor WhatsApp belum benar. Kosongkan kalau tidak ada.');
   if (!PRODUK.includes(b.produk)) throw new Salah('Pilih jenis bannernya.');
   if (!ukuran) throw new Salah('Pilih ukuran bannernya.');
-  return {nama, wa, produk: b.produk, ukuran, jumlah: bulat(b.jumlah, 1, 1000, 1), teks: banyak(b.teks, 300), catatan: banyak(b.catatan, 600), kirim: KIRIM.includes(b.kirim) ? b.kirim : 'Ambil sendiri'};
+  const kirim = KIRIM.includes(b.kirim) ? b.kirim : 'Ambil sendiri', antar = kirim !== 'Ambil sendiri', alamat = antar ? banyak(b.alamat, 300) : '', pos = antar ? satu(b.pos, 5) : '';
+  if (publik && antar && alamat.length < 10) throw new Salah('Isi alamat lengkap penerima.');
+  if (pos && !/^[1-9]\d{4}$/.test(pos)) throw new Salah('Kode pos harus 5 angka.');
+  const maps = antar && /^https:\/\/(maps\.app\.goo\.gl|maps\.google\.com|(www\.)?google\.(com|co\.id)\/maps)[/?]/.test(String(b.maps || '').trim()) ? satu(b.maps, 500) : '';
+  return {nama, wa, produk: b.produk, ukuran, jumlah: bulat(b.jumlah, 1, 1000, 1), teks: banyak(b.teks, 300), catatan: banyak(b.catatan, 600), kirim, alamat, pos, maps};
 }
 export function nomorCadangan(kini = Date.now()) { return 'VXB-' + hariIni(kini).slice(5).replace('-', '') + '-' + acak(4).toUpperCase(); }
 
 // ---------- pelanggan ----------
-export function pesan(d, b, no, kini = Date.now()) {
+export function pesan(d, b, no, kini = Date.now(), tarif = null) {
   const f = isi(b, true);
   if (!f.teks) throw new Salah('Isi tulisan yang mau dicetak di banner.');
   cekTanggal(d, b.tgl, kini);
   if (d.orders.filter(o => o.wa === f.wa && o.status === 'baru').length >= 5) throw new Salah('Nomor ini masih punya 5 pesanan yang menunggu dikonfirmasi. Hubungi admin dulu ya.', 429);
-  const o = {id: acak(20), no, tgl: b.tgl, jam: '', status: 'baru', ...f, contoh: okContoh(b.contoh) ? String(b.contoh).slice(0, 300) : '', foto: [], sumber: 'Website', buat: kini, ubah: kini};
+  const o = {id: acak(20), no, tgl: b.tgl, jam: '', status: 'baru', ...f, contoh: okContoh(b.contoh) ? String(b.contoh).slice(0, 300) : '', foto: [], ...(tarif && f.kirim !== 'Ambil sendiri' ? {layanan: tarif.layanan, ongkir: tarif.harga} : {}), sumber: 'Website', buat: kini, ubah: kini};
   d.orders.push(o);
   return o;
 }
-export const publik = o => ({id: o.id, no: o.no, tgl: o.tgl, jam: o.jam, status: o.status, produk: o.produk, ukuran: o.ukuran, jumlah: o.jumlah, kirim: o.kirim, nama: o.nama.split(' ')[0],
+export const publik = o => ({id: o.id, no: o.no, tgl: o.tgl, jam: o.jam, status: o.status, produk: o.produk, ukuran: o.ukuran, jumlah: o.jumlah, kirim: o.kirim, layanan: o.layanan || '', ongkir: o.ongkir ?? null, ongkirPasti: !!o.ongkirPasti, resi: o.resi || '', nama: o.nama.split(' ')[0],
   contoh: o.contoh || '', foto: o.foto || [], desain: o.desain ? {file: o.desain.file, ke: o.desain.ke, hasil: o.desain.hasil, catatan: o.desain.catatan} : null});
 export const cariId = (d, id) => { const o = /^[a-z0-9]{20}$/.test(String(id)) && d.orders.find(x => x.id === id); if (!o) throw new Salah('Pesanan tidak ditemukan.', 404); return o; };
 export function cari(d, no, wa) {
@@ -121,12 +126,27 @@ export function jawabDesain(d, id, setuju, catatan, kini = Date.now()) {
 }
 
 // ---------- admin (boleh melewati kuota & hari libur) ----------
+function kiriman(o, b) { // ongkir, layanan, resi
+  if (o.kirim === 'Ambil sendiri') { delete o.layanan; delete o.ongkir; delete o.ongkirPasti; delete o.resi; return; }
+  const angka = String(b.ongkir ?? '').replace(/[^\d]/g, ''), resi = String(b.resi || '').trim();
+  if (angka && +angka > 10000000) throw new Salah('Ongkir terlalu besar. Cek lagi angkanya.');
+  if (resi && !/^[A-Za-z0-9-]{6,40}$/.test(resi) && !/^https:\/\/[^\s<>"']{5,400}$/.test(resi)) throw new Salah('Isi nomor resi (huruf dan angka) atau link lacak yang diawali https://');
+  o.layanan = satu(b.layanan, 60); o.resi = resi;
+  if (angka) { o.ongkir = +angka; o.ongkirPasti = b.ongkirPasti === true; } else { delete o.ongkir; delete o.ongkirPasti; }
+}
+export function kirimPaket(d, b, kini = Date.now()) {
+  const o = cariId(d, b.id);
+  if (!KIRIM.includes(b.kirim) || b.kirim === 'Ambil sendiri') throw new Salah('Pilih kurirnya.');
+  o.kirim = b.kirim; kiriman(o, {...b, ongkirPasti: true}); o.status = 'dikirim'; o.ubah = kini;
+  return o;
+}
 export function simpan(d, b, no, kini = Date.now()) {
   const f = isi(b, false);
   if (!tglOk(b.tgl)) throw new Salah('Isi tanggalnya.');
   const extra = {tgl: b.tgl, jam: /^([01]\d|2[0-3]):[0-5]\d$/.test(b.jam || '') ? b.jam : '', status: STATUS.includes(b.status) ? b.status : 'baru', sumber: SUMBER.includes(b.sumber) ? b.sumber : 'WhatsApp', ubah: kini};
-  if (b.id) return Object.assign(cariId(d, b.id), f, extra);
+  if (b.id) { const o = cariId(d, b.id); kiriman({kirim: f.kirim}, b); Object.assign(o, f, extra); kiriman(o, b); return o; }
   const o = {id: acak(20), no: satu(b.no, 30).toUpperCase() || no, ...f, ...extra, buat: kini};
+  kiriman(o, b);
   d.orders.push(o);
   return o;
 }
@@ -157,4 +177,4 @@ const HR = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 export const tglPanjang = t => `${HR[dow(t)]}, ${+t.slice(8)} ${BLN[+t.slice(5, 7) - 1]} ${t.slice(0, 4)}`;
 // Teks WhatsApp: judul & baris "No. Order/Produk/Ukuran" dibaca Kantor AI Voltix dan program affiliate.
 export const teksWa = (o, link = '', no = o.no) => ['KEBUTUHAN CETAK — VOLTIX PRINTING', ...(no ? ['No. Order: ' + no] : []), '', 'Nama: ' + o.nama, 'WhatsApp: ' + o.wa, 'Produk: ' + o.produk, 'Ukuran: ' + o.ukuran, 'Jumlah: ' + o.jumlah,
-  'Jadwal jadi: ' + tglPanjang(o.tgl), 'Penerimaan: ' + o.kirim, '', 'Tulisan di banner:', o.teks, ...(o.catatan ? ['', 'Tema & catatan:', o.catatan] : []), ...(link ? ['', 'Foto & status pesanan: ' + link] : []), '', 'Mohon konfirmasi harga dan jadwalnya. '].join('\n');
+  'Jadwal jadi: ' + tglPanjang(o.tgl), 'Penerimaan: ' + o.kirim + (o.layanan ? ' ' + o.layanan : ''), ...(o.ongkir ? ['Perkiraan ongkir: Rp' + o.ongkir.toLocaleString('id-ID')] : []), ...(o.alamat ? ['Alamat: ' + o.alamat.replace(/\n/g, ', ') + (o.pos ? ' ' + o.pos : '')] : []), ...(o.maps ? ['Maps: ' + o.maps] : []), '', 'Tulisan di banner:', o.teks, ...(o.catatan ? ['', 'Tema & catatan:', o.catatan] : []), ...(link ? ['', 'Foto & status pesanan: ' + link] : []), '', 'Mohon konfirmasi harga dan jadwalnya. '].join('\n');
