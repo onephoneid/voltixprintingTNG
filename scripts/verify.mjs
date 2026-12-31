@@ -200,6 +200,18 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  await kirim({action:'hari',tgl:t2,tutup:false},kue);assert.equal((await kirim({action:'pindah',id:satu.pesanan.id,tgl:t2})).status,200);assert.deepEqual((await (await ambil()).json()).penuh,[]);
  await kirim({action:'ubah',id:satu.pesanan.id,status:'cetak'},kue);assert.equal((await kirim({action:'pindah',id:satu.pesanan.id,tgl:t})).status,409);
  assert.equal((await kirim({action:'simpan',nama:'Budi',produk:'Banner Usaha',ukuran:'100 × 100 cm',tgl:k.hariIni,sumber:'Shopee',jam:'15:00'},kue)).status,200);// admin bebas dari kuota
+ {// foto, ACC desain, batal
+  const g=Buffer.concat([Buffer.from('RIFF0000WEBP'),Buffer.alloc(200)]).toString('base64'),jp=async r=>(await r.json()).pesanan;
+  const o=await jp(await kirim({...b,tgl:I.tambah(k.hariIni,6),wa:'081299990009',contoh:'/assets/../x.webp'})),f={action:'foto',id:o.id,data:g};assert.equal(o.contoh,'');
+  assert.equal((await kirim({...f,data:Buffer.from('<svg onload=x>'.repeat(20)).toString('base64')})).status,400);assert.equal((await kirim({...f,id:'a'.repeat(20)})).status,404);
+  let p;for(let i=0;i<4;i++)p=await jp(await kirim(f));assert.equal(p.foto.length,4);assert.equal((await kirim(f)).status,409);
+  r=await ambil(`&foto=${o.id}/${p.foto[0]}`);assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),'image/webp');assert.equal((await ambil(`&foto=${'a'.repeat(20)}/${p.foto[0]}`)).status,404);assert.equal((await ambil('&foto=../data.json')).status,404);
+  assert.equal((await kirim({action:'jawab',id:o.id,setuju:true})).status,409);assert.equal((await kirim({action:'desain',id:o.id,data:g})).status,401);
+  assert.equal((await kirim({action:'desain',id:o.id,data:g},kue)).status,200);assert.equal((await kirim({action:'batal',id:o.id})).status,409);assert.equal((await kirim({action:'jawab',id:o.id,setuju:false})).status,400);
+  assert.equal((await jp(await kirim({action:'jawab',id:o.id,setuju:false,catatan:'Nama salah'}))).desain.hasil,'revisi');await kirim({action:'desain',id:o.id,data:g},kue);
+  p=await jp(await kirim({action:'jawab',id:o.id,setuju:true}));assert.equal(p.desain.hasil,'setuju');assert.equal(p.desain.ke,2);await kirim({action:'hapus',id:o.id},kue);
+  const x=await jp(await kirim({...b,tgl:I.tambah(k.hariIni,6),wa:'081299990010',contoh:'/assets/wisuda/W3.webp'}));assert.equal(x.contoh,'/assets/wisuda/W3.webp');assert.equal((await jp(await kirim({action:'batal',id:x.id}))).status,'batal');await kirim({action:'hapus',id:x.id},kue);
+ }
  assert.equal((await (await ambil('&admin=1',kue)).json()).orders.length,3);await kirim({action:'atur',atur:{buka:false}},kue);assert.equal((await kirim({...b,tgl:t2})).status,409);
  delete process.env.VOLTIX_PESANAN_MEMORY;delete process.env.ADMIN_USERNAME;delete process.env.ADMIN_PASSWORD;if(had)process.env.BLOB_READ_WRITE_TOKEN=had;else delete process.env.BLOB_READ_WRITE_TOKEN;
 }

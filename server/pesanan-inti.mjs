@@ -5,6 +5,10 @@ export const STATUS = ['baru', 'desain', 'cetak', 'siap', 'selesai', 'batal'];
 export const PRODUK = ['Banner Ulang Tahun', 'Banner Wisuda', 'Banner Usaha', 'Banner Acara'];
 export const SUMBER = ['Website', 'WhatsApp', 'Shopee', 'Langsung'];
 export const KIRIM = ['Ambil sendiri', 'JNE', 'GoSend', 'Lainnya'];
+export const MAKS_FOTO = 4;
+const okFile = n => /^[a-z0-9]{24}\.(webp|jpg|png)$/.test(String(n || ''));
+// Gambar template yang dipilih dari galeri: hanya gambar milik website sendiri.
+export const okContoh = u => !String(u).includes('..') && (/^\/assets\/[\w.\-/]+\.(webp|png|jpe?g)$/i.test(u) || /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/uploads\/[\w.\-]+$/i.test(u) || /^\/api\/media\?p=uploads%2F[\w.\-]+$/i.test(u));
 export class Salah extends Error { constructor(pesan, status = 400) { super(pesan); this.status = status; } }
 
 const HARI = 86400000;
@@ -68,11 +72,12 @@ export function pesan(d, b, no, kini = Date.now()) {
   if (!f.teks) throw new Salah('Isi tulisan yang mau dicetak di banner.');
   cekTanggal(d, b.tgl, kini);
   if (d.orders.filter(o => o.wa === f.wa && o.status === 'baru').length >= 5) throw new Salah('Nomor ini masih punya 5 pesanan yang menunggu dikonfirmasi. Hubungi admin dulu ya.', 429);
-  const o = {id: acak(20), no, tgl: b.tgl, jam: '', status: 'baru', ...f, sumber: 'Website', buat: kini, ubah: kini};
+  const o = {id: acak(20), no, tgl: b.tgl, jam: '', status: 'baru', ...f, contoh: okContoh(b.contoh) ? String(b.contoh).slice(0, 300) : '', foto: [], sumber: 'Website', buat: kini, ubah: kini};
   d.orders.push(o);
   return o;
 }
-export const publik = o => ({id: o.id, no: o.no, tgl: o.tgl, jam: o.jam, status: o.status, produk: o.produk, ukuran: o.ukuran, jumlah: o.jumlah, kirim: o.kirim, nama: o.nama.split(' ')[0]});
+export const publik = o => ({id: o.id, no: o.no, tgl: o.tgl, jam: o.jam, status: o.status, produk: o.produk, ukuran: o.ukuran, jumlah: o.jumlah, kirim: o.kirim, nama: o.nama.split(' ')[0],
+  contoh: o.contoh || '', foto: o.foto || [], desain: o.desain ? {file: o.desain.file, ke: o.desain.ke, hasil: o.desain.hasil, catatan: o.desain.catatan} : null});
 export const cariId = (d, id) => { const o = /^[a-z0-9]{20}$/.test(String(id)) && d.orders.find(x => x.id === id); if (!o) throw new Salah('Pesanan tidak ditemukan.', 404); return o; };
 export function cari(d, no, wa) {
   no = String(no || '').trim().toUpperCase(); wa = rapikanWa(wa);
@@ -84,6 +89,34 @@ export function pindah(d, id, tgl, kini = Date.now()) {
   const o = cariId(d, id);
   if (o.status !== 'baru') throw new Salah('Pesanan sudah dikerjakan. Untuk ganti tanggal, hubungi admin lewat WhatsApp.', 409);
   if (o.tgl !== tgl) { cekTanggal(d, tgl, kini, id); o.tgl = tgl; o.ubah = kini; }
+  return o;
+}
+
+export function batal(d, id, kini = Date.now()) {
+  const o = cariId(d, id);
+  if (o.status !== 'baru') throw new Salah('Pesanan sudah dikerjakan. Untuk membatalkan, hubungi admin lewat WhatsApp.', 409);
+  o.status = 'batal'; o.ubah = kini;
+  return o;
+}
+export function bolehFoto(d, id) { // foto/referensi dari pelanggan
+  const o = cariId(d, id);
+  if (!['baru', 'desain'].includes(o.status)) throw new Salah('Pesanan sudah masuk cetak. Kirim foto lewat WhatsApp admin ya.', 409);
+  if ((o.foto || []).length >= MAKS_FOTO) throw new Salah(`Maksimal ${MAKS_FOTO} foto. Sisanya kirim lewat WhatsApp admin.`, 409);
+  return o;
+}
+export function tambahFoto(d, id, file, kini = Date.now()) {
+  const o = bolehFoto(d, id);
+  if (!okFile(file)) throw new Salah('Foto tidak valid.');
+  o.foto = [...(o.foto || []), file]; o.ubah = kini;
+  return o;
+}
+export function jawabDesain(d, id, setuju, catatan, kini = Date.now()) {
+  const o = cariId(d, id);
+  if (!o.desain || o.status !== 'desain') throw new Salah('Belum ada desain yang perlu dijawab.', 409);
+  if (o.desain.hasil !== 'menunggu') throw new Salah('Desain ini sudah dijawab. Untuk perubahan lain, hubungi admin.', 409);
+  catatan = setuju ? '' : banyak(catatan, 400);
+  if (!setuju && !catatan) throw new Salah('Tulis bagian mana yang mau diubah.');
+  Object.assign(o.desain, {hasil: setuju ? 'setuju' : 'revisi', catatan}); o.ubah = kini;
   return o;
 }
 
@@ -104,6 +137,13 @@ export function ubah(d, b, kini = Date.now()) { // status dan/atau tanggal saja
   o.ubah = kini;
   return o;
 }
+export function pasangDesain(d, id, file, kini = Date.now()) {
+  const o = cariId(d, id);
+  if (!okFile(file)) throw new Salah('Gambar desain tidak valid.');
+  if (!['baru', 'desain'].includes(o.status)) throw new Salah('Ubah status ke Desain dulu sebelum mengirim desain baru.', 409);
+  o.status = 'desain'; o.desain = {file, ke: (o.desain ? o.desain.ke : 0) + 1, hasil: 'menunggu', catatan: ''}; o.ubah = kini;
+  return o;
+}
 export function hapus(d, id) { const o = cariId(d, id); d.orders.splice(d.orders.indexOf(o), 1); return o; }
 export function atur(d, b) { return (d.atur = aturBersih({...d.atur, ...b, tutup: d.atur.tutup})); }
 export function hari(d, tgl, tutup) {
@@ -116,5 +156,5 @@ const BLN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Ag
 const HR = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 export const tglPanjang = t => `${HR[dow(t)]}, ${+t.slice(8)} ${BLN[+t.slice(5, 7) - 1]} ${t.slice(0, 4)}`;
 // Teks WhatsApp: judul & baris "No. Order/Produk/Ukuran" dibaca Kantor AI Voltix dan program affiliate.
-export const teksWa = (o, no = o.no) => ['KEBUTUHAN CETAK — VOLTIX PRINTING', ...(no ? ['No. Order: ' + no] : []), '', 'Nama: ' + o.nama, 'WhatsApp: ' + o.wa, 'Produk: ' + o.produk, 'Ukuran: ' + o.ukuran, 'Jumlah: ' + o.jumlah,
-  'Jadwal jadi: ' + tglPanjang(o.tgl), 'Penerimaan: ' + o.kirim, '', 'Tulisan di banner:', o.teks, ...(o.catatan ? ['', 'Tema & catatan:', o.catatan] : []), '', 'Mohon konfirmasi harga dan jadwalnya. Foto/referensi menyusul di chat ini.'].join('\n');
+export const teksWa = (o, link = '', no = o.no) => ['KEBUTUHAN CETAK — VOLTIX PRINTING', ...(no ? ['No. Order: ' + no] : []), '', 'Nama: ' + o.nama, 'WhatsApp: ' + o.wa, 'Produk: ' + o.produk, 'Ukuran: ' + o.ukuran, 'Jumlah: ' + o.jumlah,
+  'Jadwal jadi: ' + tglPanjang(o.tgl), 'Penerimaan: ' + o.kirim, '', 'Tulisan di banner:', o.teks, ...(o.catatan ? ['', 'Tema & catatan:', o.catatan] : []), ...(link ? ['', 'Foto & status pesanan: ' + link] : []), '', 'Mohon konfirmasi harga dan jadwalnya. '].join('\n');

@@ -100,6 +100,15 @@ legend,h2{font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--ink);
 .fine{font-size:14px;color:var(--sub);margin:12px 0 0}
 .trap{position:absolute;left:-9999px}
 
+.foto{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+.foto>*{position:relative;width:104px;height:104px;border-radius:12px;overflow:hidden;background:var(--soft)}
+.foto img{width:100%;height:100%;object-fit:cover}.foto a{display:block}
+.foto .hps{position:absolute;top:4px;right:4px;width:34px;height:34px;border:0;border-radius:50%;background:#fff;font-size:15px;box-shadow:0 1px 4px #0005}
+.foto .plus{border:1.5px dashed #9db7e4;background:#f5f8fe;color:var(--blue);font-weight:700;font-size:14.5px;display:grid;place-items:center;text-align:center;padding:8px;line-height:1.25}
+.foto .plus input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}.foto .plus:focus-within{outline:3px solid rgba(22,104,232,.45)}
+.stage .tpl{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 14px 30px -10px rgba(4,24,66,.55)}
+.acc{border-radius:16px;background:var(--soft);padding:20px;margin:0 0 22px}.acc img{width:100%;max-height:70vh;object-fit:contain;background:#fff;border-radius:10px;margin:0 0 16px}
+.acc p{margin:0 0 14px}
 /* bilah bawah HP */
 .bar{display:none}
 
@@ -167,15 +176,16 @@ dialog .btn{width:100%}.x{float:right;width:44px;height:44px;border:0;background
         <label class="f">Tulisan di banner<textarea id="teks" maxlength="300" placeholder="Happy Birthday Aiman, 5 Tahun"></textarea></label>
         <label class="f">Tema atau catatan <small>(boleh kosong)</small><input id="catatan" maxlength="600" placeholder="Tema dinosaurus, warna hijau, pakai foto anak"></label>
         <div class="row"><label class="f">Nama<input id="nama" autocomplete="name" maxlength="60"></label><label class="f">Nomor WhatsApp<input id="wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="0812xxxxxxxx"></label></div>
+        <p class="sub" style="margin-top:0">Foto atau contoh desain <small style="font-weight:400;color:var(--sub)">(boleh kosong, paling banyak 4)</small></p><div class="foto" id="foto"></div>
         <p class="sub" style="margin-top:0">Cara terima</p><div class="opts" id="o-kirim"></div>
-        <p class="note">Foto dan alamat pengiriman dikirim lewat chat WhatsApp setelah ini.</p>
+        <p class="note">Alamat pengiriman ditanyakan admin lewat WhatsApp.</p>
         <label class="trap" aria-hidden="true">Situs<input id="situs" tabindex="-1" autocomplete="off"></label>
       </fieldset>
       <p class="pesan-err" id="err" role="alert"></p>
     </div>
 
     <aside class="side" aria-label="Pratinjau dan ringkasan">
-      <div class="stage"><div class="room" id="room"><div class="ban" id="ban"><p id="bt"></p></div></div><p class="dim"><span id="dim"></span><small>Gambaran bentuk ukuran, bukan desain akhir</small></p></div>
+      <div class="stage"><div class="room" id="room"><div class="ban" id="ban"><p id="bt"></p></div><img class="tpl" id="tpl" alt="Template yang dipilih" hidden></div><p class="dim"><span id="dim"></span><small id="dk">Gambaran bentuk ukuran, bukan desain akhir</small></p></div>
       <dl class="sum"><div><dt>Banner</dt><dd id="s1"></dd></div><div><dt>Ukuran</dt><dd id="s2"></dd></div><div><dt>Tanggal jadi</dt><dd id="s3"></dd></div></dl>
       <button class="btn pri" type="submit">Pesan sekarang</button>
       <p class="fine">Belum ada pembayaran di sini. Admin konfirmasi harga dulu.</p>
@@ -187,15 +197,20 @@ dialog .btn{width:100%}.x{float:right;width:44px;height:44px;border:0;background
 <section id="v-hasil" class="tiket" hidden aria-live="polite">
   <div class="tk"><time id="h-t"><span id="h-h"></span><b id="h-d"></b><i id="h-b"></i></time><div><h1 id="h-j"></h1><p id="h-p"></p></div></div>
   <ol class="jalan" id="h-s"></ol>
+  <div class="acc" id="h-acc" hidden><h2 id="h-aj"></h2><a id="h-al" target="_blank" rel="noopener"><img id="h-ai" alt="Desain banner dari Voltix"></a><div id="h-ab"><p>Periksa ejaan nama, tanggal, dan fotonya. Desain yang kamu setujui inilah yang dicetak.</p><div class="aksi"><button class="btn pri" type="button" id="h-setuju">Setuju dengan desain ini</button><button class="btn sec" type="button" id="h-revisi">Minta revisi</button></div>
+    <div id="h-rv" hidden style="margin-top:16px"><label class="f">Apa yang mau diubah?<textarea id="h-rt" maxlength="400"></textarea></label><button class="btn pri" type="button" id="h-rk">Kirim revisi</button></div></div><p class="pesan-err" id="h-ae" role="alert"></p></div>
   <div class="aksi"><a class="btn wa" id="h-wa" target="_blank" rel="noopener noreferrer"></a><button class="btn sec" type="button" id="h-ganti">Ganti tanggal</button><button class="btn sec" type="button" id="h-salin">Salin link jadwal</button></div>
-  <p class="fine" id="h-n"></p>
+  <p class="fine" id="h-n" role="status"></p>
+  <div class="box" id="h-f"><h2>Foto dan contoh desain</h2><div class="foto" id="h-foto"></div><p class="pesan-err" id="h-fe" role="alert"></p></div>
   <div class="box" id="h-k" hidden><h2>Pilih tanggal baru</h2><div id="k2"></div><p class="pesan-err" id="h-e" role="alert"></p><p><button class="btn pri" type="button" id="h-ok">Simpan tanggal baru</button></p></div>
-  <p class="box"><button class="link" type="button" id="h-lagi">Pesan banner lain</button></p>
+  <p class="box"><button class="link" type="button" id="h-lagi">Pesan banner lain</button><button class="link" type="button" id="h-batal" style="color:var(--red);float:right">Batalkan pesanan</button></p>
 </section>
 </main>
 
 <dialog id="cek" aria-labelledby="cek-j"><button class="x" type="button" id="cek-x" aria-label="Tutup">✕</button><h2 id="cek-j">Cek jadwal pesanan</h2>
 <form id="f-cek" novalidate><label class="f">Nomor order<input id="c-no" autocomplete="off" placeholder="VX-1231-01" style="text-transform:uppercase"></label><label class="f">Nomor WhatsApp saat pesan<input id="c-wa" type="tel" inputmode="tel" autocomplete="tel"></label><button class="btn pri" type="submit">Cek jadwal</button><p class="pesan-err" id="c-e" role="alert"></p></form></dialog>
+
+<dialog id="btl" aria-labelledby="btl-j"><h2 id="btl-j">Batalkan pesanan ini?</h2><p id="btl-p"></p><div class="aksi"><button class="btn sec" type="button" id="btl-t">Tidak jadi</button><button class="btn pri" type="button" id="btl-y" style="background:var(--red)">Ya, batalkan</button></div><p class="pesan-err" id="btl-e" role="alert"></p></dialog>
 
 <footer><div class="wrap"><nav aria-label="Tautan bawah"><a href="/">Beranda</a><a href="/produk">Produk</a><a href="/template">Template</a><a href="/undangan-digital">Undangan Digital</a></nav><span>© <span id="yr">2026</span> Voltix Printing</span></div></footer>
 
@@ -211,15 +226,22 @@ var panjang=function(t){return pendek(t)+' '+t.slice(0,4)};
 var tema={'Banner Ulang Tahun':'radial-gradient(circle closest-side,#ff5c8a 97%,transparent) -6% 112%/22% 44% no-repeat,radial-gradient(circle closest-side,#ffd23f 97%,transparent) 9% 118%/14% 30% no-repeat,radial-gradient(circle closest-side,#2fb4e9 97%,transparent) 106% -12%/22% 44% no-repeat,radial-gradient(circle closest-side,#ffd23f 97%,transparent) 90% -16%/14% 30% no-repeat,#fff','Banner Wisuda':'linear-gradient(#142a5c 0 24%,transparent 0 78%,#142a5c 0),#fff','Banner Usaha':'linear-gradient(105deg,#e4392b 0 20%,transparent 20.4% 80%,#ffc400 80.4%),#fff','Banner Acara':'linear-gradient(135deg,#12a594 0 13%,transparent 13.4% 86.6%,#ff8a3d 87%),#fff'};
 var contoh={'Banner Ulang Tahun':'Happy Birthday\nAiman','Banner Wisuda':'Selamat Wisuda\nRani, S.E.','Banner Usaha':'Warung Bu Sari\nBuka Setiap Hari','Banner Acara':'Selamat Datang'};
 var UK=['100 × 100','150 × 100','200 × 100','150 × 150','200 × 150','200 × 200','300 × 200','60 × 160','Ukuran lain','Belum tahu'];
-var S={produk:'Banner Ulang Tahun',ukuran:'200 × 100',kirim:'Ambil sendiri',tgl:''},J=null,hasil=null,teksWa='';
+var S={produk:'Banner Ulang Tahun',ukuran:'200 × 100',kirim:'Ambil sendiri',tgl:'',contoh:''},ukPilih=false,foto=[],J=null,hasil=null,teksWa='';
 
 function el(t,p,k){var e=document.createElement(t);for(var n in p||{})n==='text'?e.textContent=p[n]:n.slice(0,2)==='on'?e.addEventListener(n.slice(2),p[n]):e.setAttribute(n,p[n]);(k||[]).forEach(function(c){e.appendChild(c)});return e}
-function pilihan(id,nama,list){list.forEach(function(v){var i=el('input',{type:'radio',name:nama,value:v,onchange:function(){S[nama]=v;if(nama==='produk'&&v==='Banner Wisuda')set('ukuran','60 × 160');if(nama==='produk'&&v!=='Banner Wisuda'&&S.ukuran==='60 × 160')set('ukuran','200 × 100');gambar()}});i.checked=S[nama]===v;$(id).appendChild(el('label',{class:'opt'},[i,el('span',{text:nama==='produk'?v.replace('Banner ',''):v})]))})}
+function pilihan(id,nama,list){list.forEach(function(v){var i=el('input',{type:'radio',name:nama,value:v,onchange:function(){S[nama]=v;if(nama==='ukuran')ukPilih=true;if(nama==='produk')S.contoh='';if(nama==='produk'&&v==='Banner Wisuda')set('ukuran','60 × 160');if(nama==='produk'&&v!=='Banner Wisuda'&&S.ukuran==='60 × 160')set('ukuran','200 × 100');gambar()}});i.checked=S[nama]===v;$(id).appendChild(el('label',{class:'opt'},[i,el('span',{text:nama==='produk'?v.replace('Banner ',''):v})]))})}
 function set(n,v){S[n]=v;document.querySelectorAll('input[name="'+n+'"]').forEach(function(i){i.checked=i.value===v})}
 function api(b,q){return fetch(API+(q||''),b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok||d.error){var e=new Error(d.error||'Jadwal belum bisa dibuka. Coba lagi sebentar.');e.status=r.status;throw e}return d})},function(){throw new Error('Koneksi terputus. Coba lagi.')})}
 
 function ukuran(){if(S.ukuran!=='Ukuran lain')return S.ukuran==='Belum tahu'?'Dibantu admin':S.ukuran+' cm';var l=+$('cl').value,t=+$('ct').value;return l>=10&&t>=10?l+' × '+t+' cm':''}
+var rasio=function(u){var m=u.match(/(\d+) × (\d+)/);return m?m[1]/m[2]:0};
+// Gambar dikecilkan di HP sebelum diunggah.
+function kecil(f){return new Promise(function(ok,no){var u=URL.createObjectURL(f),i=new Image();i.onerror=function(){URL.revokeObjectURL(u);no(new Error('File '+f.name+' tidak bisa dibaca. Pakai JPG atau PNG.'))};i.onload=function(){
+  var k=Math.min(1,1800/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));var x=c.getContext('2d');x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  var d=c.toDataURL('image/webp',.88);if(d.indexOf('data:image/webp')){x.globalCompositeOperation='destination-over';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);d=c.toDataURL('image/jpeg',.88)}ok(d)};i.src=u})}
+var isi=function(d){return d.slice(d.indexOf(',')+1)};
 function gambar(){
+  $('tpl').hidden=!S.contoh;$('ban').hidden=!!S.contoh;$('dk').textContent=S.contoh?'Template pilihanmu. Nama, foto, dan teks akan diganti.':'Gambaran bentuk ukuran, bukan desain akhir';
   $('cust').hidden=S.ukuran!=='Ukuran lain';
   var u=ukuran(),m=u.match(/(\d+) × (\d+)/),w=m?+m[1]:200,h=m?+m[2]:100,r=$('room'),k=Math.min((r.clientWidth-8)/w,r.clientHeight/h),bw=Math.max(26,w*k),bh=Math.max(22,h*k);
   var b=$('ban');b.style.width=bw+'px';b.style.height=bh+'px';b.style.background=tema[S.produk];
@@ -262,6 +284,20 @@ function Kalender(host,pilih){
 var k1=Kalender($('k1'),function(t){S.tgl=t;$('err').textContent='';gambar()}),k2=Kalender($('k2'),function(){$('h-e').textContent=''});
 function muat(segar){return api(null,segar?'&segar=1':'').then(function(d){J=d;if(S.tgl&&(d.penuh.indexOf(S.tgl)>=0||d.tutup.indexOf(S.tgl)>=0||S.tgl<d.min)){S.tgl='';k1.set('')}k1.render();k2.render();gambar()}).catch(function(e){$('k1').textContent='';$('k1').appendChild(el('p',{class:'pesan-err',text:e.message}));$('k1').appendChild(el('button',{type:'button',class:'btn sec',text:'Muat ulang tanggal',onclick:function(){muat(true)}}))})}
 
+// ---------- foto ----------
+function tambahFoto(host,list,sisa,saat){
+  host.textContent='';list.forEach(function(x){host.appendChild(x)});
+  if(sisa>0){var i=el('input',{type:'file',accept:'image/*',multiple:'','aria-label':'Tambah foto',onchange:function(){var f=[].slice.call(i.files,0,sisa);i.value='';if(f.length)saat(f)}});host.appendChild(el('label',{class:'plus'},[el('span',{text:'+ Tambah foto'}),i]))}
+}
+function fotoForm(){tambahFoto($('foto'),foto.map(function(d,n){return el('div',{},[el('img',{src:d,alt:'Foto '+(n+1)}),el('button',{type:'button',class:'hps',text:'✕','aria-label':'Hapus foto '+(n+1),onclick:function(){foto.splice(n,1);fotoForm()}})])}),4-foto.length,function(fs){fs.reduce(function(p,f){return p.then(function(){return kecil(f)}).then(function(d){foto.push(d);fotoForm()})},Promise.resolve()).catch(function(e){gagal(e.message)})})}
+function unggah(id,list,kabari){var o=null;return list.reduce(function(p,d,n){return p.then(function(){kabari('Mengunggah foto '+(n+1)+' dari '+list.length+'…');return api({action:'foto',id:id,data:isi(d)})}).then(function(r){o=r.pesanan})},Promise.resolve()).then(function(){return o},function(e){e.pesanan=o;throw e})}
+var url=function(f){return API+'&foto='+hasil.id+'/'+f};
+function fotoHasil(){
+  var bisa=hasil.status==='baru'||hasil.status==='desain',ada=(hasil.contoh?[hasil.contoh]:[]).concat(hasil.foto.map(url));$('h-f').hidden=!ada.length&&!bisa;
+  tambahFoto($('h-foto'),ada.map(function(u,n){return el('a',{href:u,target:'_blank',rel:'noopener','aria-label':'Buka gambar '+(n+1)},[el('img',{src:u,alt:'',loading:'lazy'})])}),bisa?4-hasil.foto.length:0,function(fs){
+    $('h-fe').textContent='';$('h-n').textContent='Menyiapkan foto…';Promise.all(fs.map(kecil)).then(function(d){return unggah(hasil.id,d,function(t){$('h-n').textContent=t})}).then(function(o){hasil=o;$('h-n').textContent='Foto sudah masuk.';fotoHasil()}).catch(function(e){if(e.pesanan)hasil=e.pesanan;fotoHasil();$('h-n').textContent='';$('h-fe').textContent=e.message})})
+}
+
 // ---------- kirim ----------
 function gagal(t,f){$('err').textContent=t;if(f){f.scrollIntoView({block:'center'});if(f.focus)f.focus({preventScroll:true})}}
 $('form').addEventListener('submit',function(ev){
@@ -273,8 +309,11 @@ $('form').addEventListener('submit',function(ev){
   if($('nama').value.trim().length<2)return gagal('Isi namamu.',$('nama'));
   if(!/^8\d{7,11}$/.test(hp))return gagal('Nomor WhatsApp belum benar, contoh 0812xxxxxxxx.',$('wa'));
   var bs=document.querySelectorAll('#form [type=submit]');bs.forEach(function(b){b.disabled=true;b.dataset.t=b.textContent;b.textContent='Menyimpan…'});
-  api({action:'pesan',produk:S.produk,ukuran:ukuran(),jumlah:+$('jumlah').value||1,tgl:S.tgl,teks:$('teks').value,catatan:$('catatan').value,nama:$('nama').value,wa:$('wa').value,kirim:S.kirim,situs:$('situs').value})
-  .then(function(d){teksWa=d.teks;tampil(d.pesanan,true);$('teks').value=$('catatan').value='';S.tgl='';k1.set('');muat(true)})
+  api({action:'pesan',produk:S.produk,ukuran:ukuran(),jumlah:+$('jumlah').value||1,tgl:S.tgl,teks:$('teks').value,catatan:$('catatan').value,nama:$('nama').value,wa:$('wa').value,kirim:S.kirim,contoh:S.contoh,situs:$('situs').value})
+  .then(function(d){
+    if(!foto.length)return d;
+    return unggah(d.pesanan.id,foto,function(t){bs.forEach(function(b){b.textContent=t})}).then(function(o){d.pesanan=o;return d},function(e){if(e.pesanan)d.pesanan=e.pesanan;d.fotoGagal=true;return d})})
+  .then(function(d){teksWa=d.teks;tampil(d.pesanan,true);if(d.fotoGagal)$('h-fe').textContent='Pesanan sudah masuk, tapi sebagian foto belum terunggah. Tambahkan lagi di sini.';foto=[];fotoForm();S.contoh='';$('teks').value=$('catatan').value='';S.tgl='';k1.set('');muat(true)})
   .catch(function(e){gagal(e.message,e.status===409?$('s-tgl'):$('err'));if(e.status===409)muat(true)})
   .then(function(){bs.forEach(function(b){b.disabled=false;b.textContent=b.dataset.t})})
 });
@@ -286,13 +325,16 @@ function tampil(o,baru){
   hasil=o;var i=TAHAP.findIndex(function(t){return t[0]===o.status}),batal=o.status==='batal';
   $('v-pesan').hidden=true;$('v-hasil').hidden=false;$('h-k').hidden=true;
   $('h-h').textContent=HR[hari(o.tgl)];$('h-d').textContent=+o.tgl.slice(8);$('h-b').textContent=BLN[+o.tgl.slice(5,7)-1]+' '+o.tgl.slice(0,4);$('h-t').setAttribute('datetime',o.tgl);
-  $('h-j').textContent=batal?'Pesanan ini dibatalkan':baru?'Jadwalmu sudah tercatat, '+o.nama:o.status==='siap'?'Bannermu sudah siap, '+o.nama:o.status==='selesai'?'Pesanan selesai, '+o.nama:'Jadwal banner '+o.nama;
+  var ds=o.desain,acc=ds&&o.status==='desain';$('h-acc').hidden=!ds||batal;$('h-ae').textContent='';$('h-rv').hidden=true;
+  if(ds){$('h-ai').src=$('h-al').href=url(ds.file);$('h-ab').hidden=!(acc&&ds.hasil==='menunggu');$('h-aj').textContent=ds.hasil==='menunggu'&&acc?(ds.ke>1?'Hasil revisi desainmu':'Desain bannermu'):ds.hasil==='revisi'&&acc?'Revisi sedang dikerjakan':'Desain yang disetujui'}
+  fotoHasil();$('h-fe').textContent='';$('h-batal').hidden=o.status!=='baru';
+  $('h-j').textContent=batal?'Pesanan ini dibatalkan':acc&&ds.hasil==='menunggu'?'Desainmu sudah jadi, '+o.nama:baru?'Jadwalmu sudah tercatat, '+o.nama:o.status==='siap'?'Bannermu sudah siap, '+o.nama:o.status==='selesai'?'Pesanan selesai, '+o.nama:'Jadwal banner '+o.nama;
   $('h-p').textContent='';$('h-p').appendChild(document.createTextNode('No. order '));$('h-p').appendChild(el('b',{text:o.no}));$('h-p').appendChild(document.createTextNode(' · '+o.produk+' · '+o.ukuran+' · '+o.jumlah+' pcs'+(o.jam?' · jam '+o.jam:'')));
   $('h-s').hidden=batal;$('h-s').textContent='';TAHAP.forEach(function(t,n){$('h-s').appendChild(el('li',{class:n<i?'ok':n===i?'ok kini':'',text:t[1]}))});
   $('h-wa').textContent=baru?'Kirim ke WhatsApp admin':'Tanya admin di WhatsApp';
   $('h-wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(baru&&teksWa?teksWa:'Halo Voltix, saya mau tanya pesanan '+o.no+' ('+o.produk+' '+o.ukuran+'), jadwal '+panjang(o.tgl)+'.');
   $('h-ganti').hidden=o.status!=='baru';$('h-salin').textContent='Salin link jadwal';
-  $('h-n').textContent=baru?'Kirim pesan WhatsApp itu supaya admin bisa membalas harga dan desainnya. Lampirkan foto kalau bannernya pakai foto.':o.status==='baru'?'Tanggal masih bisa diganti sampai pesanan mulai dikerjakan.':'';
+  $('h-n').textContent=baru?'Kirim pesan WhatsApp itu supaya admin bisa membalas harga dan desainnya. Kalau ada foto lain, tambahkan di bawah.':o.status==='baru'?'Tanggal masih bisa diganti sampai pesanan mulai dikerjakan.':'';
   try{localStorage.setItem(KEY,JSON.stringify({id:o.id,no:o.no}))}catch(e){}
   scrollTo(0,0)
 }
@@ -302,6 +344,11 @@ function terakhir(){try{var l=JSON.parse(localStorage.getItem(KEY)||'null');$('l
 $('h-lagi').onclick=form;
 $('h-ganti').onclick=function(){$('h-k').hidden=!$('h-k').hidden;if(!$('h-k').hidden){k2.set(hasil.tgl);muat(true);$('h-k').scrollIntoView({block:'start'})}};
 $('h-ok').onclick=function(){var b=this,t=k2.get();if(!t||t===hasil.tgl){$('h-e').textContent='Pilih tanggal yang berbeda dulu.';return}b.disabled=true;api({action:'pindah',id:hasil.id,tgl:t}).then(function(d){teksWa='';tampil(d.pesanan);$('h-n').textContent='Tanggal sudah diganti ke '+panjang(t)+'.'}).catch(function(e){$('h-e').textContent=e.message;muat(true)}).then(function(){b.disabled=false})};
+function jawab(b,setuju){b.disabled=true;$('h-ae').textContent='';api({action:'jawab',id:hasil.id,setuju:setuju,catatan:$('h-rt').value}).then(function(d){$('h-rt').value='';tampil(d.pesanan);$('h-n').textContent=setuju?'Terima kasih. Desain disetujui dan admin sudah dikabari.':'Catatan revisimu sudah dikirim ke admin.'}).catch(function(e){$('h-ae').textContent=e.message}).then(function(){b.disabled=false})}
+$('h-setuju').onclick=function(){jawab(this,true)};$('h-rk').onclick=function(){jawab(this,false)};$('h-revisi').onclick=function(){$('h-rv').hidden=false;$('h-rt').focus()};
+$('h-batal').onclick=function(){$('btl-e').textContent='';$('btl-p').textContent=hasil.no+', jadwal '+panjang(hasil.tgl)+'. Tanggalnya akan dibuka untuk orang lain.';$('btl').showModal()};$('btl-t').onclick=function(){$('btl').close()};
+$('btl-y').onclick=function(){var b=this;b.disabled=true;api({action:'batal',id:hasil.id}).then(function(d){$('btl').close();teksWa='';tampil(d.pesanan);muat(true)}).catch(function(e){$('btl-e').textContent=e.message}).then(function(){b.disabled=false})};
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&hasil&&!$('v-hasil').hidden&&$('h-k').hidden&&$('h-rv').hidden)api(null,'&id='+hasil.id).then(function(d){if(JSON.stringify(d.pesanan)!==JSON.stringify(hasil)){var y=scrollY;teksWa='';tampil(d.pesanan);scrollTo(0,y)}}).catch(function(){})});
 $('h-salin').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(tautan()):Promise.reject()).then(function(){b.textContent='Link tersalin'},function(){$('h-n').textContent='Link jadwalmu: '+tautan()})};
 $('buka-cek').onclick=function(){$('cek').showModal()};$('cek-x').onclick=function(){$('cek').close()};
 $('f-cek').addEventListener('submit',function(ev){ev.preventDefault();$('c-e').textContent='';api({action:'cek',no:$('c-no').value,wa:$('c-wa').value}).then(function(d){$('cek').close();teksWa='';tampil(d.pesanan)}).catch(function(e){$('c-e').textContent=e.message})});
@@ -310,6 +357,9 @@ $('f-cek').addEventListener('submit',function(ev){ev.preventDefault();$('c-e').t
 var q=new URLSearchParams(location.search);
 if(tema[q.get('produk')]){S.produk=q.get('produk');if(S.produk==='Banner Wisuda')S.ukuran='60 × 160'}
 if(q.get('tema'))$('catatan').value=q.get('tema').slice(0,150);
+(function(){var g=q.get('g')||'';if(g.indexOf('..')<0&&/^(\/assets\/[\w.\-\/]+\.(webp|png|jpe?g)|https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/uploads\/[\w.\-]+|\/api\/media\?p=uploads%2F[\w.\-]+)$/i.test(g)){
+  S.contoh=g;$('tpl').onload=function(){if(ukPilih||!S.contoh)return;var r=this.naturalWidth/this.naturalHeight,b=UK.filter(rasio).sort(function(a,c){return Math.abs(Math.log(rasio(a)/r))-Math.abs(Math.log(rasio(c)/r))})[0];set('ukuran',b);gambar()};$('tpl').onerror=function(){S.contoh='';gambar()};$('tpl').src=g}})();
+fotoForm();
 pilihan('o-produk','produk',Object.keys(tema));pilihan('o-ukuran','ukuran',UK);pilihan('o-kirim','kirim',['Ambil sendiri','JNE','GoSend']);
 document.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){$('jumlah').value=Math.min(1000,Math.max(1,(+$('jumlah').value||1)+ +b.dataset.j));gambar()}});
 ['teks','cl','ct','jumlah'].forEach(function(i){$(i).addEventListener('input',gambar)});addEventListener('resize',gambar);
