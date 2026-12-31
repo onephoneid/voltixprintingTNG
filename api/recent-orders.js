@@ -1,9 +1,12 @@
 import {fetchRecentOrders} from '../server/recent-orders.mjs';
 import {voltiApi} from '../server/volti-api.mjs';
+import {pesananApi} from '../server/pesanan-api.mjs';
 
 export default {
   async fetch(request) {
-    if (new URL(request.url).searchParams.get('volti') === '1') return voltiApi.fetch(request); // chat "Tanya Volti"
+    const q = new URL(request.url).searchParams;
+    if (q.get('volti') === '1') return voltiApi.fetch(request); // chat "Tanya Volti"
+    if (q.get('pesanan') === '1') return pesananApi.fetch(request); // jadwal pesanan banner
     if (request.method !== 'GET') return new Response(null, {status: 405, headers: {Allow: 'GET'}});
     try {
       const items = await fetchRecentOrders();

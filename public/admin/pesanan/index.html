@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Jadwal pesanan banner · Voltix Printing</title>
+<link rel="icon" type="image/png" href="/assets/voltix-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>
+:root{color-scheme:light;--navy:#172b60;--blue:#1668e8;--yellow:#ffc400;--ink:#12161f;--mut:#5b6170;--line:#e0e3e9;--bg:#f1f3f7;--red:#c0281b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:15px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+[hidden]{display:none!important}:focus-visible{outline:3px solid #6fa2f7;outline-offset:1px}
+.top{background:var(--navy);color:#fff}.top div{display:flex;align-items:center;gap:12px;padding:10px 20px}
+.top img{width:36px;height:36px;border-radius:8px;background:#fff}.top b{flex:1;font-size:16px}.top a{font-size:14px;font-weight:600;color:#fff;padding:8px 0;white-space:nowrap}
+.kop{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px 0}
+.alat{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h1{font-size:24px;letter-spacing:-.02em;margin:0 6px 0 0;line-height:1.2}
+.sp{flex:1}
+.b{min-height:42px;padding:0 14px;border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:600;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;white-space:nowrap}
+.b:hover{border-color:#a9b2c2}.b.i{width:42px;padding:0;font-size:19px}.b.u{background:var(--ink);border-color:var(--ink);color:#fff}.b.u:hover{background:var(--navy)}.b.bad{color:var(--red)}.b:disabled{opacity:.5;cursor:default}
+.b svg{width:18px;height:18px;flex:none}
+.seg{display:inline-flex;background:var(--bg);border-radius:11px;padding:3px}.seg button{border:0;background:none;min-height:38px;padding:0 14px;border-radius:9px;font-weight:600;font-size:14.5px;color:var(--mut)}.seg [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0002}
+.saring{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.saring input,.saring select{height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff}.saring input{width:230px}
+.info{font-size:14px;color:var(--mut)}.info button{border:0;background:#fff1c2;border-radius:99px;padding:0 14px;min-height:38px;font-weight:700;color:var(--ink);margin-left:4px}.info .lt{background:#fde3e0;color:var(--red)}
+
+.strip{display:flex;gap:3px;overflow-x:auto;padding:12px 0 10px;scrollbar-width:thin}
+.strip button{position:relative;flex:1 0 46px;border:0;background:none;border-radius:10px;padding:7px 2px;line-height:1.25;font-variant-numeric:tabular-nums}
+.strip small{display:block;font-size:12px;color:var(--mut)}.strip b{display:block;font-size:17px;font-weight:600}.strip i{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--mut)}
+.strip button:hover{background:var(--bg)}.strip .pilih{background:#e3ecfd}.strip .kini{background:var(--navy)!important;color:#fff}.strip .kini small,.strip .kini i{color:#d5def5}
+.strip .penuh i{color:var(--red)}.strip .kini.penuh i{color:#ffc9c3}.strip .libur b{text-decoration:line-through;color:#8b93a1}
+.strip .telat::after{content:"";position:absolute;top:4px;right:3px;width:8px;height:8px;border-radius:50%;background:#e02b1d}
+
+.isi{flex:1;min-height:0;display:flex}
+.papan{flex:1;display:flex;gap:16px;overflow:auto;padding:16px 20px 24px;align-items:flex-start;overscroll-behavior-x:contain}
+.kol{flex:0 0 318px;border-radius:14px;min-height:240px;transition:background .15s}.kol.drop{background:#d7e4fc;outline:2px dashed var(--blue);outline-offset:4px}
+.kh{display:flex;align-items:center;gap:10px;position:sticky;top:-16px;background:var(--bg);padding:6px 0 10px;z-index:2}
+.kh>b{width:46px;height:46px;border-radius:11px;background:#fff;display:grid;place-items:center;font-size:20px;font-weight:700;flex:none}.kini .kh>b{background:var(--navy);color:#fff}
+.kh p{flex:1;margin:0;line-height:1.3;font-weight:600}.kh p small{display:block;font-weight:400;color:var(--mut);font-size:13.5px}.kh p .pen{color:var(--red);font-weight:600}
+.kosong{border:1.5px dashed #c9cfd9;background:none;border-radius:13px;width:100%;min-height:76px;color:var(--mut);font-weight:600}.kosong:hover{border-color:var(--blue);color:var(--blue)}
+.kt{background:#fff;border-radius:13px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 2px #0b1a3a12}.kt[draggable=true]{cursor:grab}.kt.geser{opacity:.4}
+.kt.batal{opacity:.6}
+.ka{display:flex;align-items:center;gap:8px;padding:12px 14px 0}.ka b{font-size:15px;font-variant-numeric:tabular-nums}
+.st{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px}
+.s-baru{background:#fff1c2;color:#6b4b00}.s-desain{background:#ebe2ff;color:#5227a3}.s-cetak{background:#dbe8ff;color:#0d45a8}.s-siap{background:#d5f3df;color:#11602f}.s-selesai{background:#e8ebf0;color:#47505f}.s-batal{background:#f3e3e1;color:#8c2c22}
+.tl{color:var(--red);font-size:13px;font-weight:700}.ka em{margin-left:auto;font-style:normal;font-size:13px;color:var(--mut)}
+.km{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:10px 14px 12px;align-items:center}
+.mini{height:78px;border-radius:9px;background:#e3ecfd;display:grid;place-items:center}.mini i{display:block;border-radius:2px;box-shadow:0 2px 5px #0b1a3a22}
+.km h3{margin:0;font-size:16px;line-height:1.25;overflow-wrap:anywhere}.km p{margin:2px 0 0;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.kt q{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;quotes:none;margin:0 14px 12px;font-size:14.5px;overflow-wrap:anywhere;white-space:pre-line}
+.kf{display:flex;border-top:1px solid var(--line);align-items:center;padding:4px 6px}
+.kf button,.kf a{min-width:40px;height:42px;border:0;background:none;border-radius:8px;display:grid;place-items:center;text-decoration:none}.kf button:hover,.kf a:hover{background:var(--bg)}
+.kf .maju{margin-right:auto;padding:0 9px;font-weight:700;font-size:14.5px;color:var(--blue)}.kf svg{width:18px;height:18px}.kf .del{color:var(--red)}
+
+.daftar{flex:1;overflow:auto;padding:16px 20px 30px}.daftar table{width:100%;border-collapse:collapse;background:#fff;border-radius:13px;overflow:hidden}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:13.5px;color:var(--mut);font-weight:600}td b{display:block}td small{color:var(--mut);font-size:13.5px}
+td select{height:40px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:0 8px;font-weight:600}
+.nihil{text-align:center;color:var(--mut);padding:50px 20px}
+
+dialog{border:0;border-radius:16px;padding:0;width:min(620px,calc(100% - 24px));max-height:calc(100dvh - 24px);box-shadow:0 30px 70px -20px #0008}dialog::backdrop{background:#12161f99}
+dialog form{padding:22px}dialog h2{margin:0 0 4px;font-size:21px;letter-spacing:-.02em}dialog p{margin:0 0 14px;color:var(--mut)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin:14px 0}.g .w{grid-column:1/-1}
+.g label,.g .l{font-weight:600;font-size:14px}.g input,.g select,.g textarea{display:block;width:100%;height:44px;margin-top:5px;border:1px solid #cdd3dd;border-radius:9px;padding:0 11px;background:#fff;font-weight:400;font-size:16px}.g textarea{height:78px;padding:9px 11px;resize:vertical}
+.dk{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;align-items:center}.err{color:var(--red);font-weight:600;flex:1 1 200px;margin:0!important}
+.hr{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.hr label{position:relative;font-weight:600}.hr input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.hr span{display:grid;place-items:center;min-width:54px;height:44px;border:1px solid #cdd3dd;border-radius:9px;padding:0 10px}.hr input:checked+span{background:#fde3e0;border-color:#e9a29b;color:var(--red)}.hr input:focus-visible+span{outline:3px solid #6fa2f7}
+.sw{display:flex!important;align-items:center;gap:10px}.sw input{width:22px;height:22px;margin:0}
+.awas{background:#fff1c2;border-radius:9px;padding:9px 12px;font-size:14px;color:#5c4100;margin:0 0 12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:12px;min-height:52px;z-index:50;max-width:calc(100% - 24px)}.toast button{border:0;background:#fff;color:var(--ink);border-radius:8px;min-height:38px;padding:0 14px;font-weight:700}.toast:not(:has(button:not([hidden]))){padding-right:18px}
+
+@media(max-width:720px){
+  .kop{padding:12px 14px 0}.top div{padding:9px 14px}.top .h{display:none}.papan{padding:12px 14px 24px;scroll-snap-type:x mandatory;scroll-padding:14px;gap:14px}.kol{flex-basis:calc(100vw - 44px);scroll-snap-align:start}.kh{top:-12px}
+  h1{font-size:20px;flex:1 0 auto}.sp,.lb{display:none}.saring input{flex:1 1 130px;width:auto}.saring select{flex:1 1 120px}.alat .u{flex:1}.g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .daftar{padding:12px 14px}.daftar thead{display:none}.daftar tr{display:grid;grid-template-columns:1fr auto;padding:8px 0;border-bottom:1px solid var(--line)}.daftar td{border:0;padding:5px 14px}.daftar td:nth-child(3){grid-column:1/-1}
+}
+@media(max-width:720px){body{height:auto;min-height:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div><img src="/assets/voltix-logo-128.webp" alt=""><b>Jadwal pesanan banner</b><a href="/pesan-banner" target="_blank" rel="noopener" class="h">Halaman pelanggan ↗</a><a href="/admin/">← Dashboard</a></div></div>
+<div class="kop">
+  <div class="alat">
+    <h1 id="bulan" aria-live="polite"></h1>
+    <button class="b" id="kini">Hari ini</button><button class="b i" id="mundur" aria-label="Bulan sebelumnya">‹</button><button class="b i" id="maju" aria-label="Bulan berikutnya">›</button>
+    <span class="sp"></span>
+    <span class="seg" role="group" aria-label="Tampilan"><button id="t-papan" aria-pressed="true">Papan</button><button id="t-daftar" aria-pressed="false">Daftar</button></span>
+    <button class="b" id="atur"><span>Atur<span class="lb"> jadwal</span></span></button>
+    <button class="b u" id="baru"><span>+ <span class="lb">Pesanan </span>baru</span></button>
+  </div>
+  <div class="saring"><input id="cari" type="search" placeholder="Cari nama atau no. order" aria-label="Cari nama atau nomor order"><select id="fs" aria-label="Saring status"><option value="">Semua status</option></select><span class="info" id="info"></span></div>
+  <div class="strip" id="strip" aria-label="Tanggal"></div>
+</div>
+<div class="isi" id="isi"><p class="nihil" style="flex:1">Memuat jadwal…</p></div>
+
+<dialog id="d-form" aria-labelledby="fj"><form id="form" novalidate>
+  <h2 id="fj"></h2><div class="g">
+  <label>Nama pemesan<input name="nama" maxlength="60" autocomplete="off"></label><label>WhatsApp<input name="wa" type="tel" inputmode="tel" placeholder="Boleh kosong" autocomplete="off"></label>
+  <label>Tanggal jadi<input name="tgl" type="date"></label><label>Jam<input name="jam" type="time"></label>
+  <label>Banner<select name="produk"></select></label><label>Ukuran<input name="ukuran" list="uk" maxlength="40" autocomplete="off"></label>
+  <label>Jumlah<input name="jumlah" type="number" min="1" max="1000" inputmode="numeric"></label><label>Asal pesanan<select name="sumber"></select></label>
+  <label>Status<select name="status"></select></label><label>Cara terima<select name="kirim"></select></label>
+  <label class="w">Tulisan di banner<textarea name="teks" maxlength="300"></textarea></label>
+  <label class="w">Tema, alamat, atau catatan<textarea name="catatan" maxlength="600"></textarea></label>
+  <label class="w">No. order<input name="no" maxlength="30" placeholder="Kosongkan untuk dibuatkan otomatis" autocomplete="off"></label></div>
+  <p class="awas" id="awas" hidden></p>
+  <div class="dk"><p class="err" id="fe" role="alert"></p><button class="b" type="button" data-tutup>Batal</button><button class="b u" type="submit">Simpan</button></div>
+  <datalist id="uk"><option>100 × 100 cm<option>150 × 100 cm<option>200 × 100 cm<option>150 × 150 cm<option>200 × 150 cm<option>200 × 200 cm<option>300 × 200 cm<option>60 × 160 cm</datalist>
+</form></dialog>
+
+<dialog id="d-atur" aria-labelledby="aj"><form id="f-atur" novalidate>
+  <h2 id="aj">Atur jadwal</h2><p>Berlaku untuk tanggal yang bisa dipilih pelanggan. Kamu sendiri tetap bisa mengisi tanggal mana pun.</p>
+  <div class="g"><label class="sw w"><input type="checkbox" name="buka">Terima pesanan dari website</label>
+  <label>Maksimal pesanan per hari<input name="kuota" type="number" min="1" max="200" inputmode="numeric"></label><label>Paling cepat jadi (hari lagi)<input name="minHari" type="number" min="0" max="30" inputmode="numeric"></label>
+  <label>Bisa pesan sampai (hari ke depan)<input name="maksHari" type="number" min="7" max="365" inputmode="numeric"></label><span></span>
+  <div class="w l" role="group" aria-label="Libur setiap minggu">Libur setiap<div class="hr" id="libur"></div></div></div>
+  <p>Untuk libur di satu tanggal saja, tekan <b>Tutup</b> di kolom harinya.</p>
+  <div class="dk"><p class="err" id="ae" role="alert"></p><button class="b" type="button" data-tutup>Batal</button><button class="b u" type="submit">Simpan</button></div>
+</form></dialog>
+
+<dialog id="d-hapus" aria-labelledby="hj" style="max-width:440px"><form method="dialog"><h2 id="hj">Hapus pesanan ini?</h2><p id="hp"></p><div class="dk"><button class="b" value="">Jangan</button><button class="b bad" value="ya">Hapus</button></div></form></dialog>
+<div class="toast" id="toast" role="status" hidden><span></span><button hidden>Urungkan</button></div>
+
+<script>
+(function(){
+'use strict';
+var API='/api/recent-orders?pesanan=1',SITUS=location.origin;
+var $=function(i){return document.getElementById(i)};
+var BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+var NAMA={baru:'Baru',desain:'Desain',cetak:'Cetak',siap:'Siap',selesai:'Selesai',batal:'Batal'};
+var LANJUT={baru:['desain','Mulai desain'],desain:['cetak','Mulai cetak'],cetak:['siap','Tandai siap'],siap:['selesai','Selesai'],batal:['baru','Pulihkan']};
+var IK={wa:'<path d="M4 20l1.3-4A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-.9.8a5 5 0 0 1-1.8-1.8l.8-.9-1-2z"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',salin:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>'};
+var D=null,bln='',pilih='',tampilan='papan',edit=null,tarik=null;
+var iso=function(d){return d.toISOString().slice(0,10)},dow=function(t){return new Date(t).getUTCDay()};
+var tgl=function(t){return HR[dow(t)]+', '+(+t.slice(8))+' '+BLN[+t.slice(5,7)-1]};
+function el(t,p,k){var e=document.createElement(t);for(var n in p||{})n==='text'?e.textContent=p[n]:n.slice(0,2)==='on'?e.addEventListener(n.slice(2),p[n]):e.setAttribute(n,p[n]);(k||[]).forEach(function(c){if(c)e.appendChild(typeof c==='string'?document.createTextNode(c):c)});return e}
+function ikon(n){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','1.8');s.setAttribute('stroke-linejoin','round');s.setAttribute('stroke-linecap','round');s.setAttribute('aria-hidden','true');s.innerHTML=IK[n];return s}
+function api(b){return fetch(API+(b?'':'&admin=1'),b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{cache:'no-store'}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(r.status===401){location.href='/admin/';throw new Error('Silakan masuk lagi.')}if(!r.ok||d.error)throw new Error(d.error||'Gagal menyimpan. Coba lagi.');if(d.orders)D=d;return d})},function(){throw new Error('Koneksi terputus. Coba lagi.')})}
+var tt;function toast(t,urung){var x=$('toast'),b=x.lastElementChild;x.firstElementChild.textContent=t;b.hidden=!urung;b.onclick=function(){x.hidden=true;urung()};x.hidden=false;clearTimeout(tt);tt=setTimeout(function(){x.hidden=true},6000)}
+function kirim(b,t,urung){return api(b).then(function(){gambar();if(t)toast(t,urung)}).catch(function(e){toast(e.message);gambar()})}
+
+var telat=function(o){return o.tgl<D.hariIni&&o.status!=='selesai'&&o.status!=='batal'};
+var aktif=function(t){return D.orders.filter(function(o){return o.tgl===t&&o.status!=='batal'}).length};
+var tutup=function(t){return D.atur.tutup.indexOf(t)>=0},liburan=function(t){return tutup(t)||D.atur.libur.indexOf(dow(t))>=0};
+function cocok(o){var c=$('cari').value.trim().toLowerCase(),s=$('fs').value;return(!s||(s==='telat'?telat(o):o.status===s))&&(!c||(o.nama+' '+o.no+' '+o.wa).toLowerCase().indexOf(c)>=0)}
+function hariBulan(){var n=new Date(Date.UTC(+bln.slice(0,4),+bln.slice(5),0)).getUTCDate(),r=[];for(var i=1;i<=n;i++)r.push(bln+'-'+String(i).padStart(2,'0'));
+  // Bulan berjalan: dua minggu ke depan selalu ikut tampil walau sudah akhir bulan.
+  if(bln===D.hariIni.slice(0,7))for(var d=new Date(r[r.length-1]),a=(Date.parse(D.hariIni)+13*864e5-d)/864e5;a>0;a--){d.setUTCDate(d.getUTCDate()+1);r.push(iso(d))}
+  return r}
+var luar=function(t){return t.slice(0,7)!==bln};
+var urut=function(a,b){return a.tgl.localeCompare(b.tgl)||(a.jam||'99').localeCompare(b.jam||'99')||a.buat-b.buat};
+
+var WARNA={'Banner Ulang Tahun':'#ff5c8a','Banner Wisuda':'#2b4aa0','Banner Usaha':'#f2a900','Banner Acara':'#12a594'};
+function mini(u,p){var m=String(u).match(/(\d+)\D+(\d+)/),w=m?+m[1]:200,h=m?+m[2]:100,k=Math.min(76/w,62/h),i=el('i',{});i.style.background=WARNA[p];i.style.width=Math.max(8,w*k)+'px';i.style.height=Math.max(8,h*k)+'px';return el('div',{class:'mini','aria-hidden':'true'},[i])}
+function teksWa(o){
+  var p='Halo '+(/^(bu|ibu|pak|bapak|kak|mas|mbak)\b/i.test(o.nama)?'':'Kak ')+o.nama+', ini Voltix Printing soal pesanan '+o.no+' ('+o.produk+', '+o.ukuran+').';
+  var s={baru:' Jadwal jadinya kami catat '+tgl(o.tgl)+'. Boleh kirim foto atau referensi desainnya di chat ini?',desain:' Desainnya sedang kami kerjakan untuk jadwal '+tgl(o.tgl)+'.',cetak:' Bannernya sedang dicetak, jadwal jadi '+tgl(o.tgl)+'.',siap:' Bannernya sudah siap'+(o.kirim==='Ambil sendiri'?' dan bisa diambil.':' untuk dikirim lewat '+o.kirim+'.'),selesai:' Terima kasih sudah pesan. Bannernya sudah sesuai?',batal:' Pesanan ini kami catat batal.'}[o.status];
+  return 'https://wa.me/'+o.wa+'?text='+encodeURIComponent(p+s+(o.status==='selesai'||o.status==='batal'?'':'\n\nCek jadwal: '+SITUS+'/pesan-banner?p='+o.id))
+}
+function status(o,s){var l=o.status;return kirim({action:'ubah',id:o.id,status:s},o.nama+': '+NAMA[s],function(){kirim({action:'ubah',id:o.id,status:l})})}
+function pindah(o,t){var l=o.tgl;if(l===t)return;return kirim({action:'ubah',id:o.id,tgl:t},o.nama+' pindah ke '+tgl(t)+(o.wa?'. Jangan lupa kabari pelanggan.':''),function(){kirim({action:'ubah',id:o.id,tgl:l})})}
+function hapus(o){var d=$('d-hapus');$('hp').textContent=o.no+' atas nama '+o.nama+', '+tgl(o.tgl)+'. Data ini tidak bisa dikembalikan. Kalau pelanggan batal, ubah statusnya ke Batal saja.';d.returnValue='';d.showModal();d.onclose=function(){if(d.returnValue==='ya')kirim({action:'hapus',id:o.id},'Pesanan dihapus')}}
+function aksi(o){return[o.wa?el('a',{href:teksWa(o),target:'_blank',rel:'noopener noreferrer','aria-label':'Chat WhatsApp '+o.nama,title:'Chat WhatsApp'},[ikon('wa')]):null,el('button',{'aria-label':'Ubah pesanan '+o.nama,title:'Ubah',onclick:function(){form(o)}},[ikon('edit')]),el('button',{'aria-label':'Duplikat pesanan '+o.nama,title:'Duplikat',onclick:function(){form(o,true)}},[ikon('salin')]),el('button',{class:'del','aria-label':'Hapus pesanan '+o.nama,title:'Hapus',onclick:function(){hapus(o)}},[ikon('del')])]}
+function kartu(o){
+  var l=LANJUT[o.status];
+  var k=el('article',{class:'kt '+o.status,draggable:'true'},[
+    el('div',{class:'ka'},[o.jam?el('b',{text:o.jam}):null,el('span',{class:'st s-'+o.status,text:NAMA[o.status]}),telat(o)?el('span',{class:'tl',text:'Terlambat'}):null,el('em',{text:o.sumber})]),
+    el('div',{class:'km'},[mini(o.ukuran,o.produk),el('div',{},[el('h3',{text:o.nama}),el('p',{text:o.produk.replace('Banner ','')+' · '+o.jumlah+' pcs'}),el('p',{text:o.ukuran}),el('p',{text:o.no})])]),
+    o.teks?el('q',{text:o.teks}):null,
+    el('div',{class:'kf'},[l?el('button',{class:'maju',text:l[1],onclick:function(){status(o,l[0])}}):el('span',{class:'maju'})].concat(aksi(o)))]);
+  k.addEventListener('dragstart',function(e){tarik=o;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',o.no);k.classList.add('geser')});
+  k.addEventListener('dragend',function(){k.classList.remove('geser');tarik=null});
+  return k
+}
+function kolom(t){
+  var isi=D.orders.filter(function(o){return o.tgl===t&&cocok(o)}).sort(urut),n=aktif(t),ini=t===D.hariIni,lb=liburan(t);
+  var ket=lb?el('small',{},[n?n+' pesanan · ':'',el('span',{class:'pen',text:'Tutup'})]):el('small',{},[n+' dari '+D.atur.kuota+' pesanan',n>=D.atur.kuota?el('span',{class:'pen',text:' · Penuh'}):null]);
+  var k=el('section',{class:'kol'+(ini?' kini':''),'data-t':t,'aria-label':tgl(t)},[
+    el('div',{class:'kh'},[el('b',{text:+t.slice(8)}),el('p',{},[ini?'Hari ini':luar(t)?tgl(t):HR[dow(t)],ket]),
+      t>=D.hariIni&&D.atur.libur.indexOf(dow(t))<0?el('button',{class:'b',text:tutup(t)?'Buka':'Tutup','aria-label':(tutup(t)?'Buka ':'Tutup ')+tgl(t),onclick:function(){var x=!tutup(t);kirim({action:'hari',tgl:t,tutup:x},tgl(t)+(x?' ditutup untuk pelanggan':' dibuka lagi'))}}):null,
+      el('button',{class:'b i',text:'+','aria-label':'Tambah pesanan '+tgl(t),onclick:function(){form({tgl:t},true)}})])]
+    .concat(isi.map(kartu)).concat(isi.length?[]:[el('button',{class:'kosong',text:'+ Tambah pesanan',onclick:function(){form({tgl:t},true)}})]));
+  k.addEventListener('dragover',function(e){if(tarik){e.preventDefault();k.classList.add('drop')}});
+  k.addEventListener('dragleave',function(e){if(!k.contains(e.relatedTarget))k.classList.remove('drop')});
+  k.addEventListener('drop',function(e){e.preventDefault();k.classList.remove('drop');if(tarik)pindah(tarik,t)});
+  return k
+}
+function daftar(){
+  var hb=hariBulan();
+  var isi=D.orders.filter(function(o){return(hb.indexOf(o.tgl)>=0||$('cari').value.trim()||$('fs').value==='telat')&&cocok(o)}).sort(urut);
+  if(!isi.length)return el('div',{class:'daftar'},[el('p',{class:'nihil',text:'Tidak ada pesanan yang cocok di '+BLN[+bln.slice(5)-1]+'.'})]);
+  return el('div',{class:'daftar'},[el('table',{},[el('thead',{},[el('tr',{},['Tanggal jadi','Status','Pesanan','Asal',''].map(function(x){return el('th',{text:x})}))]),el('tbody',{},isi.map(function(o){
+    var s=el('select',{'aria-label':'Status '+o.nama,onchange:function(){status(o,s.value)}},Object.keys(NAMA).map(function(x){return el('option',{value:x,text:NAMA[x]})}));s.value=o.status;
+    return el('tr',{},[el('td',{},[el('b',{text:tgl(o.tgl)}),el('small',{text:o.jam?'Jam '+o.jam:'Jam bebas'}),telat(o)?el('span',{class:'tl',text:' Terlambat'}):null]),el('td',{},[s]),el('td',{},[el('b',{text:o.nama}),el('small',{text:o.no+' · '+o.produk+' · '+o.ukuran+' · '+o.jumlah+' pcs'})]),el('td',{text:o.sumber}),el('td',{},[el('div',{class:'kf',style:'border:0;padding:0;justify-content:flex-end'},aksi(o))])])
+  }))])])
+}
+function gambar(ke){
+  if(!D)return;
+  var lama=document.querySelector('.papan'),x=lama?lama.scrollLeft:0,y=lama?lama.scrollTop:0,sx=$('strip').scrollLeft;
+  $('bulan').textContent=BLN[+bln.slice(5)-1]+' '+bln.slice(0,4);
+  var st=$('strip');st.textContent='';
+  hariBulan().forEach(function(t){var n=aktif(t),c=[t===pilih?'pilih':'',t===D.hariIni?'kini':'',n>=D.atur.kuota?'penuh':'',liburan(t)?'libur':'',D.orders.some(function(o){return o.tgl===t&&telat(o)})?'telat':''].join(' ');st.appendChild(el('button',{class:c,'data-t':t,'aria-label':tgl(t)+', '+n+' pesanan'+(liburan(t)?', tutup':''),onclick:function(){lompat(t)}},[el('small',{text:luar(t)&&t.slice(8)==='01'?BLN[+t.slice(5,7)-1].slice(0,3):HR[dow(t)].slice(0,3)}),el('b',{text:+t.slice(8)}),el('i',{text:n||'·'})]))});
+  var b=D.orders.filter(function(o){return o.status==='baru'}).length,tl=D.orders.filter(telat).length,inf=$('info');inf.textContent='';
+  function tombol(n,t,s,c){if(n)inf.appendChild(el('button',{class:c,text:n+' '+t,onclick:function(){$('fs').value=s;$('cari').value='';tampil('daftar');}}))}
+  tombol(b,'menunggu dicek','baru','');tombol(tl,'terlambat','telat','lt');if(!D.atur.buka)inf.appendChild(el('button',{class:'lt',text:'Pesanan website ditutup',onclick:aturan}));
+  $('isi').textContent='';$('isi').appendChild(tampilan==='papan'?el('div',{class:'papan'},hariBulan().map(kolom)):daftar());
+  st.scrollLeft=sx;if(ke)lompat(ke,true);else{var p=document.querySelector('.papan');if(p){p.scrollLeft=x;p.scrollTop=y}}
+}
+function lompat(t,langsung){
+  pilih=t;if(tampilan!=='papan'){tampilan='papan';tandai();gambar(t);return}
+  document.querySelectorAll('.strip button').forEach(function(b){b.classList.toggle('pilih',b.dataset.t===t)});
+  var p=document.querySelector('.papan'),k=p&&p.querySelector('[data-t="'+t+'"]'),s=$('strip'),b=s.querySelector('[data-t="'+t+'"]');
+  if(k)p.scrollTo({left:k.offsetLeft-p.offsetLeft-20,top:0,behavior:langsung?'auto':'smooth'});if(b)s.scrollTo({left:b.offsetLeft-s.offsetLeft-s.clientWidth/2+24})
+}
+function tandai(){$('t-papan').setAttribute('aria-pressed',String(tampilan==='papan'));$('t-daftar').setAttribute('aria-pressed',String(tampilan==='daftar'))}
+function tampil(v){tampilan=v;tandai();gambar(v==='papan'?(hariBulan().indexOf(pilih)>=0?pilih:bln+'-01'):null)}
+function bulan(n){var d=new Date(bln+'-01');d.setUTCMonth(d.getUTCMonth()+n);bln=iso(d).slice(0,7);pilih=bln===D.hariIni.slice(0,7)?D.hariIni:bln+'-01';gambar(pilih)}
+
+// ---------- form pesanan ----------
+var F=$('form').elements;
+[['produk',['Banner Ulang Tahun','Banner Wisuda','Banner Usaha','Banner Acara']],['sumber',['WhatsApp','Shopee','Website','Langsung']],['kirim',['Ambil sendiri','JNE','GoSend','Lainnya']]].forEach(function(x){x[1].forEach(function(v){F[x[0]].appendChild(el('option',{text:v,value:v}))})});
+Object.keys(NAMA).forEach(function(s){F.status.appendChild(el('option',{value:s,text:NAMA[s]}));$('fs').appendChild(el('option',{value:s,text:NAMA[s]}))});$('fs').appendChild(el('option',{value:'telat',text:'Terlambat'}));
+function form(o,baru){
+  o=o||{};edit=baru||!o.id?null:o;$('fj').textContent=edit?'Ubah pesanan '+o.no:o.id?'Duplikat pesanan':'Pesanan baru';$('fe').textContent='';
+  var v={nama:'',wa:'',tgl:pilih>=D.hariIni?pilih:D.hariIni,jam:'',produk:'Banner Ulang Tahun',ukuran:'',jumlah:1,sumber:'WhatsApp',status:'baru',kirim:'Ambil sendiri',teks:'',catatan:'',no:''};
+  Object.keys(v).forEach(function(k){F[k].value=o[k]!==undefined?o[k]:v[k]});if(!edit){F.no.value='';F.status.value='baru'}
+  F.no.closest('label').hidden=!!edit;ingat();$('d-form').showModal();F.nama.focus()
+}
+function ingat(){var t=F.tgl.value,n=t?D.orders.filter(function(o){return o.tgl===t&&o.status!=='batal'&&(!edit||o.id!==edit.id)}).length:0,a=$('awas');a.hidden=!t||!(liburan(t)||n>=D.atur.kuota);a.textContent=t?tgl(t)+(liburan(t)?' ditandai tutup.':' sudah berisi '+n+' pesanan dari '+D.atur.kuota+'.')+' Tetap bisa disimpan.':''}
+F.tgl.addEventListener('input',ingat);
+$('form').addEventListener('submit',function(e){
+  e.preventDefault();var b=e.submitter,d={action:'simpan'};['nama','wa','tgl','jam','produk','ukuran','jumlah','sumber','status','kirim','teks','catatan','no'].forEach(function(k){d[k]=F[k].value});if(edit)d.id=edit.id;
+  $('fe').textContent='';if(b)b.disabled=true;
+  api(d).then(function(){$('d-form').close();if(hariBulan().indexOf(d.tgl)<0)bln=d.tgl.slice(0,7);pilih=d.tgl;$('fs').value='';$('cari').value='';gambar(tampilan==='papan'?d.tgl:null);toast(edit?'Perubahan disimpan':'Pesanan masuk ke '+tgl(d.tgl))}).catch(function(x){$('fe').textContent=x.message}).then(function(){if(b)b.disabled=false})
+});
+// ---------- pengaturan ----------
+var A=$('f-atur').elements;[1,2,3,4,5,6,0].forEach(function(n){$('libur').appendChild(el('label',{},[el('input',{type:'checkbox',name:'libur',value:n}),el('span',{text:HR[n]})]))});
+function aturan(){['kuota','minHari','maksHari'].forEach(function(k){A[k].value=D.atur[k]});A.buka.checked=D.atur.buka;[].forEach.call(A.libur,function(i){i.checked=D.atur.libur.indexOf(+i.value)>=0});$('ae').textContent='';$('d-atur').showModal()}
+$('f-atur').addEventListener('submit',function(e){e.preventDefault();var b=e.submitter;if(b)b.disabled=true;api({action:'atur',atur:{buka:A.buka.checked,kuota:+A.kuota.value,minHari:+A.minHari.value,maksHari:+A.maksHari.value,libur:[].filter.call(A.libur,function(i){return i.checked}).map(function(i){return+i.value})}}).then(function(){$('d-atur').close();gambar();toast('Pengaturan jadwal disimpan')}).catch(function(x){$('ae').textContent=x.message}).then(function(){if(b)b.disabled=false})});
+document.querySelectorAll('[data-tutup]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+
+$('kini').onclick=function(){bln=D.hariIni.slice(0,7);pilih=D.hariIni;gambar(tampilan==='papan'?pilih:null)};$('mundur').onclick=function(){bulan(-1)};$('maju').onclick=function(){bulan(1)};
+$('t-papan').onclick=function(){tampil('papan')};$('t-daftar').onclick=function(){tampil('daftar')};$('atur').onclick=aturan;$('baru').onclick=function(){form()};
+$('cari').addEventListener('input',function(){gambar()});$('fs').addEventListener('change',function(){gambar()});
+function muat(awal){return api().then(function(){if(awal){pilih=D.hariIni;bln=pilih.slice(0,7)}gambar(awal?pilih:null)}).catch(function(e){if(awal){$('isi').textContent='';$('isi').appendChild(el('div',{class:'nihil',style:'flex:1'},[el('p',{text:e.message}),el('button',{class:'b',text:'Muat ulang',onclick:function(){muat(true)}})]))}})}
+muat(true);
+// Pesanan baru muncul sendiri: dimuat ulang saat halaman dibuka lagi dan tiap 2 menit.
+function segar(){if(D&&!document.hidden&&!document.querySelector('dialog[open]')&&!tarik)muat()}
+document.addEventListener('visibilitychange',segar);setInterval(segar,120000);
+})();
+</script>
+</body>
+</html>

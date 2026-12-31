@@ -180,6 +180,29 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  delete process.env.ADMIN_USERNAME;delete process.env.ADMIN_PASSWORD;
  if(had)process.env.BLOB_READ_WRITE_TOKEN=had;else delete process.env.BLOB_READ_WRITE_TOKEN;
 }
+{ // Jadwal pesanan banner: kuota, hari libur, ganti tanggal, dan data pelanggan tidak bocor
+ for(const f of ['server/pesanan-inti.mjs','server/pesanan-store.mjs','server/pesanan-api.mjs'])assert.equal(spawnSync(process.execPath,['--check',f]).status,0,f);
+ for(const p of ['pesan-banner','admin/pesanan'])assert((await stat(`public/${p}/index.html`)).isFile());
+ const had=process.env.BLOB_READ_WRITE_TOKEN;process.env.BLOB_READ_WRITE_TOKEN='tes';process.env.VOLTIX_PESANAN_MEMORY='1';process.env.ADMIN_USERNAME='uji';process.env.ADMIN_PASSWORD='rahasia-uji';
+ const I=await import('../server/pesanan-inti.mjs'),A=(await import('../api/recent-orders.js')).default,kue=(await (await import('../server/admin-store.mjs')).sessionCookie()).split(';')[0];
+ const u='https://voltix.test/api/recent-orders?pesanan=1',ambil=(q='',c)=>A.fetch(new Request(u+q,{headers:c?{cookie:c}:{}}));let ip=0;
+ const kirim=(b,c,o='https://voltix.test')=>A.fetch(new Request(u,{method:'POST',headers:{origin:o,'x-forwarded-for':String(++ip),...(c?{cookie:c}:{})},body:JSON.stringify(b)}));
+ assert.equal(I.hariIni(Date.parse('2026-12-31T17:30:00Z')),'2027-01-01');// ganti hari mengikuti WIB
+ let k=await (await ambil()).json();const t=I.tambah(k.hariIni,3),t2=I.tambah(k.hariIni,4),b={action:'pesan',produk:'Banner Ulang Tahun',ukuran:'200 × 100 cm',jumlah:2,tgl:t,teks:'Happy <b>Birthday</b>',nama:'Rahasia Sekali',wa:'0812-3456-7890',kirim:'JNE'};
+ assert.equal((await ambil('&admin=1')).status,401);assert.equal((await kirim({action:'hapus',id:'x'})).status,401);assert.equal((await kirim(b,'','https://jahat.test')).status,403);
+ assert.equal((await kirim({action:'atur',atur:{kuota:2}},kue)).status,200);
+ assert.equal((await kirim({...b,tgl:k.hariIni})).status,409);assert.equal((await kirim({...b,wa:'12'})).status,400);assert.equal((await kirim({...b,tgl:'2027-02-31'})).status,400);
+ let r=await kirim(b);assert.equal(r.status,200);const satu=await r.json();assert(satu.teks.includes('Produk: Banner Ulang Tahun')&&!satu.teks.includes('<b>'));assert.equal(satu.pesanan.nama,'Rahasia');assert(!('wa' in satu.pesanan));
+ assert.equal((await kirim({...b,wa:'081299990000'})).status,200);assert.equal((await kirim({...b,wa:'081299990001'})).status,409);
+ const pub=await (await ambil()).text();assert(pub.includes(t)&&!/Rahasia|62812/.test(pub));assert.deepEqual(JSON.parse(pub).penuh,[t]);
+ assert.equal((await kirim({action:'cek',no:satu.pesanan.no,wa:'081200000000'})).status,404);assert.equal((await (await kirim({action:'cek',no:satu.pesanan.no.toLowerCase(),wa:b.wa})).json()).pesanan.id,satu.pesanan.id);
+ await kirim({action:'hari',tgl:t2,tutup:true},kue);assert.equal((await kirim({action:'pindah',id:satu.pesanan.id,tgl:t2})).status,409);
+ await kirim({action:'hari',tgl:t2,tutup:false},kue);assert.equal((await kirim({action:'pindah',id:satu.pesanan.id,tgl:t2})).status,200);assert.deepEqual((await (await ambil()).json()).penuh,[]);
+ await kirim({action:'ubah',id:satu.pesanan.id,status:'cetak'},kue);assert.equal((await kirim({action:'pindah',id:satu.pesanan.id,tgl:t})).status,409);
+ assert.equal((await kirim({action:'simpan',nama:'Budi',produk:'Banner Usaha',ukuran:'100 × 100 cm',tgl:k.hariIni,sumber:'Shopee',jam:'15:00'},kue)).status,200);// admin bebas dari kuota
+ assert.equal((await (await ambil('&admin=1',kue)).json()).orders.length,3);await kirim({action:'atur',atur:{buka:false}},kue);assert.equal((await kirim({...b,tgl:t2})).status,409);
+ delete process.env.VOLTIX_PESANAN_MEMORY;delete process.env.ADMIN_USERNAME;delete process.env.ADMIN_PASSWORD;if(had)process.env.BLOB_READ_WRITE_TOKEN=had;else delete process.env.BLOB_READ_WRITE_TOKEN;
+}
 // Tanya Volti (Gemini): key tidak bocor, mati tanpa key, harga produk cetak tidak bocor.
 {
  for(const f of ['server/volti-api.mjs','server/volti-ai.mjs','public/volti-ai.js'])assert.equal(spawnSync(process.execPath,['--check',f]).status,0,f);
