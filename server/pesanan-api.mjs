@@ -11,7 +11,16 @@ import * as S from './pesanan-store.mjs';
 import {dariKue} from './akun-store.mjs';
 import * as O from './ongkir.mjs';
 const lihatPublik = o => ({...I.publik(o), lacak: O.bisaLacak(o)});
-const isAuthed = async r => (await import('./admin-store.mjs')).isAuthed(r);
+// Pemeriksaan admin membaca daftar Blob (kuota gratis 2.000/bulan), jadi hasil "boleh" diingat 20 menit per sesi.
+const sah = new Map();
+async function isAuthed(r) {
+  const k = r.headers.get('cookie') || ''; if (!k) return false;
+  if (sah.get(k) > Date.now()) return true;
+  sah.delete(k); if (sah.size > 50) sah.clear();
+  const ok = await (await import('./admin-store.mjs')).isAuthed(r);
+  if (ok) sah.set(k, Date.now() + 20 * 60000);
+  return ok;
+}
 const json = (data, status = 200, cache = 'no-store') => Response.json(data, {status, headers: {'Cache-Control': cache}});
 const KANTOR = 'https://voltix-ai-office.vercel.app/api/telegram/order', SITUS = 'https://voltixprintingtng.vercel.app';
 
