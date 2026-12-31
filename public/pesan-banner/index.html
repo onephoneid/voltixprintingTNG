@@ -109,6 +109,9 @@ legend,h2{font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--ink);
 .stage .tpl{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 14px 30px -10px rgba(4,24,66,.55)}
 .acc{border-radius:16px;background:var(--soft);padding:20px;margin:0 0 22px}.acc img{width:100%;max-height:70vh;object-fit:contain;background:#fff;border-radius:10px;margin:0 0 16px}
 .acc p{margin:0 0 14px}
+.trf{position:relative;display:flex;justify-content:space-between;align-items:center;gap:14px;border:1.5px solid var(--line);border-radius:12px;padding:11px 16px;margin-top:8px;max-width:520px}.trf:hover{border-color:#9db7e4}.trf input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.trf:has(:checked){border-color:var(--blue);background:#eef4fe}.trf:has(:focus-visible){outline:3px solid rgba(22,104,232,.45)}.trf small{display:block;color:var(--sub);font-size:14px}.trf b{font-size:17px;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.krm{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:0 0 16px}.krm dt{color:var(--sub);font-size:14.5px}.krm dd{margin:0;font-weight:700;font-size:18px;color:var(--ink);overflow-wrap:anywhere}.krm small{display:block;font-weight:400;font-size:14px;color:var(--sub)}
+.jln{list-style:none;margin:18px 0 0;padding:0}.jln li{position:relative;padding:0 0 16px 26px;color:var(--sub);font-size:15px}.jln li::before{content:"";position:absolute;left:3px;top:6px;width:11px;height:11px;border-radius:50%;background:#b9c4d6}.jln li:not(:last-child)::after{content:"";position:absolute;left:8px;top:20px;bottom:-3px;width:1.5px;background:var(--line)}.jln li:first-child{color:var(--ink);font-weight:600}.jln li:first-child::before{background:var(--blue)}.jln time{display:block;font-weight:400;font-size:13.5px;color:var(--sub)}
 /* bilah bawah HP */
 .bar{display:none}
 
@@ -120,7 +123,7 @@ legend,h2{font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--ink);
 .tk time b{display:block;font-size:62px;line-height:1.05;font-weight:800;letter-spacing:-.04em;padding-top:6px}
 .tk time i{display:block;font-style:normal;font-weight:600;padding-bottom:10px}
 .tk h1{color:#fff;font-size:clamp(24px,4vw,34px)}.tk p{margin:0;color:#e4edfd}.tk p b{color:#fff}
-.jalan{list-style:none;padding:0;margin:26px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.jalan{list-style:none;padding:0;margin:26px 0;display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:6px}
 .jalan li{font-size:14px;color:var(--sub);border-top:5px solid var(--line);padding-top:8px}
 .jalan li.ok{border-color:var(--blue);color:var(--ink)}.jalan li.kini{font-weight:700}
 .aksi{display:flex;gap:10px;flex-wrap:wrap}.aksi .btn{flex:1 1 220px}
@@ -178,7 +181,10 @@ dialog .btn{width:100%}.x{float:right;width:44px;height:44px;border:0;background
         <div class="row"><label class="f">Nama<input id="nama" autocomplete="name" maxlength="60"></label><label class="f">Nomor WhatsApp<input id="wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="0812xxxxxxxx"></label></div>
         <p class="sub" style="margin-top:0">Foto atau contoh desain <small style="font-weight:400;color:var(--sub)">(boleh kosong, paling banyak 4)</small></p><div class="foto" id="foto"></div>
         <p class="sub" style="margin-top:0">Cara terima</p><div class="opts" id="o-kirim"></div>
-        <p class="note">Alamat pengiriman ditanyakan admin lewat WhatsApp.</p>
+        <div id="antar" hidden style="margin-top:16px"><label class="f">Alamat lengkap penerima<textarea id="alamat" maxlength="300" autocomplete="street-address" placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota"></textarea></label>
+          <label class="f" id="l-pos">Kode pos<input id="pos" inputmode="numeric" maxlength="5" autocomplete="postal-code"></label>
+          <label class="f" id="l-maps">Link Google Maps tujuan <small>(boleh kosong)</small><input id="maps" type="url" inputmode="url" maxlength="500" placeholder="https://maps.app.goo.gl/..."></label>
+          <button class="btn sec" type="button" id="cek-ongkir" hidden>Cek ongkir</button><div id="tarif" role="radiogroup" aria-label="Pilihan ongkir"></div><p class="note" id="n-ongkir" role="status"></p></div>
         <label class="trap" aria-hidden="true">Situs<input id="situs" tabindex="-1" autocomplete="off"></label>
       </fieldset>
       <p class="pesan-err" id="err" role="alert"></p>
@@ -186,7 +192,7 @@ dialog .btn{width:100%}.x{float:right;width:44px;height:44px;border:0;background
 
     <aside class="side" aria-label="Pratinjau dan ringkasan">
       <div class="stage"><div class="room" id="room"><div class="ban" id="ban"><p id="bt"></p></div><img class="tpl" id="tpl" alt="Template yang dipilih" hidden></div><p class="dim"><span id="dim"></span><small id="dk">Gambaran bentuk ukuran, bukan desain akhir</small></p></div>
-      <dl class="sum"><div><dt>Banner</dt><dd id="s1"></dd></div><div><dt>Ukuran</dt><dd id="s2"></dd></div><div><dt>Tanggal jadi</dt><dd id="s3"></dd></div></dl>
+      <dl class="sum"><div><dt>Banner</dt><dd id="s1"></dd></div><div><dt>Ukuran</dt><dd id="s2"></dd></div><div><dt>Tanggal jadi</dt><dd id="s3"></dd></div><div id="s4b" hidden><dt id="s4k"></dt><dd id="s4"></dd></div></dl>
       <button class="btn pri" type="submit">Pesan sekarang</button>
       <p class="fine">Belum ada pembayaran di sini. Admin konfirmasi harga dulu.</p>
     </aside>
@@ -201,6 +207,7 @@ dialog .btn{width:100%}.x{float:right;width:44px;height:44px;border:0;background
     <div id="h-rv" hidden style="margin-top:16px"><label class="f">Apa yang mau diubah?<textarea id="h-rt" maxlength="400"></textarea></label><button class="btn pri" type="button" id="h-rk">Kirim revisi</button></div></div><p class="pesan-err" id="h-ae" role="alert"></p></div>
   <div class="aksi"><a class="btn wa" id="h-wa" target="_blank" rel="noopener noreferrer"></a><button class="btn sec" type="button" id="h-ganti">Ganti tanggal</button><button class="btn sec" type="button" id="h-salin">Salin link jadwal</button></div>
   <p class="fine" id="h-n" role="status"></p>
+  <div class="box" id="h-krm" hidden><h2>Pengiriman</h2><dl class="krm"><div><dt>Kurir</dt><dd id="k-kurir"></dd></div><div><dt>Ongkir</dt><dd id="k-ongkir"></dd></div><div id="k-rb"><dt>No. resi</dt><dd id="k-resi"></dd></div></dl><div class="aksi" id="k-aksi"><button class="btn sec" type="button" id="k-salin">Salin resi</button><a class="btn sec" id="k-link" target="_blank" rel="noopener noreferrer"></a></div><p class="fine" id="k-ket" role="status"></p><ol class="jln" id="k-jln"></ol></div>
   <div class="box" id="h-f"><h2>Foto dan contoh desain</h2><div class="foto" id="h-foto"></div><p class="pesan-err" id="h-fe" role="alert"></p></div>
   <div class="box" id="h-k" hidden><h2>Pilih tanggal baru</h2><div id="k2"></div><p class="pesan-err" id="h-e" role="alert"></p><p><button class="btn pri" type="button" id="h-ok">Simpan tanggal baru</button></p></div>
   <p class="box"><button class="link" type="button" id="h-lagi">Pesan banner lain</button><button class="link" type="button" id="h-batal" style="color:var(--red);float:right">Batalkan pesanan</button></p>
@@ -226,10 +233,10 @@ var panjang=function(t){return pendek(t)+' '+t.slice(0,4)};
 var tema={'Banner Ulang Tahun':'radial-gradient(circle closest-side,#ff5c8a 97%,transparent) -6% 112%/22% 44% no-repeat,radial-gradient(circle closest-side,#ffd23f 97%,transparent) 9% 118%/14% 30% no-repeat,radial-gradient(circle closest-side,#2fb4e9 97%,transparent) 106% -12%/22% 44% no-repeat,radial-gradient(circle closest-side,#ffd23f 97%,transparent) 90% -16%/14% 30% no-repeat,#fff','Banner Wisuda':'linear-gradient(#142a5c 0 24%,transparent 0 78%,#142a5c 0),#fff','Banner Usaha':'linear-gradient(105deg,#e4392b 0 20%,transparent 20.4% 80%,#ffc400 80.4%),#fff','Banner Acara':'linear-gradient(135deg,#12a594 0 13%,transparent 13.4% 86.6%,#ff8a3d 87%),#fff'};
 var contoh={'Banner Ulang Tahun':'Happy Birthday\nAiman','Banner Wisuda':'Selamat Wisuda\nRani, S.E.','Banner Usaha':'Warung Bu Sari\nBuka Setiap Hari','Banner Acara':'Selamat Datang'};
 var UK=['100 × 100','150 × 100','200 × 100','150 × 150','200 × 150','200 × 200','300 × 200','60 × 160','Ukuran lain','Belum tahu'];
-var S={produk:'Banner Ulang Tahun',ukuran:'200 × 100',kirim:'Ambil sendiri',tgl:'',contoh:''},ukPilih=false,foto=[],J=null,hasil=null,teksWa='';
+var S={produk:'Banner Ulang Tahun',ukuran:'200 × 100',kirim:'Ambil sendiri',tgl:'',contoh:''},ukPilih=false,foto=[],T=null,J=null,hasil=null,teksWa='';
 
 function el(t,p,k){var e=document.createElement(t);for(var n in p||{})n==='text'?e.textContent=p[n]:n.slice(0,2)==='on'?e.addEventListener(n.slice(2),p[n]):e.setAttribute(n,p[n]);(k||[]).forEach(function(c){e.appendChild(c)});return e}
-function pilihan(id,nama,list){list.forEach(function(v){var i=el('input',{type:'radio',name:nama,value:v,onchange:function(){S[nama]=v;if(nama==='ukuran')ukPilih=true;if(nama==='produk')S.contoh='';if(nama==='produk'&&v==='Banner Wisuda')set('ukuran','60 × 160');if(nama==='produk'&&v!=='Banner Wisuda'&&S.ukuran==='60 × 160')set('ukuran','200 × 100');gambar()}});i.checked=S[nama]===v;$(id).appendChild(el('label',{class:'opt'},[i,el('span',{text:nama==='produk'?v.replace('Banner ',''):v})]))})}
+function pilihan(id,nama,list){list.forEach(function(v){var i=el('input',{type:'radio',name:nama,value:v,onchange:function(){S[nama]=v;T=null;if(nama==='kirim')$('n-ongkir').textContent='';if(nama==='ukuran')ukPilih=true;if(nama==='produk')S.contoh='';if(nama==='produk'&&v==='Banner Wisuda')set('ukuran','60 × 160');if(nama==='produk'&&v!=='Banner Wisuda'&&S.ukuran==='60 × 160')set('ukuran','200 × 100');gambar()}});i.checked=S[nama]===v;$(id).appendChild(el('label',{class:'opt'},[i,el('span',{text:nama==='produk'?v.replace('Banner ',''):v})]))})}
 function set(n,v){S[n]=v;document.querySelectorAll('input[name="'+n+'"]').forEach(function(i){i.checked=i.value===v})}
 function api(b,q){return fetch(API+(q||''),b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok||d.error){var e=new Error(d.error||'Jadwal belum bisa dibuka. Coba lagi sebentar.');e.status=r.status;throw e}return d})},function(){throw new Error('Koneksi terputus. Coba lagi.')})}
 
@@ -249,7 +256,7 @@ function gambar(){
   $('bt').textContent=t;$('bt').style.fontSize=Math.max(7,Math.min(bw*(S.produk==='Banner Usaha'?.6:.74)/(kata*.62),Math.sqrt(bw*bh/(t.length*1.5)),bh/(baris.length*1.9)))+'px';$('bt').style.maxWidth=S.produk==='Banner Usaha'?'62%':'78%';
   $('dim').textContent=u||'Isi lebar dan tinggi';
   $('s1').textContent=S.produk.replace('Banner ','')+' × '+(+$('jumlah').value||1);$('s2').textContent=u||'Belum diisi';$('s3').textContent=S.tgl?pendek(S.tgl):'Belum dipilih';
-  $('b1').textContent=S.tgl?'Jadi '+pendek(S.tgl):'Pilih tanggal jadi';$('b2').textContent=u||'Isi ukuran';
+  antar();$('b1').textContent=S.tgl?'Jadi '+pendek(S.tgl):'Pilih tanggal jadi';$('b2').textContent=u||'Isi ukuran';
 }
 
 // Kalender: dipakai di form dan saat ganti tanggal.
@@ -284,6 +291,35 @@ function Kalender(host,pilih){
 var k1=Kalender($('k1'),function(t){S.tgl=t;$('err').textContent='';gambar()}),k2=Kalender($('k2'),function(){$('h-e').textContent=''});
 function muat(segar){return api(null,segar?'&segar=1':'').then(function(d){J=d;if(S.tgl&&(d.penuh.indexOf(S.tgl)>=0||d.tutup.indexOf(S.tgl)>=0||S.tgl<d.min)){S.tgl='';k1.set('')}k1.render();k2.render();gambar()}).catch(function(e){$('k1').textContent='';$('k1').appendChild(el('p',{class:'pesan-err',text:e.message}));$('k1').appendChild(el('button',{type:'button',class:'btn sec',text:'Muat ulang tanggal',onclick:function(){muat(true)}}))})}
 
+// ---------- pengiriman ----------
+var rp=function(n){return 'Rp'+n.toLocaleString('id-ID')},tarifNow='';
+function permintaan(){return{kirim:S.kirim,produk:S.produk,ukuran:ukuran(),jumlah:+$('jumlah').value||1,pos:$('pos').value.trim(),maps:$('maps').value.trim()}}
+function antar(){
+  var a=S.kirim!=='Ambil sendiri',paket=S.kirim==='JNE'||S.kirim==='SPX',bisa=a&&J&&(J.tarif||[]).indexOf(S.kirim)>=0,k=JSON.stringify(permintaan());
+  $('antar').hidden=!a;$('l-pos').hidden=!paket;$('l-maps').hidden=paket;$('cek-ongkir').hidden=!bisa;
+  if(k!==tarifNow){tarifNow=k;T=null;$('tarif').textContent=''} // tujuan atau ukuran berubah: tarif lama tidak berlaku
+  if(a&&!T&&!$('tarif').childElementCount&&!$('n-ongkir').textContent&&!bisa)$('n-ongkir').textContent='Ongkir '+S.kirim+' dikabari admin, lalu muncul di halaman jadwalmu.';
+  $('s4b').hidden=!a;$('s4k').textContent='Ongkir '+S.kirim;$('s4').textContent=T?rp(T.harga):'Dikabari admin'
+}
+$('cek-ongkir').onclick=function(){
+  var b=this,m=permintaan();b.disabled=true;b.textContent='Mengecek…';$('n-ongkir').textContent='';$('tarif').textContent='';T=null;
+  api(Object.assign({action:'ongkir'},m)).then(function(d){
+    if(JSON.stringify(m)!==JSON.stringify(permintaan()))return;
+    d.pilihan.forEach(function(x,n){var i=el('input',{type:'radio',name:'tarif',value:n,onchange:function(){T=x;gambar()}});if(!n){i.checked=true;T=x}$('tarif').appendChild(el('label',{class:'trf'},[i,el('span',{},[el('span',{text:S.kirim+' '+x.layanan}),x.lama?el('small',{text:x.lama.replace(/days?/i,'hari').replace(/hours?/i,'jam')}):el('small',{})]),el('b',{text:rp(x.harga)})]))});
+    $('n-ongkir').textContent='Perkiraan untuk paket '+(d.gram/1000).toLocaleString('id-ID',{maximumFractionDigits:1})+' kg. Ongkir pasti dikonfirmasi admin setelah paket ditimbang.';gambar()
+  }).catch(function(e){$('n-ongkir').textContent=e.message}).then(function(){b.disabled=false;b.textContent='Cek ongkir'})
+};
+var LACAK={JNE:'https://www.jne.co.id/tracking-package',SPX:'https://spx.co.id/track'};
+function pengiriman(o){
+  var a=o.kirim!=='Ambil sendiri'&&o.status!=='batal',link=/^https:/.test(o.resi)?o.resi:'';$('h-krm').hidden=!a;if(!a)return;
+  $('k-kurir').textContent=o.kirim+(o.layanan?' '+o.layanan:'');$('k-ongkir').textContent=o.ongkir===null?'Dikabari admin':rp(o.ongkir);if(o.ongkir!==null&&!o.ongkirPasti)$('k-ongkir').appendChild(el('small',{text:'Perkiraan, menunggu konfirmasi admin'}));
+  $('k-rb').hidden=!o.resi||!!link;$('k-resi').textContent=o.resi;$('k-salin').hidden=$('k-rb').hidden;$('k-salin').textContent='Salin resi';
+  $('k-link').hidden=!o.resi||!(link||LACAK[o.kirim]);$('k-link').href=link||LACAK[o.kirim]||'#';$('k-link').textContent=link?'Lacak kurir':'Lacak di situs '+o.kirim;$('k-aksi').hidden=!o.resi;
+  $('k-ket').textContent=o.resi?'':o.status==='dikirim'?'Paket sudah diserahkan ke kurir. Resi menyusul.':'Nomor resi muncul di sini setelah paket dikirim.';$('k-jln').textContent='';
+  if(o.lacak&&(o.status==='dikirim'||o.status==='selesai')){$('k-ket').textContent='Mengecek perjalanan paket…';api(null,'&lacak='+o.id).then(function(d){if(!hasil||hasil.id!==o.id)return;$('k-ket').textContent=d.riwayat.length?'':'Kurir belum mencatat perjalanan paket ini. Biasanya muncul beberapa jam setelah resi dibuat.';d.riwayat.forEach(function(h){var w=new Date(h.waktu);$('k-jln').appendChild(el('li',{},[document.createTextNode(h.ket),el('time',{text:isNaN(w)?'':w.toLocaleString('id-ID',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})})]))})}).catch(function(e){$('k-ket').textContent=e.message})}
+}
+$('k-salin').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(hasil.resi):Promise.reject()).then(function(){b.textContent='Resi tersalin'},function(){b.textContent='Salin manual ya'})};
+
 // ---------- foto ----------
 function tambahFoto(host,list,sisa,saat){
   host.textContent='';list.forEach(function(x){host.appendChild(x)});
@@ -307,9 +343,11 @@ $('form').addEventListener('submit',function(ev){
   if(!S.tgl)return gagal('Pilih tanggal jadinya di kalender.',$('s-tgl'));
   if(!$('teks').value.trim())return gagal('Isi tulisan yang mau dicetak di banner.',$('teks'));
   if($('nama').value.trim().length<2)return gagal('Isi namamu.',$('nama'));
+  if(S.kirim!=='Ambil sendiri'&&$('alamat').value.trim().length<10)return gagal('Isi alamat lengkap penerima.',$('alamat'));
+  if($('pos').value.trim()&&!$('l-pos').hidden&&!/^[1-9]\d{4}$/.test($('pos').value.trim()))return gagal('Kode pos harus 5 angka.',$('pos'));
   if(!/^8\d{7,11}$/.test(hp))return gagal('Nomor WhatsApp belum benar, contoh 0812xxxxxxxx.',$('wa'));
   var bs=document.querySelectorAll('#form [type=submit]');bs.forEach(function(b){b.disabled=true;b.dataset.t=b.textContent;b.textContent='Menyimpan…'});
-  api({action:'pesan',produk:S.produk,ukuran:ukuran(),jumlah:+$('jumlah').value||1,tgl:S.tgl,teks:$('teks').value,catatan:$('catatan').value,nama:$('nama').value,wa:$('wa').value,kirim:S.kirim,contoh:S.contoh,situs:$('situs').value})
+  api({action:'pesan',alamat:$('alamat').value,pos:$('l-pos').hidden?'':$('pos').value.trim(),maps:$('l-maps').hidden?'':$('maps').value.trim(),tarif:T,produk:S.produk,ukuran:ukuran(),jumlah:+$('jumlah').value||1,tgl:S.tgl,teks:$('teks').value,catatan:$('catatan').value,nama:$('nama').value,wa:$('wa').value,kirim:S.kirim,contoh:S.contoh,situs:$('situs').value})
   .then(function(d){
     if(!foto.length)return d;
     return unggah(d.pesanan.id,foto,function(t){bs.forEach(function(b){b.textContent=t})}).then(function(o){d.pesanan=o;return d},function(e){if(e.pesanan)d.pesanan=e.pesanan;d.fotoGagal=true;return d})})
@@ -319,18 +357,18 @@ $('form').addEventListener('submit',function(ev){
 });
 
 // ---------- hasil / cek jadwal ----------
-var TAHAP=[['baru','Dicek admin'],['desain','Desain'],['cetak','Cetak'],['siap','Siap'],['selesai','Selesai']];
+var TAHAP=[['baru','Dicek admin'],['desain','Desain'],['cetak','Cetak'],['siap','Siap'],['dikirim','Dikirim'],['selesai','Selesai']];
 function tautan(){return location.origin+'/pesan-banner?p='+hasil.id}
 function tampil(o,baru){
-  hasil=o;var i=TAHAP.findIndex(function(t){return t[0]===o.status}),batal=o.status==='batal';
+  hasil=o;var tahap=TAHAP.filter(function(t){return t[0]!=='dikirim'||o.kirim!=='Ambil sendiri'||o.status==='dikirim'}),i=tahap.findIndex(function(t){return t[0]===o.status}),batal=o.status==='batal';
   $('v-pesan').hidden=true;$('v-hasil').hidden=false;$('h-k').hidden=true;
   $('h-h').textContent=HR[hari(o.tgl)];$('h-d').textContent=+o.tgl.slice(8);$('h-b').textContent=BLN[+o.tgl.slice(5,7)-1]+' '+o.tgl.slice(0,4);$('h-t').setAttribute('datetime',o.tgl);
   var ds=o.desain,acc=ds&&o.status==='desain';$('h-acc').hidden=!ds||batal;$('h-ae').textContent='';$('h-rv').hidden=true;
   if(ds){$('h-ai').src=$('h-al').href=url(ds.file);$('h-ab').hidden=!(acc&&ds.hasil==='menunggu');$('h-aj').textContent=ds.hasil==='menunggu'&&acc?(ds.ke>1?'Hasil revisi desainmu':'Desain bannermu'):ds.hasil==='revisi'&&acc?'Revisi sedang dikerjakan':'Desain yang disetujui'}
   fotoHasil();$('h-fe').textContent='';$('h-batal').hidden=o.status!=='baru';
-  $('h-j').textContent=batal?'Pesanan ini dibatalkan':acc&&ds.hasil==='menunggu'?'Desainmu sudah jadi, '+o.nama:baru?'Jadwalmu sudah tercatat, '+o.nama:o.status==='siap'?'Bannermu sudah siap, '+o.nama:o.status==='selesai'?'Pesanan selesai, '+o.nama:'Jadwal banner '+o.nama;
+  $('h-j').textContent=batal?'Pesanan ini dibatalkan':acc&&ds.hasil==='menunggu'?'Desainmu sudah jadi, '+o.nama:baru?'Jadwalmu sudah tercatat, '+o.nama:o.status==='siap'?'Bannermu sudah siap, '+o.nama:o.status==='dikirim'?'Bannermu dalam perjalanan, '+o.nama:o.status==='selesai'?'Pesanan selesai, '+o.nama:'Jadwal banner '+o.nama;
   $('h-p').textContent='';$('h-p').appendChild(document.createTextNode('No. order '));$('h-p').appendChild(el('b',{text:o.no}));$('h-p').appendChild(document.createTextNode(' · '+o.produk+' · '+o.ukuran+' · '+o.jumlah+' pcs'+(o.jam?' · jam '+o.jam:'')));
-  $('h-s').hidden=batal;$('h-s').textContent='';TAHAP.forEach(function(t,n){$('h-s').appendChild(el('li',{class:n<i?'ok':n===i?'ok kini':'',text:t[1]}))});
+  $('h-s').hidden=batal;$('h-s').textContent='';$('h-s').style.setProperty('--n',tahap.length);pengiriman(o);tahap.forEach(function(t,n){$('h-s').appendChild(el('li',{class:n<i?'ok':n===i?'ok kini':'',text:t[1]}))});
   $('h-wa').textContent=baru?'Kirim ke WhatsApp admin':'Tanya admin di WhatsApp';
   $('h-wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(baru&&teksWa?teksWa:'Halo Voltix, saya mau tanya pesanan '+o.no+' ('+o.produk+' '+o.ukuran+'), jadwal '+panjang(o.tgl)+'.');
   $('h-ganti').hidden=o.status!=='baru';$('h-salin').textContent='Salin link jadwal';
@@ -360,9 +398,9 @@ if(q.get('tema'))$('catatan').value=q.get('tema').slice(0,150);
 (function(){var g=q.get('g')||'';if(g.indexOf('..')<0&&/^(\/assets\/[\w.\-\/]+\.(webp|png|jpe?g)|https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/uploads\/[\w.\-]+|\/api\/media\?p=uploads%2F[\w.\-]+)$/i.test(g)){
   S.contoh=g;$('tpl').onload=function(){if(ukPilih||!S.contoh)return;var r=this.naturalWidth/this.naturalHeight,b=UK.filter(rasio).sort(function(a,c){return Math.abs(Math.log(rasio(a)/r))-Math.abs(Math.log(rasio(c)/r))})[0];set('ukuran',b);gambar()};$('tpl').onerror=function(){S.contoh='';gambar()};$('tpl').src=g}})();
 fotoForm();
-pilihan('o-produk','produk',Object.keys(tema));pilihan('o-ukuran','ukuran',UK);pilihan('o-kirim','kirim',['Ambil sendiri','JNE','GoSend']);
+pilihan('o-produk','produk',Object.keys(tema));pilihan('o-ukuran','ukuran',UK);pilihan('o-kirim','kirim',['Ambil sendiri','JNE','SPX','GoSend','Lalamove']);
 document.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){$('jumlah').value=Math.min(1000,Math.max(1,(+$('jumlah').value||1)+ +b.dataset.j));gambar()}});
-['teks','cl','ct','jumlah'].forEach(function(i){$(i).addEventListener('input',gambar)});addEventListener('resize',gambar);
+['teks','cl','ct','jumlah','pos','maps'].forEach(function(i){$(i).addEventListener('input',gambar)});addEventListener('resize',gambar);
 $('yr').textContent=new Date().getFullYear();terakhir();gambar();muat();
 if(q.get('p'))lihat(q.get('p')).catch(function(e){$('err').textContent=e.message;form()});
 })();
