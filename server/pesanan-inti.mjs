@@ -4,7 +4,7 @@
 // JNE REG per kg menurut wilayah tujuan; GoSend & Lalamove menurut jarak jalan. Dicek 31 Desember 2026.
 export const HARGA = {jneJabodetabek: 10000, jneJabar: 12000, jneJateng: 19000, jneJatim: 20000, jneSumatra: 47000, jneBali: 30000, jneNusa: 0, jneKalimantan: 0, jneSulawesi: 0, jneMaluku: 0, jnePapua: 0,
   gosendMin: 13000, gosendKm: 2815, gosendJauh: 3000, motorDasar: 9200, motorKm: 2300, sedanDasar: 22000, sedanKm: 3400};
-export const ATUR = {buka: true, kuota: 5, minHari: 2, maksHari: 90, libur: [], tutup: [], posAsal: '', beratM2: 350, beratKemas: 300, beratStand: 1000};
+export const ATUR = {buka: true, kuota: 5, minHari: 2, maksHari: 90, libur: [], tutup: [], posAsal: '15154', beratM2: 350, beratKemas: 300, beratStand: 1000};
 export const STATUS = ['baru', 'desain', 'cetak', 'siap', 'dikirim', 'selesai', 'batal'];
 export const PRODUK = ['Banner Ulang Tahun', 'Banner Wisuda', 'Banner Usaha', 'Banner Acara'];
 export const SUMBER = ['Website', 'WhatsApp', 'Shopee', 'Langsung'];
@@ -40,7 +40,7 @@ function aturBersih(a) {
     buka: a.buka !== false, kuota: bulat(a.kuota, 1, 200, ATUR.kuota), minHari: bulat(a.minHari, 0, 30, ATUR.minHari), maksHari: bulat(a.maksHari, 7, 365, ATUR.maksHari),
     libur: [...new Set(list(a.libur).map(Number).filter(n => Number.isInteger(n) && n >= 0 && n <= 6))].sort(),
     tutup: [...new Set(list(a.tutup).filter(tglOk))].sort().slice(-400),
-    posAsal: /^[1-9]\d{4}$/.test(String(a.posAsal || '')) ? String(a.posAsal) : '', beratM2: bulat(a.beratM2, 50, 5000, ATUR.beratM2), beratKemas: bulat(a.beratKemas, 0, 10000, ATUR.beratKemas), beratStand: bulat(a.beratStand, 0, 20000, ATUR.beratStand),
+    posAsal: /^[1-9]\d{4}$/.test(String(a.posAsal || '')) ? String(a.posAsal) : ATUR.posAsal, beratM2: bulat(a.beratM2, 50, 5000, ATUR.beratM2), beratKemas: bulat(a.beratKemas, 0, 10000, ATUR.beratKemas), beratStand: bulat(a.beratStand, 0, 20000, ATUR.beratStand),
     harga: Object.fromEntries(Object.keys(HARGA).map(k => [k, bulat((a.harga || {})[k], 0, 1000000, HARGA[k])]))
   };
 }
