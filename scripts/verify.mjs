@@ -188,7 +188,7 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  const u='https://voltix.test/api/recent-orders?pesanan=1',ambil=(q='',c)=>A.fetch(new Request(u+q,{headers:c?{cookie:c}:{}}));let ip=0;
  const kirim=(b,c,o='https://voltix.test')=>A.fetch(new Request(u,{method:'POST',headers:{origin:o,'x-forwarded-for':String(++ip),...(c?{cookie:c}:{})},body:JSON.stringify(b)}));
  assert.equal(I.hariIni(Date.parse('2026-12-31T17:30:00Z')),'2027-01-01');// ganti hari mengikuti WIB
- let k=await (await ambil()).json();const t=I.tambah(k.hariIni,3),t2=I.tambah(k.hariIni,4),b={action:'pesan',produk:'Banner Ulang Tahun',ukuran:'200 × 100 cm',jumlah:2,tgl:t,teks:'Happy <b>Birthday</b>',nama:'Rahasia Sekali',wa:'0812-3456-7890',kirim:'JNE'};
+ let k=await (await ambil()).json();const t=I.tambah(k.hariIni,3),t2=I.tambah(k.hariIni,4),b={action:'pesan',produk:'Banner Ulang Tahun',ukuran:'200 × 100 cm',jumlah:2,tgl:t,teks:'Happy <b>Birthday</b>',nama:'Rahasia Sekali',wa:'0812-3456-7890'};
  assert.equal((await ambil('&admin=1')).status,401);assert.equal((await kirim({action:'hapus',id:'x'})).status,401);assert.equal((await kirim(b,'','https://jahat.test')).status,403);
  assert.equal((await kirim({action:'atur',atur:{kuota:2}},kue)).status,200);
  assert.equal((await kirim({...b,tgl:k.hariIni})).status,409);assert.equal((await kirim({...b,wa:'12'})).status,400);assert.equal((await kirim({...b,tgl:'2027-02-31'})).status,400);
@@ -214,6 +214,55 @@ assert(config.rewrites.some(r=>r.source==='/r/:id'&&r.destination==='/api/qr-rev
  }
  assert.equal((await (await ambil('&admin=1',kue)).json()).orders.length,3);await kirim({action:'atur',atur:{buka:false}},kue);assert.equal((await kirim({...b,tgl:t2})).status,409);
  delete process.env.VOLTIX_PESANAN_MEMORY;delete process.env.ADMIN_USERNAME;delete process.env.ADMIN_PASSWORD;if(had)process.env.BLOB_READ_WRITE_TOKEN=had;else delete process.env.BLOB_READ_WRITE_TOKEN;
+}
+{ // Akun pelanggan: email + sandi, Google, pesanan milik sendiri, pendaftar palsu tersingkir
+ for(const f of ['server/akun-api.mjs','server/akun-store.mjs','server/blob-json.mjs'])assert.equal(spawnSync(process.execPath,['--check',f]).status,0,f);
+ for(const p of ['akun','admin/akun'])assert((await stat(`public/${p}/index.html`)).isFile());
+ const {generateKeyPairSync,sign}=await import('node:crypto'),had=process.env.BLOB_READ_WRITE_TOKEN,asli=globalThis.fetch,CID='123-abc.apps.googleusercontent.com';
+ Object.assign(process.env,{BLOB_READ_WRITE_TOKEN:'tes',VOLTIX_PESANAN_MEMORY:'1',ADMIN_USERNAME:'uji',ADMIN_PASSWORD:'rahasia-uji'});
+ const A=(await import('../api/recent-orders.js')).default,I=await import('../server/pesanan-inti.mjs'),adm=(await (await import('../server/admin-store.mjs')).sessionCookie()).split(';')[0];let ip=0;
+ const u=j=>'https://voltix.test/api/recent-orders?'+j+'=1',P=(j,b,c,o='https://voltix.test')=>A.fetch(new Request(u(j),{method:'POST',headers:{origin:o,'x-forwarded-for':'a'+(++ip),...(c?{cookie:c}:{})},body:JSON.stringify(b)})),L=async c=>(await A.fetch(new Request(u('akun')+'&daftar=1',{headers:c?{cookie:c}:{}}))).json(),kue=r=>r.headers.get('set-cookie').split(';')[0];
+ const d={action:'daftar',nama:'Rina Sari',wa:'081234500001',email:' Rina@Contoh.com ',sandi:'banner-ultah-9'};
+ assert.equal((await P('akun',{...d,sandi:'pendek'})).status,400);assert.equal((await P('akun',d,'','https://jahat.test')).status,403);
+ let r=await P('akun',d);assert.equal(r.status,200);assert(/HttpOnly; Secure; SameSite=Lax/.test(r.headers.get('set-cookie')));const c1=kue(r);assert(!/hash|garam/.test(await r.text()));assert.equal((await P('akun',d)).status,409);
+ assert.equal((await P('akun',{action:'masuk',email:d.email,sandi:'salah-salah'})).status,401);assert.equal((await P('akun',{action:'masuk',email:'tidak@ada.com',sandi:'salah-salah'})).status,401);assert.equal((await P('akun',{action:'masuk',email:'rina@contoh.com',sandi:d.sandi})).status,200);
+ const t=I.tambah(I.hariIni(),20),b={action:'pesan',produk:'Banner Acara',ukuran:'100 × 100 cm',tgl:t,teks:'x',nama:'Rina',wa:'081234500001'};
+ await P('pesanan',{action:'atur',atur:{buka:true,kuota:9}},adm);
+ await P('pesanan',b,c1);const tamu=(await (await P('pesanan',{...b,akun:'curang'})).json()).pesanan;let l=await L(c1);assert.equal(l.pesanan.length,1);assert(!JSON.stringify(l).includes('"akun":"'));
+ assert.deepEqual(await L(),{akun:null,google:''});assert.equal((await L(c1.slice(0,-1)+(c1.endsWith('0')?'1':'0'))).akun,null);
+ assert.equal((await P('akun',{action:'tambah',no:tamu.no,wa:'081200000000'},c1)).status,404);assert.equal((await (await P('akun',{action:'tambah',no:tamu.no,wa:b.wa},c1)).json()).pesanan.length,2);
+ // Google
+ const k=generateKeyPairSync('rsa',{modulusLength:2048}),lain=generateKeyPairSync('rsa',{modulusLength:2048}),kini=Math.floor(Date.now()/1000),e=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
+ const tok=(x={},key=k,alg='RS256')=>{const s=e({alg,kid:'k1'})+'.'+e({iss:'https://accounts.google.com',aud:CID,sub:'g1',email:'rina@contoh.com',email_verified:true,name:'Rina Asli',iat:kini,exp:kini+600,...x});return s+'.'+sign('RSA-SHA256',Buffer.from(s),key.privateKey).toString('base64url')},G=x=>P('akun',{action:'google',credential:x});
+ assert.equal((await G(tok())).status,503);process.env.GOOGLE_CLIENT_ID=CID;
+ globalThis.fetch=async()=>Response.json({keys:[{...k.publicKey.export({format:'jwk'}),kid:'k1',alg:'RS256'}]});
+ for(const x of [tok({aud:'lain'}),tok({iss:'https://jahat.test'}),tok({exp:kini-5}),tok({email_verified:false}),tok({},lain),tok({},k,'none'),'a.b.c'])assert.equal((await G(x)).status,401);
+ r=await G(tok());assert.equal(r.status,200);const c2=kue(r);l=await L(c2);assert.equal(l.akun.nama,'Rina Asli');assert.equal(l.akun.sandi,false);assert.equal(l.akun.wa,'');assert.equal(l.google,CID);
+ assert.equal((await L(c1)).akun,null);assert.equal((await P('akun',{action:'masuk',email:d.email,sandi:d.sandi})).status,401);// sandi & sesi pendaftar pertama gugur
+ assert.equal((await G(tok({sub:'g2'}))).status,409);assert.equal((await P('akun',{action:'sandi',baru:'sandi-baru-77'},c2)).status,200);assert.equal((await L(c2)).akun,null);
+ assert.equal((await P('akun',{action:'sementara',email:d.email})).status,401);const s=(await (await P('akun',{action:'sementara',email:d.email},adm)).json()).sandi;r=await P('akun',{action:'masuk',email:d.email,sandi:s});const c3=kue(r);assert.equal(r.status,200);
+ assert.equal((await P('akun',{action:'hapus'},c3)).status,200);assert.equal((await L(c3)).akun,null);assert.equal((await (await A.fetch(new Request(u('pesanan')+'&id='+tamu.id))).json()).pesanan.id,tamu.id);
+ globalThis.fetch=asli;for(const x of ['VOLTIX_PESANAN_MEMORY','ADMIN_USERNAME','ADMIN_PASSWORD','GOOGLE_CLIENT_ID'])delete process.env[x];if(had)process.env.BLOB_READ_WRITE_TOKEN=had;else delete process.env.BLOB_READ_WRITE_TOKEN;
+}
+{ // Ongkir & resi: tarif bertanda tangan, alamat tidak bocor, manual tanpa API key
+ assert.equal(spawnSync(process.execPath,['--check','server/ongkir.mjs']).status,0);
+ const had=process.env.BLOB_READ_WRITE_TOKEN,asli=globalThis.fetch;Object.assign(process.env,{BLOB_READ_WRITE_TOKEN:'tes',VOLTIX_PESANAN_MEMORY:'1',ADMIN_USERNAME:'uji',ADMIN_PASSWORD:'rahasia-uji'});
+ const A=(await import('../api/recent-orders.js')).default,I=await import('../server/pesanan-inti.mjs'),O=await import('../server/ongkir.mjs'),adm=(await (await import('../server/admin-store.mjs')).sessionCookie()).split(';')[0];let ip=0;
+ const u='https://voltix.test/api/recent-orders?pesanan=1',P=async(b,c)=>{const r=await A.fetch(new Request(u,{method:'POST',headers:{origin:'https://voltix.test','x-forwarded-for':'o'+(++ip),...(c?{cookie:c}:{})},body:JSON.stringify(b)}));return {s:r.status,d:await r.json()}},G=async q=>(await A.fetch(new Request(u+q))).json();
+ await P({action:'atur',atur:{buka:true,kuota:50,posAsal:'15151'}},adm);assert.deepEqual((await G('&segar=1')).tarif,[]);
+ const b={action:'pesan',produk:'Banner Acara',ukuran:'200 × 100 cm',jumlah:1,tgl:I.tambah(I.hariIni(),25),teks:'x',nama:'Sari Dewi',wa:'081277770001',kirim:'JNE',alamat:'Jalan Mawar Rahasia 7, Bandung',pos:'40115'};
+ assert.equal((await P({...b,alamat:''})).s,400);assert.equal((await P({...b,pos:'12'})).s,400);assert.equal((await P({...b,action:'ongkir'})).s,409);
+ process.env.BITESHIP_API_KEY='biteship_test.x';let minta=[];
+ globalThis.fetch=async(x,o={})=>{minta.push([String(x),o.body&&JSON.parse(o.body)]);return String(x).includes('/trackings/')?Response.json({success:true,history:[{note:'Paket diterima kurir',updated_at:'2026-12-30T10:00:00+07:00'},{note:'Paket tiba di Bandung',updated_at:'2026-12-31T09:00:00+07:00'}]}):Response.json({success:true,pricing:[{courier_service_name:'YES',duration:'1 day',price:28000},{courier_service_name:'Reguler',duration:'2 - 3 days',price:14000}]})};
+ let r=await P({...b,action:'ongkir'});assert.equal(r.s,200);assert.equal(r.d.pilihan[0].harga,14000);assert.equal(r.d.gram,1000);assert.equal(minta[0][1].origin_postal_code,15151);assert.equal(minta[0][1].items[0].weight,1000);await P({...b,action:'ongkir'});assert.equal(minta.length,1);
+ assert.equal((await P({...b,action:'ongkir',kirim:'SPX'})).s,409);assert.equal((await P({...b,action:'ongkir',kirim:'GoSend',maps:'https://jahat.test/x'})).s,400);
+ r=await P({...b,action:'ongkir',kirim:'GoSend',maps:'https://www.google.com/maps/place/-6.2,106.8'});assert.equal(r.s,200);assert.equal(minta.at(-1)[1].destination_latitude,-6.2);
+ const t=(await P({...b,action:'ongkir'})).d.pilihan[0];r=await P({...b,tarif:t});const o=r.d.pesanan;assert.equal(o.ongkir,14000);assert.equal(o.ongkirPasti,false);assert(r.d.teks.includes('Perkiraan ongkir: Rp14.000')&&r.d.teks.includes('Mawar'));
+ assert.equal((await P({...b,tarif:{...t,harga:1}})).d.pesanan.ongkir,null);assert.equal((await P({...b,pos:'99999',tarif:t})).d.pesanan.ongkir,null);// tarif palsu / tujuan lain diabaikan
+ assert(!JSON.stringify(await G('&id='+o.id)).includes('Mawar'));assert.equal((await P({action:'kirim',id:o.id,kirim:'JNE'})).s,401);assert.equal((await P({action:'kirim',id:o.id,kirim:'JNE',resi:'javascript:alert(1)'},adm)).s,400);
+ assert.equal((await P({action:'kirim',id:o.id,kirim:'JNE',layanan:'REG',ongkir:'Rp 16.000',resi:'JX1234567890'},adm)).s,200);const p=(await G('&id='+o.id)).pesanan;assert.equal(p.status,'dikirim');assert.equal(p.ongkir,16000);assert.equal(p.ongkirPasti,true);assert.equal(p.lacak,true);
+ assert.equal((await G('&lacak='+o.id)).riwayat[0].ket,'Paket tiba di Bandung');delete process.env.BITESHIP_API_KEY;assert.equal((await G('&id='+o.id)).pesanan.lacak,false);
+ globalThis.fetch=asli;for(const x of ['VOLTIX_PESANAN_MEMORY','ADMIN_USERNAME','ADMIN_PASSWORD'])delete process.env[x];if(had)process.env.BLOB_READ_WRITE_TOKEN=had;else delete process.env.BLOB_READ_WRITE_TOKEN;
 }
 // Tanya Volti (Gemini): key tidak bocor, mati tanpa key, harga produk cetak tidak bocor.
 {
