@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1668e8">
+<title>Pesan Banner & Pilih Tanggal Jadi | Voltix Printing</title>
+<meta name="description" content="Pesan banner ulang tahun, wisuda, usaha, dan acara di Voltix Printing. Pilih ukuran, lihat tanggal yang masih kosong, lalu tentukan kapan bannermu jadi.">
+<link rel="canonical" href="https://voltixprintingtng.vercel.app/pesan-banner">
+<meta property="og:title" content="Pesan Banner & Pilih Tanggal Jadi — Voltix Printing">
+<meta property="og:description" content="Pilih ukuran, lihat tanggal yang masih kosong, dan tentukan kapan bannermu jadi.">
+<meta property="og:image" content="https://voltixprintingtng.vercel.app/assets/voltix-hero-promo.png">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/assets/favicon-64.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>
+:root{color-scheme:light;--blue:#1668e8;--blue-d:#0b49b8;--ink:#111827;--text:#1f2937;--sub:#5b6472;--line:#dfe3e9;--soft:#f3f5f8;--yellow:#f5b700;--red:#b42318;--green:#15803d;--font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:16px/1.5 var(--font);color:var(--text);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img,svg{display:block;max-width:100%}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid rgba(22,104,232,.45);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.head{border-bottom:1px solid var(--line);background:#fff}
+.head .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-size:22px;letter-spacing:-.03em;color:var(--ink);font-weight:800}
+.logo img{width:40px;height:40px;object-fit:contain}.logo em{font-style:normal;color:var(--blue)}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:10px 12px;font-weight:500;font-size:15px;white-space:nowrap;border-radius:6px}.nav a:hover{background:var(--soft)}.nav a[aria-current]{color:var(--blue);font-weight:700}
+
+.top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin:34px 0 26px}
+h1{font-size:clamp(28px,4.4vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:800;color:var(--ink);margin:0 0 8px;text-wrap:balance}
+.top p{margin:0;color:var(--sub);max-width:54ch}
+.link{background:none;border:0;padding:10px 0;color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.last{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:12px 16px;margin:0 0 22px;font-size:15px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:44px;align-items:start;padding-bottom:70px}
+fieldset{border:0;padding:0;margin:0 0 34px}
+legend,h2{font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--ink);padding:0;margin:0 0 12px}
+.hint{color:var(--sub);font-size:14.5px;margin:-6px 0 14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;min-height:46px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;font-weight:600;font-size:15px;background:#fff;font-variant-numeric:tabular-nums}
+.opt:hover span{border-color:#9db7e4}
+.opt input:checked+span{border-color:var(--blue);background:var(--blue);color:#fff}
+.opt input:focus-visible+span{outline:3px solid rgba(22,104,232,.45);outline-offset:2px}
+.sub{font-weight:600;font-size:15px;margin:18px 0 8px;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:block;font-weight:600;font-size:15px;color:var(--ink);margin-bottom:16px}
+.f small{font-weight:400;color:var(--sub);font-size:14px}
+.f input,.f textarea{display:block;width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;font-weight:400;font-size:16px;background:#fff}
+.f textarea{min-height:92px;resize:vertical;line-height:1.45}
+.f input:focus,.f textarea:focus{border-color:var(--blue);outline:0;box-shadow:0 0 0 3px rgba(22,104,232,.15)}
+.cust{display:flex;align-items:end;gap:10px;margin-top:14px}.cust .f{margin:0;width:130px}.cust i{font-style:normal;padding-bottom:12px;color:var(--sub)}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px}
+.step button{width:46px;height:46px;border:0;background:none;font-size:22px;color:var(--blue)}
+.step input{width:58px;height:46px;border:0;text-align:center;font-weight:700;background:none;-moz-appearance:textfield}.step input::-webkit-inner-spin-button{-webkit-appearance:none}
+
+/* kalender */
+.cal{border:1.5px solid var(--line);border-radius:16px;padding:16px;max-width:620px}
+.cal-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.cal-h b{flex:1;font-size:18px;color:var(--ink);text-transform:capitalize}
+.cal-h button{width:44px;height:44px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font-size:20px;line-height:1}
+.cal-h button:disabled{opacity:.35;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.grid>span{text-align:center;font-size:13px;font-weight:600;color:var(--sub);padding:4px 0}
+.day{border:0;border-radius:10px;min-height:56px;padding:4px 2px;background:#e9f1fe;color:var(--ink);font-weight:700;font-size:17px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.day small{font-size:11.5px;font-weight:600;color:var(--sub)}
+.day:hover:not(:disabled){background:#cfe0fc}
+.day:disabled{background:none;color:#8a93a1;font-weight:500;cursor:default}
+.day.full:disabled{background:#fdeceb;color:#93453d}.day.full small{color:var(--red)}
+.day.off:disabled{background:var(--soft)}
+.day[aria-pressed=true]{background:var(--blue)!important;color:#fff}.day[aria-pressed=true] small{color:#fff}
+.quick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:15px}
+.quick button{border:0;background:#fff4cc;border-radius:99px;padding:0 16px;min-height:44px;font-weight:700;color:var(--ink)}
+.note{margin:12px 0 0;font-size:14.5px;color:var(--sub);max-width:62ch}
+.pesan-err{color:var(--red);font-weight:600;font-size:15px;margin:12px 0 0}
+
+/* pratinjau */
+.side{position:sticky;top:20px}
+.stage{background:var(--blue);border-radius:18px;padding:26px 22px 18px;color:#fff}
+.room{height:230px;display:flex;align-items:center;justify-content:center}
+.ban{position:relative;background:#fff;color:var(--ink);box-shadow:0 14px 30px -10px rgba(4,24,66,.55);display:flex;align-items:center;justify-content:center;text-align:center;padding:9px;transition:width .3s,height .3s;overflow:hidden}
+.ban::before,.ban::after{content:"";position:absolute;left:5px;right:5px;height:5px}
+.ban::before{top:4px;background:radial-gradient(circle at 2.5px 2.5px,#8b96a8 0 2.4px,transparent 2.7px),radial-gradient(circle at calc(100% - 2.5px) 2.5px,#8b96a8 0 2.4px,transparent 2.7px)}
+.ban::after{bottom:4px;background:radial-gradient(circle at 2.5px 2.5px,#8b96a8 0 2.4px,transparent 2.7px),radial-gradient(circle at calc(100% - 2.5px) 2.5px,#8b96a8 0 2.4px,transparent 2.7px)}
+.ban p{position:relative;margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.08;overflow-wrap:anywhere;white-space:pre-line;max-height:100%;overflow:hidden}
+.dim{text-align:center;font-weight:600;font-size:15px;margin:12px 0 0;font-variant-numeric:tabular-nums}
+.dim small{display:block;font-weight:400;font-size:13.5px;color:#d9e6fd}
+.sum{margin:18px 0;display:grid;gap:9px}
+.sum div{display:flex;justify-content:space-between;gap:16px}.sum dt{color:var(--sub)}.sum dd{margin:0;font-weight:700;color:var(--ink);text-align:right}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:12px;border:0;font-weight:700;font-size:16px;text-align:center}
+.btn.pri{background:var(--blue);color:#fff}.btn.pri:hover{background:var(--blue-d)}.btn.wa{background:#157f3b;color:#fff}.btn.wa:hover{background:#0f6a30}
+.btn.sec{background:#fff;border:1.5px solid var(--line)}.btn.sec:hover{border-color:#9db7e4}.btn:disabled{opacity:.6;cursor:default}
+.side .btn{width:100%}
+.fine{font-size:14px;color:var(--sub);margin:12px 0 0}
+.trap{position:absolute;left:-9999px}
+
+.foto{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+.foto>*{position:relative;width:104px;height:104px;border-radius:12px;overflow:hidden;background:var(--soft)}
+.foto img{width:100%;height:100%;object-fit:cover}.foto a{display:block}
+.foto .hps{position:absolute;top:4px;right:4px;width:34px;height:34px;border:0;border-radius:50%;background:#fff;font-size:15px;box-shadow:0 1px 4px #0005}
+.foto .plus{border:1.5px dashed #9db7e4;background:#f5f8fe;color:var(--blue);font-weight:700;font-size:14.5px;display:grid;place-items:center;text-align:center;padding:8px;line-height:1.25}
+.foto .plus input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}.foto .plus:focus-within{outline:3px solid rgba(22,104,232,.45)}
+.stage .tpl{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 14px 30px -10px rgba(4,24,66,.55)}
+.acc{border-radius:16px;background:var(--soft);padding:20px;margin:0 0 22px}.acc img{width:100%;max-height:70vh;object-fit:contain;background:#fff;border-radius:10px;margin:0 0 16px}
+.acc p{margin:0 0 14px}
+/* bilah bawah HP */
+.bar{display:none}
+
+/* hasil */
+.tiket{max-width:760px;margin:34px auto 60px}
+.tk{border-radius:20px;background:var(--blue);color:#fff;padding:28px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.tk time{background:#fff;color:var(--ink);border-radius:14px;width:132px;text-align:center;overflow:hidden;display:block}
+.tk time span{display:block;background:var(--yellow);font-weight:700;padding:5px}
+.tk time b{display:block;font-size:62px;line-height:1.05;font-weight:800;letter-spacing:-.04em;padding-top:6px}
+.tk time i{display:block;font-style:normal;font-weight:600;padding-bottom:10px}
+.tk h1{color:#fff;font-size:clamp(24px,4vw,34px)}.tk p{margin:0;color:#e4edfd}.tk p b{color:#fff}
+.jalan{list-style:none;padding:0;margin:26px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.jalan li{font-size:14px;color:var(--sub);border-top:5px solid var(--line);padding-top:8px}
+.jalan li.ok{border-color:var(--blue);color:var(--ink)}.jalan li.kini{font-weight:700}
+.aksi{display:flex;gap:10px;flex-wrap:wrap}.aksi .btn{flex:1 1 220px}
+.box{border-top:1px solid var(--line);margin-top:26px;padding-top:22px}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--sub)}footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}footer nav{display:flex;gap:18px;flex-wrap:wrap}
+dialog{border:0;border-radius:16px;padding:24px;width:min(440px,calc(100% - 32px));box-shadow:0 30px 70px -20px rgba(0,0,0,.45)}dialog::backdrop{background:rgba(17,24,39,.55)}
+dialog .btn{width:100%}.x{float:right;width:44px;height:44px;border:0;background:var(--soft);border-radius:50%;font-size:17px;margin:-8px -8px 0 0}
+
+@media(max-width:960px){
+  .cols{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:120px}
+  .side{position:static;order:-1;margin-bottom:28px}.side .sum,.side .btn,.side .fine{display:none}
+  .stage{padding:18px 16px 14px}.room{height:150px}
+  .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;z-index:20}
+  .bar div{flex:1;font-size:14px;color:var(--sub);line-height:1.3}.bar b{display:block;color:var(--ink);font-size:15.5px}
+  .bar .btn{padding:0 18px}
+}
+@media(max-width:560px){
+  .wrap{padding:0 16px}.head .wrap{gap:8px;flex-wrap:wrap;padding-top:8px}.nav{margin:0 -16px;padding:0 8px;width:calc(100% + 32px)}
+  .top{margin:22px 0 18px}.row{grid-template-columns:minmax(0,1fr);gap:0}
+  .cal{padding:12px 10px;margin:0 -4px}.grid{gap:4px}.day{min-height:52px;font-size:16px}.day small{font-size:11px}
+  .tk{grid-template-columns:minmax(0,1fr);padding:22px}.jalan{grid-template-columns:minmax(0,1fr);gap:0}.jalan li{border-top:0;border-left:5px solid var(--line);padding:7px 12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script defer src="/affiliate-ref.js?v=1"></script><script defer src="/order-notify.js?v=1"></script>
+</head>
+<body>
+<header class="head"><div class="wrap">
+  <a class="logo" href="/"><img src="/assets/voltix-logo-128.webp" alt="" width="40" height="40"><span><em>Voltix</em>Printing</span></a>
+  <nav class="nav" aria-label="Navigasi"><a href="/pesan-banner" aria-current="page">Pesan Banner</a><a href="/produk">Produk</a><a href="/template">Template</a><a href="/undangan-digital">Undangan Digital</a><a href="https://wa.me/6283893793285?text=Halo%20Voltix%20Printing%2C%20saya%20mau%20tanya%20jadwal%20banner." target="_blank" rel="noopener noreferrer">Hubungi</a></nav>
+</div></header>
+
+<main class="wrap">
+<section id="v-pesan">
+  <div class="top"><div><h1>Pesan banner, pilih tanggal jadinya</h1><p>Tanggal yang masih bisa dipilih langsung kelihatan di kalender. Harga dan desain dikonfirmasi admin lewat WhatsApp.</p></div>
+  <button class="link" type="button" id="buka-cek">Sudah pesan? Cek jadwal</button></div>
+  <div class="last" id="last" hidden><span>Pesanan terakhirmu: <b id="last-no"></b></span><button class="link" type="button" id="last-go">Lihat jadwalnya</button></div>
+
+  <form id="form" class="cols" novalidate>
+    <div>
+      <fieldset><legend>Banner untuk apa?</legend><div class="opts" id="o-produk"></div>
+        <p class="sub" id="l-uk">Ukuran (lebar × tinggi)</p><div class="opts" id="o-ukuran" role="group" aria-labelledby="l-uk"></div>
+        <div class="cust" id="cust" hidden><label class="f">Lebar (cm)<input id="cl" type="number" inputmode="numeric" min="10" max="2000"></label><i>×</i><label class="f">Tinggi (cm)<input id="ct" type="number" inputmode="numeric" min="10" max="2000"></label></div>
+        <p class="sub" id="l-jm">Jumlah</p><div class="step"><button type="button" data-j="-1" aria-label="Kurangi jumlah">−</button><input id="jumlah" type="number" inputmode="numeric" min="1" max="1000" value="1" aria-labelledby="l-jm"><button type="button" data-j="1" aria-label="Tambah jumlah">+</button></div>
+      </fieldset>
+
+      <fieldset id="s-tgl"><legend>Mau jadi tanggal berapa?</legend>
+        <div id="k1"></div>
+        <p class="note">Ini tanggal banner selesai dicetak. Kalau dikirim, sisakan waktu untuk kurir sebelum hari acaramu.</p>
+      </fieldset>
+
+      <fieldset><legend>Isi banner dan kontakmu</legend>
+        <label class="f">Tulisan di banner<textarea id="teks" maxlength="300" placeholder="Happy Birthday Aiman, 5 Tahun"></textarea></label>
+        <label class="f">Tema atau catatan <small>(boleh kosong)</small><input id="catatan" maxlength="600" placeholder="Tema dinosaurus, warna hijau, pakai foto anak"></label>
+        <div class="row"><label class="f">Nama<input id="nama" autocomplete="name" maxlength="60"></label><label class="f">Nomor WhatsApp<input id="wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="0812xxxxxxxx"></label></div>
+        <p class="sub" style="margin-top:0">Foto atau contoh desain <small style="font-weight:400;color:var(--sub)">(boleh kosong, paling banyak 4)</small></p><div class="foto" id="foto"></div>
+        <p class="sub" style="margin-top:0">Cara terima</p><div class="opts" id="o-kirim"></div>
+        <p class="note">Alamat pengiriman ditanyakan admin lewat WhatsApp.</p>
+        <label class="trap" aria-hidden="true">Situs<input id="situs" tabindex="-1" autocomplete="off"></label>
+      </fieldset>
+      <p class="pesan-err" id="err" role="alert"></p>
+    </div>
+
+    <aside class="side" aria-label="Pratinjau dan ringkasan">
+      <div class="stage"><div class="room" id="room"><div class="ban" id="ban"><p id="bt"></p></div><img class="tpl" id="tpl" alt="Template yang dipilih" hidden></div><p class="dim"><span id="dim"></span><small id="dk">Gambaran bentuk ukuran, bukan desain akhir</small></p></div>
+      <dl class="sum"><div><dt>Banner</dt><dd id="s1"></dd></div><div><dt>Ukuran</dt><dd id="s2"></dd></div><div><dt>Tanggal jadi</dt><dd id="s3"></dd></div></dl>
+      <button class="btn pri" type="submit">Pesan sekarang</button>
+      <p class="fine">Belum ada pembayaran di sini. Admin konfirmasi harga dulu.</p>
+    </aside>
+    <div class="bar"><div><b id="b1"></b><span id="b2"></span></div><button class="btn pri" type="submit">Pesan</button></div>
+  </form>
+</section>
+
+<section id="v-hasil" class="tiket" hidden aria-live="polite">
+  <div class="tk"><time id="h-t"><span id="h-h"></span><b id="h-d"></b><i id="h-b"></i></time><div><h1 id="h-j"></h1><p id="h-p"></p></div></div>
+  <ol class="jalan" id="h-s"></ol>
+  <div class="acc" id="h-acc" hidden><h2 id="h-aj"></h2><a id="h-al" target="_blank" rel="noopener"><img id="h-ai" alt="Desain banner dari Voltix"></a><div id="h-ab"><p>Periksa ejaan nama, tanggal, dan fotonya. Desain yang kamu setujui inilah yang dicetak.</p><div class="aksi"><button class="btn pri" type="button" id="h-setuju">Setuju dengan desain ini</button><button class="btn sec" type="button" id="h-revisi">Minta revisi</button></div>
+    <div id="h-rv" hidden style="margin-top:16px"><label class="f">Apa yang mau diubah?<textarea id="h-rt" maxlength="400"></textarea></label><button class="btn pri" type="button" id="h-rk">Kirim revisi</button></div></div><p class="pesan-err" id="h-ae" role="alert"></p></div>
+  <div class="aksi"><a class="btn wa" id="h-wa" target="_blank" rel="noopener noreferrer"></a><button class="btn sec" type="button" id="h-ganti">Ganti tanggal</button><button class="btn sec" type="button" id="h-salin">Salin link jadwal</button></div>
+  <p class="fine" id="h-n" role="status"></p>
+  <div class="box" id="h-f"><h2>Foto dan contoh desain</h2><div class="foto" id="h-foto"></div><p class="pesan-err" id="h-fe" role="alert"></p></div>
+  <div class="box" id="h-k" hidden><h2>Pilih tanggal baru</h2><div id="k2"></div><p class="pesan-err" id="h-e" role="alert"></p><p><button class="btn pri" type="button" id="h-ok">Simpan tanggal baru</button></p></div>
+  <p class="box"><button class="link" type="button" id="h-lagi">Pesan banner lain</button><button class="link" type="button" id="h-batal" style="color:var(--red);float:right">Batalkan pesanan</button></p>
+</section>
+</main>
+
+<dialog id="cek" aria-labelledby="cek-j"><button class="x" type="button" id="cek-x" aria-label="Tutup">✕</button><h2 id="cek-j">Cek jadwal pesanan</h2>
+<form id="f-cek" novalidate><label class="f">Nomor order<input id="c-no" autocomplete="off" placeholder="VX-1231-01" style="text-transform:uppercase"></label><label class="f">Nomor WhatsApp saat pesan<input id="c-wa" type="tel" inputmode="tel" autocomplete="tel"></label><button class="btn pri" type="submit">Cek jadwal</button><p class="pesan-err" id="c-e" role="alert"></p></form></dialog>
+
+<dialog id="btl" aria-labelledby="btl-j"><h2 id="btl-j">Batalkan pesanan ini?</h2><p id="btl-p"></p><div class="aksi"><button class="btn sec" type="button" id="btl-t">Tidak jadi</button><button class="btn pri" type="button" id="btl-y" style="background:var(--red)">Ya, batalkan</button></div><p class="pesan-err" id="btl-e" role="alert"></p></dialog>
+
+<footer><div class="wrap"><nav aria-label="Tautan bawah"><a href="/">Beranda</a><a href="/produk">Produk</a><a href="/template">Template</a><a href="/undangan-digital">Undangan Digital</a></nav><span>© <span id="yr">2026</span> Voltix Printing</span></div></footer>
+
+<script>
+(function(){
+'use strict';
+var API='/api/recent-orders?pesanan=1',WA='6283893793285',KEY='vx_pesanan_banner';
+var $=function(i){return document.getElementById(i)};
+var BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+var iso=function(d){return d.toISOString().slice(0,10)},hari=function(t){return new Date(t).getUTCDay()};
+var pendek=function(t){return HR[hari(t)]+', '+(+t.slice(8))+' '+BLN[+t.slice(5,7)-1]};
+var panjang=function(t){return pendek(t)+' '+t.slice(0,4)};
+var tema={'Banner Ulang Tahun':'radial-gradient(circle closest-side,#ff5c8a 97%,transparent) -6% 112%/22% 44% no-repeat,radial-gradient(circle closest-side,#ffd23f 97%,transparent) 9% 118%/14% 30% no-repeat,radial-gradient(circle closest-side,#2fb4e9 97%,transparent) 106% -12%/22% 44% no-repeat,radial-gradient(circle closest-side,#ffd23f 97%,transparent) 90% -16%/14% 30% no-repeat,#fff','Banner Wisuda':'linear-gradient(#142a5c 0 24%,transparent 0 78%,#142a5c 0),#fff','Banner Usaha':'linear-gradient(105deg,#e4392b 0 20%,transparent 20.4% 80%,#ffc400 80.4%),#fff','Banner Acara':'linear-gradient(135deg,#12a594 0 13%,transparent 13.4% 86.6%,#ff8a3d 87%),#fff'};
+var contoh={'Banner Ulang Tahun':'Happy Birthday\nAiman','Banner Wisuda':'Selamat Wisuda\nRani, S.E.','Banner Usaha':'Warung Bu Sari\nBuka Setiap Hari','Banner Acara':'Selamat Datang'};
+var UK=['100 × 100','150 × 100','200 × 100','150 × 150','200 × 150','200 × 200','300 × 200','60 × 160','Ukuran lain','Belum tahu'];
+var S={produk:'Banner Ulang Tahun',ukuran:'200 × 100',kirim:'Ambil sendiri',tgl:'',contoh:''},ukPilih=false,foto=[],J=null,hasil=null,teksWa='';
+
+function el(t,p,k){var e=document.createElement(t);for(var n in p||{})n==='text'?e.textContent=p[n]:n.slice(0,2)==='on'?e.addEventListener(n.slice(2),p[n]):e.setAttribute(n,p[n]);(k||[]).forEach(function(c){e.appendChild(c)});return e}
+function pilihan(id,nama,list){list.forEach(function(v){var i=el('input',{type:'radio',name:nama,value:v,onchange:function(){S[nama]=v;if(nama==='ukuran')ukPilih=true;if(nama==='produk')S.contoh='';if(nama==='produk'&&v==='Banner Wisuda')set('ukuran','60 × 160');if(nama==='produk'&&v!=='Banner Wisuda'&&S.ukuran==='60 × 160')set('ukuran','200 × 100');gambar()}});i.checked=S[nama]===v;$(id).appendChild(el('label',{class:'opt'},[i,el('span',{text:nama==='produk'?v.replace('Banner ',''):v})]))})}
+function set(n,v){S[n]=v;document.querySelectorAll('input[name="'+n+'"]').forEach(function(i){i.checked=i.value===v})}
+function api(b,q){return fetch(API+(q||''),b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{}).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok||d.error){var e=new Error(d.error||'Jadwal belum bisa dibuka. Coba lagi sebentar.');e.status=r.status;throw e}return d})},function(){throw new Error('Koneksi terputus. Coba lagi.')})}
+
+function ukuran(){if(S.ukuran!=='Ukuran lain')return S.ukuran==='Belum tahu'?'Dibantu admin':S.ukuran+' cm';var l=+$('cl').value,t=+$('ct').value;return l>=10&&t>=10?l+' × '+t+' cm':''}
+var rasio=function(u){var m=u.match(/(\d+) × (\d+)/);return m?m[1]/m[2]:0};
+// Gambar dikecilkan di HP sebelum diunggah.
+function kecil(f){return new Promise(function(ok,no){var u=URL.createObjectURL(f),i=new Image();i.onerror=function(){URL.revokeObjectURL(u);no(new Error('File '+f.name+' tidak bisa dibaca. Pakai JPG atau PNG.'))};i.onload=function(){
+  var k=Math.min(1,1800/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));var x=c.getContext('2d');x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  var d=c.toDataURL('image/webp',.88);if(d.indexOf('data:image/webp')){x.globalCompositeOperation='destination-over';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);d=c.toDataURL('image/jpeg',.88)}ok(d)};i.src=u})}
+var isi=function(d){return d.slice(d.indexOf(',')+1)};
+function gambar(){
+  $('tpl').hidden=!S.contoh;$('ban').hidden=!!S.contoh;$('dk').textContent=S.contoh?'Template pilihanmu. Nama, foto, dan teks akan diganti.':'Gambaran bentuk ukuran, bukan desain akhir';
+  $('cust').hidden=S.ukuran!=='Ukuran lain';
+  var u=ukuran(),m=u.match(/(\d+) × (\d+)/),w=m?+m[1]:200,h=m?+m[2]:100,r=$('room'),k=Math.min((r.clientWidth-8)/w,r.clientHeight/h),bw=Math.max(26,w*k),bh=Math.max(22,h*k);
+  var b=$('ban');b.style.width=bw+'px';b.style.height=bh+'px';b.style.background=tema[S.produk];
+  var t=$('teks').value.trim()||contoh[S.produk],baris=t.split('\n'),kata=Math.max.apply(0,t.split(/\s+/).map(function(x){return x.length}));
+  $('bt').textContent=t;$('bt').style.fontSize=Math.max(7,Math.min(bw*(S.produk==='Banner Usaha'?.6:.74)/(kata*.62),Math.sqrt(bw*bh/(t.length*1.5)),bh/(baris.length*1.9)))+'px';$('bt').style.maxWidth=S.produk==='Banner Usaha'?'62%':'78%';
+  $('dim').textContent=u||'Isi lebar dan tinggi';
+  $('s1').textContent=S.produk.replace('Banner ','')+' × '+(+$('jumlah').value||1);$('s2').textContent=u||'Belum diisi';$('s3').textContent=S.tgl?pendek(S.tgl):'Belum dipilih';
+  $('b1').textContent=S.tgl?'Jadi '+pendek(S.tgl):'Pilih tanggal jadi';$('b2').textContent=u||'Isi ukuran';
+}
+
+// Kalender: dipakai di form dan saat ganti tanggal.
+function Kalender(host,pilih){
+  var bln='',sel='';
+  function buka(t){return J&&J.buka&&t>=J.min&&t<=J.maks&&J.libur.indexOf(hari(t))<0&&J.tutup.indexOf(t)<0&&J.penuh.indexOf(t)<0}
+  function geser(n){var d=new Date(bln+'-01');d.setUTCMonth(d.getUTCMonth()+n);bln=iso(d).slice(0,7);render()}
+  function klik(t){sel=t;bln=t.slice(0,7);render();pilih(t);var a=host.querySelector('[aria-pressed=true]');if(a)a.focus({preventScroll:true})}
+  function render(){
+    host.textContent='';
+    if(!J){host.appendChild(el('p',{class:'note',text:'Memuat tanggal…'}));return}
+    if(!J.buka){host.appendChild(el('p',{class:'pesan-err',text:'Pesanan lewat halaman ini sedang ditutup. Hubungi admin lewat WhatsApp untuk pesan.'}));return}
+    if(!bln)bln=J.min.slice(0,7);
+    var c=J.min;while(c<=J.maks&&!buka(c)){var x=new Date(c);x.setUTCDate(x.getUTCDate()+1);c=iso(x)}
+    if(c<=J.maks)host.appendChild(el('div',{class:'quick'},[el('span',{text:'Paling cepat:'}),el('button',{type:'button',text:pendek(c),onclick:function(){klik(c)}})]));
+    var g=el('div',{class:'grid'});['Min','Sen','Sel','Rab','Kam','Jum','Sab'].forEach(function(n){g.appendChild(el('span',{text:n,'aria-hidden':'true'}))});
+    var y=+bln.slice(0,4),m=+bln.slice(5),n=new Date(Date.UTC(y,m,0)).getUTCDate(),i;
+    for(i=hari(bln+'-01');i--;)g.appendChild(el('i',{}));
+    for(i=1;i<=n;i++)(function(t){
+      var ok=buka(t),dlm=t>=J.min&&t<=J.maks,penuh=dlm&&J.penuh.indexOf(t)>=0,libur=dlm&&(J.libur.indexOf(hari(t))>=0||J.tutup.indexOf(t)>=0);
+      var ket=libur?'Libur':penuh?'Penuh':'';
+      var b=el('button',{type:'button',class:'day'+(libur?' off':penuh?' full':''),'aria-label':panjang(t)+(ket?', '+ket:ok?', bisa dipilih':', tidak dibuka'),'aria-pressed':String(t===sel),onclick:function(){klik(t)}},[document.createTextNode(i)]);
+      if(ket)b.appendChild(el('small',{text:ket}));b.disabled=!ok;g.appendChild(b)
+    })(bln+'-'+String(i).padStart(2,'0'));
+    var p=el('button',{type:'button','aria-label':'Bulan sebelumnya',text:'‹',onclick:function(){geser(-1)}}),q=el('button',{type:'button','aria-label':'Bulan berikutnya',text:'›',onclick:function(){geser(1)}});
+    p.disabled=bln<=J.min.slice(0,7);q.disabled=bln>=J.maks.slice(0,7);
+    host.appendChild(el('div',{class:'cal'},[el('div',{class:'cal-h'},[el('b',{text:BLN[m-1]+' '+y,'aria-live':'polite'}),p,q]),g]))
+  }
+  render();
+  return{render:render,set:function(t){sel=t;if(t)bln=t.slice(0,7);render()},get:function(){return sel}}
+}
+var k1=Kalender($('k1'),function(t){S.tgl=t;$('err').textContent='';gambar()}),k2=Kalender($('k2'),function(){$('h-e').textContent=''});
+function muat(segar){return api(null,segar?'&segar=1':'').then(function(d){J=d;if(S.tgl&&(d.penuh.indexOf(S.tgl)>=0||d.tutup.indexOf(S.tgl)>=0||S.tgl<d.min)){S.tgl='';k1.set('')}k1.render();k2.render();gambar()}).catch(function(e){$('k1').textContent='';$('k1').appendChild(el('p',{class:'pesan-err',text:e.message}));$('k1').appendChild(el('button',{type:'button',class:'btn sec',text:'Muat ulang tanggal',onclick:function(){muat(true)}}))})}
+
+// ---------- foto ----------
+function tambahFoto(host,list,sisa,saat){
+  host.textContent='';list.forEach(function(x){host.appendChild(x)});
+  if(sisa>0){var i=el('input',{type:'file',accept:'image/*',multiple:'','aria-label':'Tambah foto',onchange:function(){var f=[].slice.call(i.files,0,sisa);i.value='';if(f.length)saat(f)}});host.appendChild(el('label',{class:'plus'},[el('span',{text:'+ Tambah foto'}),i]))}
+}
+function fotoForm(){tambahFoto($('foto'),foto.map(function(d,n){return el('div',{},[el('img',{src:d,alt:'Foto '+(n+1)}),el('button',{type:'button',class:'hps',text:'✕','aria-label':'Hapus foto '+(n+1),onclick:function(){foto.splice(n,1);fotoForm()}})])}),4-foto.length,function(fs){fs.reduce(function(p,f){return p.then(function(){return kecil(f)}).then(function(d){foto.push(d);fotoForm()})},Promise.resolve()).catch(function(e){gagal(e.message)})})}
+function unggah(id,list,kabari){var o=null;return list.reduce(function(p,d,n){return p.then(function(){kabari('Mengunggah foto '+(n+1)+' dari '+list.length+'…');return api({action:'foto',id:id,data:isi(d)})}).then(function(r){o=r.pesanan})},Promise.resolve()).then(function(){return o},function(e){e.pesanan=o;throw e})}
+var url=function(f){return API+'&foto='+hasil.id+'/'+f};
+function fotoHasil(){
+  var bisa=hasil.status==='baru'||hasil.status==='desain',ada=(hasil.contoh?[hasil.contoh]:[]).concat(hasil.foto.map(url));$('h-f').hidden=!ada.length&&!bisa;
+  tambahFoto($('h-foto'),ada.map(function(u,n){return el('a',{href:u,target:'_blank',rel:'noopener','aria-label':'Buka gambar '+(n+1)},[el('img',{src:u,alt:'',loading:'lazy'})])}),bisa?4-hasil.foto.length:0,function(fs){
+    $('h-fe').textContent='';$('h-n').textContent='Menyiapkan foto…';Promise.all(fs.map(kecil)).then(function(d){return unggah(hasil.id,d,function(t){$('h-n').textContent=t})}).then(function(o){hasil=o;$('h-n').textContent='Foto sudah masuk.';fotoHasil()}).catch(function(e){if(e.pesanan)hasil=e.pesanan;fotoHasil();$('h-n').textContent='';$('h-fe').textContent=e.message})})
+}
+
+// ---------- kirim ----------
+function gagal(t,f){$('err').textContent=t;if(f){f.scrollIntoView({block:'center'});if(f.focus)f.focus({preventScroll:true})}}
+$('form').addEventListener('submit',function(ev){
+  ev.preventDefault();$('err').textContent='';
+  var hp=$('wa').value.replace(/\D/g,'').replace(/^(0|62)/,'');
+  if(!ukuran())return gagal('Isi lebar dan tinggi bannernya.',$('cl'));
+  if(!S.tgl)return gagal('Pilih tanggal jadinya di kalender.',$('s-tgl'));
+  if(!$('teks').value.trim())return gagal('Isi tulisan yang mau dicetak di banner.',$('teks'));
+  if($('nama').value.trim().length<2)return gagal('Isi namamu.',$('nama'));
+  if(!/^8\d{7,11}$/.test(hp))return gagal('Nomor WhatsApp belum benar, contoh 0812xxxxxxxx.',$('wa'));
+  var bs=document.querySelectorAll('#form [type=submit]');bs.forEach(function(b){b.disabled=true;b.dataset.t=b.textContent;b.textContent='Menyimpan…'});
+  api({action:'pesan',produk:S.produk,ukuran:ukuran(),jumlah:+$('jumlah').value||1,tgl:S.tgl,teks:$('teks').value,catatan:$('catatan').value,nama:$('nama').value,wa:$('wa').value,kirim:S.kirim,contoh:S.contoh,situs:$('situs').value})
+  .then(function(d){
+    if(!foto.length)return d;
+    return unggah(d.pesanan.id,foto,function(t){bs.forEach(function(b){b.textContent=t})}).then(function(o){d.pesanan=o;return d},function(e){if(e.pesanan)d.pesanan=e.pesanan;d.fotoGagal=true;return d})})
+  .then(function(d){teksWa=d.teks;tampil(d.pesanan,true);if(d.fotoGagal)$('h-fe').textContent='Pesanan sudah masuk, tapi sebagian foto belum terunggah. Tambahkan lagi di sini.';foto=[];fotoForm();S.contoh='';$('teks').value=$('catatan').value='';S.tgl='';k1.set('');muat(true)})
+  .catch(function(e){gagal(e.message,e.status===409?$('s-tgl'):$('err'));if(e.status===409)muat(true)})
+  .then(function(){bs.forEach(function(b){b.disabled=false;b.textContent=b.dataset.t})})
+});
+
+// ---------- hasil / cek jadwal ----------
+var TAHAP=[['baru','Dicek admin'],['desain','Desain'],['cetak','Cetak'],['siap','Siap'],['selesai','Selesai']];
+function tautan(){return location.origin+'/pesan-banner?p='+hasil.id}
+function tampil(o,baru){
+  hasil=o;var i=TAHAP.findIndex(function(t){return t[0]===o.status}),batal=o.status==='batal';
+  $('v-pesan').hidden=true;$('v-hasil').hidden=false;$('h-k').hidden=true;
+  $('h-h').textContent=HR[hari(o.tgl)];$('h-d').textContent=+o.tgl.slice(8);$('h-b').textContent=BLN[+o.tgl.slice(5,7)-1]+' '+o.tgl.slice(0,4);$('h-t').setAttribute('datetime',o.tgl);
+  var ds=o.desain,acc=ds&&o.status==='desain';$('h-acc').hidden=!ds||batal;$('h-ae').textContent='';$('h-rv').hidden=true;
+  if(ds){$('h-ai').src=$('h-al').href=url(ds.file);$('h-ab').hidden=!(acc&&ds.hasil==='menunggu');$('h-aj').textContent=ds.hasil==='menunggu'&&acc?(ds.ke>1?'Hasil revisi desainmu':'Desain bannermu'):ds.hasil==='revisi'&&acc?'Revisi sedang dikerjakan':'Desain yang disetujui'}
+  fotoHasil();$('h-fe').textContent='';$('h-batal').hidden=o.status!=='baru';
+  $('h-j').textContent=batal?'Pesanan ini dibatalkan':acc&&ds.hasil==='menunggu'?'Desainmu sudah jadi, '+o.nama:baru?'Jadwalmu sudah tercatat, '+o.nama:o.status==='siap'?'Bannermu sudah siap, '+o.nama:o.status==='selesai'?'Pesanan selesai, '+o.nama:'Jadwal banner '+o.nama;
+  $('h-p').textContent='';$('h-p').appendChild(document.createTextNode('No. order '));$('h-p').appendChild(el('b',{text:o.no}));$('h-p').appendChild(document.createTextNode(' · '+o.produk+' · '+o.ukuran+' · '+o.jumlah+' pcs'+(o.jam?' · jam '+o.jam:'')));
+  $('h-s').hidden=batal;$('h-s').textContent='';TAHAP.forEach(function(t,n){$('h-s').appendChild(el('li',{class:n<i?'ok':n===i?'ok kini':'',text:t[1]}))});
+  $('h-wa').textContent=baru?'Kirim ke WhatsApp admin':'Tanya admin di WhatsApp';
+  $('h-wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(baru&&teksWa?teksWa:'Halo Voltix, saya mau tanya pesanan '+o.no+' ('+o.produk+' '+o.ukuran+'), jadwal '+panjang(o.tgl)+'.');
+  $('h-ganti').hidden=o.status!=='baru';$('h-salin').textContent='Salin link jadwal';
+  $('h-n').textContent=baru?'Kirim pesan WhatsApp itu supaya admin bisa membalas harga dan desainnya. Kalau ada foto lain, tambahkan di bawah.':o.status==='baru'?'Tanggal masih bisa diganti sampai pesanan mulai dikerjakan.':'';
+  try{localStorage.setItem(KEY,JSON.stringify({id:o.id,no:o.no}))}catch(e){}
+  scrollTo(0,0)
+}
+function form(){$('v-hasil').hidden=true;$('v-pesan').hidden=false;try{history.replaceState(null,'','/pesan-banner')}catch(e){}terakhir();gambar();scrollTo(0,0)}
+function lihat(id){return api(null,'&id='+encodeURIComponent(id)).then(function(d){tampil(d.pesanan)})}
+function terakhir(){try{var l=JSON.parse(localStorage.getItem(KEY)||'null');$('last').hidden=!(l&&l.id);if(l){$('last-no').textContent=l.no;$('last-go').onclick=function(){lihat(l.id).catch(function(){localStorage.removeItem(KEY);$('last').hidden=true})}}}catch(e){}}
+$('h-lagi').onclick=form;
+$('h-ganti').onclick=function(){$('h-k').hidden=!$('h-k').hidden;if(!$('h-k').hidden){k2.set(hasil.tgl);muat(true);$('h-k').scrollIntoView({block:'start'})}};
+$('h-ok').onclick=function(){var b=this,t=k2.get();if(!t||t===hasil.tgl){$('h-e').textContent='Pilih tanggal yang berbeda dulu.';return}b.disabled=true;api({action:'pindah',id:hasil.id,tgl:t}).then(function(d){teksWa='';tampil(d.pesanan);$('h-n').textContent='Tanggal sudah diganti ke '+panjang(t)+'.'}).catch(function(e){$('h-e').textContent=e.message;muat(true)}).then(function(){b.disabled=false})};
+function jawab(b,setuju){b.disabled=true;$('h-ae').textContent='';api({action:'jawab',id:hasil.id,setuju:setuju,catatan:$('h-rt').value}).then(function(d){$('h-rt').value='';tampil(d.pesanan);$('h-n').textContent=setuju?'Terima kasih. Desain disetujui dan admin sudah dikabari.':'Catatan revisimu sudah dikirim ke admin.'}).catch(function(e){$('h-ae').textContent=e.message}).then(function(){b.disabled=false})}
+$('h-setuju').onclick=function(){jawab(this,true)};$('h-rk').onclick=function(){jawab(this,false)};$('h-revisi').onclick=function(){$('h-rv').hidden=false;$('h-rt').focus()};
+$('h-batal').onclick=function(){$('btl-e').textContent='';$('btl-p').textContent=hasil.no+', jadwal '+panjang(hasil.tgl)+'. Tanggalnya akan dibuka untuk orang lain.';$('btl').showModal()};$('btl-t').onclick=function(){$('btl').close()};
+$('btl-y').onclick=function(){var b=this;b.disabled=true;api({action:'batal',id:hasil.id}).then(function(d){$('btl').close();teksWa='';tampil(d.pesanan);muat(true)}).catch(function(e){$('btl-e').textContent=e.message}).then(function(){b.disabled=false})};
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&hasil&&!$('v-hasil').hidden&&$('h-k').hidden&&$('h-rv').hidden)api(null,'&id='+hasil.id).then(function(d){if(JSON.stringify(d.pesanan)!==JSON.stringify(hasil)){var y=scrollY;teksWa='';tampil(d.pesanan);scrollTo(0,y)}}).catch(function(){})});
+$('h-salin').onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(tautan()):Promise.reject()).then(function(){b.textContent='Link tersalin'},function(){$('h-n').textContent='Link jadwalmu: '+tautan()})};
+$('buka-cek').onclick=function(){$('cek').showModal()};$('cek-x').onclick=function(){$('cek').close()};
+$('f-cek').addEventListener('submit',function(ev){ev.preventDefault();$('c-e').textContent='';api({action:'cek',no:$('c-no').value,wa:$('c-wa').value}).then(function(d){$('cek').close();teksWa='';tampil(d.pesanan)}).catch(function(e){$('c-e').textContent=e.message})});
+
+// ---------- mulai ----------
+var q=new URLSearchParams(location.search);
+if(tema[q.get('produk')]){S.produk=q.get('produk');if(S.produk==='Banner Wisuda')S.ukuran='60 × 160'}
+if(q.get('tema'))$('catatan').value=q.get('tema').slice(0,150);
+(function(){var g=q.get('g')||'';if(g.indexOf('..')<0&&/^(\/assets\/[\w.\-\/]+\.(webp|png|jpe?g)|https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/uploads\/[\w.\-]+|\/api\/media\?p=uploads%2F[\w.\-]+)$/i.test(g)){
+  S.contoh=g;$('tpl').onload=function(){if(ukPilih||!S.contoh)return;var r=this.naturalWidth/this.naturalHeight,b=UK.filter(rasio).sort(function(a,c){return Math.abs(Math.log(rasio(a)/r))-Math.abs(Math.log(rasio(c)/r))})[0];set('ukuran',b);gambar()};$('tpl').onerror=function(){S.contoh='';gambar()};$('tpl').src=g}})();
+fotoForm();
+pilihan('o-produk','produk',Object.keys(tema));pilihan('o-ukuran','ukuran',UK);pilihan('o-kirim','kirim',['Ambil sendiri','JNE','GoSend']);
+document.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){$('jumlah').value=Math.min(1000,Math.max(1,(+$('jumlah').value||1)+ +b.dataset.j));gambar()}});
+['teks','cl','ct','jumlah'].forEach(function(i){$(i).addEventListener('input',gambar)});addEventListener('resize',gambar);
+$('yr').textContent=new Date().getFullYear();terakhir();gambar();muat();
+if(q.get('p'))lihat(q.get('p')).catch(function(e){$('err').textContent=e.message;form()});
+})();
+</script>
+</body>
+</html>

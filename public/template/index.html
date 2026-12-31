@@ -270,7 +270,7 @@ dialog[open]{animation:dIn .35s var(--ease)}
     if(/^\/assets\/[\w.\-\/]+$/i.test(u))return u;
     return ''};
   var label=function(t){return t.code&&t.title.toLowerCase().indexOf(t.code.toLowerCase())<0?t.title+' (kode '+t.code+')':t.title};
-  var orderHref=function(t){return '/?pesan=1&produk='+encodeURIComponent(CAT[t.category].product)+'&tema='+encodeURIComponent('Template '+label(t))};
+  var orderHref=function(t){return '/pesan-banner?produk='+encodeURIComponent(CAT[t.category].product)+'&tema='+encodeURIComponent('Template '+label(t))+'&g='+encodeURIComponent(t.image)};
   var waHref=function(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent('Halo Voltix Printing, saya mau pesan '+CAT[t.category].label+' pakai template '+label(t)+'. Bisa dibantu?')};
 
   function norm(list,src){
