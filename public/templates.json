@@ -2,6 +2,166 @@
  "_info": "Template bawaan halaman /template. Template baru lebih mudah ditambah lewat /admin → Template banner.",
  "templates": [
   {
+   "image": "/assets/wisuda/WT01.webp",
+   "title": "Trio Sarjana Varsity Club · Wisuda Trio 3 Orang",
+   "code": "WT01",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT02.webp",
+   "title": "Skripsi & Besties Scrapbook Ceri · Wisuda Trio 3 Orang",
+   "code": "WT02",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT03.webp",
+   "title": "Bye Bye Revisi Komik · Wisuda Trio 3 Orang",
+   "code": "WT03",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT04.webp",
+   "title": "The Last Scene Bioskop Kampus · Wisuda Trio 3 Orang",
+   "code": "WT04",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT05.webp",
+   "title": "Next Stop Wisuda Boarding Pass · Wisuda Trio 3 Orang",
+   "code": "WT05",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT06.webp",
+   "title": "Groovy Grads Retro · Wisuda Trio 3 Orang",
+   "code": "WT06",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT07.webp",
+   "title": "In Full Bloom Bunga Biru · Wisuda Trio 3 Orang",
+   "code": "WT07",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT08.webp",
+   "title": "Grand Prix Wisuda Balap · Wisuda Trio 3 Orang",
+   "code": "WT08",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT09.webp",
+   "title": "Mission Complete Luar Angkasa · Wisuda Trio 3 Orang",
+   "code": "WT09",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT10.webp",
+   "title": "Kabar Kampus Koran · Wisuda Trio 3 Orang",
+   "code": "WT10",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT11.webp",
+   "title": "Triple Scoop Es Krim · Wisuda Trio 3 Orang",
+   "code": "WT11",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT12.webp",
+   "title": "Game Clear Pixel Arcade · Wisuda Trio 3 Orang",
+   "code": "WT12",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT13.webp",
+   "title": "Muse Sampul Majalah · Wisuda Trio 3 Orang",
+   "code": "WT13",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT14.webp",
+   "title": "Wisuda Express Kereta · Wisuda Trio 3 Orang",
+   "code": "WT14",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT15.webp",
+   "title": "Sampai di Puncak Pendaki · Wisuda Trio 3 Orang",
+   "code": "WT15",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT16.webp",
+   "title": "The Golden Trio Art Deco · Wisuda Trio 3 Orang",
+   "code": "WT16",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT17.webp",
+   "title": "Pulang Bawa Gelar Angkot · Wisuda Trio 3 Orang",
+   "code": "WT17",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT18.webp",
+   "title": "Final Playlist Kaset · Wisuda Trio 3 Orang",
+   "code": "WT18",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT19.webp",
+   "title": "Once Upon a Graduation Istana · Wisuda Trio 3 Orang",
+   "code": "WT19",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
+   "image": "/assets/wisuda/WT20.webp",
+   "title": "Lulus Dulu Baru Libur Pantai · Wisuda Trio 3 Orang",
+   "code": "WT20",
+   "category": "wisuda",
+   "w": 768,
+   "h": 2048
+  },
+  {
    "image": "/assets/wisuda/W3.webp",
    "title": "Tolak Nganggur Obat Herbal",
    "code": "W3",
