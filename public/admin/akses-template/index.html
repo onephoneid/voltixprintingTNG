@@ -38,7 +38,7 @@ $('get').onclick=async()=>{
  const code=$('code').value;if(!$('confirmed').checked||!items.has(code))return;
  const id=++rev;$('get').disabled=true;$('note').textContent='Memeriksa akses admin…';
  try{
-  const r=await fetch('/api/akses-template',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,confirmed:true})});
+  const r=await fetch('/api/admin',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'canva-access',code,confirmed:true})});
   const v=await r.json();if(rev!==id)return;
   if(!r.ok||v.code!==code||!v.link){$('note').textContent=v.error||'Tautan belum tersedia.';return}
   $('note').textContent='';$('msg').value='Halo Kak, pembayaran Rp5.000 untuk '+code+' sudah kami terima. Terima kasih!\n\n'+items.get(code).title+'\n'+v.link+'\n\nSilakan masuk ke Canva dan pilih Edit template untuk membuat salinan sendiri.';$('reply').hidden=false;

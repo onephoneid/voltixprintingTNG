@@ -47,6 +47,21 @@ async function POST(request) {
       return json({ok: true}, 200, {'Set-Cookie': clearCookie()});
   }
   if (!(await isAuthed(request))) return json({error: 'Sesi berakhir. Silakan masuk lagi.'}, 401);
+  if (body.action === 'canva-access') {
+    if (!origin || !/^application\/json(?:;|$)/i.test(request.headers.get('content-type')||'')) return json({error:'Permintaan tidak diizinkan.'},403);
+    const {code,confirmed}=body;
+    if (typeof code!=='string'||!/^WT(0[1-9]|1[0-9]|20)$/.test(code)) return json({error:'Kode tidak valid.'},400);
+    if (confirmed!==true) return json({error:'Periksa dana masuk terlebih dahulu.'},400);
+    try {
+      const link=JSON.parse(process.env.VOLTIX_CANVA_LINKS||'{}')[code];
+      if(typeof link!=='string'||!/^https:\/\/canva\.link\/[A-Za-z0-9_-]+$/.test(link)){
+        return json({error:'Tautan belum tersedia. Gunakan PDF di folder Drive Voltix – Impor Canva Wisuda Trio untuk membuat Tautan template di Canva.'},404);
+      }
+      return json({code,link});
+    } catch {
+      return json({error:'Periksa konfigurasi tautan Canva.'},503);
+    }
+  }
   if (body.action === 'social-resolve') {
     try { return json({post: await resolveSocial(body.url)}); }
     catch (e) { return json({error: e instanceof Error ? e.message : 'Link tidak bisa dibuka.'}, 400); }
