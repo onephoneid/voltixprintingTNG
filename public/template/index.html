@@ -281,7 +281,7 @@ dialog[open]{animation:dIn .35s var(--ease)}
   function canvaHref(t,src){
     if(src!=='base'||t.category!=='wisuda'||!/^WT(0[1-9]|1[0-9]|20)$/.test(t.code))return '';
     var link=String(t.canvaTemplate||'').trim();
-    return /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view(?:[?#][^\s"'<>]*)?$/.test(link)?link:'';
+    return /^https:\/\/canva\.link\/[a-zA-Z0-9_-]+$/.test(link)?link:'';
   }
   function norm(list,src){
     return (list||[]).filter(function(t){return t&&t.active!==false&&CAT[t.category]&&t.title}).map(function(t){
