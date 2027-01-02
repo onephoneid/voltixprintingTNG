@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Akses Canva • Admin Voltix</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.55 system-ui,sans-serif;background:#eef3fa;color:#162541;margin:0}
+main{margin:4vh auto;max-width:570px;padding:22px}section{background:white;border-radius:22px;padding:24px;box-shadow:0 10px 38px #1e365111;margin-top:20px}a{color:#104cac}h1{margin:0 0 8px;font-size:26px}p{margin:8px 0 16px;color:#526078}select,textarea,button{font:inherit;width:100%;padding:12px;border-radius:12px;border:1px solid #b6c6dc}label{display:block;font-weight:600;margin:16px 0 6px}button{background:#185ed2;color:white;font-weight:650;cursor:pointer;border:0}button:disabled{opacity:.48;cursor:default}textarea{min-height:142px;margin-bottom:9px}#note{font-size:14px;color:#92440d;margin-top:12px}input{width:18px;height:18px}#check{display:flex;gap:9px;align-items:start;margin-bottom:18px}#check input{flex-shrink:0}#item{display:flex;align-items:center;gap:14px;margin:16px 0}img{border-radius:5px}small{display:block;color:#526078}
+</style></head>
+<body>
+<main><a href="/admin/">← Dashboard Voltix</a><section><h1>Kirim akses Canva</h1>
+<p>Periksa mutasi rekening. Cocokkan nominal, waktu, dan referensi transaksi dengan bukti di WhatsApp. Pastikan transaksi belum pernah dipakai.</p>
+<label for="code">Kode desain dari pelanggan</label><select id="code"><option value="">Pilih kode</option></select>
+<div id="item" hidden><img id="art" width="54" height="144" alt=""><div><b id="title"></b><small>Rp5.000 · Satu desain</small></div></div>
+<label id="check"><input type="checkbox" id="confirmed">Saya sudah mengecek dana Rp5.000 masuk untuk desain ini.</label>
+<button id="get" disabled>Siapkan balasan WhatsApp</button>
+<div id="note" role="status"></div><div id="reply" hidden><label for="msg">Kirim hanya kepada pembeli yang sudah membayar</label><textarea id="msg" readonly></textarea><button id="copy">Salin balasan</button></div>
+</section></main>
+<script>
+const $=id=>document.getElementById(id);
+let rev=0;
+const items=new Map();
+function clearReply(){rev++;$('reply').hidden=true;$('msg').value='';$('note').textContent='';$('get').disabled=!items.has($('code').value)||!$('confirmed').checked}
+function select(){
+ const t=items.get($('code').value);$('confirmed').checked=false;clearReply();
+ $('item').style.display=t?'flex':'none';$('item').hidden=!t;
+ if(t){$('art').src=t.image;$('title').textContent=t.title}
+}
+select();
+$('code').onchange=select;$('confirmed').onchange=clearReply;window.addEventListener('pagehide',select);
+fetch('/templates.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+ for(const t of d.templates.filter(t=>/^WT(0[1-9]|1[0-9]|20)$/.test(t.code)&&t.category==='wisuda')){
+  items.set(t.code,t);$('code').add(new Option(t.code+' · '+t.title.split(' · ')[0],t.code));
+ }
+}).catch(()=>{$('note').textContent='Katalog belum bisa dimuat.'});
+$('get').onclick=async()=>{
+ const code=$('code').value;if(!$('confirmed').checked||!items.has(code))return;
+ const id=++rev;$('get').disabled=true;$('note').textContent='Memeriksa akses admin…';
+ try{
+  const r=await fetch('/api/akses-template',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,confirmed:true})});
+  const v=await r.json();if(rev!==id)return;
+  if(!r.ok||v.code!==code||!v.link){$('note').textContent=v.error||'Tautan belum tersedia.';return}
+  $('note').textContent='';$('msg').value='Halo Kak, pembayaran Rp5.000 untuk '+code+' sudah kami terima. Terima kasih!\n\n'+items.get(code).title+'\n'+v.link+'\n\nSilakan masuk ke Canva dan pilih Edit template untuk membuat salinan sendiri.';$('reply').hidden=false;
+ }catch{if(rev===id)$('note').textContent='Koneksi terputus. Silakan coba lagi.'}
+ finally{if(rev===id)$('get').disabled=false}
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('note').textContent='Tersalin. Tempel di percakapan WhatsApp pembeli.'}catch{$('msg').select();$('note').textContent='Salin teks yang dipilih.'}};
+</script></body></html>
